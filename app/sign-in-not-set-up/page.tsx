@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { recipeStyles } from "@/components/native/recipe-styles";
 
 /**
  * Where /api/auth/google/start sends a browser while the owner has not
@@ -22,7 +21,6 @@ export default function SignInNotSetUpPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        {recipeStyles ? <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} /> : null}
       </head>
       <body>
     <main id="main" className="page narrow-page">
