@@ -1397,7 +1397,7 @@
           "id": "sent",
           "given": {
             "email": "sam@example.com",
-            "topic": "A paid plan or a charge",
+            "topic": "billing",
             "message": "I was charged twice on 3 December for Pro."
           },
           "expect": [
@@ -1428,16 +1428,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": true
+    "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1810,5 +1803,12 @@
       ]
     }
   ],
-  "footerNote": "Both names are blended in this browser and never leave it. The only thing this site stores is a message you choose to send through the contact form. An independent site, not affiliated with any celebrity, show, game or other generator."
+  "footerNote": "Both names are blended in this browser and never leave it. The only thing this site stores is a message you choose to send through the contact form. An independent site, not affiliated with any celebrity, show, game or other generator.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }
