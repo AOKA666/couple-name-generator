@@ -63,16 +63,24 @@ export default function DocPage({ route, content, config, variant = "plain" }: P
                     ) : null}
                     {section.items?.length ? (
                       <dl className="doc-items">
-                        {section.items.map((item, index) => (
-                          <div key={index}>
-                            {item.title ? <dt>{item.title}</dt> : null}
-                            {item.body ? (
+                        {section.items.map((item, index) =>
+                          typeof item === "string" ? (
+                            <div key={index}>
                               <dd>
-                                <Prose text={item.body} />
+                                <Prose text={item} />
                               </dd>
-                            ) : null}
-                          </div>
-                        ))}
+                            </div>
+                          ) : (
+                            <div key={index}>
+                              {item.title ? <dt>{item.title}</dt> : null}
+                              {item.body ? (
+                                <dd>
+                                  <Prose text={item.body} />
+                                </dd>
+                              ) : null}
+                            </div>
+                          ),
+                        )}
                       </dl>
                     ) : null}
                   </section>

@@ -1,5 +1,6 @@
-// Pricing: the tool is free, and this page says so plainly. One plan card,
-// no checkout, no price ladder: the site sells nothing.
+// Pricing: the blend is free and this page says so plainly. The paid plans are
+// listed with their prices, but they are not open yet: their call to action is
+// a non-interactive "Coming soon", never a checkout. Nothing is charged today.
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -15,7 +16,7 @@ type Plan = {
   runs?: string;
   monthly?: PlanPrice;
   features?: string[];
-  cta: { label: string; href: string };
+  cta: { label: string; href?: string };
 };
 
 type PricingContent = PageContent & { plans?: Plan[] };
@@ -44,18 +45,16 @@ function PlanCard({ plan }: { plan: Plan }) {
         {plan.monthly?.note ? <p className="pr-note">{plan.monthly.note}</p> : null}
       </div>
 
-      <a
-        className={plan.kind === "free" ? "btn btn-quiet pr-cta" : "btn btn-primary pr-cta"}
-        href={plan.cta.href}
-        {...(plan.cta.href.startsWith("/api/pay/checkout")
-          ? {
-              "data-shipsite-checkout": "",
-              "data-product": plan.id,
-            }
-          : {})}
-      >
-        {plan.cta.label}
-      </a>
+      {plan.cta.href ? (
+        <a
+          className={plan.kind === "free" ? "btn btn-quiet pr-cta" : "btn btn-primary pr-cta"}
+          href={plan.cta.href}
+        >
+          {plan.cta.label}
+        </a>
+      ) : (
+        <span className="pr-soon">{plan.cta.label}</span>
+      )}
 
       {plan.runs ? <p className="pr-runs">{plan.runs}</p> : null}
 

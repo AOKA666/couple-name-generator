@@ -22,4 +22,4 @@ _(none yet)_
 - 2026-12-05 · 图片只能两条渠道到站：开放图库按 fallback_query 撮合（CC0/公有领域/CC BY），配不上时用 ai-generated-original 的内联 SVG 光栅成 .png；本工作区没有画图模型，不要再写 ai-image-generated 的写实生成条目，那样只会退化成图库搜索。 — why: 本工作区两项实测约束：Asset generation capability 明确 image drawing 不可用，官方媒体目录为零；首屏那次实测图库返回的是蓝门前两人合影，与“凑在一个手机前”不符，只能改检索词或走代码图形。 (from run_3e88e401-9b3)
 
 ## Lessons
-_(none yet)_
+- 2026-12-05 · lib/content.ts's section sanitizer flattens each `items` entry; a plain-string item (content/pricing.json "compare" has six) was silently dropped, so the pricing comparison rendered as blank boxes. Keep the sanitizer's s — why: Three renderers and the sanitizer all typed items as {title, body}; the fix had to widen Item to `{title?, body?} | string` in Blocks.tsx and lib/content.ts and branch in Blocks, DocPage, llms-full.txt route and PageRenderer — anything reading section.items mu (from run_6cb9d174-9ad)

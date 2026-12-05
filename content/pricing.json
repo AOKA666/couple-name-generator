@@ -56,8 +56,7 @@
         "Same account on phone and desktop"
       ],
       "cta": {
-        "label": "Get Pro for $2",
-        "href": "/api/pay/checkout?plan=pro"
+        "label": "Coming soon"
       }
     },
     {
@@ -75,8 +74,7 @@
         "Two months cheaper than paying monthly"
       ],
       "cta": {
-        "label": "Get Pro yearly",
-        "href": "/api/pay/checkout?plan=pro-annual"
+        "label": "Coming soon"
       }
     },
     {
@@ -95,8 +93,7 @@
         "Save pairs for clients side by side"
       ],
       "cta": {
-        "label": "Get Studio",
-        "href": "/api/pay/checkout?plan=studio"
+        "label": "Coming soon"
       }
     },
     {
@@ -113,8 +110,7 @@
         "Everything in Studio, paid once a year"
       ],
       "cta": {
-        "label": "Get Studio yearly",
-        "href": "/api/pay/checkout?plan=studio-annual"
+        "label": "Coming soon"
       }
     },
     {
@@ -132,8 +128,7 @@
         "Works beside the free blend"
       ],
       "cta": {
-        "label": "Buy 100 AI runs",
-        "href": "/api/pay/checkout?plan=pack-100"
+        "label": "Coming soon"
       }
     },
     {
@@ -151,8 +146,7 @@
         "Works beside the free blend"
       ],
       "cta": {
-        "label": "Buy 300 AI runs",
-        "href": "/api/pay/checkout?plan=pack-300"
+        "label": "Coming soon"
       }
     }
   ],
@@ -160,7 +154,7 @@
     {
       "id": "plans",
       "title": "Free for the blend, paid for the AI writer",
-      "body": "Every blend, every starred shortlist and every .txt download is free. Pro is $9/month, first month $2, or $90/year ($7.50/month billed yearly); Studio is $19/month, or $190/year ($15.83/month billed yearly). The one-off packs are 100 AI runs $6 once and 300 AI runs $15 once."
+      "body": "Every blend, every starred shortlist and every .txt download is free. Pro is $9/month, first month $2, or $90/year ($7.50/month billed yearly); Studio is $19/month, or $190/year ($15.83/month billed yearly). The one-off packs are 100 AI runs $6 once and 300 AI runs $15 once. The paid plans are not open yet: their buttons say Coming soon, no card is taken and nothing is charged today."
     },
     {
       "id": "compare",
@@ -178,7 +172,7 @@
     {
       "id": "billing",
       "title": "Billing and cancellation",
-      "body": "Pro and Studio renew monthly or yearly until you cancel, and you can cancel from the account area at any time. The one-off packs never renew. Prices are in US dollars and the card is charged by the payment provider named in the terms."
+      "body": "When Pro and Studio open, they will renew monthly or yearly until you cancel, and you will cancel from the account area at any time. The one-off packs never renew. Nothing renews and nothing is charged today. Prices are in US dollars and the card will be charged by the payment provider named in the terms."
     },
     {
       "id": "refunds",
@@ -193,11 +187,11 @@
     },
     {
       "question": "What do I get for $2?",
-      "answer": "Pro for the first month: AI name writing on top of the free blend, with your names kept across devices. Then it renews at $9/month until you cancel."
+      "answer": "Pro for the first month once it opens: AI name writing on top of the free blend, with your names kept across devices. Then it renews at $9/month until you cancel. Nothing is charged while the plan is not open."
     },
     {
       "question": "Can I pay once instead of subscribing?",
-      "answer": "Yes: 100 AI runs for $6 once, or 300 AI runs for $15 once. Neither renews."
+      "answer": "Yes, once the packs open: 100 AI runs for $6 once, or 300 AI runs for $15 once. Neither renews. Until then their buttons say Coming soon and nothing is charged."
     },
     {
       "question": "Do I need an account to blend names?",
@@ -209,7 +203,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "From the account area, in one click. The plan stays active until the end of the period you already paid for, and the free blend keeps working afterwards."
+      "answer": "Today there is nothing to cancel: no plan is on sale and no card is taken. Once Pro and Studio open, you will cancel from the account area in one click; the plan stays active until the end of the period you already paid for, and the free blend keeps working afterwards."
     }
   ]
 }

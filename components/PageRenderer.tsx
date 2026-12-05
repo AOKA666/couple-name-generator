@@ -90,7 +90,7 @@ function latestCheckedAt(content: PageContent): string | null {
     add(section.body);
     add(section.table?.lastCheckedAt);
     for (const row of section.table?.rows ?? []) add(row.observedAt);
-    for (const item of section.items ?? []) add(item.body);
+    for (const item of section.items ?? []) add(typeof item === "string" ? item : item.body);
   }
   const scan = (value: unknown): void => {
     if (Array.isArray(value)) { value.forEach(scan); return; }

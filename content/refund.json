@@ -1,8 +1,8 @@
 {
   "title": "Refunds and Cancellation — nothing here is charged",
-  "description": "Couple Name Generator refunds and cancellation: the site takes no payments, sells no plan and keeps no card details, so there is nothing to cancel — and where to write if a card was charged in its name.",
+  "description": "Couple Name Generator refunds and cancellation: nothing is charged today because no plan is on sale yet, so there is nothing to cancel — and where to write if a card was charged in the site's name.",
   "h1": "Refunds and cancellation",
-  "heroText": "This site takes no payments, so there is nothing to cancel and no charge of its own to refund. This page says what that means if you expected a payment to be involved.",
+  "heroText": "Nothing here is charged today: the paid plans on the [pricing page](/pricing/) are not open yet, so there is no subscription to cancel and no charge of this site's own to refund. This page says what that means, and where to write if you expected a payment to be involved.",
   "ctas": [
     {
       "label": "Write about a charge",
@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "cancel",
-      "title": "There is no plan to cancel",
-      "body": "The couple name generator is free from the first blend to the last download. There is no subscription, no trial that turns into one, no run pack and no account, so nothing renews and there is no cancellation step to look for. The [pricing page](/pricing/) lists what is included at no cost.",
+      "title": "There is no plan to cancel today",
+      "body": "The blend is free from the first name to the last download, and the paid plans for cloud AI naming are not open: their buttons say Coming soon and no card is taken. So there is no subscription, no trial that turns into one, no run pack and no account, nothing renews and there is no cancellation step to look for. The [pricing page](/pricing/) lists what is included at no cost and what the paid plans will include.",
       "items": [
         {
           "title": "Nothing to switch off",
-          "body": "Because no card was ever entered here, there is no renewal date, no billing portal and no plan sitting on an account."
+          "body": "Because no card can be entered here today, there is no renewal date, no billing portal and no plan sitting on an account."
         },
         {
           "title": "The list stays yours",
@@ -29,7 +29,7 @@
     {
       "id": "refund",
       "title": "If a card was charged in the site's name",
-      "body": "This site cannot charge a card: it has no checkout, no products and no stored payment details. A charge that carries the site's name is worth tracing anyway, and the [contact page](/contact/) is how to start.",
+      "body": "This site cannot charge a card today: it has no checkout, no products on sale and no stored payment details. A charge that carries the site's name is worth tracing anyway, and the [contact page](/contact/) is how to start.",
       "items": [
         {
           "title": "What to send",
@@ -49,7 +49,7 @@
   "faq": [
     {
       "question": "Do I need to cancel anything after using the tool?",
-      "answer": "No. There is no plan, no trial and no card on file, so using the tool leaves nothing to cancel."
+      "answer": "No. No plan is on sale yet, so there is no trial, no card on file and nothing to cancel; using the tool leaves nothing behind."
     },
     {
       "question": "How do I get my starred names back after deleting them?",
@@ -70,8 +70,10 @@
         "@id": "https://site.example/refund/#webpage",
         "url": "https://site.example/refund/",
         "name": "Refunds and Cancellation — nothing here is charged",
-        "description": "Couple Name Generator refunds and cancellation: the site takes no payments, sells no plan and keeps no card details, so there is nothing to cancel.",
-        "isPartOf": { "@id": "https://site.example/#organization" }
+        "description": "Couple Name Generator refunds and cancellation: nothing is charged today because no plan is on sale yet, so there is nothing to cancel.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
       }
     ]
   }

@@ -4,7 +4,8 @@
 import type { ReactNode } from "react";
 
 export type Cta = { label: string; href: string; primary?: boolean };
-export type Item = { title?: string; body?: string };
+/** A section's points: a titled card, or one plain line (the pricing comparison). */
+export type Item = { title?: string; body?: string } | string;
 export type Step = { title?: string; body?: string };
 export type TableBlock = {
   caption?: string;
@@ -159,18 +160,39 @@ export function SectionBlock({ section, index }: { section: Section; index: numb
               </ol>
             ) : null}
             {section.items?.length ? (
-              <div className="item-grid">
-                {section.items.map((item, itemIndex) => (
-                  <div className="item" key={itemIndex}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? (
-                      <p>
-                        <Prose text={item.body} />
-                      </p>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
+              section.items.every((item) => typeof item === "string") ? (
+                <ul className="item-list">
+                  {section.items
+                    .filter((item): item is string => typeof item === "string")
+                    .map((item, itemIndex) => (
+                      <li key={itemIndex}>
+                        <Prose text={item} />
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <div className="item-grid">
+                  {section.items.map((item, itemIndex) => {
+                    if (typeof item === "string") {
+                      return (
+                        <p className="item" key={itemIndex}>
+                          <Prose text={item} />
+                        </p>
+                      );
+                    }
+                    return (
+                      <div className="item" key={itemIndex}>
+                        {item.title ? <h3>{item.title}</h3> : null}
+                        {item.body ? (
+                          <p>
+                            <Prose text={item.body} />
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              )
             ) : null}
             {section.table ? <DataTable table={section.table} lastCheckedAt={undefined} /> : null}
           </div>
