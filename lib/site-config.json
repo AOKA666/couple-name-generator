@@ -1372,7 +1372,7 @@
             },
             {
               "value": "billing",
-              "label": "A paid plan or a charge"
+              "label": "A question about the site or a paid plan"
             },
             {
               "value": "privacy",
@@ -1398,7 +1398,7 @@
           "given": {
             "email": "sam@example.com",
             "topic": "billing",
-            "message": "I was charged twice on 3 December for Pro."
+            "message": "I can't find a free option to contact you."
           },
           "expect": [
             {

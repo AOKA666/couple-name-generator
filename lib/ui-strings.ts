@@ -38,7 +38,6 @@ const primary = {
   startReady: "Blend our names",
   exampleTry: "Try an example: Sam and Alex",
   exampleCredit: "Example pair invented for this demo; no outside material is used.",
-  contactTopicBilling: "A paid plan or a charge",
   startWorking: "Blending…",
   startAgain: "Blend again",
 
@@ -92,6 +91,7 @@ const primary = {
   contactTopicPlaceholder: "Choose a topic",
   contactTopicResult: "A result that looks wrong",
   contactTopicFeature: "A missing feature",
+  contactTopicBilling: "A question about the site or a paid plan",
   contactTopicPrivacy: "A privacy request",
   contactTopicOther: "Something else",
   contactMessage: "Your message",
