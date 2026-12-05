@@ -63,6 +63,16 @@ export function SiteHeader({ config, currentPath = "/", language }: ChromeProps)
   );
 }
 
+// The date the site's approved copy was last revised. It is fixed in the code
+// (not new Date()) so every render and every build shows the same day.
+const lastUpdated = "2026-12-05";
+const lastUpdatedLabel = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${lastUpdated}T00:00:00Z`));
+
 export function SiteFooter({ config, language }: ChromeProps) {
   const t = uiStringsFor(language || config.language || "en");
   const brand = config.brandName || "Couple Name Generator";
@@ -91,7 +101,11 @@ export function SiteFooter({ config, language }: ChromeProps) {
           ))}
         </nav>
         <p className="foot-small">
-          © {year} {brand}. <a href="https://shipsite.ai/">{t.builtWith}</a>
+          © {year} {brand}. <a href="https://shipsite.ai/">{t.builtWith}</a>{" "}
+          <span className="foot-updated">
+            Last updated{" "}
+            <time dateTime={lastUpdated}>{lastUpdatedLabel}</time>
+          </span>
         </p>
       </div>
     </footer>
