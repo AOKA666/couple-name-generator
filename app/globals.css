@@ -1048,3 +1048,6 @@ html[data-state="result"] .lbl-ready { display: inline; }
   background: var(--surface-2);
   color: #7a1131;
 }
+
+/* ---------- Note under a worked-examples table --------------------------- */
+.table-note{margin:8px 0 0;font-size:var(--t--1);color:var(--text-soft);line-height:1.5}

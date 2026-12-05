@@ -14,6 +14,7 @@ import {
   type MethodId,
 } from "../../lib/blend";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { Prose } from "./Blocks";
 
 type Props = {
   t: UiStrings;
@@ -280,7 +281,7 @@ export default function BlendTool({ t }: Props) {
           {t.exampleTry}
         </button>
         <span className="example-credit" data-shipsite-example-credit="true">
-          {t.exampleCredit}
+          <Prose text={t.exampleCredit} />
         </span>
       </p>
 

@@ -195,6 +195,11 @@ export function SectionBlock({ section, index }: { section: Section; index: numb
               )
             ) : null}
             {section.table ? <DataTable table={section.table} lastCheckedAt={undefined} /> : null}
+            {section.table ? (
+              <p className="table-note">
+                Sam and Alex are placeholder names showing what each method does to a pair; they are not real people.
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
