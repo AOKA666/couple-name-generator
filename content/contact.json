@@ -1,0 +1,93 @@
+{
+  "title": "Contact the couple name generator",
+  "description": "Contact the couple name generator with a result that looks wrong, a feature you miss, a billing question or a privacy request. The form here reaches the owner.",
+  "h1": "Contact",
+  "heroText": "Use the message form on this page and it reaches the person who runs this site. Tell us what happened, and include the details below so we can act on it rather than write back asking for them.",
+  "ctas": [
+    {
+      "label": "Write your message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write in about",
+      "body": "Anything about this site reaches the same form.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A blend that is unreadable, a letter that went missing, an anagram that repeats a name."
+        },
+        {
+          "title": "A missing feature",
+          "body": "A family of names you expected, a format you need to copy into, a hashtag style we do not make yet."
+        },
+        {
+          "title": "A paid plan or a charge",
+          "body": "An invoice that is not what you expected, a renewal, a plan change, a pack that is not showing its runs."
+        },
+        {
+          "title": "A privacy request",
+          "body": "A copy or a deletion of what we hold about you, or a question about what the site stores."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A message with these four things gets a useful answer first time.",
+      "items": [
+        {
+          "title": "For a wrong result",
+          "body": "Both names exactly as you typed them, and the name you expected to see instead."
+        },
+        {
+          "title": "For anything else",
+          "body": "The page you were on and the device or browser you used, in your own words."
+        },
+        {
+          "title": "For a billing question",
+          "body": "The email address you paid with, never a card number, and the date of the charge."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two kinds of message belong somewhere else.",
+      "items": [
+        {
+          "title": "Legal name availability",
+          "body": "We do not check whether a name is free of trademarks or safe to register; a lawyer or the register in your country can."
+        },
+        {
+          "title": "Accounts on other sites",
+          "body": "A problem with a social platform, a shop or another generator is theirs to fix, and we cannot see into it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#webpage",
+        "url": "https://site.example/contact/",
+        "name": "Contact the couple name generator",
+        "description": "Contact the couple name generator with a result that looks wrong, a feature you miss, a billing question or a privacy request. The form here reaches the owner.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

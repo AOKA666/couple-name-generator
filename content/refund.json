@@ -1,0 +1,62 @@
+{
+  "title": "Refunds and Cancellation — Couple Name Generator Billing",
+  "description": "Couple Name Generator refunds and cancellation: cancel Pro or Studio, keep the paid period, get unused run packs refunded, and where to write about a charge.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Cancel whenever you like, keep what you paid for to the end of the period, and ask for a refund within 14 days of a charge if the plan has not been used.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling a plan",
+      "body": "Cancelling takes one step from your account and stops the next renewal. Pro or Studio features stay switched on until the day the paid period ends, and the free blender is there before and after.",
+      "items": [
+        {
+          "title": "Run packs are separate",
+          "body": "Cancelling a subscription does not touch a 100 or 300 run pack: those runs never expire and stay usable."
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "title": "When a refund is due",
+      "body": "Within 14 days of a charge, if the plan has not been used, you get your money back in full through the same payment method. Unused run packs are always refunded in full.",
+      "items": [
+        {
+          "title": "How to ask",
+          "body": "Write through the [contact page](/contact/) form with the email you paid with and the date of the charge. We answer within two working days, and the payment provider returns the money within ten."
+        },
+        {
+          "title": "What the price includes",
+          "body": "The checkout shows the total in US dollars and any tax that applies to your country before you confirm."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "Refunds and Cancellation — Couple Name Generator Billing",
+        "description": "Couple Name Generator refunds and cancellation: cancel Pro or Studio, keep the paid period, get unused run packs refunded, and where to write about a charge.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

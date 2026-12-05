@@ -1,0 +1,77 @@
+{
+  "title": "Terms of Use — Couple Name Generator",
+  "description": "Terms of use for the couple name generator: what you may not generate, what a name is guaranteed to be (only text), and the limits on our liability.",
+  "h1": "Terms of use",
+  "heroText": "Using this site means accepting these terms. They are short because the tool is simple: you bring two names, the site returns candidate names, and you decide what to do with one.",
+  "ctas": [
+    {
+      "label": "Ask about these terms",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "What you may not generate",
+      "body": "Names meant to harass, abuse or impersonate a real person are not welcome here, and we may stop serving an account that keeps producing them.",
+      "items": [
+        {
+          "title": "Also not allowed",
+          "body": "Using the site to scrape it, to resell its output as a name tool of your own, or to break the law of the country you are in."
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": "What the names are worth",
+      "body": "Every name is produced as-is. Nothing guarantees that a name is unique, easy to say, free of trademarks, available as a handle or safe to print commercially.",
+      "items": [
+        {
+          "title": "The free blend is a set of suggestions",
+          "body": "It joins letters by fixed rules; you are the one who chooses a name and checks it suits you."
+        },
+        {
+          "title": "The paid names are written by an AI",
+          "body": "They are written suggestions with an explanation, not legal or brand advice. The commercial licence covers your use of the name we generated, not someone else's trademark."
+        },
+        {
+          "title": "Not official",
+          "body": "This site is independent. It is not affiliated with, endorsed by or named after any celebrity, film, show, game, social platform or other name generator, and names of people appearing in examples are only mentioned to describe them."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-liability",
+      "title": "Changes and limits",
+      "body": "The site may change, pause or stop at any time. To the extent the law allows, we are not liable for decisions you take from a generated name, and our total liability stays within what you paid us in the previous twelve months. Nothing here removes rights your local consumer law gives you.",
+      "items": [
+        {
+          "title": "Paying",
+          "body": "Paid plans, renewals, cancellation and refunds are described on the [pricing page](/pricing/) and the [refunds and cancellation page](/refund/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "url": "https://site.example/terms/",
+        "name": "Terms of Use — Couple Name Generator",
+        "description": "Terms of use for the couple name generator: what you may not generate, what a name is guaranteed to be (only text), and the limits on our liability.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

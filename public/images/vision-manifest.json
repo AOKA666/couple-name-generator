@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T02:48:26.684Z",
+  "assets": {
+    "/images/couple-names-choosing.png": {
+      "path": "/images/couple-names-choosing.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d2d5db",
+        "#cdd1d7",
+        "#b6b698",
+        "#b7b8ba",
+        "#c4c4ab"
+      ],
+      "contentDescription": "A woman in the foreground holds a smartphone while a man stands behind her, both looking toward the phone.",
+      "subjectTags": [
+        "man",
+        "woman",
+        "smartphone",
+        "reading",
+        "indoor",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T02:48:26.684Z",
+      "sourceEtag": "b93346add641696f466f38a5a77dca53"
+    },
+    "/images/couple-names-hero.png": {
+      "path": "/images/couple-names-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#ba8864",
+        "#cacbc6",
+        "#c18c66",
+        "#ab6e44",
+        "#ba845b"
+      ],
+      "contentDescription": "Two people sit side by side on a bed, holding phones and looking toward a screen; a lit lamp and candles sit on a side table.",
+      "subjectTags": [
+        "couple",
+        "smartphone",
+        "bedroom",
+        "indoor",
+        "warm-lighting",
+        "lifestyle"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T02:48:26.684Z",
+      "sourceEtag": "750730f064ff605696fe5833be9cdf45"
+    },
+    "/images/couple-names-stationery.png": {
+      "path": "/images/couple-names-stationery.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#cdc5b8",
+        "#c7b9a9",
+        "#bdb3a4",
+        "#d0c8bc",
+        "#c5ae99"
+      ],
+      "contentDescription": "Printed wedding invitations with names and text lie on a dark surface beside an envelope, wax seal, ring, and necklace.",
+      "subjectTags": [
+        "wedding-invitation",
+        "envelope",
+        "wax-seal",
+        "ring",
+        "necklace",
+        "text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T02:48:26.684Z",
+      "sourceEtag": "c2d85cce59b9760096e06ca63551da2f"
+    },
+    "/images/couple-names-writing.png": {
+      "path": "/images/couple-names-writing.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#b3bcc4",
+        "#acb4bb",
+        "#b9c2ca",
+        "#c3cad3",
+        "#cbd4dd"
+      ],
+      "contentDescription": "A hand holds a pen over an open blank notebook with orange trim, beside an orange hard hat and a small green plant on a white surface.",
+      "subjectTags": [
+        "hand",
+        "pen",
+        "notebook",
+        "hard-hat",
+        "plant",
+        "tabletop"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T02:48:26.684Z",
+      "sourceEtag": "08612e0d32925ad81492a63d5fc41aed"
+    },
+    "/images/pricing-stationery.png": {
+      "path": "/images/pricing-stationery.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#85827b",
+        "#aaaba8",
+        "#7b7872",
+        "#8b8984",
+        "#999893"
+      ],
+      "contentDescription": "A close-up pile of white deckled-edge textured cards with handwritten 'His vows' and 'Her vows' in black script, some embossed with floral line art, tangled with a white ribbon on a wooden surface.",
+      "subjectTags": [
+        "vows cards",
+        "stationery",
+        "white paper",
+        "ribbon",
+        "handwriting",
+        "embossed floral"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T02:48:26.684Z",
+      "sourceEtag": "d24894500d36bf167cbfa7792df8f8e9"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T02:48:26.684Z"
+  }
+}

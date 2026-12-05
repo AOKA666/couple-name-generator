@@ -1,0 +1,70 @@
+{
+  "title": "Privacy Policy — Couple Name Generator",
+  "description": "Couple Name Generator privacy policy in plain words: the two names you type never leave your device, your starred list stays in this browser, server logs go in 30 days.",
+  "h1": "Privacy policy",
+  "heroText": "This page lists everything the site does with information, in the order it happens: the two names you type, the list you star, the records our server keeps, and what a paid plan stores.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "names-you-type",
+      "title": "The two names you type",
+      "body": "In the free blender the names are read by the page on your own device and sent nowhere. Nothing about them is stored on our server."
+    },
+    {
+      "id": "saved-list",
+      "title": "Your starred list",
+      "body": "The names you star are kept in your browser's local storage on this device. Clearing your browser data, or deleting the list in the tool, removes them; no one else can see that list."
+    },
+    {
+      "id": "server-records",
+      "title": "What our server keeps",
+      "body": "The hosting provider records the page you requested, your IP address, your browser and the time, to serve the site and diagnose faults. Those logs are deleted after 30 days and never contain your names.",
+      "items": [
+        {
+          "title": "On a paid plan",
+          "body": "Your account email, your plan and your remaining runs, so the allowance can be checked, and your saved list so it opens on another device. Payment details are entered on the payment provider's own page; this site never sees a card number. Order records are kept as tax law requires."
+        },
+        {
+          "title": "What we never do",
+          "body": "We do not sell information, do not build ad profiles and serve no advertising scripts. No non-essential cookie is set, so there is no consent banner to accept."
+        },
+        {
+          "title": "Outside your country",
+          "body": "Our hosting and payment providers may process records in another country under their own data-protection terms."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your requests",
+      "body": "You can ask for a copy of what we hold, ask us to delete it, or object to a use, by writing through the [contact page](/contact/) form. We answer within 30 days. Deleting an account removes the saved list and the plan record, keeping only the order records tax law requires."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#webpage",
+        "url": "https://site.example/privacy/",
+        "name": "Privacy Policy — Couple Name Generator",
+        "description": "Couple Name Generator privacy policy in plain words: the two names you type never leave your device, your starred list stays in this browser, server logs go in 30 days.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

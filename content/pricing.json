@@ -1,0 +1,236 @@
+{
+  "title": "Pricing: Couple Name Generator Free, Pro AI Names $2 First Month",
+  "description": "Couple name generator pricing: the blender is free, Pro writes 12 AI names with a reason each for 240 runs a month, $2 your first month then $9, or $6 once for 100 runs.",
+  "h1": "Pricing for the couple name generator",
+  "heroText": "Free splices your two names on your own device for nothing. Pay only when you want names an AI wrote out and explained, your list on your partner's phone, a hashtag set and a licence for printing or selling.",
+  "ctas": [
+    {
+      "label": "Get Pro for $2",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ask a billing question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Free, Pro and Studio, plus two one-off run packs for anyone who will not take a subscription.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Both names blended on your own device, up to 60 names a pair, no sign-up and no count."
+        },
+        {
+          "title": "Pro — $2 first month, then $9 a month",
+          "body": "240 AI-written names a month, each with a reason, plus a wedding hashtag set, 500 saved names synced across devices and a commercial licence."
+        },
+        {
+          "title": "Studio — $19 a month",
+          "body": "640 AI-written names a month, five couples per run, 5,000 saved names synced, the hashtag set and the commercial licence."
+        },
+        {
+          "title": "Pro — $7.50 a month, billed $90 yearly",
+          "body": "Everything Pro gives, for the couple who will keep coming back through the engagement and the wedding year."
+        },
+        {
+          "title": "Studio — $15.83 a month, billed $190 yearly",
+          "body": "Everything Studio gives, for the planner or seller whose naming work runs all year."
+        },
+        {
+          "title": "100 AI runs — $6 once",
+          "body": "For the couple who will name themselves for one wedding and will not take a subscription."
+        },
+        {
+          "title": "300 AI runs — $15 once",
+          "body": "For a couple working through invites, signage and a hashtag across several months."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What differs between the plans",
+      "body": "Only the rows that change from one plan to the next.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "What you get",
+          "Free",
+          "Pro",
+          "Studio",
+          "100 AI runs",
+          "300 AI runs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$2 first month, then $9 a month; $90 a year in the yearly view",
+              "$19 a month; $190 a year in the yearly view",
+              "$6 once",
+              "$15 once"
+            ],
+            "recordKey": "price",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Blended names per pair, on your device",
+              "60",
+              "60",
+              "60",
+              "60",
+              "60"
+            ],
+            "recordKey": "blended-names-per-pair-on-your-device",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "AI-written names, explained",
+              "None",
+              "240 a month",
+              "640 a month",
+              "100 in total",
+              "300 in total"
+            ],
+            "recordKey": "ai-written-names-explained",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Couples' names in one run",
+              "1",
+              "1",
+              "5",
+              "1",
+              "1"
+            ],
+            "recordKey": "couples-names-in-one-run",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Saved names synced across devices",
+              "None, 20 kept in this browser",
+              "500",
+              "5000",
+              "Not synced",
+              "Not synced"
+            ],
+            "recordKey": "saved-names-synced",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Wedding hashtag set",
+              "None",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "recordKey": "wedding-hashtag-set",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Commercial licence",
+              "No",
+              "Yes",
+              "Yes",
+              "No",
+              "No"
+            ],
+            "recordKey": "commercial-licence",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "trust-line",
+      "title": "Before you pay",
+      "body": "Secure checkout, cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens when my AI runs run out?",
+      "answer": "The paid names pause until the month rolls over or you buy more runs, and the free blender keeps working with no count. A larger plan is offered on the same screen; nothing you saved is deleted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#webpage",
+        "url": "https://site.example/pricing/",
+        "name": "Pricing: Couple Name Generator Free, Pro AI Names $2 First Month",
+        "description": "Couple name generator pricing: the blender is free, Pro writes 12 AI names with a reason each for 240 runs a month, $2 your first month then $9, or $6 once for 100 runs.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will I be charged, and how often?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro and Studio renew every month at $9 or $19 until you cancel; the yearly versions charge $90 or $190 once a year instead. The $2 Pro price is your first month only, and your first invoice after it is $9."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One step from your account, and the next renewal stops. Paid features stay on until the day the paid period ends, then the free blender carries on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do one-off run packs expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 100 and 300 run packs keep their runs until you use them, and cancelling a subscription never touches them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Within 14 days of a charge, if the plan has not been used, the charge is refunded in full; unused run packs are always refunded. The refunds and cancellation page has the steps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my AI runs run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The paid names pause until the month rolls over or you buy more runs, and the free blender keeps working with no count. A larger plan is offered on the same screen; nothing you saved is deleted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

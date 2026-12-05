@@ -1,0 +1,241 @@
+{
+  "title": "Couple Name Generator: Blend Two Names Into One, Free",
+  "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Paid Pro adds 12 AI-written names, $2 first month.",
+  "h1": "Couple Name Generator",
+  "heroText": "Put both first names in the two boxes and press Blend; the full list is on this screen as soon as you do. You get up to 60 names per pair, in both orders, plus clipped blends, syllable swaps and anagram pairs, and it costs nothing to run as often as you like.",
+  "ctas": [
+    {
+      "label": "Blend our names",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Pro plan",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "",
+      "steps": [
+        {
+          "title": "Type both names",
+          "body": "First name and second name, as either of you would write them."
+        },
+        {
+          "title": "Press Blend",
+          "body": "The page splices them into up to 60 candidates in four ways: both orders, clipped endings, syllable swaps and anagram pairs."
+        },
+        {
+          "title": "Pick and copy",
+          "body": "Copy any name with one tap, star the ones you like into a list of 20 kept in this browser, or download the whole list as text."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Examples",
+      "body": "",
+      "table": {
+        "caption": "Four ways one pair is blended",
+        "columns": [
+          "Kind",
+          "What it does",
+          "Example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Both orders",
+              "Puts all of one name before all of the other",
+              "Sam + Alex gives Samalex and Alexsam"
+            ],
+            "status": "working",
+            "recordKey": "both-orders",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Clipped blend",
+              "Keeps the start of one name and the end of the other",
+              "Sam + Alex gives Salex"
+            ],
+            "status": "working",
+            "recordKey": "clipped-blend",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Syllable swap",
+              "Lines the two names up and swaps what comes after the shared sound",
+              "Sam + Alex gives Amlex"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "syllable-swap",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          },
+          {
+            "cells": [
+              "Anagram pair",
+              "Rearranges the letters of both names into a new name",
+              "Sam + Alex gives Xamles"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "anagram-pair",
+            "observedAt": "2026-12-03T03:51:05.330Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "when-you-want-more",
+      "title": "When you want more",
+      "body": "The free blend treats both names as letters. Pro sends them to an AI that writes 12 names the way a friend would, each with a sentence saying why it sounds like the two of you, plus a wedding hashtag set, a list synced across devices and a commercial licence. It is a subscription with a $2 first month; see [how the plans compare](/pricing/).",
+      "items": [
+        {
+          "title": "Names with a reason",
+          "body": "Twelve written names a run, each explained in one line you could say out loud, rather than a list of splices."
+        },
+        {
+          "title": "A hashtag set",
+          "body": "Wedding tags built from the chosen name, ready to paste into a post."
+        },
+        {
+          "title": "One list on every device",
+          "body": "Sign in on a phone and a laptop and the same starred names open on both."
+        },
+        {
+          "title": "A licence for selling",
+          "body": "Covers invitations, merchandise and a shop handle you want no confusion about."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Blend your two names now",
+      "body": "Type both names above and press Blend; the first 60 cost nothing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this couple name generator really free?",
+      "answer": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you."
+    },
+    {
+      "question": "Do my names get uploaded or stored?",
+      "answer": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 20 of them, and clearing site data removes them. Pro's AI step is the exception: it sends your pair to our server to be written."
+    },
+    {
+      "question": "How long does a blend take?",
+      "answer": "Under a second. A couple name generator that runs on your own device has no queue and no waiting screen between the two names and the list."
+    },
+    {
+      "question": "Where does the phrase ship name come from?",
+      "answer": "Fans made it by splicing two characters' names into one, a custom described in the [Wikipedia article on shipping in fandom](https://en.wikipedia.org/wiki/Shipping_(fandom)). Brangelina and TomKat put the habit on front pages; the same trick works on your own two names."
+    },
+    {
+      "question": "Can I use the name on invitations, a shop or a social handle?",
+      "answer": "You can copy any free name and use it yourself. No version checks whether a name is free of trademarks."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "url": "https://site.example/",
+        "name": "Couple Name Generator: Blend Two Names Into One, Free",
+        "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Paid Pro adds 12 AI-written names, $2 first month.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software",
+        "name": "Couple Name Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any browser",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@id": "https://site.example/#webpage"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this couple name generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you. Pro adds AI-written names with a reason for each, a hashtag set, a list synced across devices and a commercial licence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my names get uploaded or stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 20 of them, and clearing site data removes them. Pro's AI step is the exception: it sends your pair to our server to be written."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a blend take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under a second. A couple name generator that runs on your own device has no queue and no waiting screen between the two names and the list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the phrase ship name come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fans made it by splicing two characters' names into one, a custom described in the Wikipedia article on shipping in fandom. Brangelina and TomKat put the habit on front pages; the same trick works on your own two names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the name on invitations, a shop or a social handle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can copy any free name and use it yourself. For wedding stationery, merchandise you sell or a shop handle, Pro includes a commercial licence. No version checks whether a name is free of trademarks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
