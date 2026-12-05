@@ -36,8 +36,8 @@ const primary = {
   startNeedsOne: "Add the second name",
   startNeedsFirst: "Add both names",
   startReady: "Blend our names",
-  exampleTry: "Try an example: Sam and Alex",
-  exampleCredit: "Example pair invented for this demo; no outside material is used.",
+  exampleTry: "Try the example: Ben and Jennifer",
+  exampleCredit: "Ben + Jennifer → Bennifer is the couple nickname the press gave Ben Affleck and Jennifer Lopez (Wikipedia, “Bennifer”); the demo only uses the two first names.",
   startWorking: "Blending…",
   startAgain: "Blend again",
 

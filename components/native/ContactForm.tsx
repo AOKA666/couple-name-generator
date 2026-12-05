@@ -53,6 +53,7 @@ export default function ContactForm({ t }: Props) {
       data-shipsite-contact="true"
       data-capability="send-message"
       data-operation="contact"
+      data-state={state}
       onSubmit={submit}
       noValidate
     >
@@ -98,9 +99,18 @@ export default function ContactForm({ t }: Props) {
           required
         />
       </div>
-      <button type="submit" className="btn btn-primary primary" aria-busy={state === "sending" ? "true" : undefined} data-tool-primary="true" data-shipsite-primary="true">
-        {state === "sending" ? t.contactSending : t.contactSend}
-      </button>
+      <div className="capability-actions form-actions">
+        <button
+          type="submit"
+          className="btn btn-primary primary"
+          aria-busy={state === "sending" ? "true" : undefined}
+          data-jtbd-action="true"
+          data-tool-primary="true"
+          data-shipsite-primary="true"
+        >
+          {state === "sending" ? t.contactSending : t.contactSend}
+        </button>
+      </div>
       <p className="form-status" data-shipsite-status="true" role="status" aria-live="polite" data-state={state}>
         {status}
       </p>

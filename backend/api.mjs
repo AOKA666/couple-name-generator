@@ -49,6 +49,15 @@ function clean(value, max) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
+ * Whether the caller is a browser navigating (it accepts HTML), as opposed to
+ * a script that wants an API answer.
+ */
+function wantsPage(request) {
+  const accept = request.headers.get("Accept") || "";
+  return /text\/html/i.test(accept);
+}
+
+/**
  * The one place that decides whether Google sign-in exists on this deployment:
  * /api/auth/config and /api/auth/google/start both read it, so they can never
  * disagree. Nothing on the site's pages offers sign-in, so in practice this is
@@ -125,7 +134,9 @@ export async function handleApi(request, env, url) {
   if (path === "/api/auth/google/start") {
     if (!googleConfigured(env)) {
       // No Google client on this deployment: never redirect into an OAuth flow
-      // that does not exist. 409 with JSON, no Location header.
+      // that does not exist. A browser is sent to the page that says so (a
+      // person's click lands on a page); a script gets JSON it can read.
+      if (wantsPage(request)) return page(env, "/sign-in-not-set-up/", 302);
       return json(env, { error: "google_auth_not_configured" }, 409);
     }
     return page(env, "/", 302);

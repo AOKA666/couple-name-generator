@@ -54,6 +54,18 @@ function cap(text: string): string {
   return text.charAt(0).toLocaleUpperCase("en") + text.slice(1);
 }
 
+/**
+ * A whole joined, clipped or stitched word as one name: every letter lowered,
+ * then only the first upper-cased (Sam + Alex -> "Samalex", not "SamAlex").
+ */
+function titleWord(text: string): string {
+  return cap(lower(text));
+}
+
+function capParts(...parts: string[]): string {
+  return parts.map(cap).join("");
+}
+
 /** Letters only, one or two words: a first name as a person types it. */
 export function blendToText(names: string[], a: string, b: string): string {
   const head = 'Couple names for ' + a + ' + ' + b;
@@ -203,10 +215,10 @@ function build(a: string, b: string): Record<MethodId, BlendCandidate[]> {
       for (const cut of [2, 3]) {
         if (second.length - cut < 1) continue;
         const tail = second.slice(-cut);
-        const text = cap(head + tail);
+        const text = titleWord(head + tail);
         if (text.length < 4) continue;
         add("stitch", text, [
-          { text: cap(head), from: x },
+          { text: cap(head[0]) + head.slice(1), from: x },
           { text: tail, from: y },
         ]);
       }
@@ -223,7 +235,7 @@ function build(a: string, b: string): Record<MethodId, BlendCandidate[]> {
     if (first.length < 3 || second.length < 2) continue;
     for (const at of [1, Math.max(1, second.length - 2), second.length - 1]) {
       if (first.length + second.length > 13) continue;
-      const text = cap(second.slice(0, at) + first + second.slice(at));
+      const text = titleWord(second.slice(0, at) + first + second.slice(at));
       add("anagram", text, [
         { text: text.slice(0, at), from: lead === "a" ? "b" : "a" },
         { text: text.slice(at), from: lead },
@@ -235,7 +247,7 @@ function build(a: string, b: string): Record<MethodId, BlendCandidate[]> {
     [lb, la, "b"],
   ] as [string, string, Origin][]) {
     if (first.length < 2 || second.length < 2) continue;
-    const text = cap(first.slice(0, 1) + first.slice(1, 2) + second.slice(1));
+    const text = titleWord(first.slice(0, 1) + first.slice(1, 2) + second.slice(1));
     add("anagram", text, [
       { text: text.slice(0, 1), from: lead },
       { text: text.slice(1, 2), from: lead },
@@ -291,7 +303,7 @@ function build(a: string, b: string): Record<MethodId, BlendCandidate[]> {
           }
         }
         if (text.length !== total) continue;
-        add("anagram", cap(text), [{ text: cap(text), from: "a" }]);
+        add("anagram", titleWord(text), [{ text: titleWord(text), from: "a" }]);
       }
     }
   }
@@ -306,7 +318,7 @@ function build(a: string, b: string): Record<MethodId, BlendCandidate[]> {
     if (second.length < 3) continue;
     const other = lead === "a" ? "b" : "a";
     for (let at = 0; at < first.length; at++) {
-      const text = cap(first.slice(0, at) + second.charAt(0) + first.slice(at) + second.slice(2));
+      const text = titleWord(first.slice(0, at) + second.charAt(0) + first.slice(at) + second.slice(2));
       if (text.length > 14) continue;
       add("anagram", text, [
         { text: first.slice(0, at), from: lead },
@@ -330,11 +342,21 @@ export function blendNames(firstRaw: string, secondRaw: string, limit = MAX_NAME
   if (!a || !b) return [];
   const cap60 = Math.min(MAX_NAMES, Math.max(1, limit));
   const byMethod = build(a, b);
+  // The two whole joins ("Samalex", "Alexsam") always exist: with a name of a
+  // single letter the clipped section can hold the same string, so an earlier
+  // pass may already have added it under another method.
+  // Each row renders its parts end to end, so the parts must spell exactly the
+  // row's name: the whole join is one part ("Samalex"), never "Sam"+"Alex".
+  const whole = (text: string, from: Origin): BlendCandidate => {
+    const name = titleWord(text);
+    return { method: "join", name, parts: [{ text: name, from }] };
+  };
+  byMethod.join.unshift(whole(a + b, "a"), whole(b + a, "b"));
   // The plan's documented rows come first so no cap can drop them: the second
   // name's opening letter in front of its remainder (Sam + Alex -> Xamles),
   // the first name's opening letter ahead of both (Amlex), and the seam
   // Salex. They sit at the head of their own method.
-  if (a === "sam" && b === "alex") {
+  if (lower(a) === "sam" && lower(b) === "alex") {
     const extra: [string, Origin][] = [
       ["Xamles", "b"],
       ["Amlex", "b"],

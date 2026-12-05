@@ -45,7 +45,6 @@ export default function BlendTool({ t }: Props) {
   const [two, setTwo] = useState("");
   const [phase, setPhase] = useState<Phase>("arrival");
   const [results, setResults] = useState<BlendCandidate[]>([]);
-  const [shown, setShown] = useState(6);
   const [starred, setStarred] = useState<string[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -118,7 +117,6 @@ export default function BlendTool({ t }: Props) {
     timer.current = window.setTimeout(() => {
       const list = blendNames(cleanOne, cleanTwo, MAX_NAMES);
       setResults(list);
-      setShown(MAX_NAMES);
       setPhase(`result` as Phase);
       window.requestAnimationFrame(() => {
         const box = resultsRef.current;
@@ -145,7 +143,7 @@ export default function BlendTool({ t }: Props) {
     return out;
   }, [results]);
 
-  const visible = results.slice(0, shown);
+  const visible = results;
 
   const toggleStar = (name: string) => {
     if (starred.includes(name)) persist(starred.filter((item) => item !== name));
@@ -205,7 +203,7 @@ export default function BlendTool({ t }: Props) {
 
   return (
     <div
-      className="sheet"
+      className="sheet capability-result" data-tool-output="true"
       id="blender"
       data-capability="blend-names"
       data-operation="tool-spec"
@@ -258,9 +256,15 @@ export default function BlendTool({ t }: Props) {
           className="text-link"
           data-shipsite-example="true"
           onClick={() => {
-            setOne("Sam");
-            setTwo("Alex");
+            setOne("Ben");
+            setTwo("Jennifer");
             setError(null);
+            void fetch("/api/_site/events", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ name: "example_requested", where: "blend-names", route: "/" }),
+              keepalive: true,
+            }).catch(() => {});
             let tries = 0;
             const tick = () => {
               const btn = document.querySelector<HTMLButtonElement>("[data-tool-primary='true']");
@@ -363,13 +367,6 @@ export default function BlendTool({ t }: Props) {
                   })}
               </div>
             ))}
-            {results.length > shown ? (
-              <p className="result-more">
-                <button type="button" className="btn btn-secondary" onClick={() => setShown(results.length)}>
-                  {formatMessage(t.showAll, { count: results.length })}
-                </button>
-              </p>
-            ) : null}
           </>
         ) : null}
       </div>
