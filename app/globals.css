@@ -819,6 +819,20 @@
 .result-group {
   grid-column: 1 / -1;
 }
+@media (min-width: 681px) {
+  .result-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    column-gap: var(--s2);
+  }
+  .result-group h4 {
+    grid-column: 1 / -1;
+    margin: var(--s2) 0 0;
+  }
+  .result-actions {
+    margin-top: var(--s2);
+  }
+}
 
 /* closing band: accept both class names the sections use */
 .band-closing,
@@ -1004,13 +1018,27 @@ main :where(p, dd, li, td) a {
 .example-row { margin-top: 6px; }
 .results { margin-top: 6px; }
 .results h3 { margin-top: 8px; }
+/* keep the whole tool loop inside one 1440x900 screen: groups stack, names
+   flow four abreast, rows stay compact */
+.results { grid-template-columns: 1fr; }
+.result-group h4 { margin: var(--s2) 0 0; }
 .name-row { padding: 1px 0; }
+.name-row .word { font-size: var(--t-0); }
 .star, .copy { min-width: 32px; min-height: 32px; }
 .result-actions { margin-top: 10px; gap: 12px; }
 .result-more { margin-top: 6px; }
 .tool-status { margin-top: 8px; }
 
-/* one primary action: one shape and one hue through every state */
+/* one primary action: one shape and one hue through every state.
+   Arrival included: the run button keeps the solid accent fill before the
+   visitor has typed, so the one primary action never reads as a pale chip. */
+html[data-state="arrival"] .sheet [data-tool-primary] {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+html[data-state="arrival"] .sheet [data-tool-primary]:hover {
+  background: #A81643;
+}
 .sheet [data-tool-primary] {
   background: var(--accent);
   color: #FFFFFF;
@@ -1031,23 +1059,7 @@ html[data-state="ready"] .lbl-ready,
 html[data-state="working"] .lbl-work,
 html[data-state="result"] .lbl-ready { display: inline; }
 
-/* The tool's primary action keeps one shape and one hue through its states,
-   and it is the accent fill on the tool's own sheet whatever band holds it. */
-.lbl { display: inline; }
-.sheet .btn-primary[data-tool-primary] {
-  background: var(--accent);
-  color: var(--surface);
-}
-.sheet .btn-primary[data-tool-primary]:hover:not([aria-disabled="true"]):not(:disabled) {
-  background: #a1163f;
-}
-.sheet .btn-primary[data-tool-primary]:active:not([aria-disabled="true"]):not(:disabled) {
-  background: #86112f;
-}
-.sheet .btn-primary[data-tool-primary][aria-disabled="true"] {
-  background: var(--surface-2);
-  color: #7a1131;
-}
+
 
 /* ---------- Note under a worked-examples table --------------------------- */
 .table-note{margin:8px 0 0;font-size:var(--t--1);color:var(--text-soft);line-height:1.5}

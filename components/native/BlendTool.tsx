@@ -53,6 +53,69 @@ export default function BlendTool({ t }: Props) {
   const oneRef = useRef<HTMLInputElement | null>(null);
   const twoRef = useRef<HTMLInputElement | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
+  // One job = one press of the run button. Its outcome is reported once,
+  // with the visitor's next action (download, adjust, another, leave).
+  const jobRef = useRef<{ outcome: "ok" | "error"; reason?: string; started: number } | null>(null);
+  const jobEmittedRef = useRef(false);
+
+  const readEnvironment = () =>
+    typeof document === "undefined"
+      ? "production"
+      : document
+          .querySelector('meta[name="shipsite-environment"]')
+          ?.getAttribute("content")
+          ?.trim() || "production";
+
+  const postEvent = (name: string, props: Record<string, unknown>, beacon = false) => {
+    if (typeof window === "undefined") return;
+    const body = JSON.stringify({
+      name,
+      path: window.location.pathname,
+      props,
+      environment: readEnvironment(),
+    });
+    if (beacon && typeof navigator.sendBeacon === "function") {
+      try {
+        navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+        return;
+      } catch {
+        /* fall through to fetch */
+      }
+    }
+    void fetch("/api/_site/events", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+      keepalive: true,
+    }).catch(() => {});
+  };
+
+  const reportTaskError = (reason: string) => {
+    postEvent("task_error", { reason, where: "blend-names" });
+  };
+
+  const emitJob = (next: string) => {
+    const job = jobRef.current;
+    if (!job || jobEmittedRef.current) return;
+    jobEmittedRef.current = true;
+    postEvent("tool_job", {
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: Date.now() - job.started,
+      lane: "browser",
+      next,
+    });
+  };
+
+  // A visitor who closes the tab mid-job still reports the job.
+  useEffect(() => {
+    const onHide = () => emitJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      window.removeEventListener("pagehide", onHide);
+      onHide();
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -104,19 +167,30 @@ export default function BlendTool({ t }: Props) {
         /* storage refused: the result still runs */
       }
     }
+    jobRef.current = { outcome: "ok", started: Date.now() };
+    jobEmittedRef.current = false;
     if (cleanOne.length > MAX_LETTERS || cleanTwo.length > MAX_LETTERS) {
       setError(formatMessage(t.errorNameTooLong, { limit: MAX_LETTERS }));
       setPhase("arrival");
+      jobRef.current = { outcome: "error", reason: "name_too_long", started: Date.now() };
+      reportTaskError("name_too_long");
+      emitJob("retry");
       return;
     }
     if (!cleanOne) {
       setError(t.startNeedsFirst);
       oneRef.current?.focus();
+      jobRef.current = { outcome: "error", reason: "missing_first", started: Date.now() };
+      reportTaskError("missing_first");
+      emitJob("retry");
       return;
     }
     if (!cleanTwo) {
       setError(t.startNeedsOne);
       twoRef.current?.focus();
+      jobRef.current = { outcome: "error", reason: "missing_second", started: Date.now() };
+      reportTaskError("missing_second");
+      emitJob("retry");
       return;
     }
     setError(null);
@@ -173,6 +247,7 @@ export default function BlendTool({ t }: Props) {
   const toggleStar = (name: string) => {
     if (starred.includes(name)) persist(starred.filter((item) => item !== name));
     else if (starred.length < STAR_MAX) persist([...starred, name]);
+    emitJob("adjust");
   };
 
   // Copying answers the press either way: the clipboard API where the browser
@@ -198,14 +273,25 @@ export default function BlendTool({ t }: Props) {
         ok = false;
       }
     }
-    if (!ok) return;
+    if (!ok) {
+      reportTaskError("copy_refused");
+      jobRef.current = { outcome: "error", reason: "copy_refused", started: Date.now() };
+      emitJob("retry");
+      return;
+    }
     setCopied(label);
+    emitJob("adjust");
     window.setTimeout(() => setCopied(null), 1600);
   };
 
   const download = () => {
     const list = starred.length ? starred : results.map((item) => item.name);
-    if (!list.length) return;
+    if (!list.length) {
+      jobRef.current = { outcome: "error", reason: "nothing_to_download", started: Date.now() };
+      reportTaskError("nothing_to_download");
+      emitJob("retry");
+      return;
+    }
     const text = blendToText(list, cleanOne || normalizeName(one), cleanTwo || normalizeName(two));
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -216,9 +302,11 @@ export default function BlendTool({ t }: Props) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    emitJob("download");
   };
 
   const startOver = () => {
+    emitJob("retry");
     if (timer.current !== null) window.clearTimeout(timer.current);
     setResults([]);
     setPhase("arrival");

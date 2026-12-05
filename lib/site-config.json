@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing: Couple Name Generator Is Free",
-      "description": "Couple name generator pricing: there is nothing to buy. Every blend, every name on the list and the text download are free, with no account and no run limit.",
+      "description": "Couple name generator pricing: there is nothing to buy. Every blend, every name on the list and the text download are free, with no account and nothing to pay.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1811,5 +1811,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-7LMY8ZC1N5"
   }
 }

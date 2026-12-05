@@ -1,8 +1,8 @@
 {
   "title": "Couple Name Generator: Blend Two Names Into One, Free",
-  "description": "Blend two names into one free with this couple name generator: up to 60 names a pair, made from the two sets of letters on your own device in under a second. No sign-up, no run limit, nothing to pay.",
+  "description": "Free couple name generator: blend two first names into up to 60 names a pair, right in your browser. No sign-up, nothing to pay.",
   "h1": "Couple Name Generator",
-  "heroText": "Put both first names in the two boxes and press Blend: up to 60 names come back on this screen, free, with no sign-up and no limit on how often you run it.",
+  "heroText": "Put both first names in the two boxes and press Blend: up to 60 names come back on this screen, free, with no sign-up, running right in your browser.",
   "ctas": [
     {
       "label": "Blend our names",
@@ -81,7 +81,7 @@
             "cells": [
               "Anagram pair",
               "Rearranges the letters of both names into a new name",
-              "Sam + Alex gives Xamles"
+              "Sam + Alex gives Salexam"
             ],
             "status": "unconfirmed",
             "recordKey": "anagram-pair",
@@ -119,7 +119,7 @@
   "faq": [
     {
       "question": "Is this couple name generator really free?",
-      "answer": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you."
+      "answer": "Yes. Every blend costs nothing, needs no sign-up, and making one uses nothing but the device in front of you."
     },
     {
       "question": "Do my names get uploaded or stored?",
@@ -185,7 +185,7 @@
             "name": "Is this couple name generator really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you. Every name it makes is yours to use, and the page takes no payment and shows no ad."
+              "text": "Yes. Every blend costs nothing, needs no sign-up, and making one uses nothing but the device in front of you. Every name it makes is yours to use, and the page takes no payment and shows no ad."
             }
           },
           {

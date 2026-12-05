@@ -42,8 +42,8 @@ html[data-state=error] .name-field input{border-color:var(--accent)}
 .btn-primary:active{background:#8E1139;transform:translateY(2px)}
 .lbl{display:none}
 html[data-state=arrival] .lbl-idle,html[data-state=ready] .lbl-ready,html[data-state=working] .lbl-work,html[data-state=result] .lbl-ready,html[data-state=error] .lbl-ready{display:inline}
-html[data-state=arrival] [data-tool-primary]{background:var(--surface-2);color:#7A1131}
-html[data-state=arrival] [data-tool-primary]:hover{background:#F2C7D3;color:#7A1131}
+html[data-state=arrival] [data-tool-primary]{background:var(--accent);color:var(--field-ink)}
+html[data-state=arrival] [data-tool-primary]:hover{background:#A81643;color:var(--field-ink)}
 .btn-secondary{background:transparent;color:var(--text);border:1.5px solid var(--edge);min-height:48px;padding:0 var(--s5);font-size:var(--t--1)}
 .btn-secondary:hover{border-color:var(--text);background:var(--surface-2);color:var(--text)}
 .btn-secondary:active{background:var(--text);border-color:var(--text);color:var(--surface);transform:translateY(2px)}
