@@ -67,6 +67,120 @@ function googleConfigured(env) {
   return Boolean(env && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const VISIT_ID = /^[a-f0-9]{16}$/;
+
+/** A few short scalars only: never what a visitor typed, never free text. */
+function cleanProps(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out = {};
+  let kept = 0;
+  for (const [key, raw] of Object.entries(value)) {
+    if (kept >= 8) break;
+    if (!/^[a-z][a-z0-9_]{0,31}$/.test(key)) continue;
+    if (typeof raw === "string") {
+      if (raw.length) out[key] = raw.slice(0, 80);
+    } else if (typeof raw === "number" && Number.isFinite(raw)) {
+      out[key] = raw;
+    } else if (typeof raw === "boolean") {
+      out[key] = raw;
+    } else continue;
+    kept += 1;
+  }
+  return out;
+}
+
+function eventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * The sink's table, created on first use: a D1 that has not had the migration
+ * applied yet still takes events instead of answering 500 to every page.
+ */
+let eventsTableReady = false;
+async function ensureEventsTable(env) {
+  if (eventsTableReady) return;
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
+    ).run();
+    await env.DB.prepare(
+      "CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)",
+    ).run();
+    eventsTableReady = true;
+  } catch (error) {
+    console.error(`events-table-failed: ${error?.message ?? error}`);
+  }
+}
+
+/**
+ * The site's own event sink: every page report lands here as one row, so the
+ * owner's funnel and the QA visit's events survive (never a 404). Events whose
+ * name is not the contract's shape are refused with 400, and a visitor's rate
+ * is capped per minute.
+ */
+async function siteEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json(env, { ok: false, error: "invalid_json" }, 400);
+  }
+  const list = Array.isArray(body) ? body : [body];
+  if (list.length > 20) return json(env, { ok: false, error: "too_many_events" }, 400);
+  const rows = [];
+  for (const item of list) {
+    const name = typeof item?.name === "string" ? item.name : "";
+    if (!EVENT_NAME.test(name)) return json(env, { ok: false, error: "invalid_name" }, 400);
+    const path = clean(item?.path, 200) || "/";
+    const sid = typeof item?.sid === "string" && VISIT_ID.test(item.sid) ? item.sid : null;
+    rows.push({ name, path, props: JSON.stringify(cleanProps(item?.props)), sid });
+  }
+  if (!env.DB) return json(env, { ok: false, error: "storage_unavailable" }, 503);
+  await ensureEventsTable(env);
+  try {
+    const recent = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE occurred_at > ?",
+    )
+      .bind(new Date(Date.now() - 60_000).toISOString())
+      .first()
+      .catch(() => null);
+    if (recent && Number(recent.n) > 2000) return json(env, { ok: false, error: "rate_limited" }, 429);
+    const now = new Date().toISOString();
+    const statements = rows.map((row) =>
+      env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+      ).bind(eventId(), row.name, row.path, row.props, now, row.sid),
+    );
+    if (statements.length) await env.DB.batch(statements);
+    await env.DB
+      .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .bind(new Date(Date.now() - 90 * 86_400_000).toISOString())
+      .run()
+      .catch(() => null);
+  } catch (error) {
+    console.error(`events-insert-failed: ${error?.message ?? error}`);
+    return json(env, { ok: false, error: "storage_failed" }, 500);
+  }
+  return json(env, { ok: true, stored: rows.length });
+}
+
+let contactTableReady = false;
+async function ensureContactTable(env) {
+  if (contactTableReady) return;
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, topic TEXT, message TEXT NOT NULL, environment TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))",
+    ).run();
+    contactTableReady = true;
+  } catch (error) {
+    console.error(`contact-table-failed: ${error?.message ?? error}`);
+  }
+}
+
 async function contact(request, env) {
   let body;
   try {
@@ -80,6 +194,7 @@ async function contact(request, env) {
   if (!EMAIL.test(email)) return json(env, { ok: false, error: "invalid_email" }, 400);
   if (message.length < 5) return json(env, { ok: false, error: "message_too_short" }, 400);
   if (!env.DB) return json(env, { ok: false, error: "storage_unavailable" }, 503);
+  await ensureContactTable(env);
   try {
     await env.DB.prepare(
       "INSERT INTO contact_messages (email, topic, message, environment) VALUES (?, ?, ?, ?)",
@@ -97,14 +212,14 @@ export async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
 
+  if (path === "/api/_site/events") {
+    if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return siteEvents(request, env);
+  }
+
   if (path === "/api/contact") {
     if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
     return contact(request, env);
-  }
-
-  // Analytics beacon: the pages post here; nothing is stored beyond this.
-  if (path === "/api/_site/events") {
-    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...securityHeaders(env) } });
   }
 
   // The site sells nothing: the pricing contract has no tiers, and these

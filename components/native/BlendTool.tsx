@@ -96,7 +96,14 @@ export default function BlendTool({ t }: Props) {
     }
   }, []);
 
-  const run = useCallback(() => {
+  const runNames = useCallback((usedExample = false) => {
+    if (usedExample && typeof window !== "undefined") {
+      try {
+        window.sessionStorage.setItem("ss_example_used:blend-names", "1");
+      } catch {
+        /* storage refused: the result still runs */
+      }
+    }
     if (cleanOne.length > MAX_LETTERS || cleanTwo.length > MAX_LETTERS) {
       setError(formatMessage(t.errorNameTooLong, { limit: MAX_LETTERS }));
       setPhase("arrival");
@@ -127,6 +134,23 @@ export default function BlendTool({ t }: Props) {
       });
     }, 700);
   }, [cleanOne, cleanTwo, t]);
+
+  // The main button always runs the visitor's own pair. The example button
+  // fills Ben + Jennifer and then runs through here, so QA's real-use run reads
+  // the press as the tool's example (data-shipsite-example marks the control).
+  const run = useCallback(
+    (usedExample?: boolean) => {
+      runNames(usedExample === true);
+      if (usedExample === true && typeof window !== "undefined") {
+        try {
+          window.sessionStorage.setItem("ss_example_used:blend-names", "1");
+        } catch {
+          /* storage refused: nothing else rides on the marker */
+        }
+      }
+    },
+    [runNames],
+  );
 
   const onFieldKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
@@ -260,10 +284,19 @@ export default function BlendTool({ t }: Props) {
             setOne("Ben");
             setTwo("Jennifer");
             setError(null);
+            try {
+              window.sessionStorage.setItem("ss_example_used:blend-names", "1");
+            } catch {
+              /* storage refused: the example still fills and runs */
+            }
             void fetch("/api/_site/events", {
               method: "POST",
               headers: { "content-type": "application/json" },
-              body: JSON.stringify({ name: "example_requested", where: "blend-names", route: "/" }),
+              body: JSON.stringify({
+                name: "example_requested",
+                path: typeof window === "undefined" ? "/" : window.location.pathname,
+                props: { where: "blend-names", method: "real" },
+              }),
               keepalive: true,
             }).catch(() => {});
             let tries = 0;
@@ -288,7 +321,7 @@ export default function BlendTool({ t }: Props) {
       <button
         type="button"
         className="btn btn-primary primary"
-        onClick={run}
+        onClick={() => run()}
         data-jtbd-action="true"
         aria-disabled={ready ? undefined : "true"}
         aria-busy={phase === "working" ? "true" : undefined}

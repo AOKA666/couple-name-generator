@@ -7,6 +7,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import BlendTool from "./BlendTool";
 import ContactForm from "./ContactForm";
+import PageEvents from "./PageEvents";
 import { ClosingBand, Faq, Prose, SectionBlock, type PageContent } from "./Blocks";
 
 type Props = {
@@ -22,6 +23,7 @@ export default function HomePage({ route, content, config }: Props) {
 
   return (
     <>
+      <PageEvents path={route.path} />
       <SiteHeader config={config} currentPath={route.path} language={language} />
       <main id="main">
         <section className="field-band">
