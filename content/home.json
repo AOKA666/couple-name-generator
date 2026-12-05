@@ -1,27 +1,17 @@
 {
   "title": "Couple Name Generator: Blend Two Names Into One, Free",
-  "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Paid Pro adds 12 AI-written names, $2 first month.",
+  "description": "Blend two names into one free with this couple name generator: up to 60 names a pair, made from the two sets of letters on your own device in under a second. No sign-up, no run limit, nothing to pay.",
   "h1": "Couple Name Generator",
-  "heroText": "Put both first names in the two boxes and press Blend; the full list is on this screen as soon as you do. You get up to 60 names per pair, in both orders, plus clipped blends, syllable swaps and anagram pairs, and it costs nothing to run as often as you like.",
+  "heroText": "Put both first names in the two boxes and press Blend: up to 60 names come back on this screen, free, with no sign-up and no limit on how often you run it.",
   "ctas": [
     {
       "label": "Blend our names",
-      "href": "/",
+      "href": "#blender",
       "primary": true
     },
     {
-      "label": "See the Pro plan",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy/",
+      "label": "How the four methods differ",
+      "href": "#methods",
       "primary": false
     }
   ],
@@ -41,7 +31,7 @@
         },
         {
           "title": "Pick and copy",
-          "body": "Copy any name with one tap, star the ones you like into a list of 20 kept in this browser, or download the whole list as text."
+          "body": "Copy any name with one tap, star the ones you like into a list of 40 kept in this browser, or download the whole list as text."
         }
       ]
     },
@@ -103,31 +93,27 @@
     },
     {
       "id": "when-you-want-more",
-      "title": "When you want more",
-      "body": "The free blend treats both names as letters. Pro sends them to an AI that writes 12 names the way a friend would, each with a sentence saying why it sounds like the two of you, plus a wedding hashtag set, a list synced across devices and a commercial licence. It is a subscription with a $2 first month; see [how the plans compare](/pricing/).",
+      "title": "Keeping the ones you like",
+      "body": "A blend is a list, not a decision. Star the names you would actually say out loud, copy one into a chat, or download the whole list as a text file to keep with the rest of the wedding notes. There is no account to save into and nothing to come back for later, so the list you keep is the one on this screen now.",
       "items": [
         {
-          "title": "Names with a reason",
-          "body": "Twelve written names a run, each explained in one line you could say out loud, rather than a list of splices."
+          "title": "Star what you would say",
+          "body": "A star keeps a name in a shortlist in this browser, up to 40 of them, and the shortlist survives a reload of the page."
         },
         {
-          "title": "A hashtag set",
-          "body": "Wedding tags built from the chosen name, ready to paste into a post."
+          "title": "Download the list",
+          "body": "One button writes every name in the result, starred or not, into a .txt file you can print, paste or send to your partner."
         },
         {
-          "title": "One list on every device",
-          "body": "Sign in on a phone and a laptop and the same starred names open on both."
-        },
-        {
-          "title": "A licence for selling",
-          "body": "Covers invitations, merchandise and a shop handle you want no confusion about."
+          "title": "Come back to a pair",
+          "body": "The page keeps both names in the address bar as you blend, so a link you copy reopens the same pair and the same list."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Blend your two names now",
-      "body": "Type both names above and press Blend; the first 60 cost nothing."
+      "body": "Type both names above and press Blend; it costs nothing and runs as often as you like."
     }
   ],
   "faq": [
@@ -137,7 +123,7 @@
     },
     {
       "question": "Do my names get uploaded or stored?",
-      "answer": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 20 of them, and clearing site data removes them. Pro's AI step is the exception: it sends your pair to our server to be written."
+      "answer": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 40 of them, and clearing site data removes them. No server ever receives a name you type."
     },
     {
       "question": "How long does a blend take?",
@@ -166,7 +152,7 @@
         "@id": "https://site.example/#webpage",
         "url": "https://site.example/",
         "name": "Couple Name Generator: Blend Two Names Into One, Free",
-        "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Paid Pro adds 12 AI-written names, $2 first month.",
+        "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Every blend is free and works in the browser.",
         "isPartOf": {
           "@id": "https://site.example/#organization"
         }
@@ -199,7 +185,7 @@
             "name": "Is this couple name generator really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you. Pro adds AI-written names with a reason for each, a hashtag set, a list synced across devices and a commercial licence."
+              "text": "Yes. Every blend costs nothing, needs no sign-up and has no daily count, and making one uses nothing but the device in front of you. Every name it makes is yours to use, and the page takes no payment and shows no ad."
             }
           },
           {
@@ -207,7 +193,7 @@
             "name": "Do my names get uploaded or stored?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 20 of them, and clearing site data removes them. Pro's AI step is the exception: it sends your pair to our server to be written."
+              "text": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 40 of them, and clearing site data removes them. No server ever receives a name you type."
             }
           },
           {
@@ -231,7 +217,7 @@
             "name": "Can I use the name on invitations, a shop or a social handle?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can copy any free name and use it yourself. For wedding stationery, merchandise you sell or a shop handle, Pro includes a commercial licence. No version checks whether a name is free of trademarks."
+              "text": "You can copy any free name and use it yourself. For wedding stationery, merchandise you sell or a shop handle, you can use a name you made here. No version checks whether a name is free of trademarks."
             }
           }
         ]

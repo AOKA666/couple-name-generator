@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-fb3c0ce6-ec5-couple-name-gen.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "couple-name-gen-preview"
+database_id = "7d92e103-5fe4-44bf-bba3-ebd3132bea50"
+
 [env.production]
 name = "shipsite-site-prj-fb3c0ce6-ec5-couple-name-gen"
 workers_dev = true
@@ -61,3 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-fb3c0ce6-ec5-couple-name-gen.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "couple-name-gen-db"
+database_id = "652ccc74-f33d-4e6a-9674-9ecd1f427d94"

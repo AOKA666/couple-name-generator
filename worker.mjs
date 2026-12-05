@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi } from "./backend/api.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -110,10 +112,30 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// A host that is not the site's own production address keeps every page out of
+// search: previews, dev Workers, and production while it still runs on
+// workers.dev (which redirects to the real address once a domain is attached).
+export function isNonPublicHost(url, env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return true;
+  const productionUrl = env.NEXT_PUBLIC_SITE_URL;
+  if (!productionUrl) return true;
+  try {
+    return new URL(url).host !== new URL(productionUrl).host;
+  } catch {
+    return true;
+  }
+}
+
 export default {
   async fetch(request, env) {
+    const noindex = isNonPublicHost(request.url, env);
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(noindex ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
+    const apiUrl = new URL(request.url);
+    if (apiUrl.pathname.startsWith("/api/")) {
+      const answer = await handleApi(request, env, apiUrl);
+      if (answer) return answer;
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -127,6 +149,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    if (noindex) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

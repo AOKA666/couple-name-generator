@@ -1,8 +1,8 @@
 {
-  "title": "Refunds and Cancellation — Couple Name Generator Billing",
-  "description": "Couple Name Generator refunds and cancellation: cancel Pro or Studio, keep the paid period, get unused run packs refunded, and where to write about a charge.",
+  "title": "Refunds and Cancellation — nothing here is charged",
+  "description": "Couple Name Generator refunds and cancellation: the site takes no payments, sells no plan and keeps no card details, so there is nothing to cancel — and where to write if a card was charged in its name.",
   "h1": "Refunds and cancellation",
-  "heroText": "Cancel whenever you like, keep what you paid for to the end of the period, and ask for a refund within 14 days of a charge if the plan has not been used.",
+  "heroText": "This site takes no payments, so there is nothing to cancel and no charge of its own to refund. This page says what that means if you expected a payment to be involved.",
   "ctas": [
     {
       "label": "Write about a charge",
@@ -13,29 +13,47 @@
   "sections": [
     {
       "id": "cancel",
-      "title": "Cancelling a plan",
-      "body": "Cancelling takes one step from your account and stops the next renewal. Pro or Studio features stay switched on until the day the paid period ends, and the free blender is there before and after.",
+      "title": "There is no plan to cancel",
+      "body": "The couple name generator is free from the first blend to the last download. There is no subscription, no trial that turns into one, no run pack and no account, so nothing renews and there is no cancellation step to look for. The [pricing page](/pricing/) lists what is included at no cost.",
       "items": [
         {
-          "title": "Run packs are separate",
-          "body": "Cancelling a subscription does not touch a 100 or 300 run pack: those runs never expire and stay usable."
+          "title": "Nothing to switch off",
+          "body": "Because no card was ever entered here, there is no renewal date, no billing portal and no plan sitting on an account."
+        },
+        {
+          "title": "The list stays yours",
+          "body": "Names you starred live in this browser and survive a reload. Deleting the list in the tool, or clearing site data, is the only thing to undo."
         }
       ]
     },
     {
       "id": "refund",
-      "title": "When a refund is due",
-      "body": "Within 14 days of a charge, if the plan has not been used, you get your money back in full through the same payment method. Unused run packs are always refunded in full.",
+      "title": "If a card was charged in the site's name",
+      "body": "This site cannot charge a card: it has no checkout, no products and no stored payment details. A charge that carries the site's name is worth tracing anyway, and the [contact page](/contact/) is how to start.",
       "items": [
         {
-          "title": "How to ask",
-          "body": "Write through the [contact page](/contact/) form with the email you paid with and the date of the charge. We answer within two working days, and the payment provider returns the money within ten."
+          "title": "What to send",
+          "body": "The date of the charge, the amount, the currency and the last four digits of the card. Do not send the full card number, a security code or a password."
         },
         {
-          "title": "What the price includes",
-          "body": "The checkout shows the total in US dollars and any tax that applies to your country before you confirm."
+          "title": "What we do with it",
+          "body": "We answer within two working days with what we can see from our side, and tell you which merchant the charge belongs to if it is not this one. A refund is arranged by that merchant, through the same payment method."
+        },
+        {
+          "title": "Your own card issuer",
+          "body": "If the charge is not ours and the merchant does not recognise it, your bank can reverse it. Nothing on this site needs you to wait for that first."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to cancel anything after using the tool?",
+      "answer": "No. There is no plan, no trial and no card on file, so using the tool leaves nothing to cancel."
+    },
+    {
+      "question": "How do I get my starred names back after deleting them?",
+      "answer": "Star them again in a fresh blend: the two names you typed are still in the boxes if the page is open. There is no server copy to restore, because the list never left this browser."
     }
   ],
   "schema": {
@@ -51,11 +69,9 @@
         "@type": "WebPage",
         "@id": "https://site.example/refund/#webpage",
         "url": "https://site.example/refund/",
-        "name": "Refunds and Cancellation — Couple Name Generator Billing",
-        "description": "Couple Name Generator refunds and cancellation: cancel Pro or Studio, keep the paid period, get unused run packs refunded, and where to write about a charge.",
-        "isPartOf": {
-          "@id": "https://site.example/#organization"
-        }
+        "name": "Refunds and Cancellation — nothing here is charged",
+        "description": "Couple Name Generator refunds and cancellation: the site takes no payments, sells no plan and keeps no card details, so there is nothing to cancel.",
+        "isPartOf": { "@id": "https://site.example/#organization" }
       }
     ]
   }

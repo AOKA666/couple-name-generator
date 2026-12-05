@@ -1,6 +1,6 @@
 {
   "title": "Contact the couple name generator",
-  "description": "Contact the couple name generator with a result that looks wrong, a feature you miss, a billing question or a privacy request. The form here reaches the owner.",
+  "description": "Contact the couple name generator with a result that looks wrong, a feature you miss, a charge you did not expect or a privacy request. The form here reaches the owner.",
   "h1": "Contact",
   "heroText": "Use the message form on this page and it reaches the person who runs this site. Tell us what happened, and include the details below so we can act on it rather than write back asking for them.",
   "ctas": [
@@ -25,8 +25,8 @@
           "body": "A family of names you expected, a format you need to copy into, a hashtag style we do not make yet."
         },
         {
-          "title": "A paid plan or a charge",
-          "body": "An invoice that is not what you expected, a renewal, a plan change, a pack that is not showing its runs."
+          "title": "A charge you did not expect",
+          "body": "This site takes no payments, so a charge carrying its name is worth tracing. Send the date, the amount and the last four digits of the card."
         },
         {
           "title": "A privacy request",
@@ -49,7 +49,7 @@
         },
         {
           "title": "For a billing question",
-          "body": "The email address you paid with, never a card number, and the date of the charge."
+          "body": "The email address you used, the date and time you saw the problem, and what the page said."
         }
       ]
     },
