@@ -48,6 +48,16 @@ function clean(value, max) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * The one place that decides whether Google sign-in exists on this deployment:
+ * /api/auth/config and /api/auth/google/start both read it, so they can never
+ * disagree. Nothing on the site's pages offers sign-in, so in practice this is
+ * false until the owner saves a Google client on the Worker.
+ */
+function googleConfigured(env) {
+  return Boolean(env && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
 async function contact(request, env) {
   let body;
   try {
@@ -107,10 +117,17 @@ export async function handleApi(request, env, url) {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);
   }
   if (path === "/api/auth/config") {
-    // No accounts on this site: the site never shows a sign-in control.
-    return json(env, { sign_in_ready: false });
+    // No accounts on this site: the site never shows a sign-in control. The
+    // readiness flag is read from the same configuration the start route uses,
+    // so the two can never disagree.
+    return json(env, { sign_in_ready: googleConfigured(env) });
   }
   if (path === "/api/auth/google/start") {
+    if (!googleConfigured(env)) {
+      // No Google client on this deployment: never redirect into an OAuth flow
+      // that does not exist. 409 with JSON, no Location header.
+      return json(env, { error: "google_auth_not_configured" }, 409);
+    }
     return page(env, "/", 302);
   }
   if (path === "/api/health") {

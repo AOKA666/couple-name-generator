@@ -98,7 +98,7 @@ export default function ContactForm({ t }: Props) {
           required
         />
       </div>
-      <button type="submit" className="btn btn-primary" aria-busy={state === "sending" ? "true" : undefined} data-tool-primary="true">
+      <button type="submit" className="btn btn-primary primary" aria-busy={state === "sending" ? "true" : undefined} data-tool-primary="true" data-shipsite-primary="true">
         {state === "sending" ? t.contactSending : t.contactSend}
       </button>
       <p className="form-status" data-shipsite-status="true" role="status" aria-live="polite" data-state={state}>
