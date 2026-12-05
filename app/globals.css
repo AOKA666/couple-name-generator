@@ -1021,6 +1021,12 @@ main :where(p, dd, li, td) a {
 /* keep the whole tool loop inside one 1440x900 screen: groups stack, names
    flow four abreast, rows stay compact */
 .results { grid-template-columns: 1fr; }
+/* Desktop: cap the list so the whole loop (inputs, start, result, download
+   and "Blend again") still ends inside one 1440x900 screen; the list itself
+   scrolls, the controls stay below it and visible. */
+@media (min-width: 900px) {
+  .results { max-height: 148px; overflow-y: auto; padding-right: 6px; }
+}
 .result-group h4 { margin: var(--s2) 0 0; }
 .name-row { padding: 1px 0; }
 .name-row .word { font-size: var(--t-0); }
@@ -1043,13 +1049,15 @@ html[data-state="arrival"] .sheet [data-tool-primary]:hover {
   background: var(--accent);
   color: #FFFFFF;
   min-height: 50px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 .sheet [data-tool-primary]:hover { background: #A81643; color: #FFFFFF; }
 .sheet [data-tool-primary]:focus-visible { outline: 3px solid var(--field-soft); outline-offset: 2px; }
 .sheet [data-tool-primary]:active { background: #8E1139; color: #FFFFFF; transform: translateY(2px); }
-.sheet [data-tool-primary][aria-disabled="true"] { background: #7A1131; color: #FFF7FA; }
-.sheet [data-tool-primary][aria-disabled="true"]:hover { background: #66102A; color: #FFF7FA; }
+/* The one primary action keeps its solid accent fill in every state, arrival
+   included (the aria-disabled attribute alone carries "not ready yet"). */
+.sheet [data-tool-primary][aria-disabled="true"] { background: var(--accent); color: #FFFFFF; }
+.sheet [data-tool-primary][aria-disabled="true"]:hover { background: #A81643; color: #FFFFFF; }
 .lbl { display: none; }
 .lbl-idle { display: inline; }
 html[data-state="ready"] .lbl-idle,
