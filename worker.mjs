@@ -138,6 +138,21 @@ export default {
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
+    // Every HTML page carries the environment it was served from, so the
+    // site's event sink (components/native/PageEvents.tsx, BlendTool.tsx) can
+    // label each row as a preview or a live-site event instead of guessing.
+    const isHtml = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+    let responseBody = response.body;
+    if (isHtml && (request.method === "GET" || request.method === "HEAD")) {
+      const environment = String(env.SHIPSITE_ENVIRONMENT || "production");
+      const html = await response.text();
+      const tag = `<meta name="shipsite-environment" content="${environment.replace(/[^a-zA-Z0-9_-]/g, "")}"/>`;
+      const open = /<head[^>]*>/i.exec(html);
+      responseBody = open
+        ? `${html.slice(0, open.index + open[0].length)}${tag}${html.slice(open.index + open[0].length)}`
+        : `${tag}${html}`;
+      headers.delete("Content-Length");
+    }
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
@@ -174,6 +189,6 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    return new Response(responseBody, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

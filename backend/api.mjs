@@ -105,8 +105,13 @@ async function ensureEventsTable(env) {
   if (eventsTableReady) return;
   try {
     await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)",
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT, environment TEXT)",
     ).run();
+    // A table created before the environment column existed keeps its rows:
+    // the ALTER adds the column and its duplicate-column error is ignored.
+    await env.DB.prepare(
+      "ALTER TABLE shipsite_events ADD COLUMN environment TEXT",
+    ).run().catch(() => null);
     await env.DB.prepare(
       "CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)",
     ).run();
@@ -152,8 +157,8 @@ async function siteEvents(request, env) {
     const now = new Date().toISOString();
     const statements = rows.map((row) =>
       env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
-      ).bind(eventId(), row.name, row.path, row.props, now, row.sid),
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, environment) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      ).bind(eventId(), row.name, row.path, row.props, now, row.sid, String(env.SHIPSITE_ENVIRONMENT || "production")),
     );
     if (statements.length) await env.DB.batch(statements);
     await env.DB

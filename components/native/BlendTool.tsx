@@ -296,6 +296,13 @@ export default function BlendTool({ t }: Props) {
                 name: "example_requested",
                 path: typeof window === "undefined" ? "/" : window.location.pathname,
                 props: { where: "blend-names", method: "real" },
+                environment:
+                  typeof document === "undefined"
+                    ? "production"
+                    : document
+                        .querySelector('meta[name="shipsite-environment"]')
+                        ?.getAttribute("content")
+                        ?.trim() || "production",
               }),
               keepalive: true,
             }).catch(() => {});
