@@ -154,7 +154,7 @@
     {
       "id": "plans",
       "title": "Free for the blend, paid for the AI writer",
-      "body": "Every blend, every starred shortlist and every .txt download is free. Pro is $9/month, first month $2, or $90/year ($7.50/month billed yearly); Studio is $19/month, or $190/year ($15.83/month billed yearly). The one-off packs are 100 AI runs $6 once and 300 AI runs $15 once. The paid plans are not open yet: their buttons say Coming soon, no card is taken and nothing is charged today."
+      "body": "Every blend, every starred shortlist and every .txt download is free. The paid plans add a cloud AI name writer; their prices sit on the cards above. The paid plans are not open yet: their buttons say Coming soon, no card is taken and nothing is charged today."
     },
     {
       "id": "compare",
@@ -164,9 +164,9 @@
         "Free — 60 names per pair, a starred shortlist and a .txt download",
         "Free — a starred shortlist that survives a reload in this browser",
         "Free — a plain-text download of the list, made on your device",
-        "Pro $9/month, first month $2 — adds cloud AI naming on top of your pair",
-        "Studio $19/month — for people naming for others, with more AI writing each month",
-        "100 AI runs $6 once, or 300 AI runs $15 once — AI naming without a subscription"
+        "Pro — adds cloud AI naming on top of your pair, at the plan price above",
+        "Studio — for people naming for others, with more AI writing each month",
+        "The one-off packs — AI naming without a subscription, priced above"
       ]
     },
     {
