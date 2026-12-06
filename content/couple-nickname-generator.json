@@ -1,0 +1,97 @@
+{
+  "title": "Couple Nickname Generator — Cute Pet Names From Two Names",
+  "description": "Blend two partners' names into cute, romantic and funny couple nicknames. Free, no sign-up, one-tap copy — everything runs in your browser.",
+  "h1": "Couple Nickname Generator",
+  "heroText": "Type two partners' first names and get cute couple nicknames in one click — free, no sign-in, no limit. Everything runs in your browser, so your names are never uploaded anywhere. The tool is right above you, ready now.",
+  "ctas": [
+    {
+      "label": "Generate nicknames",
+      "href": "/couple-nickname-generator/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "styles",
+      "title": "Four styles of nickname, each labelled",
+      "body": "Every nickname tells you how it was made, so you can scan and pick fast instead of guessing which one came from where:",
+      "items": [
+        {
+          "title": "Sweet pet names",
+          "body": "Soft, cosy diminutives built from the pair — the kind of nickname you use in a good-morning text."
+        },
+        {
+          "title": "Romantic nicknames",
+          "body": "Gentler blends and endings that read like something from a love note."
+        },
+        {
+          "title": "Funny nicknames",
+          "body": "Playful, slightly ridiculous takes on your two names — for couples whose love language is teasing."
+        },
+        {
+          "title": "Name mashups",
+          "body": "True blends of both first names, like the ship names fans give their favourite pairs."
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "title": "One tap copies each nickname",
+      "body": "Tap any nickname and it is copied straight to your clipboard, ready to paste into a text, a bio or a group chat. Star the ones you like to keep a shortlist, and copy the ones you love as you go — no sign-in, no saving screen, nothing between you and the nickname."
+    },
+    {
+      "id": "nickname-vs-ship",
+      "title": "Couple nicknames vs. ship names",
+      "body": "The two overlap, but they are not the same thing. A couple nickname is what the two of you actually call each other — 'Hun', 'Bean', something said out loud. A ship name is a single blended word for the pair as a unit, used by everyone else: the fandom calls the couple by it, the couple rarely does. Compare the same two names, Emma and Noah, in both modes:",
+      "items": [
+        {
+          "title": "Couple nickname (pet name)",
+          "body": "Mimi — a sweet pet name Emma might actually be called, built from her own name and Noah's sounds."
+        },
+        {
+          "title": "Ship name (mashup)",
+          "body": "Noem — a blended ship name for the pair as a unit, the kind of word a fandom would tag their posts with."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Picking a nickname you will actually use",
+      "body": "A nickname only works if it survives everyday use. Before you settle on one:",
+      "items": [
+        {
+          "title": "Say it out loud",
+          "body": "If it feels awkward to say to another human, it will not stick — no matter how clever it looks on screen."
+        },
+        {
+          "title": "Keep it short",
+          "body": "One or two syllables beats three. Nicknames are whispered and shouted, not spelled out."
+        },
+        {
+          "title": "Both of you should like it",
+          "body": "A nickname one partner winces at will quietly die. Generate together and let both of you veto."
+        },
+        {
+          "title": "Test it in public",
+          "body": "Try it in front of friends once. If you cannot say it in a café without cringing, pick another."
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "How it works",
+      "body": "Enter your two first names in the boxes at the top of the page — either order works. When you press the button, the engine blends the letters and sounds of both names instantly, on your device, and returns a list of candidate nicknames across the four styles, each labelled with how it was made. Tap any nickname to copy it, or star it to keep it on your shortlist in this browser. Generate as many times as you like: there is no limit, no account and nothing to install, and your names never leave your browser."
+    }
+  ],
+  "closingText": "If the first batch misses, swap the name order or try a shorter form of one name — the engine blends differently from every pair, and the shortlist you star keeps only the ones worth keeping.",
+  "faq": [
+    {
+      "question": "Can I use nicknames for a ship name too?",
+      "answer": "Yes — the mashup style produces exactly the blended, single-word names couples also use as ship names. If you want a page focused purely on ship names and fandom-style blends, that lives on the main couple name generator at the home page."
+    },
+    {
+      "question": "Do the nicknames work for same-sex couples?",
+      "answer": "Yes. The engine works from the letters and sounds of the two names you enter, so any pair of first names blends the same way."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Couple Name Generator",
+  "short_name": "Couple Name Generator",
+  "description": "Type two names and get dozens of couple names at once: both orders, clipped blends, anagrams and nicknames. Free, no sign-up, worked out on your own device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fce8ee",
+  "theme_color": "#fce8ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

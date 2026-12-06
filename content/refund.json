@@ -1,0 +1,80 @@
+{
+  "title": "Refunds and Cancellation — nothing here is charged",
+  "description": "Refunds and cancellation: no plan is on sale yet, so nothing is charged today and there is nothing to cancel. Where to write if a card was charged.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Nothing here is charged today: the paid plans on the [pricing page](/pricing/) are not open yet, so there is no subscription to cancel and no charge of this site's own to refund. This page says what that means, and where to write if you expected a payment to be involved.",
+  "ctas": [
+    {
+      "label": "Write about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "There is no plan to cancel today",
+      "body": "The blend is free from the first name to the last download, and the paid plans for cloud AI naming are not open: their buttons say Coming soon and no card is taken. So there is no subscription, no trial that turns into one, no run pack and no account, nothing renews and there is no cancellation step to look for. The [pricing page](/pricing/) lists what is included at no cost and what the paid plans will include.",
+      "items": [
+        {
+          "title": "Nothing to switch off",
+          "body": "Because no card can be entered here today, there is no renewal date, no billing portal and no plan sitting on an account."
+        },
+        {
+          "title": "The list stays yours",
+          "body": "Names you starred live in this browser and survive a reload. Deleting the list in the tool, or clearing site data, is the only thing to undo."
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "title": "If a card was charged in the site's name",
+      "body": "This site cannot charge a card today: it has no checkout, no products on sale and no stored payment details. A charge that carries the site's name is worth tracing anyway, and the [contact page](/contact/) is how to start.",
+      "items": [
+        {
+          "title": "What to send",
+          "body": "The date of the charge, the amount, the currency and the last four digits of the card. Do not send the full card number, a security code or a password."
+        },
+        {
+          "title": "What we do with it",
+          "body": "We answer within two working days with what we can see from our side, and tell you which merchant the charge belongs to if it is not this one. A refund is arranged by that merchant, through the same payment method."
+        },
+        {
+          "title": "Your own card issuer",
+          "body": "If the charge is not ours and the merchant does not recognise it, your bank can reverse it. Nothing on this site needs you to wait for that first."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to cancel anything after using the tool?",
+      "answer": "No. No plan is on sale yet, so there is no trial, no card on file and nothing to cancel; using the tool leaves nothing behind."
+    },
+    {
+      "question": "How do I get my starred names back after deleting them?",
+      "answer": "Star them again in a fresh blend: the two names you typed are still in the boxes if the page is open. There is no server copy to restore, because the list never left this browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "Refunds and Cancellation — nothing here is charged",
+        "description": "Couple Name Generator refunds and cancellation: nothing is charged today because no plan is on sale yet, so there is nothing to cancel.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}

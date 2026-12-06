@@ -1,0 +1,60 @@
+{
+  "title": "Cookies and Local Storage — Couple Name Generator",
+  "description": "Cookies on the couple name generator: none for advertising, analytics or sign-in, and a starred list kept in your browser's local storage.",
+  "h1": "Cookies and local storage",
+  "heroText": "The site sets no advertising or analytics cookie at any point. What your browser holds for this site is one thing: the list of names you starred.",
+  "ctas": [
+    {
+      "label": "Ask a question about this page",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored in your browser",
+      "body": "Two kinds of storage, both on your own device.",
+      "items": [
+        {
+          "title": "Local storage",
+          "body": "The names you star, up to 40, so they survive a reload. No identifier, nothing sent to us. Clearing site data removes it."
+        },
+        {
+          "title": "No cookie at all",
+          "body": "No cookie is set: there is no sign-in, no cart and so no consent gate before a page is read. The starred list above is the only thing your browser keeps."
+        },
+        {
+          "title": "What is never set",
+          "body": "No advertising cookie, no third-party tag, no cross-site pixel. So there is no consent gate to pass before reading a page."
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "title": "How to clear it",
+      "body": "Delete the starred list in the tool, or clear this site's data in your browser settings. Both remove it completely; write through the [contact page](/contact/) form if you would also like a message you sent us deleted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "Cookies and Local Storage — Couple Name Generator",
+        "description": "Cookies on the couple name generator: none for advertising, analytics or sign-in, and a starred list in your browser's local storage.",
+        "isPartOf": {
+          "@id": "https://site.example/#organization"
+        }
+      }
+    ]
+  }
+}
