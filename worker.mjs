@@ -112,6 +112,29 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Production serving its own workers.dev address sends the visitor to the
+// site's real address (same path and query) so search ranking and bookmarks
+// follow when a domain is attached. The preview never redirects, and a host
+// already equal to the production address is left alone.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return null;
+  const productionUrl = env.NEXT_PUBLIC_SITE_URL;
+  if (!productionUrl) return null;
+  let url;
+  let productionHost;
+  try {
+    url = new URL(requestUrl);
+    productionHost = new URL(productionUrl).host;
+  } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const isWorkersDev = host === "workers.dev" || host.endsWith(".workers.dev");
+  if (!isWorkersDev || url.host === productionHost) return null;
+  if (productionHost.endsWith(".workers.dev") || productionHost.includes("shipsite-preview")) return null;
+  url.protocol = "https:";
+  url.host = productionHost;
+  return url.toString();
+}
+
 // A host that is not the site's own production address keeps every page out of
 // search: previews, dev Workers, and production while it still runs on
 // workers.dev (which redirects to the real address once a domain is attached).
@@ -131,6 +154,8 @@ export default {
     const noindex = isNonPublicHost(request.url, env);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(noindex ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname.startsWith("/api/")) {
       const answer = await handleApi(request, env, apiUrl);

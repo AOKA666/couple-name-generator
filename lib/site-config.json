@@ -1823,6 +1823,7 @@
     }
   ],
   "footerNote": "Both names are blended in this browser and never leave it. The only thing this site stores is a message you choose to send through the contact form. An independent site, not affiliated with any celebrity, show, game or other generator.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1831,7 +1832,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "plausible": {
