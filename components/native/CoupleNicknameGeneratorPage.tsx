@@ -64,11 +64,9 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
         <section className="band band-closing" id="back-to-tool">
           <div className="wrap closing">
             <h2>{content.ctas?.[0]?.label ?? t.startReady}</h2>
-            {content.sections?.find((s) => s.id === "how")?.body ? (
+            {content.closingText ? (
               <p className="closing-body">
-                <Prose
-                  text={content.sections.find((s) => s.id === "how")!.body!.split(". ")[0] + "."}
-                />
+                <Prose text={content.closingText} />
               </p>
             ) : null}
             <a className="btn btn-primary closing-btn" href="#tool">

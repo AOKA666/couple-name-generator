@@ -31,6 +31,7 @@ export type PageContent = {
   ctas?: Cta[];
   sections?: Section[];
   faq?: FaqItem[];
+  closingText?: string;
   lastCheckedAt?: string;
   schema?: unknown;
 };
