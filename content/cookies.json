@@ -50,7 +50,7 @@
         "@id": "https://site.example/cookies/#webpage",
         "url": "https://site.example/cookies/",
         "name": "Cookies and Local Storage — Couple Name Generator",
-        "description": "Cookies on the couple name generator: none for advertising or analytics, a starred list in your browser's local storage, and a session cookie only if you sign in.",
+        "description": "Cookies on the couple name generator: none for advertising, analytics or sign-in, and a starred list in your browser's local storage.",
         "isPartOf": {
           "@id": "https://site.example/#organization"
         }
