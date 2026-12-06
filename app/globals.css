@@ -816,6 +816,16 @@
   }
 }
 
+/* On the nickname page the tool card is the only block in a band, so its
+   inner padding would start the band's text 32px right of every other
+   section's edge. Let the white card run to the shared edge instead. */
+@media (min-width: 1328px) {
+  #tool .sheet {
+    margin-left: -32px;
+    margin-right: -32px;
+  }
+}
+
 /* ---- result groups --------------------------------------------------- */
 .result-group h4 .group-note {
   display: block;
