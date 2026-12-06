@@ -801,6 +801,19 @@
   .doc-section + .doc-section {
     margin-top: var(--s5);
   }
+
+  /* The nav grows to three links: let the header wrap so the brand wordmark
+     and the nav never paint over each other on a narrow phone. */
+  .site-header .wrap {
+    flex-wrap: wrap;
+    padding-top: var(--s2);
+    padding-bottom: var(--s2);
+  }
+
+  .nav-links {
+    margin-left: 0;
+    width: 100%;
+  }
 }
 
 /* ---- result groups --------------------------------------------------- */

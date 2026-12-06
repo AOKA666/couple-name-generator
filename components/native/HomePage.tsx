@@ -41,6 +41,9 @@ export default function HomePage({ route, content, config }: Props) {
                   <a href="#how-it-works">{t.howItWorks}</a>
                   <a href="#methods">{t.theMethods}</a>
                   <a href="/pricing/">{config.nav?.[0]?.label ?? "Pricing"}</a>
+                <a href="/couple-nickname-generator/">
+                  {config.nav?.find((n) => n.href === "/couple-nickname-generator/")?.label ?? "Nicknames"}
+                </a>
                 </div>
               </div>
               <figure className="plate">

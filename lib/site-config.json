@@ -212,9 +212,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/couple-nickname-generator/",
+      "contentKey": "couple-nickname-generator",
+      "role": "tool_variant",
+      "title": "Couple Nickname Generator — Cute Pet Names From Two Names",
+      "description": "Blend two partners' names into cute, romantic and funny couple nicknames. Free, no sign-up, one-tap copy — everything runs in your browser.",
+      "index": true,
+      "navLabel": "Nicknames",
+      "lastModified": "2026-12-06",
+      "canonical": "/couple-nickname-generator/"
     }
   ],
   "nav": [
+    {
+      "label": "Nicknames",
+      "href": "/couple-nickname-generator/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -1769,6 +1784,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Nicknames",
+          "href": "/couple-nickname-generator/"
         }
       ]
     },
