@@ -20,12 +20,7 @@ export async function GET(): Promise<Response> {
     for (const section of content.sections ?? []) {
       if (inline(section.title)) lines.push(`## ${inline(section.title)}`, "");
       if (inline(section.body)) lines.push(inline(section.body), "");
-      for (const item of section.items ?? [])
-        lines.push(
-          typeof item === "string"
-            ? `- ${inline(item)}`
-            : `- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`,
-        );
+      for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
       for (const step of section.steps ?? []) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
       if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
     }

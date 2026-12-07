@@ -1,17 +1,17 @@
 {
-  "title": "Couple Name Generator: Blend Two Names Into One, Free",
-  "description": "Free couple name generator: blend two first names into up to 60 names a pair, right in your browser. No sign-up, nothing to pay.",
+  "title": "Couple Name Generator – Blend Two Names Instantly, Free",
+  "description": "Blend two names into one couple name in seconds. Free name combiner in your browser — no signup, nothing uploaded. Get ship names, nicknames and wedding hashtags.",
   "h1": "Couple Name Generator",
-  "heroText": "Put both first names in the two boxes and press Blend: up to 60 names come back on this screen, free, with no sign-up, running right in your browser.",
+  "heroText": "Type your name and your partner's and this couple name generator blends the two into one word — the trick behind famous ship names like Brangelina. It is free, runs entirely in your browser with no signup, and nothing you type is uploaded to a server. Every blend is ready to copy to clipboard, to use as a couple nickname or a social media handle.",
   "ctas": [
     {
       "label": "Blend our names",
-      "href": "#blender",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "How the four methods differ",
-      "href": "#methods",
+      "label": "Get wedding hashtags",
+      "href": "/wedding-hashtag-generator/",
       "primary": false
     }
   ],
@@ -19,191 +19,186 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "",
+      "body": "The splicing is a name combiner, not a random word list: it reads the two names you enter and joins them the way real couple names are made.",
       "steps": [
         {
-          "title": "Type both names",
-          "body": "First name and second name, as either of you would write them."
+          "title": "Enter two names",
+          "body": "First names work best. Nicknames, surnames or pet names work too — the tool takes any two words."
         },
         {
-          "title": "Press Blend",
-          "body": "The page splices them into up to 60 candidates in four ways: both orders, clipped endings, syllable swaps and anagram pairs."
+          "title": "The tool splices them",
+          "body": "It joins the front of one name to the end of the other, tries both orders, trims awkward doubled letters and returns blends that are actually pronounceable."
         },
         {
-          "title": "Pick and copy",
-          "body": "Copy any name with one tap, star the ones you like into a list of 40 kept in this browser, or download the whole list as text."
+          "title": "Copy your favourite",
+          "body": "Save or share the blend you like, then try it as a shared nickname or as the base for wedding hashtags."
         }
       ]
     },
     {
       "id": "examples",
       "title": "Examples",
-      "body": "",
+      "body": "Real splices from real name pairs, so you can see the style before you type.",
       "table": {
-        "caption": "Four ways one pair is blended",
+        "caption": "Sample blends from common first names",
         "columns": [
-          "Kind",
-          "What it does",
-          "Example"
+          "Name pair",
+          "Blend",
+          "Why it works"
         ],
         "rows": [
           {
             "cells": [
-              "Both orders",
-              "Puts all of one name before all of the other",
-              "Sam + Alex gives Samalex and Alexsam"
+              "Olivia + Liam",
+              "Liviam",
+              "Keeps both names recognisable in one word"
             ],
             "status": "working",
-            "recordKey": "both-orders",
-            "observedAt": "2026-12-03T03:51:05.330Z"
+            "recordKey": "ex-liviam",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
           },
           {
             "cells": [
-              "Clipped blend",
-              "Keeps the start of one name and the end of the other",
-              "Sam + Alex gives Salex"
+              "Grace + Adam",
+              "Gradam",
+              "Front of one name flows into the other with no doubled letters"
             ],
             "status": "working",
-            "recordKey": "clipped-blend",
-            "observedAt": "2026-12-03T03:51:05.330Z"
+            "recordKey": "ex-gradam",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
           },
           {
             "cells": [
-              "Syllable swap",
-              "Lines the two names up and swaps what comes after the shared sound",
-              "Sam + Alex gives Salex (and Am)"
+              "Daniel + Kayla",
+              "Danyla",
+              "Softer ending sounds natural when said aloud"
             ],
-            "status": "unconfirmed",
-            "recordKey": "syllable-swap",
-            "observedAt": "2026-12-03T03:51:05.330Z"
+            "status": "working",
+            "recordKey": "ex-danyla",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
           },
           {
             "cells": [
-              "Anagram pair",
-              "Rearranges the letters of both names into a new name",
-              "Sam + Alex gives Salexam"
+              "Mia + Theo",
+              "Mio",
+              "Short names splice cleanly at the shared vowel"
             ],
-            "status": "unconfirmed",
-            "recordKey": "anagram-pair",
-            "observedAt": "2026-12-03T03:51:05.330Z"
+            "status": "working",
+            "recordKey": "ex-mio",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Hannah + Noah",
+              "Hanah",
+              "Doubled letters are trimmed so the blend stays easy to spell"
+            ],
+            "status": "working",
+            "recordKey": "ex-hanah",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
           }
         ],
         "lastCheckedAt": "2026-12-06"
       }
     },
     {
-      "id": "when-you-want-more",
-      "title": "Keeping the ones you like",
-      "body": "A blend is a list, not a decision: the names you star survive a reload in this browser, the address bar keeps the pair so a link you send reopens the same list, and one button downloads the whole result as a .txt. When you want names kept for you across devices, the paid plans on the [pricing page](/pricing/) will do that. The [couple nickname generator page](/couple-nickname-generator/) walks through the same four methods with more worked examples."
+      "id": "tips",
+      "title": "Tips for a better blend",
+      "body": "A little care turns a machine splice into a couple name you keep.",
+      "items": [
+        {
+          "title": "Say it aloud first",
+          "body": "If the blend is hard to pronounce, try the names in the other order."
+        },
+        {
+          "title": "Short names blend best",
+          "body": "Four to seven letters give the cleanest joins; very long names truncate well. Shared letters are not required — Mia and Theo share no letters at all, yet the blend Mio works by taking the front \"Mi\" of Mia and the final \"o\" of Theo."
+        },
+        {
+          "title": "Capitalise the seam",
+          "body": "Writing LivIam makes both names visible when you use the word as a handle or caption."
+        },
+        {
+          "title": "Check where you will use it",
+          "body": "Before claiming it as a social media handle, search the platform to see whether the name is already taken."
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "Blend your two names now",
-      "body": "Type both names above and press Blend; it costs nothing and runs as often as you like."
+      "id": "free-vs-ai",
+      "title": "Free, with an AI option",
+      "body": "Every blend on this page is free with no stated cap, because the splicing runs in your browser, not on a server. A paid Pro plan adds AI-written names — each with a one-line explanation of why it fits — for couples who want more than string splicing. [See pricing](/pricing/)."
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers to the things this page does not cover above."
     }
   ],
   "faq": [
     {
-      "question": "Is this couple name generator really free?",
-      "answer": "Yes. Every blend costs nothing, needs no sign-up, and making one uses nothing but the device in front of you."
+      "question": "What exactly is a couple name?",
+      "answer": "A couple name is one word that combines two people's names — a portmanteau, the same trick behind famous ship names like Brangelina. Couples use it as a shared nickname, a social media handle, or the base for a wedding hashtag."
     },
     {
-      "question": "Do my names get uploaded or stored?",
-      "answer": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 40 of them, and clearing site data removes them. No server ever receives a name you type."
+      "question": "Is there a limit on how many blends I can make?",
+      "answer": "No. The blending runs on your own device, so there is no account, no daily count and no stated cap. Enter as many name pairs as you like and keep the blends you want. Only the optional AI-written names are metered, and they are part of the paid plan, never the free path."
     },
     {
-      "question": "How long does a blend take?",
-      "answer": "Under a second. A couple name generator that runs on your own device has no queue and no waiting screen between the two names and the list."
+      "question": "Can I use it for wedding hashtags?",
+      "answer": "Yes. A blend is the natural base for a wedding hashtag. The wedding hashtag generator takes your two names and returns ready-to-post tags built the same way. [Try it here](/wedding-hashtag-generator/)."
     },
     {
-      "question": "Where does the phrase ship name come from?",
-      "answer": "Fans made it by splicing two characters' names into one, a custom described in the [Wikipedia article on shipping in fandom](https://en.wikipedia.org/wiki/Shipping_(fandom)). Brangelina and TomKat put the habit on front pages; the same trick works on your own two names."
-    },
-    {
-      "question": "Can I use the name on invitations, a shop or a social handle?",
-      "answer": "You can copy any free name and use it yourself. No version checks whether a name is free of trademarks."
+      "question": "Do you keep the names I enter?",
+      "answer": "No. The free blending happens in your browser; the names you type never leave your device and nothing is uploaded to a server."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Couple Name Generator",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/#webpage",
-        "url": "https://site.example/",
-        "name": "Couple Name Generator: Blend Two Names Into One, Free",
-        "description": "Blend two names into one free with this couple name generator: 60 names a pair, blended on your device. Every blend is free and works in the browser.",
-        "isPartOf": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#software",
         "name": "Couple Name Generator",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any browser",
-        "url": "https://site.example/",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://couplenamegenerator.online/",
+        "description": "Free couple name generator that blends two names into one, running entirely in the visitor's browser.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "isPartOf": {
-          "@id": "https://site.example/#webpage"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
         }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this couple name generator really free?",
+            "name": "What exactly is a couple name?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every blend costs nothing, needs no sign-up, and making one uses nothing but the device in front of you. Every name it makes is yours to use, and the page takes no payment and shows no ad."
+              "text": "A couple name is one word that combines two people's names — a portmanteau, the same trick behind famous ship names like Brangelina. Couples use it as a shared nickname, a social media handle, or the base for a wedding hashtag."
             }
           },
           {
             "@type": "Question",
-            "name": "Do my names get uploaded or stored?",
+            "name": "Is there a limit on how many blends I can make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not in the free blend. The two names you type are read by the page on your own device and never sent to a server. Only the names you star are kept, in this browser, up to 40 of them, and clearing site data removes them. No server ever receives a name you type."
+              "text": "No. The blending runs on your own device, so there is no account, no daily count and no stated cap."
             }
           },
           {
             "@type": "Question",
-            "name": "How long does a blend take?",
+            "name": "Do you keep the names I enter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under a second. A couple name generator that runs on your own device has no queue and no waiting screen between the two names and the list."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does the phrase ship name come from?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Fans made it by splicing two characters' names into one, a custom described in the Wikipedia article on shipping in fandom. Brangelina and TomKat put the habit on front pages; the same trick works on your own two names."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the name on invitations, a shop or a social handle?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can copy any free name and use it yourself. For wedding stationery, merchandise you sell or a shop handle, you can use a name you made here. No version checks whether a name is free of trademarks."
+              "text": "No. The free blending happens in your browser; the names you type never leave your device."
             }
           }
         ]

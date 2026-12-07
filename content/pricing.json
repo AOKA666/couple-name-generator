@@ -1,209 +1,155 @@
 {
-  "title": "Pricing: Free Couple Name Blending, Pro AI Names Coming Soon",
-  "description": "Blending two names is free for every visitor in the browser. Pro and Studio add cloud AI name writing and are coming soon; nothing is charged today.",
+  "title": "Pricing – Free Tools + Optional Pro Plan",
+  "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
   "h1": "Pricing",
-  "heroText": "Blending two names is free, with no account. Pro adds a cloud AI writer that proposes new names from your pair, on the plan below.",
+  "heroText": "Everything you came here to do, blending two names into one, is free and runs on your own device with no sign-up. The paid plans below exist for one thing only: AI naming runs, which send your input to our server and return written-out name ideas in bulk. Buy them as a monthly plan or as packs that never expire.",
   "ctas": [
     {
-      "label": "Blend two names free",
+      "label": "Start blending free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "How the names are made",
-      "href": "/#how",
-      "primary": false
-    }
-  ],
-  "plans": [
-    {
-      "id": "free",
-      "name": "Free",
-      "kind": "free",
-      "recommended": false,
-      "tagline": "The whole blender, for every visitor, with no account.",
-      "monthly": {
-        "main": "$0",
-        "suffix": "",
-        "note": "Free forever, no card."
-      },
-      "features": [
-        "Both name orders, clipped blends, stitched blends and anagrams",
-        "Up to 60 candidate names for one pair",
-        "Star a shortlist and download the list as .txt",
-        "Runs in your browser; the names you type stay there"
-      ],
-      "cta": {
-        "label": "Start blending",
-        "href": "/"
-      }
-    },
-    {
-      "id": "pro",
-      "name": "Pro",
-      "kind": "paid",
-      "recommended": true,
-      "tagline": "Cloud AI writes new names from your pair, kept beside the free list.",
-      "monthly": {
-        "main": "$9",
-        "suffix": "/month",
-        "note": "First month $2, then $9/month. Cancel anytime."
-      },
-      "features": [
-        "AI name writing on top of every free blend",
-        "Names kept for you instead of only in this browser",
-        "The list carries no ads",
-        "Same account on phone and desktop"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
-    },
-    {
-      "id": "pro-annual",
-      "name": "Pro yearly",
-      "kind": "paid",
-      "tagline": "Pro billed once a year.",
-      "monthly": {
-        "main": "$90",
-        "suffix": "/year",
-        "note": "Billed yearly, which is $7.50/month billed yearly."
-      },
-      "features": [
-        "Everything in Pro, paid once a year",
-        "Two months cheaper than paying monthly"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
-    },
-    {
-      "id": "studio",
-      "name": "Studio",
-      "kind": "paid",
-      "tagline": "For planners, celebrants and anyone naming for other people.",
-      "monthly": {
-        "main": "$19",
-        "suffix": "/month",
-        "note": "Cancel anytime."
-      },
-      "features": [
-        "Everything in Pro",
-        "More AI name writing each month",
-        "Save pairs for clients side by side"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
-    },
-    {
-      "id": "studio-annual",
-      "name": "Studio yearly",
-      "kind": "paid",
-      "tagline": "Studio billed once a year.",
-      "monthly": {
-        "main": "$190",
-        "suffix": "/year",
-        "note": "Billed yearly, which is $15.83/month billed yearly."
-      },
-      "features": [
-        "Everything in Studio, paid once a year"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
-    },
-    {
-      "id": "pack-100",
-      "name": "100 AI runs",
-      "kind": "pack",
-      "tagline": "A one-off pack of AI name writing, no subscription.",
-      "monthly": {
-        "main": "$6",
-        "suffix": "once",
-        "note": "Paid once, no renewal."
-      },
-      "features": [
-        "100 AI runs, used whenever you want",
-        "Works beside the free blend"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
-    },
-    {
-      "id": "pack-300",
-      "name": "300 AI runs",
-      "kind": "pack",
-      "tagline": "The bigger one-off pack.",
-      "monthly": {
-        "main": "$15",
-        "suffix": "once",
-        "note": "Paid once, no renewal."
-      },
-      "features": [
-        "300 AI runs, used whenever you want",
-        "Three times the 100-run pack, at 5 cents a run instead of 6"
-      ],
-      "cta": {
-        "label": "Coming soon"
-      }
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Free for the blend, paid for the AI writer",
-      "body": "Every blend, every starred shortlist and every .txt download is free. The paid plans add a cloud AI name writer; their prices sit on the cards above. The paid plans are not open yet: their buttons say Coming soon, no card is taken and nothing is charged today."
-    },
-    {
-      "id": "compare",
-      "title": "What is free and what is paid",
-      "body": "The blender itself never asks for money:",
+      "title": "Plans",
+      "body": "Pick the shape that matches how often you will need AI naming runs. The free device tool needs none of them.",
       "items": [
-        "Free — 60 names per pair, a starred shortlist and a .txt download",
-        "Free — a starred shortlist that survives a reload in this browser",
-        "Free — a plain-text download of the list, made on your device",
-        "Pro — adds cloud AI naming on top of your pair, at the plan price above",
-        "Studio — for people naming for others, with more AI writing each month",
-        "The one-off packs — AI naming without a subscription, priced above"
+        {
+          "title": "Free",
+          "body": "All device-side blending on every page of Couple Name Generator: couple names, nicknames and wedding hashtags, with no stated cap on use, no sign-up, nothing uploaded. This is the tool most visitors need, and it stays free."
+        },
+        {
+          "title": "Monthly AI plans",
+          "body": "- Pro: $9/month, 240 AI naming runs a month. Intro offer: $2 for your first month, then $9/month.\n- Pro yearly: $7.50/month equivalent, save 17%, billed $90 yearly.\n- Studio: $19/month, 640 AI naming runs a month.\n- Studio yearly: $15.83/month equivalent, save 17%, billed $190 yearly."
+        },
+        {
+          "title": "One-time credit packs",
+          "body": "- 100 AI runs: $6 once, $0.060 per run, credits never expire.\n- 300 AI runs: $15 once, $0.050 per run, credits never expire.\n\nBuy when you need a fixed batch, for example every hashtag idea for one wedding. Unused credits stay in your account."
+        }
       ]
     },
     {
-      "id": "billing",
-      "title": "Billing and cancellation",
-      "body": "When Pro and Studio open, they will renew monthly or yearly until you cancel, and you will cancel from the account area at any time. The one-off packs never renew. Nothing renews and nothing is charged today. Prices are in US dollars and the card will be charged by the payment provider named in the terms."
+      "id": "compare",
+      "title": "What differs between the plans",
+      "body": "Every paid option on one screen: what it costs, how many AI naming runs it buys, and how the billing repeats.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Plan",
+          "Price",
+          "AI naming runs",
+          "Billing"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$9/month (first month $2)",
+              "240 a month",
+              "Monthly, cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$90/year ($7.50/month)",
+              "240 a month",
+              "Yearly, cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Studio",
+              "$19/month",
+              "640 a month",
+              "Monthly, cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$190/year ($15.83/month)",
+              "640 a month",
+              "Yearly, cancel anytime"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio-yearly",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "100 AI runs",
+              "$6 once",
+              "100, never expire",
+              "One-time"
+            ],
+            "status": "working",
+            "recordKey": "pack-100",
+            "observedAt": "2026-12-06"
+          },
+          {
+            "cells": [
+              "300 AI runs",
+              "$15 once",
+              "300, never expire",
+              "One-time"
+            ],
+            "status": "working",
+            "recordKey": "pack-300",
+            "observedAt": "2026-12-06"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "A first subscription can be refunded within 14 days if the AI writer is not what you expected; the refund policy lists the conditions and where to ask."
+      "id": "buying",
+      "title": "How buying works",
+      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once."
     }
   ],
   "faq": [
     {
-      "question": "Is the couple name generator free?",
-      "answer": "The blender is: no card, no account, nothing to install. The paid plans add cloud AI naming on top of the free list, and their buttons say Coming soon until they open."
+      "question": "What happens when I use up my monthly AI naming runs?",
+      "answer": "The tool tells you plainly that this month's allowance is used, and you choose: upgrade to Studio for a larger monthly allowance, buy a one-time pack, or go back to the free device tool, which never runs out. Nothing produces a fake or partial result once the allowance is spent."
     },
     {
-      "question": "What do I get for $2?",
-      "answer": "Pro for the first month once it opens: AI name writing on top of the free blend, with your names kept across devices. Then it renews at $9/month until you cancel. Nothing is charged while the plan is not open."
+      "question": "Do AI naming runs from a pack expire?",
+      "answer": "No. Pack credits never expire; they stay in your account until you spend them. Monthly plans give a fresh allowance of 240 or 640 runs each month."
     },
     {
-      "question": "Can I pay once instead of subscribing?",
-      "answer": "Yes, once the packs open: 100 AI runs for $6 once, or 300 AI runs for $15 once. Neither renews. Until then their buttons say Coming soon and nothing is charged."
+      "question": "Can I cancel a monthly plan?",
+      "answer": "Yes, anytime. Cancelling stops the next renewal and keeps the plan active until the end of the period you already paid for. The free device tool keeps working with or without any plan."
     },
     {
-      "question": "Do I need an account to blend names?",
-      "answer": "No. You type two names and press the blend button. An account is only for the paid AI naming."
+      "question": "Do you refund a plan or pack?",
+      "answer": "Refunds follow the refund policy on this site, which states exactly which purchases it covers. Read the [refund policy](/refund/) before checkout, or ask through the [contact page](/contact/) first."
     },
     {
-      "question": "Where do the names I type go?",
-      "answer": "The blend happens on your device. Only when you ask for AI naming is your pair sent to the server and the AI provider; the privacy policy lists what is stored and for how long."
-    },
-    {
-      "question": "How do I cancel?",
-      "answer": "Today there is nothing to cancel: no plan is on sale and no card is taken. Once Pro and Studio open, you will cancel from the account area in one click; the plan stays active until the end of the period you already paid for, and the free blend keeps working afterwards."
+      "question": "Why does checkout ask me to sign in?",
+      "answer": "So the runs you buy land in an account you control and survive a cleared browser. Browsing prices and using the free tools never requires an account; only the payment step does."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing",
+    "description": "Free device-side name blending; Pro and Studio plans and one-time packs for AI naming runs.",
+    "url": "https://couplenamegenerator.online/pricing/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator"
+    }
+  }
 }
