@@ -321,6 +321,17 @@ a:hover {
   background: var(--accent);
   padding: 56px 20px;
 }
+@media (max-width: 760px) {
+  .field-band { padding: 26px 16px 36px; }
+  .field-band h1 { font-size: 2rem; }
+  .field-band .lede { font-size: 1rem; margin-bottom: 14px; }
+  .sheet { padding: 16px; }
+  .add-name { margin-top: 8px; }
+  .field-hint { margin-top: 8px; }
+  .preset-row { margin-top: 10px; gap: 6px; }
+  .preset-chip { padding: 8px 12px; min-height: 40px; }
+  .go-button { margin-top: 12px; min-height: 50px; }
+}
 .band-inner {
   max-width: 1080px;
   margin: 0 auto;

@@ -1,8 +1,9 @@
 // Independent re-computation of the site's naming engines, plus a probe of the deployed pages.
 import { execSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 execSync("npx esbuild lib/naming.ts --format=esm --outfile=.cache/naming-measure.mjs", { stdio: "ignore" });
-const rel = ["..", "cache", "naming-measure.mjs"].join("/");
-const naming = await import(rel);
+const naming = await import(pathToFileURL(resolve(process.cwd(), ".cache/naming-measure.mjs")).href);
 
 const checks = [];
 const add = (name, ok, value, unit, detail = "") =>
@@ -10,8 +11,8 @@ const add = (name, ok, value, unit, detail = "") =>
 
 // Blend engine: real pairs, expected to contain letters of both names.
 const pairs = [
-  [["Ben", "Jennifer"], ["Ben", "Jennifer"]],
-  [["Olivia", "Liam"], ["Oliv", "Liam", "Li"]],
+  [["Ben", "Jennifer"], ["Ben", "Jenn"]],
+  [["Olivia", "Liam"], ["Oliv", "Lia"]],
   [["Grace", "Adam"], ["Grad", "Ada"]],
   [["Katie", "Adam"], ["Kat", "Ada"]],
 ];

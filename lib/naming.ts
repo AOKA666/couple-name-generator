@@ -220,6 +220,24 @@ export function coupleNicknames(rawA: string, rawB: string, style: Nickname["sty
     push(`The ${a.slice(0, Math.min(4, [...a].length))}s`, "ship-name");
     push(`Team ${a.slice(0, 2)}${b.slice(0, 2)}`, "ship-name");
   }
+  if (style === "all") {
+    // Take an even share per style so no style is crowded out of the list.
+    const styles: Nickname["style"][] = ["portmanteau", "pet-name", "initials", "social-handle", "ship-name"];
+    const per = Math.ceil(limit / styles.length);
+    const picked: Nickname[] = [];
+    const used = new Set<string>();
+    for (const s of styles) {
+      let n = 0;
+      for (const item of out) {
+        if (item.style === s && n < per && !used.has(item.word.toLowerCase())) {
+          used.add(item.word.toLowerCase());
+          picked.push(item);
+          n++;
+        }
+      }
+    }
+    return picked;
+  }
   return out.slice(0, limit);
 }
 
