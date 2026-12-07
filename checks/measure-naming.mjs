@@ -44,7 +44,7 @@ add("invalid input refused", bad.ok === false && bad.error === "letters", bad.ok
 // Probe the deployed site: every route answers and names its subject.
 const base = process.env.SHIPSITE_URL || "";
 if (base) {
-  const routes = ["/", "/wedding-hashtag-generator/", "/couple-nickname-generator/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
+  const routes = ["/", "/wedding-hashtag-generator/", "/couple-nickname-generator/", "/contact/", "/privacy/", "/terms/", "/cookies/"];
   for (const r of routes) {
     const res = await fetch(new URL(r, base));
     const html = await res.text();

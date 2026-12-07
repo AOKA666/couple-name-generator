@@ -109,7 +109,7 @@ const status = (await page.locator('[data-shipsite-status]').innerText().catch((
 if (status) pass("contact-submit", "status: " + status.slice(0, 60)); else fail("contact-submit", "empty status line");
 
 // --- Other pages load ---
-for (const p of ["/pricing/", "/privacy/", "/terms/", "/cookies/"]) {
+for (const p of ["/privacy/", "/terms/", "/cookies/"]) {
   const r = await page.goto(URL0 + p, { waitUntil: "domcontentloaded" });
   const h1 = await page.locator("h1").first().innerText().catch(() => "");
   if (r.ok() && h1) pass("page " + p, "h1: " + h1.slice(0, 40)); else fail("page " + p, "status " + r.status());
@@ -130,7 +130,7 @@ await mpage.locator("[data-tool-primary]").first().click();
 await mpage.waitForTimeout(2500);
 const mt = (await mpage.locator("[data-tool-output]:visible").first().innerText().catch(() => "")).trim();
 if (mt) pass("phone-blend-result", "result: " + mt.slice(0, 30)); else fail("phone-blend-result", "no result on phone");
-for (const p of ["/wedding-hashtag-generator/", "/couple-nickname-generator/", "/pricing/", "/contact/"]) {
+for (const p of ["/wedding-hashtag-generator/", "/couple-nickname-generator/", "/contact/"]) {
   await mpage.goto(URL0 + p, { waitUntil: "networkidle" });
   const w = await mpage.evaluate(() => document.documentElement.scrollWidth);
   if (w > 391) results.overflow.push(p + " scrollWidth=" + w);

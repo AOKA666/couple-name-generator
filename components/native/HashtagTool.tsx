@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { postEvent } from "@/lib/funnel";
 
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
 
@@ -52,6 +53,7 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
     setState("working");
     setProgress(8);
     setCopied("");
+    postEvent("tool_start", { lane: "browser" });
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
@@ -59,8 +61,10 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
     setTimeout(() => {
       if (timer.current) clearInterval(timer.current);
       setProgress(100);
-      setTags(weddingHashtags(liveA, liveB, liveSurname));
+      const made = weddingHashtags(liveA, liveB, liveSurname);
+      setTags(made);
       setState("result");
+      postEvent("result", { count: made.length });
     }, 1050);
   };
 

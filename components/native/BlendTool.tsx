@@ -11,6 +11,7 @@ import {
   type Preset,
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { postEvent } from "@/lib/funnel";
 
 const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
 const MAX_NAMES = 5;
@@ -104,6 +105,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setSaved([]);
     setCopied("");
     setState("working");
+    postEvent("tool_start", { lane: "browser" });
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
     const a = normalizeName(liveFilled[0]);
@@ -126,6 +128,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
       }
       setResult(list);
       setState("result");
+      postEvent("result", { count: list.length });
     }, 1000);
   };
 
