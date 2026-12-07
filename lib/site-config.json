@@ -1650,6 +1650,7 @@
   },
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
+    "clarity": "zpdx1mp623",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "couplenamegenerator.online"
