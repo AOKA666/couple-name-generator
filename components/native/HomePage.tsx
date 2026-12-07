@@ -39,7 +39,7 @@ export default function HomePage({ route, content, config }: Props) {
                 <BlendTool t={t} language={language} />
                 <div className="quiet-links">
                   <a href="#how-it-works">{t.howItWorks}</a>
-                  <a href="#methods">{t.theMethods}</a>
+                  <a href="/couple-nickname-generator/#styles">{t.theMethods}</a>
                   <a href="/pricing/">{config.nav?.[0]?.label ?? "Pricing"}</a>
                 <a href="/couple-nickname-generator/">
                   {config.nav?.find((n) => n.href === "/couple-nickname-generator/")?.label ?? "Nicknames"}

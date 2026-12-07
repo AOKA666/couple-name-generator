@@ -11,7 +11,7 @@
     },
     {
       "label": "How the four methods differ",
-      "href": "#methods",
+      "href": "/couple-nickname-generator/#styles",
       "primary": false
     }
   ],
@@ -36,65 +36,9 @@
       ]
     },
     {
-      "id": "examples",
-      "title": "Examples",
-      "body": "",
-      "table": {
-        "caption": "Four ways one pair is blended",
-        "columns": [
-          "Kind",
-          "What it does",
-          "Example"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Both orders",
-              "Puts all of one name before all of the other",
-              "Sam + Alex gives Samalex and Alexsam"
-            ],
-            "status": "working",
-            "recordKey": "both-orders",
-            "observedAt": "2026-12-03T03:51:05.330Z"
-          },
-          {
-            "cells": [
-              "Clipped blend",
-              "Keeps the start of one name and the end of the other",
-              "Sam + Alex gives Salex"
-            ],
-            "status": "working",
-            "recordKey": "clipped-blend",
-            "observedAt": "2026-12-03T03:51:05.330Z"
-          },
-          {
-            "cells": [
-              "Syllable swap",
-              "Lines the two names up and swaps what comes after the shared sound",
-              "Sam + Alex gives Salex (and Am)"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "syllable-swap",
-            "observedAt": "2026-12-03T03:51:05.330Z"
-          },
-          {
-            "cells": [
-              "Anagram pair",
-              "Rearranges the letters of both names into a new name",
-              "Sam + Alex gives Salexam"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "anagram-pair",
-            "observedAt": "2026-12-03T03:51:05.330Z"
-          }
-        ],
-        "lastCheckedAt": "2026-12-06"
-      }
-    },
-    {
       "id": "when-you-want-more",
       "title": "Keeping the ones you like",
-      "body": "A blend is a list, not a decision: the names you star survive a reload in this browser, the address bar keeps the pair so a link you send reopens the same list, and one button downloads the whole result as a .txt. When you want names kept for you across devices, the paid plans on the [pricing page](/pricing/) will do that. The [couple nickname generator page](/couple-nickname-generator/) walks through the same four methods with more worked examples."
+      "body": "A blend is a list, not a decision: the names you star survive a reload in this browser, the address bar keeps the pair so a link you send reopens the same list, and one button downloads the whole result as a .txt. The four blending methods, each with a worked example of the same pair, sit on the [couple nickname generator page](/couple-nickname-generator/). When you want names kept for you across devices, the paid plans on the [pricing page](/pricing/) will do that."
     },
     {
       "id": "closing",
