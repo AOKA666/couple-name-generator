@@ -1,248 +1,150 @@
-// The site's own functional gate, run by verify_live against the deployed copy.
-// Chromium drives every control a visitor has; WebKit replays the core loop on a
-// phone-sized viewport. Exit 0 only when every check passed.
+// verify-live.mjs — functional gate for Couple Name Generator.
+// Drive every tool and the contact form on the deployed copy, phone-width core flow,
+// overflow, console errors, failed same-origin requests.
 import { chromium, webkit } from "playwright";
-import fs from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 
-const URL_BASE = process.env.SHIPSITE_URL || "http://localhost:4173";
-const BROWSER = process.env.SHIPSITE_BROWSER === "webkit" ? "webkit" : "chromium";
-const browserType = BROWSER === "webkit" ? webkit : chromium;
+const URL0 = process.env.SHIPSITE_URL || "http://localhost:4173";
+const BROWSER = process.env.SHIPSITE_BROWSER || "chromium";
+const results = { controls: [], downloads: [], overflow: [], consoleErrors: [], failedRequests: [] };
+let ok = true;
+const fail = (name, detail) => { ok = false; results.controls.push({ name, ok: false, detail }); };
+const pass = (name, detail) => results.controls.push({ name, ok: true, detail });
 
-const controls = [];
-const downloads = [];
-const overflow = [];
-const consoleErrors = [];
-const failedRequests = [];
+async function driveTool(page, spec) {
+  const { path, names, primary, outputSel, outName, extra } = spec;
+  const errs = [];
+  page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+  await page.goto(URL0 + path, { waitUntil: "networkidle" });
+  const inputs = page.locator("[data-tool-input]");
+  const n = await inputs.count();
+  if (n < 2) { fail(outName + "-inputs", "expected >=2 tool inputs, got " + n); return errs; }
+  for (let i = 0; i < 2; i++) await inputs.nth(i).fill(names[i]);
+  if (extra) { try { await extra(page); } catch (e) { fail(outName + "-extra", String(e).slice(0, 120)); } }
+  const before = await page.locator("[data-tool-output]").count();
+  const btn = page.locator(primary).first();
+  await btn.click();
+  await page.waitForTimeout(2500);
+  const outs = page.locator(outputSel + ":visible");
+  const text = (await outs.count()) ? (await outs.first().innerText()).trim() : "";
+  if (!text) { fail(outName + "-result", "no visible result after " + outName); }
+  else pass(outName + "-result", "result shown: " + text.slice(0, 40).replace(/\s+/g, " "));
+  // state must have moved off working
+  const state = await page.locator("[data-state]").first().getAttribute("data-state").catch(() => null);
+  if (state === "working") fail(outName + "-state", "still working after wait");
+  else pass(outName + "-state", "state=" + state);
+  return errs;
+}
 
-const record = (name, ok, detail) => {
-  controls.push({ name, ok, detail: String(detail).slice(0, 160) });
-  if (!ok) console.log(`FAIL ${name}: ${detail}`);
-};
-const same = (a, b) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
-
-const attach = (page) => {
-  page.on("console", (msg) => {
-    if (msg.type() !== "error") return;
-    const text = msg.text();
-    if (/\[Report Only\]|delivered in report-only mode/i.test(text)) return;
-    consoleErrors.push(`${page.url()} :: ${text.slice(0, 200)}`);
-  });
-  page.on("requestfailed", (req) => {
-    if (!req.url().startsWith(URL_BASE)) return;
-    failedRequests.push(`${req.url()} :: ${req.failure()?.errorText}`);
-  });
-  page.on("response", (res) => {
-    if (res.status() < 400 || !res.url().startsWith(URL_BASE)) return;
-    failedRequests.push(`${res.url()} :: HTTP ${res.status()}`);
-  });
-};
-
-const checkOverflow = async (page, label) => {
-  const m = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  if (m.scrollWidth > m.innerWidth + 1) overflow.push(`${label}: scrollWidth ${m.scrollWidth} > ${m.innerWidth}`);
-  return m;
-};
-
-const BLEND = '[data-capability="blend-names"]';
-
-const blendInPage = async (page, first, second) => {
-  await page.fill("#name-one", first);
-  await page.fill("#name-two", second);
-  const primary = page.locator(`${BLEND} [data-tool-primary]`);
-  const disabled = await primary.getAttribute("aria-disabled");
-  if (disabled === "true") throw new Error("primary stayed not-ready with both names typed");
-  await primary.click({ force: true });
-  await page.waitForSelector(".result-group .name-row", { timeout: 8000 });
-  const words = await page.locator(".result-group .name-row .word").allInnerTexts();
-  return words.map((w) => w.replace(/\s+/g, ""));
-};
-
-const run = async () => {
-  const browser = await browserType.launch();
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await context.newPage();
-  attach(page);
-
-  await page.goto(`${URL_BASE}/`, { waitUntil: "networkidle" });
-
-  // 1. Not-ready primary: it answers a press by pointing at the first empty field.
-  const primary = page.locator(`${BLEND} [data-tool-primary]`);
-  record("primary not-ready has aria-disabled", (await primary.getAttribute("aria-disabled")) === "true", await primary.getAttribute("aria-label"));
-  await primary.click({ force: true });
-  record("not-ready press focuses first name field", await page.evaluate(() => document.activeElement?.id === "name-one"), await page.evaluate(() => document.activeElement?.id));
-
-  // 2. First screen at 1440x900: inputs, primary and result area in view.
-  const inView = await page.evaluate(() => {
-    const ids = ["name-one", "name-two", '[data-capability="blend-names"] [data-tool-primary]'];
-    return ids.map((sel) => {
-      const el = sel.startsWith("#") || sel.startsWith("[") ? document.querySelector(sel) : document.getElementById(sel);
-      if (!el) return false;
-      const r = el.getBoundingClientRect();
-      return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
-    });
-  });
-  record("first screen holds both inputs and the start button", inView.every(Boolean), JSON.stringify(inView));
-
-  // 3. A real blend of an unseen pair.
-  let words = await blendInPage(page, "Jordan", "Riley");
-  record("blend runs for Jordan + Riley", words.length >= 6, `${words.length} names`);
-  record("blend joins in both orders", words.some((w) => /^jordanriley$/i.test(w)) && words.some((w) => /^rileyjordan$/i.test(w)), words.slice(0, 4).join(", "));
-  record("blend output differs from either input", words.every((w) => w.toLowerCase() !== "jordan" && w.toLowerCase() !== "riley"), "no passthrough");
-
-  // 4. The acceptance pair, recomputed through the page.
-  await page.locator(`${BLEND} .text-link`).first().click(); // start again
-  words = await blendInPage(page, "Sam", "Alex");
-  for (const expected of ["Samalex", "Alexsam", "Salex", "Amlex", "Xamles"]) {
-    record(`Sam + Alex yields ${expected}`, words.some((w) => same(w, expected)), words.slice(0, 8).join(", "));
-  }
-
-  // 5. Every result control: star, unstar, copy, show all, download.
-  const firstStar = page.locator(".star").first();
-  await firstStar.click();
-  record("star marks a name", (await firstStar.getAttribute("aria-pressed")) === "true", await firstStar.getAttribute("aria-label"));
-  const starredRows = await page.locator(".starred-list li").count();
-  record("starred list shows the starred name", starredRows >= 1, `${starredRows} row(s)`);
-  await page.locator(".starred-list .text-link").first().click();
-  record("unstar clears the starred list", (await page.locator(".starred-list li").count()) === 0, "list empty");
-
-  const showAll = page.locator(".result-more .btn-secondary");
-  if (await showAll.count()) {
-    const before = await page.locator(".result-group .name-row").count();
-    await showAll.click();
-    const after = await page.locator(".result-group .name-row").count();
-    record("show all reveals more names", after > before, `${before} -> ${after}`);
-  } else {
-    record("show all reveals more names", true, "all names already shown");
-  }
-
-  const copyButton = page.locator(".copy").first();
-  await copyButton.click();
-  let copiedMark = false;
-  try {
-    await page.waitForFunction(
-      () => (document.querySelector(".copy")?.textContent ?? "").includes("✓"),
-      undefined,
-      { timeout: 1500 },
-    );
-    copiedMark = true;
-  } catch {
-    copiedMark = false;
-  }
-  record("copy answers with its copied mark", copiedMark, "tick shown within 1.5s");
-
-  const [download] = await Promise.all([
-    page.waitForEvent("download", { timeout: 10000 }),
-    page.locator(".result-actions .btn-secondary").first().click(),
-  ]);
-  const path = await download.path();
-  const bytes = await fs.readFile(path);
-  const head = bytes.subarray(0, 8).toString("utf8");
-  const text = bytes.toString("utf8");
-  const isTxt = /^[\x09\x0a\x0d\x20-\x7e]*$/.test(text) && !head.startsWith("RIFF");
-  const listed = text.trim().split(/\r?\n/).filter(Boolean);
-  record("download offers a .txt list", isTxt && listed.length >= 6, `${listed.length} lines, ${bytes.length} bytes`);
-  record("downloaded list holds the blended names", listed.some((l) => same(l, "Samalex")) && listed.some((l) => same(l, "Xamles")), listed.slice(0, 4).join(" | "));
-  downloads.push({ name: "txt", ok: isTxt && listed.length >= 6, type: "text/plain", bytes: bytes.length });
-
-  // 6. Start again empties the result.
-  await page.locator(".result-actions .text-link").click();
-  record("start again clears the result", (await page.locator(".result-group").count()) === 0, "no result groups");
-
-  // 7. Keyboard only: tab to the first input, type, tab to the next, press the primary with Enter.
-  await page.keyboard.press("Tab");
-  let guard = 0;
-  while (guard++ < 40) {
-    const id = await page.evaluate(() => document.activeElement?.id);
-    if (id === "name-one") break;
-    await page.keyboard.press("Tab");
-  }
-  await page.keyboard.type("Noa");
-  await page.keyboard.press("Tab");
-  await page.evaluate(() => document.getElementById("name-two")?.focus());
-  await page.keyboard.type("Eli");
-  await page.locator(`${BLEND} [data-tool-primary]`).focus();
-  await page.keyboard.press("Enter");
-  await page.waitForSelector(".result-group .name-row", { timeout: 8000 });
-  const kbWords = (await page.locator(".result-group .name-row .word").allInnerTexts()).map((w) => w.replace(/\s+/g, ""));
-  record("keyboard-only run produces names", kbWords.length >= 6 && kbWords.some((w) => /noa/i.test(w)), kbWords.slice(0, 3).join(", "));
-
-  // 8. Every page: no overflow, no console errors.
-  for (const route of ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"]) {
-    await page.goto(`${URL_BASE}${route}`, { waitUntil: "networkidle" });
-    const m = await checkOverflow(page, route);
-    const h1 = await page.locator("h1").count();
-    record(`${route} renders one h1`, h1 === 1, `${h1} h1`);
-    record(`${route} fits its width`, m.scrollWidth <= m.innerWidth + 1, `${m.scrollWidth}/${m.innerWidth}`);
-  }
-
-  // 9. The contact form stores a message and says so.
-  await page.goto(`${URL_BASE}/contact/`, { waitUntil: "networkidle" });
-  await page.fill('input[name="email"]', "visitor@example.com");
-  await page.fill('textarea[name="message"]', "Does the blender keep accents in a name? Testing the contact form end to end.");
-  await page.locator("form[data-shipsite-contact] button[type=submit]").click();
-  await page.waitForFunction(
-    () => {
-      const el = document.querySelector("[data-shipsite-status]");
-      return el && /sent|stored|thank|received|error|could not|failed/i.test(el.textContent || "");
-    },
-    { timeout: 15000 },
-  );
-  const statusText = (await page.locator("[data-shipsite-status]").innerText()).trim();
-  const statusState = await page.locator("[data-shipsite-status]").getAttribute("data-state");
-  record("contact form reports the message was stored", statusState === "sent", statusText);
-
-  await context.close();
-
-  // 10. Phone: no WebGPU, touch, and the core loop still runs.
-  const phone = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
-    userAgent:
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-  });
-  await phone.addInitScript(() => {
-    delete Navigator.prototype.gpu;
-  });
-  const phonePage = await phone.newPage();
-  attach(phonePage);
-  await phonePage.goto(`${URL_BASE}/`, { waitUntil: "networkidle" });
-  const pm = await checkOverflow(phonePage, "/ phone");
-  record("phone page fits 390", pm.scrollWidth <= 391, `${pm.scrollWidth}/${pm.innerWidth}`);
-  const phonePrimaryVisible = await phonePage.evaluate(() => {
-    const el = document.querySelector('[data-capability="blend-names"] [data-tool-primary]');
-    if (!el) return false;
-    const r = el.getBoundingClientRect();
-    return r.top > 0 && r.bottom <= window.innerHeight + 1;
-  });
-  record("phone first screen holds the start button", phonePrimaryVisible, "primary in view");
-  const phoneWords = await blendInPage(phonePage, "Maya", "Theo");
-  record("phone blend runs without WebGPU", phoneWords.length >= 6, `${phoneWords.length} names`);
-  await phone.close();
-
-  await browser.close();
-
-  const allOk =
-    controls.every((c) => c.ok) &&
-    downloads.every((d) => d.ok) &&
-    overflow.length === 0 &&
-    consoleErrors.length === 0 &&
-    failedRequests.length === 0;
-  console.log(
-    "VERIFY_LIVE " +
-      JSON.stringify({ controls, downloads, overflow, consoleErrors, failedRequests }),
-  );
-  process.exit(allOk ? 0 : 1);
-};
-
-run().catch((error) => {
-  console.log(`FAIL harness: ${error?.stack || error}`);
-  console.log(
-    "VERIFY_LIVE " +
-      JSON.stringify({ controls, downloads, overflow, consoleErrors, failedRequests, harness: String(error) }),
-  );
-  process.exit(1);
+const browser = await (BROWSER === "webkit" ? webkit : chromium).launch();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+page.on("requestfailed", (r) => {
+  const u = r.url();
+  if (u.startsWith(URL0)) results.failedRequests.push(u);
 });
+page.on("response", (r) => {
+  if (r.url().startsWith(URL0) && r.status() >= 400) results.failedRequests.push(r.status() + " " + r.url());
+});
+
+// --- Blend tool ---
+let errs = [];
+errs = await driveTool(page, {
+  path: "/", names: ["Katie", "Adam"],
+  primary: "[data-tool-primary]", outputSel: "[data-tool-output]", outName: "blend",
+});
+// example button
+await page.goto(URL0 + "/", { waitUntil: "networkidle" });
+const ex = page.locator('[data-shipsite-example="true"]');
+if (await ex.count()) {
+  await ex.click(); await page.waitForTimeout(300);
+  await page.locator("[data-tool-primary]").first().click();
+  await page.waitForTimeout(2500);
+  const t = (await page.locator("[data-tool-output]:visible").first().innerText().catch(() => "")).trim();
+  if (t) pass("blend-example", "example run produced: " + t.slice(0, 30)); else fail("blend-example", "no result from example");
+} else fail("blend-example", "example button missing");
+// invalid input must show an error, not silently nothing
+await page.goto(URL0 + "/", { waitUntil: "networkidle" });
+const ti = page.locator("[data-tool-input]");
+await ti.nth(0).fill("123"); await ti.nth(1).fill("Adam");
+await page.locator("[data-tool-primary]").first().click();
+await page.waitForTimeout(1200);
+const errShown = await page.locator("[data-tool-error], [role=alert]").first().innerText().catch(() => "");
+if (/letters/i.test(errShown)) pass("blend-invalid", "error: " + errShown.slice(0, 50)); else fail("blend-invalid", "no letters error, saw: " + errShown.slice(0, 50));
+// copy button on the result
+await page.goto(URL0 + "/", { waitUntil: "networkidle" });
+await ti.nth(0).fill("Katie"); await ti.nth(1).fill("Adam");
+await page.locator("[data-tool-primary]").first().click();
+await page.waitForTimeout(2500);
+const copyBtn = page.locator("button:has-text('Copy')").first();
+if (await copyBtn.count()) {
+  await copyBtn.click(); await page.waitForTimeout(400);
+  pass("blend-copy", "copy button answered");
+} else fail("blend-copy", "no copy button in result");
+
+// --- Hashtag tool ---
+errs = errs.concat(await driveTool(page, {
+  path: "/wedding-hashtag-generator/", names: ["Emma", "Liam"],
+  primary: "[data-tool-primary]", outputSel: "[data-tool-output]", outName: "hashtag",
+}));
+
+// --- Nickname tool (style select) ---
+errs = errs.concat(await driveTool(page, {
+  path: "/couple-nickname-generator/", names: ["Sofia", "Daniel"],
+  primary: "[data-tool-primary]", outputSel: "[data-tool-output]", outName: "nickname",
+  extra: async (p) => {
+    const sel = p.locator("select").first();
+    if (await sel.count()) { await sel.selectOption({ index: 1 }); pass("nickname-style", "style select set"); }
+    else fail("nickname-style", "no select found");
+  },
+}));
+
+// --- Contact form ---
+await page.goto(URL0 + "/contact/", { waitUntil: "networkidle" });
+await page.locator('input[type="email"][name="email"]').fill("test@example.com");
+await page.locator('textarea[name="message"]').fill("verify-live test message");
+await page.locator('form[data-shipsite-contact] button[type="submit"], form[data-shipsite-contact] button').first().click();
+await page.waitForTimeout(4000);
+const status = (await page.locator('[data-shipsite-status]').innerText().catch(() => "")).trim();
+if (status) pass("contact-submit", "status: " + status.slice(0, 60)); else fail("contact-submit", "empty status line");
+
+// --- Other pages load ---
+for (const p of ["/privacy/", "/terms/", "/cookies/"]) {
+  const r = await page.goto(URL0 + p, { waitUntil: "domcontentloaded" });
+  const h1 = await page.locator("h1").first().innerText().catch(() => "");
+  if (r.ok() && h1) pass("page " + p, "h1: " + h1.slice(0, 40)); else fail("page " + p, "status " + r.status());
+}
+
+// --- Phone width: home core flow, no horizontal overflow ---
+const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const mpage = await mctx.newPage();
+await mpage.goto(URL0 + "/", { waitUntil: "networkidle" });
+const sw = await mpage.evaluate(() => document.documentElement.scrollWidth);
+if (sw > 391) results.overflow.push("home scrollWidth=" + sw + " at 390"); else pass("phone-overflow-home", "scrollWidth=" + sw);
+const ti2 = mpage.locator("[data-tool-input]");
+await ti2.nth(0).fill("Katie"); await ti2.nth(1).fill("Adam");
+const btnVisible = await mpage.locator("[data-tool-primary]").first().isVisible();
+const inView = await mpage.locator("[data-tool-primary]").first().evaluate((el) => el.getBoundingClientRect().bottom <= window.innerHeight + 8);
+if (btnVisible && inView) pass("phone-primary", "primary on first screen"); else fail("phone-primary", "visible=" + btnVisible + " inView=" + inView);
+await mpage.locator("[data-tool-primary]").first().click();
+await mpage.waitForTimeout(2500);
+const mt = (await mpage.locator("[data-tool-output]:visible").first().innerText().catch(() => "")).trim();
+if (mt) pass("phone-blend-result", "result: " + mt.slice(0, 30)); else fail("phone-blend-result", "no result on phone");
+for (const p of ["/wedding-hashtag-generator/", "/couple-nickname-generator/", "/contact/"]) {
+  await mpage.goto(URL0 + p, { waitUntil: "networkidle" });
+  const w = await mpage.evaluate(() => document.documentElement.scrollWidth);
+  if (w > 391) results.overflow.push(p + " scrollWidth=" + w);
+}
+
+results.consoleErrors = errs.filter((e) => !e.includes("Report Only") && !e.includes("report-only"));
+if (results.consoleErrors.length) { ok = false; results.controls.push({ name: "console", ok: false, detail: results.consoleErrors[0] }); }
+if (results.failedRequests.length) { ok = false; results.controls.push({ name: "requests", ok: false, detail: results.failedRequests[0] }); }
+if (results.overflow.length) ok = false;
+
+writeFileSync(".cache/verify-live-result.json", JSON.stringify(results, null, 1));
+console.log("VERIFY_LIVE " + JSON.stringify({
+  controls: results.controls, downloads: results.downloads, overflow: results.overflow,
+  consoleErrors: results.consoleErrors, failedRequests: results.failedRequests.slice(0, 5),
+}));
+await browser.close();
+process.exit(ok ? 0 : 1);

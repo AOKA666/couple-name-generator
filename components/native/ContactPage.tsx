@@ -1,62 +1,70 @@
-// The contact page: the form first, with the approved "what to write in about"
-// section beside it, then what to include and what belongs elsewhere.
-import { uiStringsFor } from "../../lib/ui-strings";
-import type { SiteConfig } from "../../lib/site-config";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "./ContactForm";
-import { Faq, Prose, SectionBlock, type PageContent } from "./Blocks";
+import { Inline, Paragraphs } from "./Inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "@/components/native/registry";
 
-type Props = {
-  route: { path: string };
-  content: PageContent;
-  config: SiteConfig;
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: { title: string; body: string }[];
 };
 
-export default function ContactPage({ route, content, config }: Props) {
-  const language = config.language || "en";
-  const t = uiStringsFor(language);
-  const sections = content.sections ?? [];
-  const first = sections[0];
-  const later = sections.slice(1);
-
+/** Contact: the form is the page — it sits where the eye lands, with the
+ * owner's own answers about reaching the site around it. */
+export default function ContactPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = (content.sections ?? []) as Section[];
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} language={language} />
+      <SiteHeader config={config} />
       <main id="main">
-        <article className="page-article">
-          <section className="field-band band-short">
-            <div className="wrap">
-              <h1>{content.h1}</h1>
-              {content.heroText ? (
-                <p className="lede">
-                  <Prose text={content.heroText} />
-                </p>
-              ) : null}
-            </div>
-          </section>
-
-          <section className="band band-paper">
-            <div className="wrap">
-              <div className="contact-layout">
-                <div className="contact-intro">
-                  {first ? <SectionBlock section={first} index={0} /> : null}
-                  <p className="quiet">
-                    <a href="/privacy/">{t.contactPrivacyLink}</a>
-                  </p>
+        <section className="tool-head">
+          <div className="section-inner tool-stage-solo">
+            <h1>{content.h1 ?? content.title}</h1>
+            <p className="lede">{content.heroText ?? content.description}</p>
+          </div>
+        </section>
+        <section className="tool-stage" id="contact">
+          <div className="section-inner tool-stage-solo">
+            <ContactForm strings={t} />
+          </div>
+        </section>
+        <div className="section-inner reading-col">
+          {sections.map((section) => (
+            <section className="tool-section" key={section.id} id={section.id}>
+              <h2>{section.title}</h2>
+              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.items ? (
+                <div className="info-card">
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong> — <Inline text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ContactForm t={t} />
-              </div>
-            </div>
-          </section>
-
-          {later.map((section, index) => (
-            <SectionBlock section={section} index={index + 1} key={section.id} />
+              ) : null}
+            </section>
           ))}
-
-          <Faq items={content.faq ?? []} title={t.faqTitle} />
-        </article>
+          {content.faq && content.faq.length > 0 && (
+            <section className="tool-section" id="faq">
+              <h2>{t.faqTitle}</h2>
+              <dl className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <dt>{qa.question}</dt>
+                    <dd><Inline text={qa.answer} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+        </div>
       </main>
-      <SiteFooter config={config} currentPath={route.path} language={language} />
+      <SiteFooter config={config} />
     </>
   );
 }

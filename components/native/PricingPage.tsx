@@ -1,135 +1,97 @@
-// Pricing: the blend is free and this page says so plainly. The paid plans are
-// listed with their prices, but they are not open yet: their call to action is
-// a non-interactive "Coming soon", never a checkout. Nothing is charged today.
-import type { SiteConfig } from "../../lib/site-config";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { Faq, Prose, SectionBlock, type PageContent } from "./Blocks";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { Inline, Paragraphs } from "./Inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "@/components/native/registry";
 
-type PlanPrice = { main: string; suffix?: string; note?: string };
-type Plan = {
+type Section = {
   id: string;
-  name: string;
-  kind: "free" | "paid" | "pack";
-  recommended?: boolean;
-  tagline?: string;
-  runs?: string;
-  monthly?: PlanPrice;
-  features?: string[];
-  cta: { label: string; href?: string };
+  title?: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
 };
 
-type PricingContent = PageContent & { plans?: Plan[] };
-
-type Props = {
-  route: { path: string };
-  content: PricingContent;
-  config: SiteConfig;
-};
-
-function PlanCard({ plan }: { plan: Plan }) {
-  return (
-    <article className="pr-card pr-card-lead" id={`plan-${plan.id}`}>
-      <div className="pr-card-head">
-        <h3 className="pr-name">{plan.name}</h3>
-      </div>
-      {plan.tagline ? <p className="pr-tagline">{plan.tagline}</p> : null}
-
-      <div className="pr-prices">
-        {plan.monthly ? (
-          <p className="pr-price">
-            <span className="pr-amount">{plan.monthly.main}</span>
-            {plan.monthly.suffix ? <span className="pr-suffix">{plan.monthly.suffix}</span> : null}
-          </p>
-        ) : null}
-        {plan.monthly?.note ? <p className="pr-note">{plan.monthly.note}</p> : null}
-      </div>
-
-      {plan.cta.href ? (
-        <a
-          className={plan.kind === "free" ? "btn btn-quiet pr-cta" : "btn btn-primary pr-cta"}
-          href={plan.cta.href}
-        >
-          {plan.cta.label}
-        </a>
-      ) : (
-        <span className="pr-soon">{plan.cta.label}</span>
-      )}
-
-      {plan.runs ? <p className="pr-runs">{plan.runs}</p> : null}
-
-      {plan.features?.length ? (
-        <ul className="pr-list">
-          {plan.features.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
-        </ul>
-      ) : null}
-    </article>
-  );
-}
-
-export default function PricingPage({ route, content, config }: Props) {
-  const language = config.language || "en";
-  const t = uiStringsFor(language);
-  const sections = content.sections ?? [];
-  const plans = content.plans ?? [];
-
+/** Pricing: a conventional, scannable pricing page — plan cards, one
+ * comparison table, how payment works, FAQ. The owner sells nothing from
+ * this page: it renders the plans as content, with the free tool as the
+ * action. */
+export default function PricingPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = (content.sections ?? []) as Section[];
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} language={language} />
+      <SiteHeader config={config} />
       <main id="main">
-        <section className="field-band band-short">
-          <div className="wrap">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lede">
-                <Prose text={content.heroText} />
-              </p>
-            ) : null}
-            {content.ctas?.length ? (
-              <p className="pr-hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a
-                    key={cta.label}
-                    className={cta.primary ? "btn btn-primary" : "btn btn-quiet"}
-                    href={cta.href}
-                  >
-                    {cta.label}
-                  </a>
-                ))}
-              </p>
-            ) : null}
+        <section className="pricing-head">
+          <div className="section-inner">
+            <h1>{content.h1 ?? content.title}</h1>
+            <p className="lede">{content.heroText ?? content.description}</p>
           </div>
         </section>
-
-        {sections.map((section, index) =>
-          section.id === "plans" ? (
-            <section className="band" id="plans" key={section.id}>
-              <div className="wrap">
-                <div className="pr-head">
-                  <h2>{section.title}</h2>
-                  {section.body ? (
-                    <p className="pr-lede">
-                      <Prose text={section.body} />
-                    </p>
-                  ) : null}
-                </div>
-                <div className="pr-grid">
-                  {plans.map((plan) => (
-                    <PlanCard key={plan.id} plan={plan} />
+        <div className="section-inner reading-col">
+          {sections.map((section) => (
+            <section className="tool-section" key={section.id} id={section.id}>
+              <h2>{section.title}</h2>
+              {section.items && !section.table ? (
+                <div className="plan-cards">
+                  {section.items.map((item, i) => (
+                    <div className={i === 0 ? "plan-card plan-card--lead" : "plan-card"} key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p><Inline text={item.body} /></p>
+                    </div>
                   ))}
                 </div>
-              </div>
+              ) : null}
+              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.table ? (
+                <div className="data-table-wrap">
+                  <table className="data-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => <td key={j}>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {section.table.rows.some((r) => r.observedAt) && (
+                    <p className="table-note">
+                      {t.tableCheckedPrefix}{" "}
+                      <time dateTime={section.table.rows.find((r) => r.observedAt)?.observedAt}>
+                        {section.table.rows.find((r) => r.observedAt)?.observedAt}
+                      </time>
+                    </p>
+                  )}
+                </div>
+              ) : null}
             </section>
-          ) : (
-            <SectionBlock key={section.id} section={section} index={index} />
-          ),
-        )}
-
-        <Faq items={content.faq ?? []} title={t.faqTitle} />
+          ))}
+          {content.faq && content.faq.length > 0 && (
+            <section className="tool-section" id="faq">
+              <h2>{t.faqTitle}</h2>
+              <dl className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <dt>{qa.question}</dt>
+                    <dd><Inline text={qa.answer} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          <p className="closing-line">
+            {content.ctas && content.ctas.length > 0 ? (
+              <a href={content.ctas[0].href}>{content.ctas[0].label}</a>
+            ) : null}
+          </p>
+        </div>
       </main>
-      <SiteFooter config={config} currentPath={route.path} language={language} />
+      <SiteFooter config={config} />
     </>
   );
 }

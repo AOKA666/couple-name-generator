@@ -6,157 +6,128 @@
 // footer's own words. A component never writes a sentence inline.
 //
 // How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
+// (siteConfig.language) and passes `uiStringsFor(language)` to its
+// "use client" tool as a prop; the tool renders `t.someKey`. This module
+// imports nothing, so a client component that does import it ships only
+// these strings, never lib/site-config.json.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // Header and footer
-  skipToTool: "Skip to the name blender",
+  // Chrome
   skipToContent: "Skip to content",
   menuOpen: "Menu",
-  menuClose: "Close menu",
-  navLabel: "Site",
-  footerNavLabel: "More pages",
+  menuClose: "Close",
+  lastUpdated: "Last updated",
 
-  // The blender: the two fields
-  nameOneLabel: "First name",
-  nameOnePlaceholder: "Sam",
-  nameTwoLabel: "Second name",
-  nameTwoPlaceholder: "Alex",
-  fieldHint: "Letters only, up to 24 each.",
-  swapNames: "Swap",
-  swapNamesLabel: "Swap the two names",
-  toolFormLabel: "Blend two names",
-
-  // The blender: the start button, in each of its states
-  startNotReady: "Add both names",
-  startNeedsOne: "Add the second name",
-  startNeedsFirst: "Add both names",
-  startReady: "Blend our names",
+  // Blend tool (home)
+  blendTitle: "Blend names",
+  fieldALabel: "First name",
+  fieldBLabel: "Second name",
+  fieldMoreLabel: "Another name",
+  fieldAPlaceholder: "Sam",
+  fieldBPlaceholder: "Alex",
+  fieldMorePlaceholder: "Optional",
+  fieldErrorLetters: "Please use letters only.",
+  fieldErrorShort: "A little longer, please — two letters or more.",
+  fieldErrorSame: "Two different names blend best.",
+  faqTitle: "Questions",
+  hashtagAsideTitle: "Where to put it",
+  tableCheckedPrefix: "Checked",
+  presetsHint: "Pick a vibe to steer the blends",
+  presetsLabel: "Where will you use it?",
+  presetCouple: "Couple",
+  presetFandom: "Fandom",
+  presetFriends: "Friends",
+  presetWedding: "Wedding",
+  addName: "Add another name",
+  removeName: "Remove this name",
+  primaryNotReady: "Add both names",
+  primaryReady: "Blend these names",
+  primaryWorking: "Blending…",
+  primaryAgain: "Blend again",
   exampleTry: "Try the example: Ben and Jennifer",
-  exampleCredit: "Real couple nickname: Ben + Jennifer → Bennifer, what the press calls Ben Affleck and Jennifer Lopez ([Wikipedia, “Bennifer”](https://en.wikipedia.org/wiki/Bennifer)). The pair is real; only the two first names are blended here.",
-  startWorking: "Blending…",
-  startAgain: "Blend again",
+  exampleCredit: "the real “Bennifer” pair, Ben Affleck and Jennifer Lopez",
+  progressLabel: "Blending",
+  workingLine: "Splicing {a} and {b}, ranking by how easily they are said…",
+  suggestedTag: "Suggested",
+  save: "Save {name}",
+  saved: "Saved {name}",
+  copy: "Copy {name}",
+  copied: "Copied {name}",
+  copyAll: "Copy all",
+  copiedAll: "All copied",
+  downloadList: "Download list",
+  startOver: "Start over",
+  emptyResult: "No readable blend came out of those names — try shortening one.",
+  invalidResult: "Please use letters only in both names.",
+  privacyLine: "Everything happens in your browser: the names you type never leave your device.",
+  namesNote: "You can blend up to five names.",
 
-  // The blender: what it says while it works and what it refuses
-  workingLine: "Matching the letters of {one} and {two}…",
-  errorNameTooLong: "Keep each name to {limit} letters.",
-  errorNoLetters: "Use letters from the alphabet, like Sam or Alex.",
-  errorSameField: "Those two boxes hold the same name — try a different one.",
-  toolStatusIdle: "Two names in, up to sixty couple names out.",
+  // Wedding hashtag tool
+  hashtagTitle: "Wedding hashtags",
+  hashtagALabel: "Partner one",
+  hashtagBLabel: "Partner two",
+  hashtagSurnameLabel: "Shared surname (optional)",
+  hashtagALabelPh: "June",
+  hashtagBLabelPh: "Theo",
+  hashtagSurnamePh: "Marlow",
+  hashtagPrimaryNotReady: "Add both names",
+  hashtagPrimaryReady: "Make our hashtags",
+  hashtagPrimaryWorking: "Writing…",
+  hashtagPrimaryAgain: "Make more",
+  hashtagWorkingLine: "Trying every splice of {a} and {b} for a tag guests will actually remember…",
+  hashtagProgressLabel: "Writing hashtags",
+  hashtagPatternSplice: "The couple blend",
+  hashtagPatternClassic: "Classic pair",
+  hashtagPatternVows: "Vow wordplay",
+  hashtagPatternCountdown: "Countdown",
+  hashtagPatternSurname: "Surname play",
+  hashtagCountLabel: "{count} tags",
+  hashtagTipLine: "Pick one tag and use it everywhere — on the invite, the table cards and the photo wall.",
 
-  // The blender: the result
-  resultTitle: "Your couple names",
-  resultCount: "{count} names for {one} + {two}",
-  resultEmpty: "No names yet. Put both first names in and press the button.",
-  resultLimit: "Showing the first {count} names.",
-  copyName: "Copy {name}",
-  copiedName: "Copied {name}",
-  starName: "Star {name}",
-  unstarName: "Unstar {name}",
-  downloadAll: "Download all {count} as .txt",
-  downloadEmpty: "Star a few names first, or blend to get a list.",
-  showAll: "Show all {count} names",
-  showFewer: "Show fewer",
-  starredTitle: "Starred names",
-  starredCount: "{count} of {max} starred",
-  starredEmpty: "No names starred yet. Tap the star beside a name to keep it.",
-  starredFull: "You can star {max} names in this browser. Remove one to add another.",
-  starredOnly: "Showing only the names you starred",
-  showAllNames: "Show every name",
-  clearStarred: "Clear all starred names",
-
-  // The four methods
-  methodJoin: "Both orders, whole",
-  methodClip: "Clipped",
-  methodStitch: "Stitched",
-  methodAnagram: "Anagram",
-  methodJoinNote: "One name, then the other, joined end to end.",
-  methodClipNote: "The opening of one name, then the other whole.",
-  methodStitchNote: "What is left of each name after its first letter.",
-  methodAnagramNote: "Every letter of the pair once, in a new order.",
-  seamNote: "The letters picked up from {name} are marked in the accent colour.",
+  // Nickname tool
+  nicknameTitle: "Couple nicknames",
+  nicknameALabel: "Name one",
+  nicknameBLabel: "Name two",
+  nicknameStylesLabel: "Nickname style",
+  stylePortmanteau: "Portmanteau",
+  stylePetName: "Pet names",
+  styleInitialism: "Initials",
+  styleClassic: "Classic pair",
+  nicknamePrimaryNotReady: "Add both names",
+  nicknamePrimaryReady: "Find our nicknames",
+  nicknamePrimaryWorking: "Thinking…",
+  nicknamePrimaryAgain: "Think again",
+  nicknameWorkingLine: "Mixing {a} and {b} — portmanteaus, pet names and the classics…",
+  nicknameProgressLabel: "Finding nicknames",
+  nicknameStyleLabelAll: "All styles",
+  nicknameStyleLabelPortmanteau: "Portmanteau — one word from two",
+  nicknameStyleLabelPetName: "Pet names — soft and silly",
+  nicknameStyleLabelSocialHandle: "Social handles — tag-ready",
+  nicknameStyleLabelShipName: "Ship names — with an ampersand",
 
   // Contact form
-  contactTitle: "Tell the person who built it",
-  contactLead:
-    "A name that came out wrong, a method that did not behave, a page that reads badly: every message reaches the maker's own inbox and is answered by email.",
-  contactFormLabel: "Send a message",
-  contactEmail: "Your email",
-  contactEmailPlaceholder: "you@example.com",
-  contactTopic: "What it is about",
-  contactTopicPlaceholder: "Choose a topic",
-  contactTopicResult: "A result that looks wrong",
-  contactTopicFeature: "A missing feature",
-  contactTopicBilling: "A question about the site or a paid plan",
-  contactTopicPrivacy: "A privacy request",
-  contactTopicOther: "Something else",
-  contactMessage: "Your message",
-  contactMessagePlaceholder: "What happened, and what you expected.",
+  contactEmailLabel: "Your email",
+  contactEmailPh: "you@example.com",
+  contactMessageLabel: "Your message",
+  contactMessagePh: "Tell us what happened — a bug, an idea, a name we should blend.",
   contactSend: "Send message",
   contactSending: "Sending…",
-  contactSent: "Message sent. We answer to the address you gave, usually within two days.",
-  contactFailed: "The message could not be sent. Try again in a moment.",
-  contactInvalid: "Fill in your email and a message first.",
-  contactInvalidEmail: "That email address looks incomplete.",
-  contactStatusIdle: "We read every message; replies go to your email.",
-  contactIntroTitle: "Who reads this",
-  contactIntroBody:
-    "The person who builds and runs this site reads every message and answers from their own address, usually within two days.",
-  contactPointOne: "A result that looks wrong, or a name you expected and did not get.",
-  contactPointTwo: "A feature you want that the blender does not have yet.",
-  contactPointThree: "A privacy request: a copy of what we hold, or its deletion.",
-  contactPrivacyLink: "What this site keeps, and for how long",
-
-  // The home page's quiet links and its plate
-  howItWorks: "How it works",
-  theMethods: "The four methods",
-  plateAlt:
-    "Two first names written on a folded card, their shared letters marked in the accent colour",
-  plateCaption: "Sam and Alex share an A and an X — the blender keeps both.",
-
-  // Section and page headings the page code supplies
-  faqTitle: "Questions people ask",
-  closingTitle: "Blend your two names",
-  closingBody: "Type both first names and the list prints on the same screen in a second.",
-  sectionAnchor: "Jump to this section",
-
-  // Pricing, as the owner decided: one free plan and nothing to buy
-  planFreeName: "Free",
-  planRecommended: "Recommended",
-  planFreePeriod: "for everyone, forever",
-  planFreePrice: "$0",
-  planFreeLine: "The whole blender, with every method and every name, costs nothing and asks for no account.",
-  planFreeCta: "Blend two names",
-  planFreeTerms: "No sign-up, no card.",
-  planAsideTitle: "Why it is free",
-  planAsideBody:
-    "The names are blended on your own device, so serving the page costs almost nothing and there is nothing to charge for.",
-  planAsideLink: "Read the privacy policy",
-  freeBlendsNoCap: "Free blends: they run right in your browser, nothing to install.",
-  freeNoAccount: "No account, no email address, no card.",
-  freeFourMethods: "Four methods per pair: both orders, clipped blends, stitched blends and anagrams, up to 60 names.",
-  freeStarred: "Star the names you like; they stay in this browser.",
-  freeDownload: "Download your starred list as a .txt file.",
-  freePrivate: "The names never leave your device.",
-
-  // Footer
-  builtWith: "Couple Name Generator",
-
-  // Legal pages
-  legalTocTitle: "On this page",
-  legalUpdated: "Last updated",
-  legalBackToTool: "Blend two names",
+  contactStatusIdle: "",
+  contactStatusOk: "Thanks — your message is saved and we will reply by email.",
+  contactStatusErr: "That did not go through. Please check your connection and try again.",
+  contactStatusInvalid: "Please add a valid email address and a short message.",
+  contactPrivacyLine: "We store only your email and message, to reply to you.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). */
-const translations: Record<string, Partial<UiStrings>> = {};
+/** Each secondary language, keyed by its locale code. Written for that
+ * market, not translated word for word. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
+};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -165,7 +136,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.workingLine, { a: "Ben", b: "Jennifer" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
@@ -173,4 +144,9 @@ export function formatMessage(template: string, values: Record<string, string | 
 /** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

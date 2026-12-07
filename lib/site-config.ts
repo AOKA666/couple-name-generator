@@ -143,6 +143,17 @@ export type SiteConfig = {
   brandName: string;
   domain: string;
   language: string;
+  /** The owner's analytics tag ids, kept current by Shipsite. GA4 (ga4),
+   *  Microsoft Clarity (clarity), Google Tag Manager (gtm), Cloudflare Web
+   *  Analytics (cloudflare) and Plausible (plausible.src / plausible.domain);
+   *  each vendor's tag loads only when its key is present. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string } | null;
+  } | null;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
   locales?: SiteLocale[];
@@ -199,15 +210,6 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
-  /** The owner's analytics tags, kept current by Shipsite; each tag loads only
-   *  when its key is present, on the production build only. */
-  analyticsTags?: {
-    ga4?: string;
-    clarity?: string;
-    gtm?: string;
-    cloudflare?: string;
-    plausible?: { src?: string; domain?: string };
-  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

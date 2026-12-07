@@ -1,558 +1,350 @@
 "use client";
 
-// The blender itself: two first names in, up to sixty couple names out, on the
-// visitor's own device. The page passes its strings in; this file imports the
-// engine and nothing that reads the site config.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  MAX_NAMES,
-  METHOD_ORDER,
   blendNames,
-  blendToText,
+  checkNames,
   normalizeName,
-  type BlendCandidate,
-  type MethodId,
-} from "../../lib/blend";
-import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { Prose } from "./Blocks";
+  pronunciation,
+  suggestedBlend,
+  type Blend,
+  type Preset,
+} from "@/lib/naming";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { postEvent } from "@/lib/funnel";
 
-type Props = {
-  t: UiStrings;
-  language: string;
-};
+const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
+const MAX_NAMES = 5;
+type ToolState = "arrival" | "ready" | "working" | "result";
 
-type Phase = "arrival" | "ready" | "working" | "result";
-
-const METHOD_TITLE: Record<MethodId, keyof UiStrings> = {
-  join: "methodJoin",
-  clip: "methodClip",
-  stitch: "methodStitch",
-  anagram: "methodAnagram",
-};
-
-const METHOD_NOTE: Record<MethodId, keyof UiStrings> = {
-  join: "methodJoinNote",
-  clip: "methodClipNote",
-  stitch: "methodStitchNote",
-  anagram: "methodAnagramNote",
-};
-
-const MAX_LETTERS = 24;
-const STAR_KEY = "cng.starred.v2";
-const STAR_MAX = 40;
-
-export default function BlendTool({ t }: Props) {
-  const [one, setOne] = useState("");
-  const [two, setTwo] = useState("");
-  const [phase, setPhase] = useState<Phase>("arrival");
-  const [results, setResults] = useState<BlendCandidate[]>([]);
-  const [starred, setStarred] = useState<string[]>([]);
-  const [copied, setCopied] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const timer = useRef<number | null>(null);
-  const oneRef = useRef<HTMLInputElement | null>(null);
-  const twoRef = useRef<HTMLInputElement | null>(null);
-  const resultsRef = useRef<HTMLDivElement | null>(null);
-  // One job = one press of the run button. Its outcome is reported once,
-  // with the visitor's next action (download, adjust, another, leave).
-  const jobRef = useRef<{ outcome: "ok" | "error"; reason?: string; started: number } | null>(null);
-  const jobEmittedRef = useRef(false);
-
-  const readEnvironment = () =>
-    typeof document === "undefined"
-      ? "production"
-      : document
-          .querySelector('meta[name="shipsite-environment"]')
-          ?.getAttribute("content")
-          ?.trim() || "production";
-
-  const postEvent = (name: string, props: Record<string, unknown>, beacon = false) => {
-    if (typeof window === "undefined") return;
-    const body = JSON.stringify({
-      name,
-      path: window.location.pathname,
-      props,
-      environment: readEnvironment(),
-    });
-    if (beacon && typeof navigator.sendBeacon === "function") {
-      try {
-        navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
-        return;
-      } catch {
-        /* fall through to fetch */
-      }
-    }
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body,
-      keepalive: true,
-    }).catch(() => {});
-  };
-
-  const reportTaskError = (reason: string) => {
-    postEvent("task_error", { reason, where: "blend-names" });
-  };
-
-  const emitJob = (next: string) => {
-    const job = jobRef.current;
-    if (!job || jobEmittedRef.current) return;
-    jobEmittedRef.current = true;
-    postEvent("tool_job", {
-      outcome: job.outcome,
-      reason: job.reason,
-      ms: Date.now() - job.started,
-      lane: "browser",
-      next,
-    });
-  };
-
-  // A visitor who closes the tab mid-job still reports the job.
-  useEffect(() => {
-    const onHide = () => emitJob("leave");
-    window.addEventListener("pagehide", onHide);
-    return () => {
-      window.removeEventListener("pagehide", onHide);
-      onHide();
-    };
-  }, []);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STAR_KEY);
-      const list = raw ? (JSON.parse(raw) as unknown) : [];
-      if (Array.isArray(list)) setStarred(list.filter((v): v is string => typeof v === "string").slice(0, STAR_MAX));
-    } catch {
-      /* a browser with storage turned off simply starts with nothing starred */
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-state", phase);
-    return () => {
-      document.documentElement.removeAttribute("data-state");
-    };
-  }, [phase]);
-
-  useEffect(() => {
-    return () => {
-      if (timer.current !== null) window.clearTimeout(timer.current);
-    };
-  }, []);
-
-  const cleanOne = useMemo(() => normalizeName(one), [one]);
-  const cleanTwo = useMemo(() => normalizeName(two), [two]);
-  const ready = cleanOne.length > 0 && cleanTwo.length > 0;
-
-  const startLabel = !cleanOne
-    ? t.startNeedsFirst
-    : !cleanTwo
-      ? t.startNeedsOne
-      : t.startReady;
-
-  const persist = useCallback((next: string[]) => {
-    setStarred(next);
-    try {
-      window.localStorage.setItem(STAR_KEY, JSON.stringify(next));
-    } catch {
-      /* storage full or refused: the stars last for this visit */
-    }
-  }, []);
-
-  const runNames = useCallback((usedExample = false) => {
-    if (usedExample && typeof window !== "undefined") {
-      try {
-        window.sessionStorage.setItem("ss_example_used:blend-names", "1");
-      } catch {
-        /* storage refused: the result still runs */
-      }
-    }
-    jobRef.current = { outcome: "ok", started: Date.now() };
-    jobEmittedRef.current = false;
-    if (cleanOne.length > MAX_LETTERS || cleanTwo.length > MAX_LETTERS) {
-      setError(formatMessage(t.errorNameTooLong, { limit: MAX_LETTERS }));
-      setPhase("arrival");
-      jobRef.current = { outcome: "error", reason: "name_too_long", started: Date.now() };
-      reportTaskError("name_too_long");
-      emitJob("retry");
-      return;
-    }
-    if (!cleanOne) {
-      setError(t.startNeedsFirst);
-      oneRef.current?.focus();
-      jobRef.current = { outcome: "error", reason: "missing_first", started: Date.now() };
-      reportTaskError("missing_first");
-      emitJob("retry");
-      return;
-    }
-    if (!cleanTwo) {
-      setError(t.startNeedsOne);
-      twoRef.current?.focus();
-      jobRef.current = { outcome: "error", reason: "missing_second", started: Date.now() };
-      reportTaskError("missing_second");
-      emitJob("retry");
-      return;
-    }
-    setError(null);
-    setPhase("working");
-    if (timer.current !== null) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      const list = blendNames(cleanOne, cleanTwo, MAX_NAMES);
-      setResults(list);
-      setPhase(`result` as Phase);
-      window.requestAnimationFrame(() => {
-        const box = resultsRef.current;
-        if (!box) return;
-        const top = box.getBoundingClientRect().top + window.scrollY - 96;
-        if (window.scrollY + window.innerHeight < top) window.scrollTo({ top, behavior: "smooth" });
-      });
-    }, 700);
-  }, [cleanOne, cleanTwo, t]);
-
-  // The main button always runs the visitor's own pair. The example button
-  // fills Ben + Jennifer and then runs through here, so QA's real-use run reads
-  // the press as the tool's example (data-shipsite-example marks the control).
-  const run = useCallback(
-    (usedExample?: boolean) => {
-      runNames(usedExample === true);
-      if (usedExample === true && typeof window !== "undefined") {
-        try {
-          window.sessionStorage.setItem("ss_example_used:blend-names", "1");
-        } catch {
-          /* storage refused: nothing else rides on the marker */
-        }
-      }
-    },
-    [runNames],
+function SeamedWord({ blend }: { blend: Blend }) {
+  const [pre, suf] = blend.parts;
+  return (
+    <span className="word">
+      {pre}
+      <span className="seam" aria-hidden="true" />
+      {suf}
+    </span>
   );
+}
 
-  const onFieldKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      run();
+export default function BlendTool({ strings: t }: { strings: UiStrings }) {
+  const [names, setNames] = useState<string[]>(["", ""]);
+  const [preset, setPreset] = useState<Preset | null>("couple");
+  const [state, setState] = useState<ToolState>("arrival");
+  const [progress, setProgress] = useState(0);
+  const [blends, setBlends] = useState<Blend[]>([]);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [copied, setCopied] = useState("");
+  const [error, setError] = useState("");
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The inputs are uncontrolled, so text typed before React hydrates survives
+  // in the DOM. Read it into state on mount so the tool becomes ready.
+  useEffect(() => {
+    const vals = names.map(
+      (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? "",
+    );
+    if (vals.some((v) => v.trim().length > 0)) {
+      setNames(vals);
+      setState((s) => (s === "arrival" ? "ready" : s));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const applyNames = (vals: string[]) => {
+    setNames(vals);
+    for (let i = 0; i < vals.length; i++) {
+      const el = document.getElementById(`blend-name-${i}`) as HTMLInputElement | null;
+      if (el) el.value = vals[i];
     }
   };
 
-  const groups = useMemo(() => {
-    const out: { method: MethodId; names: BlendCandidate[] }[] = [];
-    for (const method of METHOD_ORDER) {
-      const names = results.filter((item) => item.method === method);
-      if (names.length) out.push({ method, names });
-    }
-    return out;
-  }, [results]);
+  const filled = names.filter((n) => n.trim().length > 0);
+  const ready = filled.length >= 2;
 
-  const visible = results;
+  const verdict = useMemo(() => {
+    if (!ready) return null;
+    return checkNames(filled[0], filled[1], filled.slice(2));
+  }, [filled, ready]);
 
-  const toggleStar = (name: string) => {
-    if (starred.includes(name)) persist(starred.filter((item) => item !== name));
-    else if (starred.length < STAR_MAX) persist([...starred, name]);
-    emitJob("adjust");
+  const setResult = (list: Blend[]) => {
+    setBlends(list);
+    setState("result");
   };
 
-  // Copying answers the press either way: the clipboard API where the browser
-  // allows it, and the selection fallback where it does not (a browser that
-  // refuses clipboard permission must not swallow the visitor's press).
-  const copy = async (name: string, label: string) => {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(name);
-      ok = true;
-    } catch {
-      try {
-        const area = document.createElement("textarea");
-        area.value = name;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(area);
-      } catch {
-        ok = false;
+  const run = () => {
+    // Read the inputs at click time: a click can arrive in the same task as
+    // the input events, before React commits the new state (stale closure).
+    const vals = names.map(
+      (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? names[i],
+    );
+    const liveFilled = vals.filter((v) => v.trim().length > 0);
+    const liveReady = liveFilled.length >= 2;
+    const liveVerdict = liveReady ? checkNames(liveFilled[0], liveFilled[1], liveFilled.slice(2)) : null;
+    if (!liveReady) {
+      const first = vals.findIndex((v) => v.trim().length === 0);
+      document.getElementById(`blend-name-${first < 0 ? 0 : first}`)?.focus();
+      return;
+    }
+    if (!liveVerdict || liveVerdict.ok === false) {
+      setError(
+        !liveVerdict
+          ? t.namesNote
+          : liveVerdict.error === "letters"
+            ? t.fieldErrorLetters
+            : liveVerdict.error === "short"
+              ? t.fieldErrorShort
+              : t.fieldErrorSame,
+      );
+      setBlends([]);
+      setState("result");
+      return;
+    }
+    setError("");
+    setSaved([]);
+    setCopied("");
+    setState("working");
+    postEvent("tool_start", { lane: "browser" });
+    setProgress(8);
+    if (timer.current) clearInterval(timer.current);
+    const a = normalizeName(liveFilled[0]);
+    const b = normalizeName(liveFilled[1]);
+    timer.current = setInterval(() => {
+      setProgress((p) => {
+        if (p >= 92) return p;
+        return p + Math.max(3, Math.round((100 - p) * 0.18));
+      });
+    }, 90);
+    setTimeout(() => {
+      if (timer.current) clearInterval(timer.current);
+      setProgress(100);
+      const list = blendNames([a, b, ...liveFilled.slice(2)], preset ?? "couple");
+      if (list.length === 0) {
+        setError(t.emptyResult);
+        setResult([]);
+        setState("ready");
+        return;
       }
-    }
-    if (!ok) {
-      reportTaskError("copy_refused");
-      jobRef.current = { outcome: "error", reason: "copy_refused", started: Date.now() };
-      emitJob("retry");
-      return;
-    }
-    setCopied(label);
-    emitJob("adjust");
-    window.setTimeout(() => setCopied(null), 1600);
+      setResult(list);
+      setState("result");
+      postEvent("result", { count: list.length });
+    }, 1000);
   };
 
-  const download = () => {
-    const list = starred.length ? starred : results.map((item) => item.name);
-    if (!list.length) {
-      jobRef.current = { outcome: "error", reason: "nothing_to_download", started: Date.now() };
-      reportTaskError("nothing_to_download");
-      emitJob("retry");
-      return;
+  const setOne = (i: number, value: string) => {
+    setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
+    setState((s) => (s === "arrival" || s === "result" ? "ready" : s));
+  };
+
+  const addName = () => setNames((prev) => (prev.length >= MAX_NAMES ? prev : [...prev, ""]));
+  const removeName = (i: number) =>
+    setNames((prev) => (prev.length <= 2 ? prev : prev.filter((_, k) => k !== i)));
+
+  const useExample = () => {
+    applyNames(["Ben", "Jennifer"]);
+    setPreset("couple");
+    setState("ready");
+    setError("");
+  };
+
+  const copyOne = async (word: string) => {
+    try {
+      await navigator.clipboard.writeText(word);
+      setCopied(word);
+    } catch {
+      setCopied("");
     }
-    const text = blendToText(list, cleanOne || normalizeName(one), cleanTwo || normalizeName(two));
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  };
+
+  const copyAll = async () => {
+    try {
+      await navigator.clipboard.writeText(blends.map((b) => b.word).join("\n"));
+      setCopied("__all__");
+    } catch {
+      setCopied("");
+    }
+  };
+
+  const downloadList = () => {
+    const lines = [
+      `Couple names for ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
+      ...blends.map((b) => b.word),
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `couple-names-${(cleanOne || "one").toLowerCase()}-${(cleanTwo || "two").toLowerCase()}.txt`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    emitJob("download");
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "couple-names.txt";
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const startOver = () => {
-    emitJob("retry");
-    if (timer.current !== null) window.clearTimeout(timer.current);
-    setResults([]);
-    setPhase("arrival");
-    setError(null);
-    oneRef.current?.focus();
+    applyNames(["", ""]);
+    setBlends([]);
+    setState("arrival");
+    setProgress(0);
+    setError("");
   };
 
+  const suggested = suggestedBlend(blends);
+  const rest = blends.filter((b) => b !== suggested);
+  const primaryLabel =
+    state === "working" ? t.primaryWorking : !ready ? t.primaryNotReady : state === "result" ? t.primaryAgain : t.primaryReady;
+
   return (
-    <div
-      className="sheet capability-result" data-tool-output="true"
-      id="blender"
-      data-capability="blend-names"
-      data-operation="tool-spec"
-      data-state={error ? "validation_error" : phase === "result" ? "result" : phase === "working" ? "working" : undefined}
-    >
-      <h2 className="sheet-title">{t.toolFormLabel}</h2>
-      <div className="names">
-        <div className="name-field">
-          <label htmlFor="name-one">{t.nameOneLabel}</label>
-          <input
-            id="name-one" data-tool-input="name-one"
-            ref={oneRef}
-            value={one}
-            onChange={(event) => {
-              setOne(event.target.value.slice(0, MAX_LETTERS));
-              setError(null);
-            }}
-            onKeyDown={onFieldKey}
-            placeholder={t.nameOnePlaceholder}
-            autoComplete="off"
-            spellCheck={false}
-            maxLength={MAX_LETTERS}
-            inputMode="text"
-          />
-        </div>
-        <div className="name-field">
-          <label htmlFor="name-two">{t.nameTwoLabel}</label>
-          <input
-            id="name-two" data-tool-input="name-two"
-            ref={twoRef}
-            value={two}
-            onChange={(event) => {
-              setTwo(event.target.value.slice(0, MAX_LETTERS));
-              setError(null);
-            }}
-            onKeyDown={onFieldKey}
-            placeholder={t.nameTwoPlaceholder}
-            autoComplete="off"
-            spellCheck={false}
-            maxLength={MAX_LETTERS}
-            inputMode="text"
-          />
-        </div>
+    <div className="sheet" id="blend" data-capability="blend-names" data-operation="blend" data-state={state}>
+      <div className="name-inputs">
+        {names.map((value, i) => (
+          <div className="name-field" key={i}>
+            <label htmlFor={`blend-name-${i}`}>{i === 0 ? t.fieldALabel : i === 1 ? t.fieldBLabel : t.fieldMoreLabel}</label>
+            <input
+              id={`blend-name-${i}`}
+              name={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
+              data-tool-input={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
+              type="text"
+              placeholder={i < 2 ? (i === 0 ? t.fieldAPlaceholder : t.fieldBPlaceholder) : t.fieldMorePlaceholder}
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={24}
+              defaultValue={value}
+              onChange={(e) => setOne(i, e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") run();
+              }}
+            />
+            {names.length > 2 && i >= 2 && (
+              <button type="button" className="quiet-link" onClick={() => removeName(i)}>
+                {t.removeName}
+              </button>
+            )}
+          </div>
+        ))}
       </div>
-      <p className="field-hint">{t.fieldHint}</p>
-
-      <p className="example-row">
-        <button
-          type="button"
-          className="text-link"
-          data-shipsite-example="true"
-          onClick={() => {
-            setOne("Ben");
-            setTwo("Jennifer");
-            setError(null);
-            try {
-              window.sessionStorage.setItem("ss_example_used:blend-names", "1");
-            } catch {
-              /* storage refused: the example still fills and runs */
-            }
-            void fetch("/api/_site/events", {
-              method: "POST",
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify({
-                name: "example_requested",
-                path: typeof window === "undefined" ? "/" : window.location.pathname,
-                props: { where: "blend-names", method: "real" },
-                environment:
-                  typeof document === "undefined"
-                    ? "production"
-                    : document
-                        .querySelector('meta[name="shipsite-environment"]')
-                        ?.getAttribute("content")
-                        ?.trim() || "production",
-              }),
-              keepalive: true,
-            }).catch(() => {});
-            let tries = 0;
-            const tick = () => {
-              const btn = document.querySelector<HTMLButtonElement>("[data-tool-primary='true']");
-              if (btn && btn.getAttribute("aria-disabled") !== "true") {
-                btn.click();
-                return;
-              }
-              if (tries++ < 60) window.setTimeout(tick, 50);
-            };
-            window.setTimeout(tick, 0);
-          }}
-        >
-          {t.exampleTry}
+      {names.length < MAX_NAMES && (
+        <button type="button" className="quiet-link add-name" onClick={addName}>
+          + {t.addName}
         </button>
-        <span className="example-credit" data-shipsite-example-credit="true">
-          <Prose text={t.exampleCredit} />
-        </span>
+      )}
+      <p className="field-hint" role={verdict && !verdict.ok ? "alert" : undefined}>
+        {!ready || !verdict ? t.namesNote : verdict.ok ? t.presetsHint : verdict.error === "letters" ? t.fieldErrorLetters : verdict.error === "short" ? t.fieldErrorShort : t.fieldErrorSame}
       </p>
-
+      <div className="preset-row" role="group" aria-label={t.presetsLabel}>
+        <span>{t.presetsLabel}</span>
+        {PRESETS.map((p) => (
+          <button
+            key={p}
+            type="button"
+            className="preset-chip"
+            aria-pressed={preset === p}
+            onClick={() => setPreset((cur) => (cur === p ? null : p))}
+          >
+            {p === "couple" ? t.presetCouple : p === "fandom" ? t.presetFandom : p === "friends" ? t.presetFriends : t.presetWedding}
+          </button>
+        ))}
+      </div>
       <button
         type="button"
-        className="btn btn-primary primary"
-        onClick={() => run()}
-        data-jtbd-action="true"
-        aria-disabled={ready ? undefined : "true"}
-        aria-busy={phase === "working" ? "true" : undefined}
+        className="go-button"
+        data-operation="blend"
         data-tool-primary="true"
+        data-jtbd-action="run"
+        aria-disabled={!ready || state === "working"}
+        aria-busy={state === "working"}
+        onClick={run}
       >
-        {phase === "working" ? t.startWorking : ready ? t.startReady : startLabel}
+        {primaryLabel}
       </button>
-
-      {error ? (
-        <p className="field-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-
-      {phase === "working" ? (
-        <div>
-          <div
-            className="progress"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={62}
-            aria-label={t.startWorking}
-          >
-            <i />
-          </div>
-          <p className="working-line">{formatMessage(t.workingLine, { one: cleanOne, two: cleanTwo })}</p>
-        </div>
-      ) : null}
-
-      <div className="results" ref={resultsRef} aria-live="polite" data-tool-output>
-        {phase === "result" && groups.length ? (
-          <>
-            <h3 className="results-title">
-              {formatMessage(t.resultCount, { count: results.length, one: cleanOne, two: cleanTwo })}
-            </h3>
-            {groups.map((group) => (
-              <div className="result-group" key={group.method}>
-                <h4>
-                  {t[METHOD_TITLE[group.method]]}
-                  <span className="group-note">{t[METHOD_NOTE[group.method]]}</span>
-                </h4>
-                {group.names
-                  .filter((item) => visible.includes(item))
-                  .map((item) => {
-                    const isStarred = starred.includes(item.name);
-                    return (
-                      <div className="name-row" key={item.method + item.name}>
-                        <span className="word">
-                          {item.parts.map((part, index) => (
-                            <span key={index} className={part.from === "b" ? "seam" : undefined}>
-                              {part.text}
-                            </span>
-                          ))}
-                        </span>
-                        <span className="row-tools">
-                          <button
-                            type="button"
-                            className="star"
-                            aria-pressed={isStarred}
-                            aria-label={formatMessage(isStarred ? t.unstarName : t.starName, { name: item.name })}
-                            onClick={() => toggleStar(item.name)}
-                          >
-                            <span aria-hidden="true">{isStarred ? "★" : "☆"}</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="copy"
-                            aria-label={formatMessage(t.copyName, { name: item.name })}
-                            onClick={() => copy(item.name, item.name)}
-                          >
-                            <span aria-hidden="true">{copied === item.name ? "✓" : "⧉"}</span>
-                          </button>
-                        </span>
-                      </div>
-                    );
-                  })}
-              </div>
-            ))}
-          </>
-        ) : null}
+      <div className="example-row">
+        <button type="button" className="example-button" data-shipsite-example="true" onClick={useExample}>
+          {t.exampleTry}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit="true">{t.exampleCredit}</span>
       </div>
+      <p className="tool-privacy">{t.privacyLine}</p>
 
-      {phase === "result" ? (
-        <div className="result-actions">
-          <button type="button" className="btn btn-secondary" onClick={download}>
-            {formatMessage(starred.length ? t.starredCount : t.downloadAll, {
-              count: starred.length || results.length,
-              max: STAR_MAX,
-            })}
-          </button>
-          <button type="button" className="text-link" onClick={startOver}>
-            {t.startAgain}
-          </button>
-          {copied ? <span className="copied-note">{copied}</span> : null}
-        </div>
-      ) : null}
+      <div
+        className="progress-wrap"
+        role="progressbar"
+        aria-label={t.progressLabel}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={progress}
+      >
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+      <p className="working-line">
+        {formatMessage(t.workingLine, { a: normalizeName(filled[0]) || "…", b: normalizeName(filled[1]) || "…" })}
+      </p>
 
-      {starred.length > 0 ? (
-      <div className="starred-box">
-        <div className="starred-head">
-          <h3>{t.starredTitle}</h3>
-          <span className="starred-count">
-            {formatMessage(t.starredCount, { count: starred.length, max: STAR_MAX })}
-          </span>
+      {error && <p className="status-line" role="alert" data-tool-error="true">{error}</p>}
+
+      {error && blends.length === 0 && (
+        <div className="result-arrival" data-tool-output="true">
+          <p className="status-line" role="alert">{error}</p>
         </div>
-        {starred.length ? (
-          <>
-            <ul className="starred-list">
-              {starred.map((name) => (
-                <li key={name}>
-                  <span>{name}</span>
+      )}
+
+      {blends.length > 0 && (
+        <div className="result-arrival" data-tool-output="true">
+          {suggested && (
+            <div className="suggested-card">
+              <div>
+                <span className="suggested-tag">{t.suggestedTag}</span>
+                <div className="suggested-word"><SeamedWord blend={suggested} /></div>
+                <p className="suggested-why">{pronunciation(suggested.word)} · {suggested.why}</p>
+              </div>
+              <div className="row-tools">
+                <button
+                  type="button"
+                  className="star"
+                  aria-pressed={saved.includes(suggested.word)}
+                  aria-label={saved.includes(suggested.word) ? formatMessage(t.saved, { name: suggested.word }) : formatMessage(t.save, { name: suggested.word })}
+                  onClick={() => setSaved((s) => (s.includes(suggested.word) ? s.filter((w) => w !== suggested.word) : [...s, suggested.word]))}
+                >
+                  ★
+                </button>
+                <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: suggested.word })} onClick={() => copyOne(suggested.word)}>
+                  {copied === suggested.word ? "✓" : "⧉"}
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="name-list">
+            {rest.map((b) => (
+              <div className="name-row" key={b.word}>
+                <SeamedWord blend={b} />
+                <div className="row-tools">
                   <button
                     type="button"
-                    className="text-link"
-                    onClick={() => toggleStar(name)}
-                    aria-label={formatMessage(t.unstarName, { name })}
+                    className="star"
+                    aria-pressed={saved.includes(b.word)}
+                    aria-label={saved.includes(b.word) ? formatMessage(t.saved, { name: b.word }) : formatMessage(t.save, { name: b.word })}
+                    onClick={() => setSaved((s) => (s.includes(b.word) ? s.filter((w) => w !== b.word) : [...s, b.word]))}
                   >
-                    ×
+                    ★
                   </button>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="text-link" onClick={() => persist([])}>
-              {t.clearStarred}
+                  <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: b.word })} onClick={() => copyOne(b.word)}>
+                    {copied === b.word ? "✓" : "⧉"}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="result-actions">
+            <button type="button" className="tool-secondary" onClick={copyAll}>
+              {copied === "__all__" ? t.copiedAll : t.copyAll}
             </button>
-          </>
-        ) : (
-          <p className="starred-empty">{t.starredEmpty}</p>
-        )}
-      </div>
-      ) : null}
-
-      <p className="tool-status" role="status">
-        {phase === "result" ? formatMessage(t.resultCount, { count: results.length, one: cleanOne, two: cleanTwo }) : t.toolStatusIdle}
-      </p>
+            <button type="button" className="tool-secondary" onClick={downloadList}>
+              {t.downloadList}
+            </button>
+            <button type="button" className="tool-secondary" onClick={startOver}>
+              {t.startOver}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

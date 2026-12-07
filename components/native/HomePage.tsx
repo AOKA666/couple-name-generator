@@ -1,86 +1,119 @@
-// The home page: the comp's first screen — the h1 and one sentence on the
-// accent field, the blender's white sheet beside the pair plate — then the
-// sections of approved copy in their own order, and the page ends back at the
-// blender.
-import { uiStringsFor } from "../../lib/ui-strings";
-import type { SiteConfig } from "../../lib/site-config";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import BlendTool from "./BlendTool";
-import ContactForm from "./ContactForm";
-import PageEvents from "./PageEvents";
-import { ClosingBand, Faq, Prose, SectionBlock, type PageContent } from "./Blocks";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import BlendTool from "@/components/native/BlendTool";
+import HashtagTool from "@/components/native/HashtagTool";
+import NicknameTool from "@/components/native/NicknameTool";
+import ContactForm from "@/components/native/ContactForm";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { Inline, Paragraphs } from "./Inline";
+import type { NativeRouteProps } from "@/components/native/registry";
 
-type Props = {
-  route: { path: string };
-  content: PageContent;
-  config: SiteConfig;
-};
-
-export default function HomePage({ route, content, config }: Props) {
-  const language = config.language || "en";
-  const t = uiStringsFor(language);
-  const sections = content.sections ?? [];
-
+/** Home: the rose field band, the blend tool sheet and the photo plate side
+ * by side, exactly as the approved first-screen comp draws them. */
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const h1 = (content as { h1?: string }).h1 ?? content.title;
+  const hero = content.hero;
   return (
     <>
-      <PageEvents path={route.path} />
-      <SiteHeader config={config} currentPath={route.path} language={language} />
+      <SiteHeader config={config} />
       <main id="main">
-        <section className="field-band">
-          <div className="wrap">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lede">
-                <Prose text={content.heroText} />
-              </p>
-            ) : null}
+        <section className="field-band" data-route={route.path}>
+          <div className="band-inner">
+            <h1>{h1}</h1>
             <div className="first-screen">
-              <div className="col-left">
-                <BlendTool t={t} language={language} />
-                <div className="quiet-links">
-                  <a href="#how-it-works">{t.howItWorks}</a>
-                  <a href="#methods">{t.theMethods}</a>
-                  <a href="/pricing/">{config.nav?.[0]?.label ?? "Pricing"}</a>
-                <a href="/couple-nickname-generator/">
-                  {config.nav?.find((n) => n.href === "/couple-nickname-generator/")?.label ?? "Nicknames"}
-                </a>
+              <div>
+                <p className="lede">{content.description}</p>
+                <BlendTool strings={t} />
+              </div>
+              {hero && (
+                <figure className="plate">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hero.src} alt={hero.alt} width={960} height={1200} loading="eager" />
+                  <figcaption>
+                    {hero.caption}
+                    {hero.credit ? ` ${hero.credit}` : ""}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+          </div>
+        </section>
+        {content.sections.map((section) => (
+          <section className="tool-section" key={section.id} id={section.id}>
+            <div className="section-inner">
+              <h2>{section.title}</h2>
+              {section.steps ? (
+                <ol className="steps-list">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p><Inline text={step.body} /></p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.items && !section.steps ? (
+                <div className="info-card">
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong> — {item.body}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-              <figure className="plate">
-                <img
-                  src="/images/couple-names-hero.png"
-                  alt={t.plateAlt}
-                  width={720}
-                  height={900}
-                  loading="eager"
-                />
-                <figcaption>{t.plateCaption}</figcaption>
-              </figure>
+              ) : null}
+              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
             </div>
-          </div>
-        </section>
-
-        {sections.map((section, index) => (
-          <SectionBlock section={section} index={index} key={section.id} />
+          </section>
         ))}
-
-        <Faq items={content.faq ?? []} title={t.faqTitle} />
-
-        <section className="band band-paper" id="contact">
-          <div className="wrap">
-            <div className="contact-layout">
-              <div className="contact-intro">
-                <h2>{t.contactTitle}</h2>
-                <p>{t.contactLead}</p>
-              </div>
-              <ContactForm t={t} />
-            </div>
+        <section className="tool-section" id="wedding-hashtag-generator" data-capability="wedding-hashtag-generator">
+          <div className="section-inner">
+            <h2>Wedding hashtag generator</h2>
+            <p className="section-lede">
+              Turn the same two names into wedding hashtags — the announcement tag, the photo tag, the
+              thank-you tag — in one step.
+            </p>
+            <HashtagTool strings={t} />
           </div>
         </section>
-
-        <ClosingBand title={t.closingTitle} body={t.closingBody} label={t.startReady} />
+        <section className="tool-section" id="couple-nickname-generator" data-capability="couple-nickname-generator">
+          <div className="section-inner">
+            <h2>Couple nickname generator</h2>
+            <p className="section-lede">
+              The same two names, one nickname each of you can actually say out loud — five styles to
+              pick from.
+            </p>
+            <NicknameTool strings={t} />
+          </div>
+        </section>
+        <section className="tool-section" id="contact" data-capability="contact-message">
+          <div className="section-inner">
+            <h2>Contact us</h2>
+            <p className="section-lede">
+              A blend that reads badly, a hashtag that won't say, a name we mangle — tell us and we fix
+              the rule.
+            </p>
+            <ContactForm strings={t} />
+          </div>
+        </section>
+        {content.faq && content.faq.length > 0 && (
+          <section className="tool-section" id="faq">
+            <div className="section-inner">
+              <h2>{(content as { faqTitle?: string }).faqTitle ?? "Questions"}</h2>
+              <dl className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <dt>{qa.question}</dt>
+                    <dd><Inline text={qa.answer} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        )}
       </main>
-      <SiteFooter config={config} currentPath={route.path} language={language} />
+      <SiteFooter config={config} />
     </>
   );
 }

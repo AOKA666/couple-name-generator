@@ -1,0 +1,165 @@
+{
+  "title": "Wedding Hashtag Generator – Free & Instant",
+  "description": "Turn your two names into memorable wedding hashtags, free and instant. Enter both names and copy ready-to-post tags — no signup, nothing leaves your device.",
+  "h1": "Wedding Hashtag Generator",
+  "heroText": "Enter the two names getting married and this wedding hashtag generator returns a list of ready-to-post tags built from them: short blends, full phrases and playful variations guests can actually spell. It is free and instant, works in your browser with no signup, and your names are never uploaded. Copy your favourite and put it on the invitation.",
+  "ctas": [
+    {
+      "label": "Generate wedding hashtags",
+      "href": "/wedding-hashtag-generator/",
+      "primary": true
+    },
+    {
+      "label": "Blend a couple name first",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The tool reads the two names and builds hashtags around them — no forms, no sign-up, no waiting.",
+      "steps": [
+        {
+          "title": "Enter both names",
+          "body": "First names are the usual choice, but surnames work well for classic phrases like Mr and Mrs."
+        },
+        {
+          "title": "The tool builds the tags",
+          "body": "It splices the two names the way a couple name is made, then wraps each blend in wedding phrases guests already use: forever, says I do, ties the knot, and the shared surname for classic tags."
+        },
+        {
+          "title": "Copy and post",
+          "body": "Pick the tag that is easiest to spell and say aloud, then add it to invitations, signs and social posts."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Example hashtags",
+      "body": "The same two names return several styles, from plain to playful.",
+      "table": {
+        "caption": "Sample wedding hashtags for one couple",
+        "columns": [
+          "Style",
+          "Hashtag",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Plain blend",
+              "#Liviam",
+              "Short, easy to type, easy to remember"
+            ],
+            "status": "working",
+            "recordKey": "ht-liviam",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Phrase blend",
+              "#LiviamSaysIDo",
+              "Photos of the ceremony itself"
+            ],
+            "status": "working",
+            "recordKey": "ht-liviam-saysido",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Forever tag",
+              "#LiviamForever",
+              "Anniversary posts years later"
+            ],
+            "status": "working",
+            "recordKey": "ht-liviam-forever",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Full names",
+              "#OliviaAndLiamSayIDo",
+              "Guests who do not know the blend yet"
+            ],
+            "status": "working",
+            "recordKey": "ht-olivia-liam",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Knot tag",
+              "#LiviamTiesTheKnot",
+              "Rehearsal dinner and wedding-week posts"
+            ],
+            "status": "working",
+            "recordKey": "ht-liviam-knot",
+            "observedAt": "2026-12-06",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "choosing",
+      "title": "Choosing a tag guests will use",
+      "body": "A wedding hashtag only works if guests can spell it without asking.",
+      "items": [
+        {
+          "title": "Check it is not taken",
+          "body": "Search the tag on Instagram first; if another couple used it, add your wedding year or your initials."
+        },
+        {
+          "title": "Put it everywhere guests look",
+          "body": "Print it on the invitation, the seating cards and a sign near the photo spot."
+        },
+        {
+          "title": "Give the couple a name too",
+          "body": "Guests love a matching nickname for the two of you — blend your names into one word to use all year, not just on the big day. [Make a couple nickname](/couple-nickname-generator/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the wedding hashtag generator free?",
+      "answer": "Yes — free and instant, no signup and no account. The tags are built in your browser, so nothing you type is uploaded and there is no daily count."
+    },
+    {
+      "question": "What if our hashtag is already taken?",
+      "answer": "Add your wedding year to the tag, swap the ampersand for 'and', or blend your names instead of using them in full. Each variation usually finds a tag nobody else has posted under."
+    },
+    {
+      "question": "How many hashtags will we get?",
+      "answer": "A list built from your two names in several styles — plain blends, phrase tags and full-name versions — so you can pick one to promote and keep the rest as backups."
+    },
+    {
+      "question": "Something looks wrong — where do we report it?",
+      "answer": "If a tag is misspelled or a blend reads badly, tell us what you entered and what you expected through the form on the contact page and we will fix the tool. [Contact us](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Wedding Hashtag Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser",
+        "url": "https://couplenamegenerator.online/wedding-hashtag-generator/",
+        "description": "Free wedding hashtag generator that blends the couple's two names into ready-to-post hashtags in the browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

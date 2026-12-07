@@ -1,85 +1,86 @@
-// The couple nickname generator page: a tool_variant beside the home blend.
-// Same chrome, bands and sections as /pricing/, with the home BlendTool
-// embedded under #tool — the copy's CTA and hero both point there. The
-// nicknames come from the same on-device engine; nothing new to run.
-import { uiStringsFor } from "../../lib/ui-strings";
-import type { SiteConfig } from "../../lib/site-config";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import BlendTool from "./BlendTool";
-import PageEvents from "./PageEvents";
-import { Faq, Prose, SectionBlock, type PageContent } from "./Blocks";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import NicknameTool from "./NicknameTool";
+import { Inline, Paragraphs } from "./Inline";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "@/components/native/registry";
 
-type Props = {
-  route: { path: string };
-  content: PageContent;
-  config: SiteConfig;
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
 };
 
-export default function CoupleNicknameGeneratorPage({ route, content, config }: Props) {
-  const language = config.language || "en";
-  const t = uiStringsFor(language);
-  const sections = content.sections ?? [];
-
+/** Couple nickname generator: centred sheet on the rose band, one narrow
+ * reading column below — a different skeleton from the wedding and home
+ * pages, built around a tool with one style picker. */
+export default function CoupleNicknameGeneratorPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = (content.sections ?? []) as Section[];
   return (
     <>
-      <PageEvents path={route.path} />
-      <SiteHeader config={config} currentPath={route.path} language={language} />
+      <SiteHeader config={config} />
       <main id="main">
-        <section className="field-band band-short">
-          <div className="wrap">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lede">
-                <Prose text={content.heroText} />
-              </p>
-            ) : null}
-            {content.ctas?.length ? (
-              <p className="pr-hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a
-                    key={cta.label}
-                    className={cta.primary ? "btn btn-primary" : "btn btn-quiet"}
-                    href={cta.href}
-                  >
-                    {cta.label}
-                  </a>
+        <section className="tool-head">
+          <div className="section-inner tool-stage-solo">
+            <h1>{content.h1 ?? content.title}</h1>
+            <p className="lede">{content.heroText ?? content.description}</p>
+          </div>
+        </section>
+        <section className="tool-stage" id="tool">
+          <div className="section-inner tool-stage-solo">
+            <NicknameTool strings={t} />
+          </div>
+        </section>
+        <div className="section-inner reading-col">
+          {sections.map((section) => (
+            <section className="tool-section" key={section.id} id={section.id}>
+              <h2>{section.title}</h2>
+              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.steps ? (
+                <ol className="steps-list">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p><Inline text={step.body} /></p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.items && !section.steps ? (
+                <div className="info-card">
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong> — <Inline text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </section>
+          ))}
+          {content.faq && content.faq.length > 0 && (
+            <section className="tool-section" id="faq">
+              <h2>{t.faqTitle}</h2>
+              <dl className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <dt>{qa.question}</dt>
+                    <dd><Inline text={qa.answer} /></dd>
+                  </div>
                 ))}
-              </p>
-            ) : null}
-          </div>
-        </section>
-
-        <section className="band" id="tool">
-          <div className="wrap">
-            <BlendTool t={t} language={language} />
-          </div>
-        </section>
-
-        {sections.map((section, index) => (
-          <SectionBlock section={section} index={index} key={section.id} />
-        ))}
-
-        <Faq items={content.faq ?? []} title={t.faqTitle} />
-
-        <section className="band band-closing" id="back-to-tool">
-          <div className="wrap closing">
-            <h2>{content.ctas?.[0]?.label ?? t.startReady}</h2>
-            {content.closingText ? (
-              <p className="closing-body">
-                <Prose text={content.closingText} />
-              </p>
-            ) : null}
-            <a className="btn btn-primary closing-btn" href="#tool">
-              {content.ctas?.[0]?.label ?? t.startReady}
-            </a>
-            <div className="quiet-links">
-              <a href="/">Couple names</a>
-              <a href="/pricing/">{config.nav?.find((n) => n.href === "/pricing/")?.label ?? "Pricing"}</a>
-            </div>
-          </div>
-        </section>
+              </dl>
+            </section>
+          )}
+          <p className="closing-line">
+            <a href="#nickname-tool">{t.nicknamePrimaryReady}</a>
+          </p>
+        </div>
       </main>
-      <SiteFooter config={config} currentPath={route.path} language={language} />
+      <SiteFooter config={config} />
     </>
   );
 }

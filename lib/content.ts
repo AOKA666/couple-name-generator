@@ -58,8 +58,7 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  /** A point is a titled card, or one plain line (the pricing comparison). */
-  items?: ({ title: string; body: string } | string)[];
+  items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -182,11 +181,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
-      items: section.items?.map((item) =>
-        typeof item === "string"
-          ? sanitizeProse(item)
-          : { ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) },
-      ),
+      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
@@ -286,10 +281,6 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
     scanText(section.body);
     add(section.image?.sourceUrl, section.image?.credit);
     for (const item of section.items ?? []) {
-      if (typeof item === "string") {
-        scanText(item);
-        continue;
-      }
       scanText(item.title);
       scanText(item.body);
     }

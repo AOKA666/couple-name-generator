@@ -1,75 +1,39 @@
 {
-  "title": "Privacy Policy — Couple Name Generator",
-  "description": "Couple Name Generator privacy policy in plain words: the two names you type never leave your device, your starred list stays in this browser, server logs go in 30 days.",
-  "h1": "Privacy policy",
-  "heroText": "This page lists everything the site does with information, in the order it happens: the two names you type, the list you star, the records our server keeps, and the message you may choose to send us.",
-  "ctas": [
-    {
-      "label": "Ask a privacy question",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Privacy Policy – Couple Name Generator",
+  "description": "How Couple Name Generator handles what you type: free blending never leaves your device, paid AI runs send only your input to the server, and you can ask for deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built to need as little of your data as possible. The free tools run entirely on your own device; the paid AI runs are the only place anything is sent, and then only what you typed.",
+  "ctas": [],
   "sections": [
     {
-      "id": "names-you-type",
-      "title": "The two names you type",
-      "body": "In the free blender the names are read by the page on your own device and sent nowhere. Nothing about them is stored on our server."
+      "id": "what-stays-local",
+      "title": "What never leaves your device",
+      "body": "Name blending, nicknames and wedding hashtags are computed in your browser. The names you type are not uploaded, not logged and not stored anywhere; closing the page erases them. No account is needed for any of it."
     },
     {
-      "id": "saved-list",
-      "title": "Your starred list",
-      "body": "The names you star are kept in your browser's local storage on this device. Clearing your browser data, or deleting the list in the tool, removes them; no one else can see that list."
-    },
-    {
-      "id": "server-records",
-      "title": "What our server keeps",
-      "body": "The hosting provider records the page you requested, your IP address, your browser and the time, to serve the site and diagnose faults. Those logs are deleted after 30 days and never contain your names.",
-      "items": [
-        {
-          "title": "The message you send",
-          "body": "Your email address, the topic and the message from the [contact page](/contact/) form, kept so the question can be answered and deleted within 24 months."
-        },
-        {
-          "title": "What we never do",
-          "body": "We do not sell information, do not build ad profiles and serve no advertising scripts. No non-essential cookie is set, so there is no consent banner to accept."
-        },
-        {
-          "title": "Outside your country",
-          "body": "Our hosting provider may process records in another country under its own data-protection terms."
-        }
-      ]
-    },
-    {
-      "id": "your-rights",
-      "title": "Your requests",
-      "body": "You can ask for a copy of what we hold, ask us to delete it, or object to a use, by writing through the [contact page](/contact/) form. We answer within 30 days. Deleting the starred list in the tool removes it from this device at once; a contact message you ask us to delete is removed from our records."
+      "id": "what-is-sent",
+      "title": "What a paid AI run sends",
+      "body": "When you buy and use an AI naming run, the input you give that run is sent to this site's server to produce the result. It is used to fulfil that run and is not sold or shared. Your payment is processed by Waffo under its own privacy terms; this site receives the billing status, not your card details."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file: the two names you type are read in your browser and sent nowhere, and the .txt list of names is built there too. No feature on this site processes a file in the cloud today. Should one ever do so, the policy at that control is fixed: files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default, and while it is on a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. The contact form is the only place this site takes text from you: it stores your email address and your message (no attachments are accepted) so the owner can answer you, and neither is shared with anyone else."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and local storage",
+      "body": "The site keeps your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. Details are in the [cookie policy](/cookies/)."
+    },
+    {
+      "id": "your-requests",
+      "title": "Your requests",
+      "body": "You can ask what data is held about you, ask for it to be corrected or deleted, or withdraw consent, through the form on the [contact page](/contact/). Include the email address on the account so the request can be matched to it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Couple Name Generator",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/#webpage",
-        "url": "https://site.example/privacy/",
-        "name": "Privacy Policy — Couple Name Generator",
-        "description": "Couple Name Generator privacy policy in plain words: the two names you type never leave your device, your starred list stays in this browser, server logs go in 30 days.",
-        "isPartOf": {
-          "@id": "https://site.example/#organization"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy"
   }
 }

@@ -236,8 +236,8 @@ export async function handleApi(request, env, url) {
     return json(env, { keysBound: false, mode: "test" });
   }
   if (path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-    // A visitor who lands here by hand gets the pricing page, not JSON.
-    return page(env, "/pricing/");
+    // A visitor who lands here by hand gets the home page, not JSON.
+    return page(env, "/");
   }
   if (path === "/api/pay/webhook") {
     return json(env, { ok: true, ignored: "no_sales" });

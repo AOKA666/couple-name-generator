@@ -1,11 +1,6 @@
-import DocPage from "./DocPage";
-import type { PageContent } from "./Blocks";
-import type { SiteConfig } from "../../lib/site-config";
+import LegalPage from "./LegalPage";
+import type { NativeRouteProps } from "@/components/native/registry";
 
-export default function PrivacyPage(props: {
-  route: { path: string };
-  content: PageContent;
-  config: SiteConfig;
-}) {
-  return <DocPage {...props} variant="toc" />;
+export default function PrivacyPage(props: NativeRouteProps) {
+  return <LegalPage {...props} />;
 }
