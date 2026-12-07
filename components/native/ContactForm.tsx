@@ -8,6 +8,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
 
   // The fields are uncontrolled, so text typed before React hydrates survives
   // in the DOM; read the values from there at submit time.
@@ -27,9 +28,11 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
     if (!emailOk || messageValue.trim().length < 2) {
       setStatus(t.contactStatusInvalid);
+      setState("error");
       return;
     }
     setBusy(true);
+    setState("working");
     setStatus("");
     try {
       const res = await fetch("/api/contact", {
@@ -39,19 +42,29 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus(t.contactStatusOk);
+      setState("success");
       setEmail("");
       setMessage("");
       if (emailEl) emailEl.value = "";
       if (msgEl) msgEl.value = "";
     } catch {
       setStatus(t.contactStatusErr);
+      setState("error");
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <form className="contact-shell" data-shipsite-contact="true" onSubmit={submit} noValidate>
+    <form
+      className="contact-shell"
+      data-shipsite-contact="true"
+      data-capability="contact-message"
+      data-operation="tool-spec"
+      data-state={state}
+      onSubmit={submit}
+      noValidate
+    >
       <div className="name-field">
         <label htmlFor="contact-email">{t.contactEmailLabel}</label>
         <input id="contact-email" name="email" data-tool-input="email" type="email" placeholder={t.contactEmailPh} autoComplete="email"
@@ -62,7 +75,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
         <textarea id="contact-message" name="message" data-tool-input="message" rows={6} placeholder={t.contactMessagePh}
           defaultValue={message} onChange={(e) => setMessage(e.target.value)} />
       </div>
-      <button type="submit" className="send-button" aria-busy={busy} disabled={busy}>
+      <button type="submit" className="send-button" data-jtbd-action="run" aria-busy={busy} disabled={busy}>
         {busy ? t.contactSending : t.contactSend}
       </button>
       <p className="status-line" data-shipsite-status="true" data-tool-output="true" role="status" aria-live="polite">
