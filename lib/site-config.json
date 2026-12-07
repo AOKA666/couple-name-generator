@@ -1651,6 +1651,8 @@
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "clarity": "zpdx1mp623",
+    "cloudflare": "7872ab7681a44f67b3edd30baae86cd8",
+    "gtm": "GTM-5RZFN6BQ",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "couplenamegenerator.online"
