@@ -1,0 +1,144 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
+
+export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
+  const [a, setA] = useState("");
+  const [b, setB] = useState("");
+  const [surname, setSurname] = useState("");
+  const [state, setState] = useState<ToolState>("arrival");
+  const [progress, setProgress] = useState(0);
+  const [tags, setTags] = useState<Hashtag[]>([]);
+  const [copied, setCopied] = useState("");
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const ready = a.trim().length > 0 && b.trim().length > 0;
+  const verdict = ready ? checkNames(a, b) : null;
+  const ok = verdict?.ok === true;
+
+  const run = () => {
+    // Read the inputs at click time: a click can arrive in the same task as
+    // the input events, before React commits the new state (stale closure).
+    const liveA = (document.getElementById("tag-a") as HTMLInputElement | null)?.value ?? a;
+    const liveB = (document.getElementById("tag-b") as HTMLInputElement | null)?.value ?? b;
+    const liveSurname = (document.getElementById("tag-surname") as HTMLInputElement | null)?.value ?? surname;
+    const liveReady = liveA.trim().length > 0 && liveB.trim().length > 0;
+    const liveOk = liveReady && checkNames(liveA, liveB)?.ok === true;
+    if (!liveReady) {
+      (document.getElementById(liveA.trim() ? "tag-b" : "tag-a") as HTMLInputElement | null)?.focus();
+      return;
+    }
+    if (!liveOk) {
+      setState("validation_error");
+      return;
+    }
+    setState("working");
+    setProgress(8);
+    setCopied("");
+    if (timer.current) clearInterval(timer.current);
+    timer.current = setInterval(() => {
+      setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
+    }, 80);
+    setTimeout(() => {
+      if (timer.current) clearInterval(timer.current);
+      setProgress(100);
+      setTags(weddingHashtags(liveA, liveB, liveSurname));
+      setState("result");
+    }, 1050);
+  };
+
+  const copyOne = async (tag: string) => {
+    try {
+      await navigator.clipboard.writeText(tag);
+      setCopied(tag);
+    } catch {
+      setCopied("");
+    }
+  };
+
+  const copyAll = async () => {
+    try {
+      await navigator.clipboard.writeText(tags.map((x) => x.tag).join("\n"));
+      setCopied("__all__");
+    } catch {
+      setCopied("");
+    }
+  };
+
+  const startOver = () => {
+    setA(""); setB(""); setSurname("");
+    setTags([]); setState("arrival"); setProgress(0);
+  };
+
+  const primaryLabel =
+    state === "working" ? t.hashtagPrimaryWorking : !ready ? t.hashtagPrimaryNotReady : state === "result" ? t.hashtagPrimaryAgain : t.hashtagPrimaryReady;
+
+  return (
+    <div className="sheet" id="hashtag-tool" data-capability="wedding-hashtag-generator" data-operation="wedding-hashtags" data-state={state}>
+      <div className="name-inputs">
+        <div className="name-field">
+          <label htmlFor="tag-a">{t.hashtagALabel}</label>
+          <input id="tag-a" name="name-one" data-tool-input="name-one" type="text" placeholder={t.hashtagALabelPh} autoComplete="off" spellCheck={false} maxLength={24} value={a}
+            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+        </div>
+        <div className="name-field">
+          <label htmlFor="tag-b">{t.hashtagBLabel}</label>
+          <input id="tag-b" name="name-two" data-tool-input="name-two" type="text" placeholder={t.hashtagBLabelPh} autoComplete="off" spellCheck={false} maxLength={24} value={b}
+            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+        </div>
+      </div>
+      <div className="name-field">
+        <label htmlFor="tag-surname">{t.hashtagSurnameLabel}</label>
+        <input id="tag-surname" name="surname" data-tool-input="surname" type="text" placeholder={t.hashtagSurnamePh} autoComplete="off" spellCheck={false} maxLength={24} value={surname}
+          onChange={(e) => setSurname(e.target.value)} />
+      </div>
+      {!ready ? (
+        <p className="field-hint">{t.hashtagPrimaryNotReady}</p>
+      ) : !ok ? (
+        <p className="field-hint" role="alert" data-tool-error="true">{verdict?.error === "letters" ? t.fieldErrorLetters : verdict?.error === "short" ? t.fieldErrorShort : t.fieldErrorSame}</p>
+      ) : null}
+      <button type="button" className="go-button" data-operation="wedding-hashtags" data-tool-primary="true"
+        data-jtbd-action="run"
+        aria-disabled={!ready || state === "working"} aria-busy={state === "working"} onClick={run}>
+        {primaryLabel}
+      </button>
+      <p className="tool-privacy">{t.privacyLine}</p>
+
+      <div className="progress-wrap" role="progressbar" aria-label={t.hashtagProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      </div>
+      <p className="working-line">
+        {formatMessage(t.hashtagWorkingLine, { a: normalizeName(a) || "…", b: normalizeName(b) || "…" })}
+      </p>
+
+      {tags.length > 0 && (
+        <div className="result-arrival" data-tool-output="true">
+          <p className="status-line">{formatMessage(t.hashtagCountLabel, { count: tags.length })}</p>
+          <div className="tag-list">
+            {tags.map((x) => (
+              <div className="tag-row" key={x.tag}>
+                <span className="tag-word">
+                  <span className="seam" aria-hidden="true" />
+                  {x.tag}
+                </span>
+                <span className="tag-pattern">{x.pattern}</span>
+                <button type="button" className="copy-button" aria-label={`${t.copyAll}: ${x.tag}`} onClick={() => copyOne(x.tag)}>
+                  {copied === x.tag ? "✓" : "⧉"}
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="result-actions">
+            <button type="button" className="tool-secondary" onClick={copyAll}>{copied === "__all__" ? t.copiedAll : t.copyAll}</button>
+            <button type="button" className="tool-secondary" onClick={startOver}>{t.startOver}</button>
+          </div>
+          <p className="tool-privacy">{t.hashtagTipLine}</p>
+        </div>
+      )}
+    </div>
+  );
+}
