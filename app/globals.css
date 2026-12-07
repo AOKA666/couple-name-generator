@@ -152,9 +152,9 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 .chrome-inner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -249,9 +249,9 @@ a:hover {
   margin-top: var(--space-section);
 }
 .footer-inner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 48px 20px 32px;
+  padding: 48px 24px 32px;
 }
 .footer-groups {
   display: grid;
@@ -294,10 +294,6 @@ a:hover {
 /* ---------- Page sections ---------- */
 .section {
   padding-top: var(--space-section);
-  max-width: 1080px;
-  margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
 }
 .section h2 {
   font-size: var(--type-heading);
@@ -319,21 +315,23 @@ a:hover {
 /* ---------- Blend tool (home first screen) ---------- */
 .field-band {
   background: var(--accent);
-  padding: 56px 20px;
+  padding: 56px 24px;
 }
 @media (max-width: 760px) {
-  .field-band { padding: 26px 16px 36px; }
-  .field-band h1 { font-size: 2rem; }
-  .field-band .lede { font-size: 1rem; margin-bottom: 14px; }
-  .sheet { padding: 16px; }
-  .add-name { margin-top: 8px; }
-  .field-hint { margin-top: 8px; }
-  .preset-row { margin-top: 10px; gap: 6px; }
-  .preset-chip { padding: 8px 12px; min-height: 40px; }
-  .go-button { margin-top: 12px; min-height: 50px; }
+  .field-band { padding: 14px 20px 18px; }
+  .field-band h1 { font-size: 1.9rem; line-height: 1.12; }
+  .field-band .lede { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
+  .sheet { padding: 14px; }
+  .name-inputs { gap: 8px; }
+  .add-name { margin-top: 6px; }
+  .field-hint { margin-top: 6px; }
+  .preset-row { margin-top: 8px; gap: 5px; }
+  .preset-chip { padding: 6px 12px; min-height: 38px; }
+  .go-button { margin-top: 10px; min-height: 50px; }
+  .chrome-inner { padding: 4px 16px; }
 }
 .band-inner {
-  max-width: 1080px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 .field-band h1 {
