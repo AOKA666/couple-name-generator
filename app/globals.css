@@ -965,3 +965,5 @@ a:hover {
 }
 .style-select:hover { border-color: var(--accent, #B01E5B); }
 .style-select:focus-visible { outline: 2px solid var(--accent, #B01E5B); outline-offset: 2px; }
+
+.brand .brand-logo { width: 32px; height: 32px; display: block; }

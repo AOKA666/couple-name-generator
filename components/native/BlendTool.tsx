@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   blendNames,
   checkNames,
@@ -29,7 +29,7 @@ function SeamedWord({ blend }: { blend: Blend }) {
 
 export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   const [names, setNames] = useState<string[]>(["", ""]);
-  const [preset, setPreset] = useState<Preset>("couple");
+  const [preset, setPreset] = useState<Preset | null>("couple");
   const [state, setState] = useState<ToolState>("arrival");
   const [progress, setProgress] = useState(0);
   const [blends, setBlends] = useState<Blend[]>([]);
@@ -37,6 +37,27 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   const [copied, setCopied] = useState("");
   const [error, setError] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The inputs are uncontrolled, so text typed before React hydrates survives
+  // in the DOM. Read it into state on mount so the tool becomes ready.
+  useEffect(() => {
+    const vals = names.map(
+      (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? "",
+    );
+    if (vals.some((v) => v.trim().length > 0)) {
+      setNames(vals);
+      setState((s) => (s === "arrival" ? "ready" : s));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const applyNames = (vals: string[]) => {
+    setNames(vals);
+    for (let i = 0; i < vals.length; i++) {
+      const el = document.getElementById(`blend-name-${i}`) as HTMLInputElement | null;
+      if (el) el.value = vals[i];
+    }
+  };
 
   const filled = names.filter((n) => n.trim().length > 0);
   const ready = filled.length >= 2;
@@ -96,7 +117,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setTimeout(() => {
       if (timer.current) clearInterval(timer.current);
       setProgress(100);
-      const list = blendNames([a, b, ...liveFilled.slice(2)], preset);
+      const list = blendNames([a, b, ...liveFilled.slice(2)], preset ?? "couple");
       if (list.length === 0) {
         setError(t.emptyResult);
         setResult([]);
@@ -118,7 +139,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setNames((prev) => (prev.length <= 2 ? prev : prev.filter((_, k) => k !== i)));
 
   const useExample = () => {
-    setNames(["Ben", "Jennifer"]);
+    applyNames(["Ben", "Jennifer"]);
     setPreset("couple");
     setState("ready");
     setError("");
@@ -157,7 +178,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const startOver = () => {
-    setNames(["", ""]);
+    applyNames(["", ""]);
     setBlends([]);
     setState("arrival");
     setProgress(0);
@@ -184,7 +205,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
               maxLength={24}
-              value={value}
+              defaultValue={value}
               onChange={(e) => setOne(i, e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") run();
@@ -214,7 +235,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
             type="button"
             className="preset-chip"
             aria-pressed={preset === p}
-            onClick={() => setPreset(p)}
+            onClick={() => setPreset((cur) => (cur === p ? null : p))}
           >
             {p === "couple" ? t.presetCouple : p === "fandom" ? t.presetFandom : p === "friends" ? t.presetFriends : t.presetWedding}
           </button>

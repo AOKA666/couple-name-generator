@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -15,6 +15,19 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
   const [tags, setTags] = useState<Hashtag[]>([]);
   const [copied, setCopied] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The inputs are uncontrolled, so text typed before React hydrates survives
+  // in the DOM. Read it into state on mount so the tool becomes ready.
+  useEffect(() => {
+    const va = (document.getElementById("tag-a") as HTMLInputElement | null)?.value ?? "";
+    const vb = (document.getElementById("tag-b") as HTMLInputElement | null)?.value ?? "";
+    if (va.trim() || vb.trim()) {
+      setA(va);
+      setB(vb);
+      setState((s) => (s === "arrival" ? "ready" : s));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const ready = a.trim().length > 0 && b.trim().length > 0;
   const verdict = ready ? checkNames(a, b) : null;
@@ -70,6 +83,10 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const startOver = () => {
+    for (const id of ["tag-a", "tag-b", "tag-surname"]) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el) el.value = "";
+    }
     setA(""); setB(""); setSurname("");
     setTags([]); setState("arrival"); setProgress(0);
   };
@@ -82,18 +99,18 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
       <div className="name-inputs">
         <div className="name-field">
           <label htmlFor="tag-a">{t.hashtagALabel}</label>
-          <input id="tag-a" name="name-one" data-tool-input="name-one" type="text" placeholder={t.hashtagALabelPh} autoComplete="off" spellCheck={false} maxLength={24} value={a}
+          <input id="tag-a" name="name-one" data-tool-input="name-one" type="text" placeholder={t.hashtagALabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
             onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
         </div>
         <div className="name-field">
           <label htmlFor="tag-b">{t.hashtagBLabel}</label>
-          <input id="tag-b" name="name-two" data-tool-input="name-two" type="text" placeholder={t.hashtagBLabelPh} autoComplete="off" spellCheck={false} maxLength={24} value={b}
+          <input id="tag-b" name="name-two" data-tool-input="name-two" type="text" placeholder={t.hashtagBLabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
             onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
         </div>
       </div>
       <div className="name-field">
         <label htmlFor="tag-surname">{t.hashtagSurnameLabel}</label>
-        <input id="tag-surname" name="surname" data-tool-input="surname" type="text" placeholder={t.hashtagSurnamePh} autoComplete="off" spellCheck={false} maxLength={24} value={surname}
+        <input id="tag-surname" name="surname" data-tool-input="surname" type="text" placeholder={t.hashtagSurnamePh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={surname}
           onChange={(e) => setSurname(e.target.value)} />
       </div>
       {!ready ? (

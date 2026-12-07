@@ -14,7 +14,7 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form is for anything about this site: a blend result that looks wrong, a name pattern you wish it handled, a question about a plan or a payment, or a privacy request.",
+      "body": "The form is for anything about this site: a blend result that looks wrong, a name pattern you wish it handled, or a privacy request.",
       "items": [
         {
           "title": "A wrong or odd result",
@@ -25,8 +25,8 @@
           "body": "Say what you were trying to do and what you typed. Feature requests shape the next version of the blending."
         },
         {
-          "title": "A billing or privacy question",
-          "body": "Name the plan or pack you bought and the email address on the account, and say what you want done: a refund question, a correction, or deletion of your data."
+          "title": "A privacy request",
+          "body": "Say which tool you used and include the email address you want the reply at, and what you want done: a correction to a page, or deletion of your data."
         }
       ],
       "image": {

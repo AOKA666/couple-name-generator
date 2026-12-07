@@ -1,5 +1,8 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import BlendTool from "@/components/native/BlendTool";
+import HashtagTool from "@/components/native/HashtagTool";
+import NicknameTool from "@/components/native/NicknameTool";
+import ContactForm from "@/components/native/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Inline, Paragraphs } from "./Inline";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -64,6 +67,36 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </section>
         ))}
+        <section className="tool-section" id="wedding-hashtag-generator" data-capability="wedding-hashtag-generator">
+          <div className="section-inner">
+            <h2>Wedding hashtag generator</h2>
+            <p className="section-lede">
+              Turn the same two names into wedding hashtags — the announcement tag, the photo tag, the
+              thank-you tag — in one step.
+            </p>
+            <HashtagTool strings={t} />
+          </div>
+        </section>
+        <section className="tool-section" id="couple-nickname-generator" data-capability="couple-nickname-generator">
+          <div className="section-inner">
+            <h2>Couple nickname generator</h2>
+            <p className="section-lede">
+              The same two names, one nickname each of you can actually say out loud — five styles to
+              pick from.
+            </p>
+            <NicknameTool strings={t} />
+          </div>
+        </section>
+        <section className="tool-section" id="contact" data-capability="contact-message">
+          <div className="section-inner">
+            <h2>Contact us</h2>
+            <p className="section-lede">
+              A blend that reads badly, a hashtag that won't say, a name we mangle — tell us and we fix
+              the rule.
+            </p>
+            <ContactForm strings={t} />
+          </div>
+        </section>
         {content.faq && content.faq.length > 0 && (
           <section className="tool-section" id="faq">
             <div className="section-inner">

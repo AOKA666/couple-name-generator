@@ -32,8 +32,8 @@
     },
     {
       "id": "nickname-styles",
-      "title": "Four styles of nickname",
-      "body": "A blend is only one way to name a pair. The results are sorted into these styles so you can pick the one that fits how you two actually talk.",
+      "title": "The styles of nickname",
+      "body": "A blend is only one way to name a pair. The tool sorts its results into five styles — classic blends, pet names, handles, ship names and an initials monogram — so you can pick the one that fits how you two actually talk.",
       "items": [
         {
           "title": "Classic blend",
@@ -146,8 +146,8 @@
     },
     {
       "id": "free-vs-paid",
-      "title": "Free blending, paid AI naming",
-      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. If you want the AI naming runs, which send your input to the server and return fully written name ideas in bulk, those are sold on the [pricing page](/pricing/), never given away free."
+      "title": "Free blending, on your device",
+      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. There is no paid upgrade that changes the results: every blend, pet name, handle, ship name and monogram on this page comes from the same free blending, and nothing you type is uploaded."
     },
     {
       "id": "try-more",
@@ -162,11 +162,11 @@
     },
     {
       "question": "Is this couple nickname generator free to use?",
-      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous. The only paid part of the site is the AI naming runs, which need a server; they are sold on the pricing page and are never part of the free tool."
+      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous, and there is no paid tier — the whole tool is free, with no stated cap on tries."
     },
     {
       "question": "Do you store the names I type?",
-      "answer": "No. The blending runs in your browser on your own device and the names are never uploaded to a server. Close the tab and the input is gone. Only a paid AI naming run sends your input anywhere, and that is stated before you pay for it."
+      "answer": "No. The blending runs in your browser on your own device and the names are never uploaded to a server. Close the tab and the input is gone."
     },
     {
       "question": "Can I use a result as a social media handle?",

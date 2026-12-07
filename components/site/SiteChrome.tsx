@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -16,12 +17,20 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  currentPath?: string;
+}) {
   const t = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const here = (href: string) => {
     const target = href.endsWith("/") ? href : `${href}/`;
-    return typeof window !== "undefined" && window.location.pathname === target;
+    const path = pathname ?? currentPath ?? "";
+    return path === target || path === target.slice(0, -1);
   };
   const links = config.nav ?? [];
   return (
@@ -29,7 +38,11 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <div className="chrome-inner">
         <a className="brand" href="/" aria-label={config.brandName}>
-          <BrandMark />
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+          ) : (
+            <BrandMark />
+          )}
           <span>{config.brandName}</span>
         </a>
         <nav className="chrome-nav" aria-label="Main">

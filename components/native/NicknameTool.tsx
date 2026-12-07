@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { checkNames, coupleNicknames, normalizeName, type Nickname } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -25,6 +25,19 @@ export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
   const [names, setNames] = useState<Nickname[]>([]);
   const [copied, setCopied] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // The inputs are uncontrolled, so text typed before React hydrates survives
+  // in the DOM. Read it into state on mount so the tool becomes ready.
+  useEffect(() => {
+    const va = (document.getElementById("nick-a") as HTMLInputElement | null)?.value ?? "";
+    const vb = (document.getElementById("nick-b") as HTMLInputElement | null)?.value ?? "";
+    if (va.trim() || vb.trim()) {
+      setA(va);
+      setB(vb);
+      setState((s) => (s === "arrival" ? "ready" : s));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const ready = a.trim().length > 0 && b.trim().length > 0;
   const verdict = ready ? checkNames(a, b) : null;
@@ -70,6 +83,10 @@ export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const startOver = () => {
+    for (const id of ["nick-a", "nick-b"]) {
+      const el = document.getElementById(id) as HTMLInputElement | null;
+      if (el) el.value = "";
+    }
     setA(""); setB(""); setNames([]); setState("arrival"); setProgress(0);
   };
 
@@ -81,12 +98,12 @@ export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
       <div className="name-inputs">
         <div className="name-field">
           <label htmlFor="nick-a">{t.nicknameALabel}</label>
-          <input id="nick-a" name="name-one" data-tool-input="name-one" type="text" autoComplete="off" spellCheck={false} maxLength={24} value={a}
+          <input id="nick-a" name="name-one" data-tool-input="name-one" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
             onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
         </div>
         <div className="name-field">
           <label htmlFor="nick-b">{t.nicknameBLabel}</label>
-          <input id="nick-b" name="name-two" data-tool-input="name-two" type="text" autoComplete="off" spellCheck={false} maxLength={24} value={b}
+          <input id="nick-b" name="name-two" data-tool-input="name-two" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
             onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
         </div>
       </div>
