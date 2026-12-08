@@ -16,18 +16,33 @@ import { readSession } from "./auth.mjs";
 // these are the amounts checkout charges).
 export const TIERS = [
   { id: "pro", name: "Pro", amountUsd: "9.00", period: "month", intro: { firstPeriodUsd: "2.00", note: "first month $2, then $9/month" } },
-  { id: "pro-yearly", name: "Pro yearly", amountUsd: "90.00", period: "year" },
+  { id: "pro-annual", name: "Pro yearly", amountUsd: "90.00", period: "year" },
   { id: "studio", name: "Studio", amountUsd: "19.00", period: "month" },
-  { id: "studio-yearly", name: "Studio yearly", amountUsd: "190.00", period: "year" },
+  { id: "studio-annual", name: "Studio yearly", amountUsd: "190.00", period: "year" },
   { id: "pack-100", name: "100 AI runs", amountUsd: "6.00", period: "once" },
   { id: "pack-300", name: "300 AI runs", amountUsd: "15.00", period: "once" },
 ];
 
+// The allowances each plan carries (pricing.md). /api/pay/plan answers every
+// caller — signed out included, with the free plan's limits — from this one
+// map, and the pricing page renders its allowance lines from that answer.
+export const PLAN_LIMITS = {
+  free: { plan: "free", ai_runs_per_month: 0, pairs_per_run: 1, saved_results: 0 },
+  pro: { plan: "pro", ai_runs_per_month: 240, pairs_per_run: 1, saved_results: 500 },
+  "pro-annual": { plan: "pro", ai_runs_per_month: 240, pairs_per_run: 1, saved_results: 500 },
+  studio: { plan: "studio", ai_runs_per_month: 640, pairs_per_run: 5, saved_results: 5000 },
+  "studio-annual": { plan: "studio", ai_runs_per_month: 640, pairs_per_run: 5, saved_results: 5000 },
+  "pack-100": { plan: "pack-100", ai_runs_per_month: 0, ai_runs_total: 100, never_expires: true },
+  "pack-300": { plan: "pack-300", ai_runs_per_month: 0, ai_runs_total: 300, never_expires: true },
+};
+
 const PRODUCT_VAR = {
   pro: "PAYMENT_PRODUCT_PRO",
-  "pro-yearly": "PAYMENT_PRODUCT_PRO_YEARLY",
+  // The yearly product ids are recorded under these var names in wrangler.toml
+  // for both environments; only the tier id (checkout URL, metadata) changed.
+  "pro-annual": "PAYMENT_PRODUCT_PRO_YEARLY",
   studio: "PAYMENT_PRODUCT_STUDIO",
-  "studio-yearly": "PAYMENT_PRODUCT_STUDIO_YEARLY",
+  "studio-annual": "PAYMENT_PRODUCT_STUDIO_YEARLY",
   "pack-100": "PAYMENT_PRODUCT_PACK_100",
   "pack-300": "PAYMENT_PRODUCT_PACK_300",
 };
@@ -97,6 +112,7 @@ export function payStatus(env) {
 
 export async function payPlans(request, env) {
   const account = await readSession(request, env);
+  const planId = PLAN_LIMITS[account?.plan ?? ""] ? String(account?.plan) : "free";
   return json(env, {
     sales: "live",
     mode: paymentEnv(env).mode,
@@ -106,11 +122,16 @@ export async function payPlans(request, env) {
       name: tier.name,
       price_usd: tier.amountUsd,
       period: tier.period,
+      limits: PLAN_LIMITS[tier.id],
       intro: tier.intro
         ? { first_period_price_usd: tier.intro.firstPeriodUsd, note: tier.intro.note }
         : null,
       checkout: `/api/pay/checkout?plan=${tier.id}`,
     })),
+    // Every caller gets the limits of their own plan, the free one included —
+    // never null, and never from the page's own copy.
+    plan: planId,
+    limits: PLAN_LIMITS[planId],
     account: account ? { plan: account.plan ?? "free", subscription: account.subscription === 1 } : null,
   });
 }

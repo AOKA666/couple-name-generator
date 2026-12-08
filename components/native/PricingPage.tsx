@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
+import PlanCards, { AuthBuy, BillingPortalLink } from "./PlanCards";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -15,12 +16,23 @@ type Section = {
 // recordKey in content/pricing.json → tier id the Worker's checkout charges.
 const TIER_BY_RECORD: Record<string, string> = {
   "plan-pro": "pro",
-  "plan-pro-yearly": "pro-yearly",
+  "plan-pro-yearly": "pro-annual",
   "plan-studio": "studio",
-  "plan-studio-yearly": "studio-yearly",
+  "plan-studio-yearly": "studio-annual",
   "pack-100": "pack-100",
   "pack-300": "pack-300",
 };
+
+// The pricing contract's tiers, each with its own checkout link. Both the
+// monthly and the annual set are rendered, so every tier for sale is buyable.
+const TIERS = [
+  { id: "pro", name: "Pro", price: "$9/month", period: "month", intro: "$2 first month, then $9/month" },
+  { id: "pro-annual", name: "Pro yearly", price: "$90/year", period: "year", intro: "$7.50 a month, billed yearly" },
+  { id: "studio", name: "Studio", price: "$19/month", period: "month" },
+  { id: "studio-annual", name: "Studio yearly", price: "$190/year", period: "year", intro: "about $15.80 a month, billed yearly" },
+  { id: "pack-100", name: "100 AI runs", price: "$6 once", period: "once" },
+  { id: "pack-300", name: "300 AI runs", price: "$15 once", period: "once" },
+];
 
 /** Pricing: a conventional, scannable pricing page — plan cards, one
  * comparison table, how payment works, FAQ. Every paid plan carries its own
@@ -53,6 +65,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </div>
               ) : null}
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.id === "plans" ? (
+                <>
+                  <PlanCards tiers={TIERS} />
+                  <BillingPortalLink />
+                </>
+              ) : null}
               {section.table ? (
                 <div className="data-table-wrap">
                   <table className="data-table">
@@ -69,13 +87,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                               {j === 1 && row.recordKey && TIER_BY_RECORD[row.recordKey] ? (
                                 <>
                                   {" "}
-                                  <a
-                                    className="plan-buy"
-                                    data-shipsite-checkout="true"
-                                    href={`/api/pay/checkout?plan=${TIER_BY_RECORD[row.recordKey]}`}
-                                  >
-                                    Buy
-                                  </a>
+                                  <AuthBuy tierId={TIER_BY_RECORD[row.recordKey]} label="Buy" />
                                 </>
                               ) : null}
                             </td>
