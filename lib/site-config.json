@@ -185,6 +185,20 @@
       "lastModified": "2026-12-07"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Tools + Optional Pro Plan",
+      "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "routeArchetype": "pricing",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy – Couple Name Generator",
@@ -232,6 +246,10 @@
     {
       "label": "Ship Names",
       "href": "/ship-name-generator/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -1639,6 +1657,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"

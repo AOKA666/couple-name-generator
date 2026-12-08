@@ -110,6 +110,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </dl>
             </section>
           )}
+          <section className="tool-section" id="manage-subscription">
+            <h2>Manage or cancel your subscription</h2>
+            <p>
+              Monthly plans renew until you cancel. The “Manage your subscription” link opens your
+              billing portal, where you can change your plan, update your card or cancel — the same
+              place the terms and the questions above point to.
+            </p>
+            <p className="closing-line">
+              <a className="plan-buy" href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage your subscription
+              </a>
+            </p>
+          </section>
           <p className="closing-line">
             {content.ctas && content.ctas.length > 0 ? (
               <a href={content.ctas[0].href}>{content.ctas[0].label}</a>

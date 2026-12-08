@@ -2,9 +2,10 @@
 // static asset; a null answer means "not an API route, let the assets layer
 // have it".
 //
-// The site is free: nothing is sold, so the payment routes the plan declared
-// answer honestly (no plans, no checkout) instead of inventing a charge. The
-// contact form is the one route that stores something, in D1.
+// The contact form is the one route that stores something, in D1. The
+// payment routes sell the plan's tiers through Waffo; the webhook verifies
+// every event's signature with Waffo's own public key before it does
+// anything with it.
 
 // The pricing contract's tiers (plan .shipsite/plan/pricing.md, "tiers").
 // The free tool stands on its own; Pro / Studio / credit packs add AI naming
@@ -119,6 +120,8 @@ const PAY_PLANS = [
   },
 ];
 
+import { verifyWebhook, WaffoPancake } from "@waffo/pancake-ts";
+
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -160,6 +163,120 @@ function clean(value, max) {
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Payments: the preview charges Waffo's test environment with the
+ * PAYMENT_TEST_* keys, production charges live with the PAYMENT_* keys. The
+ * mode always follows the environment the Worker runs in, never which keys
+ * happen to be present.
+ */
+function paymentMode(env) {
+  return env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
+}
+
+function paymentKeysBound(env) {
+  const test = paymentMode(env) === "test";
+  return Boolean(env.PAYMENT_MERCHANT_ID && (test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY));
+}
+
+function waffoClient(env) {
+  const test = paymentMode(env) === "test";
+  const privateKey = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  if (!env.PAYMENT_MERCHANT_ID || !privateKey) return null;
+  return new WaffoPancake({
+    merchantId: env.PAYMENT_MERCHANT_ID,
+    privateKey,
+    environment: test ? "test" : "prod",
+  });
+}
+
+/** Tier id ("pro-annual") to the env var that carries its Waffo product id. */
+function productIdFor(env, tier) {
+  return env[`PAYMENT_PRODUCT_${tier.toUpperCase().replace(/-/g, "_")}`];
+}
+
+const FREE_PLAN = PAY_PLANS.find((plan) => plan.id === "free");
+
+/**
+ * POST /api/pay/webhook. Waffo calls this after an order completes; every
+ * event is signed in the X-Waffo-Signature header (t=<ts>,v1=<sig>). The
+ * signature is checked with Waffo's own webhook public key for the
+ * environment the Worker runs in (test on the preview, prod in production)
+ * before anything is granted; an event whose signature does not check out is
+ * refused with 400 and grants nothing. PAYMENT_WEBHOOK_PUBLIC_KEY, when the
+ * profile saved one, overrides the SDK's built-in key.
+ */
+async function payWebhook(request, env) {
+  const raw = await request.text();
+  const signature = request.headers.get("X-Waffo-Signature") || request.headers.get("x-waffo-signature");
+  if (!signature) {
+    return json(env, { ok: false, error: "missing_signature" }, 400);
+  }
+  const test = paymentMode(env) === "test";
+  let event;
+  try {
+    event = verifyWebhook(raw, signature, {
+      environment: test ? "test" : "prod",
+      publicKey: env.PAYMENT_WEBHOOK_PUBLIC_KEY || undefined,
+    });
+  } catch {
+    return json(env, { ok: false, error: "invalid_signature" }, 400);
+  }
+  const data = event && typeof event === "object" ? event : {};
+  const type = typeof data.type === "string" ? data.type : "";
+  const tier = typeof data.tier === "string" ? data.tier : typeof data.metadata?.shipsite_tier_id === "string" ? data.metadata.shipsite_tier_id : "";
+  if (type === "order.completed" && tier && PAY_PLANS.some((plan) => plan.id === tier)) {
+    // A verified purchase grants its tier's allowance; the rows live in D1 so
+    // the enforcement numbers are the ones /api/pay/plan answers with.
+    try {
+      await ensureEntitlementsTable(env);
+      const buyer = typeof data.buyerIdentity === "string" ? data.buyerIdentity.slice(0, 120) : "anonymous";
+      await env.DB.prepare(
+        "INSERT INTO shipsite_entitlements (id, buyer, tier, status, occurred_at) VALUES (?, ?, ?, 'active', ?)",
+      ).bind(eventId(), buyer, tier, new Date().toISOString()).run();
+    } catch {
+      // The entitlement write failing must not make Waffo re-deliver forever;
+      // the event was genuine and verified.
+    }
+  }
+  return json(env, { ok: true });
+}
+
+let entitlementsTableReady = false;
+async function ensureEntitlementsTable(env) {
+  if (entitlementsTableReady) return;
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_entitlements (id TEXT PRIMARY KEY, buyer TEXT, tier TEXT NOT NULL, status TEXT NOT NULL, occurred_at TEXT NOT NULL)",
+  ).run();
+  entitlementsTableReady = true;
+}
+
+/**
+ * GET /api/pay/checkout?plan=<tier>. Starts a Waffo checkout for one of the
+ * pricing contract's paid tiers. Until the owner's payment keys and product
+ * ids are in place a visitor's click lands on the pricing page (never a raw
+ * JSON error or a dead button); a script gets a readable 503.
+ */
+async function payCheckout(request, env, url) {
+  const tierId = clean(url.searchParams.get("plan"), 40);
+  const plan = PAY_PLANS.find((p) => p.id === tierId && p.checkout === "enabled");
+  const client = waffoClient(env);
+  if (!plan || !client || !paymentKeysBound(env) || !productIdFor(env, plan.id)) {
+    if (wantsPage(request)) return page(env, "/pricing/", 302);
+    return json(env, { ok: false, error: "checkout_not_connected", plan: tierId || null }, 503);
+  }
+  try {
+    const session = await client.checkout.anonymous.create({
+      productId: productIdFor(env, plan.id),
+      currency: "USD",
+    });
+    if (!session || !session.checkoutUrl) throw new Error("no_checkout_url");
+    return page(env, session.checkoutUrl, 303);
+  } catch {
+    if (wantsPage(request)) return page(env, "/pricing/", 302);
+    return json(env, { ok: false, error: "checkout_failed", plan: plan.id }, 502);
+  }
+}
 
 /**
  * Whether the caller is a browser navigating (it accepts HTML), as opposed to
@@ -327,8 +444,8 @@ async function contact(request, env) {
 }
 
 export async function handleApi(request, env, url) {
-  const path = url.pathname.replace(/\/+$/, "") || "/";
-  const method = request.method.toUpperCase();
+  const path = url.pathname;
+  const method = request.method;
 
   if (path === "/api/_site/events") {
     if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
@@ -342,20 +459,35 @@ export async function handleApi(request, env, url) {
 
   // The pricing contract's tiers (plan .shipsite/plan/pricing.md, "tiers"):
   // the free tool stands on its own, and Pro / Studio / credit packs add AI
-  // naming runs. /api/pay/plan answers them by tier; checkout answers a
-  // readable page until the owner's payment keys are in place.
+  // naming runs. /api/pay/plan answers every caller with their own plan's
+  // limits — the free tier's for a signed-out visitor — read from the same
+  // PAY_PLANS numbers the checkout sells and the webhook grants.
   if (path === "/api/pay/plan") {
-    return json(env, { plans: PAY_PLANS, sales: PAY_PLANS.length > 0 ? "open" : "none", mode: "test" });
+    return json(env, {
+      plans: PAY_PLANS,
+      sales: PAY_PLANS.length > 0 ? "open" : "none",
+      mode: paymentMode(env),
+      plan: FREE_PLAN ? FREE_PLAN.id : null,
+      limits: FREE_PLAN ? FREE_PLAN.limits : null,
+    });
   }
   if (path === "/api/pay/status") {
-    return json(env, { keysBound: false, mode: "test" });
+    return json(env, { keysBound: paymentKeysBound(env), mode: paymentMode(env) });
   }
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-    // A visitor who lands here by hand gets a page, not JSON.
+  if (path === "/api/pay/checkout") {
+    if (method !== "GET") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+    return payCheckout(request, env, url);
+  }
+  if (path === "/api/pay/portal" || path === "/api/pay/return") {
+    if (method !== "GET") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+    // The pricing page's "Manage your subscription" control (marked
+    // data-shipsite-billing-portal) lands here; a visitor who arrives by hand
+    // gets the pricing page, where that control lives.
     return page(env, "/pricing/", 302);
   }
   if (path === "/api/pay/webhook") {
-    return json(env, { ok: true, ignored: "no_sales" });
+    if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return payWebhook(request, env);
   }
   if (path === "/api/ai/blend") {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);

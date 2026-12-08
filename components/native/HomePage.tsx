@@ -87,6 +87,27 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <NicknameTool strings={t} />
           </div>
         </section>
+        <section className="tool-section" id="pricing" data-capability="checkout">
+          <div className="section-inner">
+            <h2>Free to use, with Pro if you want more</h2>
+            <p className="section-lede">
+              Every blend on this page is free and unlimited — no account, nothing to install. If you
+              would rather have names written out for you, Pro adds AI-written names with why each one
+              works: $2 for your first month, then $9/month.
+            </p>
+            <p className="closing-line">
+              <a
+                className="plan-buy"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout
+                data-product="pro"
+              >
+                Get Pro — $2 first month
+              </a>{" "}
+              <a href="/pricing/">See all plans and manage a subscription</a>
+            </p>
+          </div>
+        </section>
         <section className="tool-section" id="contact" data-capability="contact-message">
           <div className="section-inner">
             <h2>Contact us</h2>

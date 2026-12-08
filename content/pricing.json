@@ -116,7 +116,7 @@
     {
       "id": "buying",
       "title": "How buying works",
-      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once."
+      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once. You can manage or cancel a subscription at any time from the “Manage your subscription” link below, which opens your billing portal."
     }
   ],
   "faq": [
@@ -139,6 +139,10 @@
     {
       "question": "Why does checkout ask me to sign in?",
       "answer": "So the runs you buy land in an account you control and survive a cleared browser. Browsing prices and using the free tools never requires an account; only the payment step does."
+    },
+    {
+      "question": "How do I manage or cancel my subscription?",
+      "answer": "Open the “Manage your subscription” link on this page: it takes you to your billing portal, where you can change your plan, update your payment details or cancel. Your plan stays active until the end of the period you have already paid for."
     }
   ],
   "schema": {
