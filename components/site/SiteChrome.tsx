@@ -1,11 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
+
+type Me = { email?: string; plan?: string; subscription?: number } | null;
+
+/** The header's account control: Sign in with Google when signed out, the
+ * signed-in identity with the plan and a way to cancel when in. */
+function AccountControl({ here }: { here: string }) {
+  const [me, setMe] = useState<Me>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/auth/me", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (!live) return;
+        setMe(body?.user?.email ? { email: body.user.email, plan: body.plan, subscription: body.subscription ? 1 : 0 } : null);
+      })
+      .catch(() => null)
+      .finally(() => {
+        if (live) setReady(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [here]);
+  if (me?.email) {
+    return (
+      <span className="chrome-account">
+        <span className="chrome-account-name">{me.email}</span>
+        <a className="chrome-link" href="/api/pay/portal">Manage plan</a>
+        <a
+          className="chrome-link"
+          href="#"
+          onClick={async (event) => {
+            event.preventDefault();
+            await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+            window.location.assign(here || "/");
+          }}
+        >
+          Sign out
+        </a>
+      </span>
+    );
+  }
+  return (
+    <a
+      className="chrome-cta chrome-signin"
+      data-shipsite-google-login
+      href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`}
+    >
+      Sign in with Google
+    </a>
+  );
+}
 
 function BrandMark() {
   return (
@@ -53,6 +106,7 @@ export function SiteHeader({
           ))}
         </nav>
         <a className="chrome-cta" href="/#blend">Blend names</a>
+        <AccountControl here={pathname ?? currentPath ?? "/"} />
         <button
           type="button"
           className="menu-button"
@@ -71,6 +125,9 @@ export function SiteHeader({
             </a>
           ))}
           <a href="/#blend" onClick={() => setOpen(false)}>Blend names</a>
+          <div className="phone-menu-account">
+            <AccountControl here={pathname ?? currentPath ?? "/"} />
+          </div>
         </div>
       )}
     </header>

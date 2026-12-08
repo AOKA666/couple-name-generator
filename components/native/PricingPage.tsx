@@ -9,13 +9,22 @@ type Section = {
   body?: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
-  table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
+  table?: { caption?: string; columns: string[]; rows: { cells: string[]; recordKey?: string; observedAt?: string }[] };
+};
+
+// recordKey in content/pricing.json → tier id the Worker's checkout charges.
+const TIER_BY_RECORD: Record<string, string> = {
+  "plan-pro": "pro",
+  "plan-pro-yearly": "pro-yearly",
+  "plan-studio": "studio",
+  "plan-studio-yearly": "studio-yearly",
+  "pack-100": "pack-100",
+  "pack-300": "pack-300",
 };
 
 /** Pricing: a conventional, scannable pricing page — plan cards, one
- * comparison table, how payment works, FAQ. The owner sells nothing from
- * this page: it renders the plans as content, with the free tool as the
- * action. */
+ * comparison table, how payment works, FAQ. Every paid plan carries its own
+ * checkout link; checkout asks the visitor to sign in first. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
@@ -54,19 +63,27 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <tbody>
                       {section.table.rows.map((row, i) => (
                         <tr key={i}>
-                          {row.cells.map((cell, j) => <td key={j}>{cell}</td>)}
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>
+                              {cell}
+                              {j === 1 && row.recordKey && TIER_BY_RECORD[row.recordKey] ? (
+                                <>
+                                  {" "}
+                                  <a
+                                    className="plan-buy"
+                                    data-shipsite-checkout="true"
+                                    href={`/api/pay/checkout?plan=${TIER_BY_RECORD[row.recordKey]}`}
+                                  >
+                                    Buy
+                                  </a>
+                                </>
+                              ) : null}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  {section.table.rows.some((r) => r.observedAt) && (
-                    <p className="table-note">
-                      {t.tableCheckedPrefix}{" "}
-                      <time dateTime={section.table.rows.find((r) => r.observedAt)?.observedAt}>
-                        {section.table.rows.find((r) => r.observedAt)?.observedAt}
-                      </time>
-                    </p>
-                  )}
                 </div>
               ) : null}
             </section>

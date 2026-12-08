@@ -101,6 +101,32 @@
       "lastModified": "2026-12-07"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Tools + Optional Pro Plan",
+      "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Couple Name Generator",
@@ -217,6 +243,10 @@
     {
       "label": "Name Generator",
       "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -1093,9 +1123,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1617,6 +1647,10 @@
       "title": "Site",
       "links": [
         {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
         }
@@ -1641,13 +1675,6 @@
     }
   ],
   "footerNote": "Couple Name Generator is an independent site; example names like Bennifer belong to their owners. Free blending runs on your own device and nothing is uploaded; AI naming runs are sold on the paid plans.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
