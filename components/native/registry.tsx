@@ -10,6 +10,7 @@ import CookiesPage from "./CookiesPage";
 import CoupleNicknameGeneratorPage from "./CoupleNicknameGeneratorPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import PricingPage from "./PricingPage";
 import WeddingHashtagGeneratorPage from "./WeddingHashtagGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/couple-nickname-generator/": CoupleNicknameGeneratorPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/pricing/": PricingPage,
   "/wedding-hashtag-generator/": WeddingHashtagGeneratorPage,
 };
 

@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Couple Name Generator – Blend Two Names Instantly, Free",
-      "description": "Blend two names into one couple name in seconds. Free name combiner in your browser — no signup, nothing uploaded. Get ship names, nicknames and wedding hashtags.",
+      "title": "Couple Name Generator – Free Couple Names & Ship Names",
+      "description": "Free couple names generator: blend two names into one couple name, ship name or nickname in seconds. No signup, nothing uploaded — try Ben + Jennifer.",
       "index": true,
       "canonical": "/",
       "navLabel": "Name Generator",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:5b43c2cc61e8ba65e177c317b5139b78a1788b688ee4dce9e8334f8820cdeb85",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wedding-hashtag-generator/",
@@ -96,6 +96,32 @@
         "follow_contextual_cta"
       ],
       "copyContractRef": "copy:f290e324fdd837e10fc701e58b43a4fb14f45598518827b83c18174039fdc58f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Tools + Optional Pro Plan",
+      "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
@@ -217,6 +243,10 @@
     {
       "label": "Name Generator",
       "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -1093,9 +1123,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1617,6 +1647,10 @@
       "title": "Site",
       "links": [
         {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
         }
@@ -1641,13 +1675,7 @@
     }
   ],
   "footerNote": "Couple Name Generator is an independent site; example names like Bennifer belong to their owners. Free blending runs on your own device and nothing is uploaded; AI naming runs are sold on the paid plans.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "clarity": "zpdx1mp623",

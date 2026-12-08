@@ -2,9 +2,9 @@
 // static asset; a null answer means "not an API route, let the assets layer
 // have it".
 //
-// The site is free: nothing is sold, so the payment routes the plan declared
-// answer honestly (no plans, no checkout) instead of inventing a charge. The
-// contact form is the one route that stores something, in D1.
+// Google sign-in and Waffo payments live in auth.mjs and pay.mjs; this file
+// routes, plus the contact form and the event sink (the routes that store
+// something in D1).
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -48,6 +48,9 @@ function clean(value, max) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+import { googleConfigured, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
+import { payStatus, payPlans, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
+
 /**
  * Whether the caller is a browser navigating (it accepts HTML), as opposed to
  * a script that wants an API answer.
@@ -55,16 +58,6 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function wantsPage(request) {
   const accept = request.headers.get("Accept") || "";
   return /text\/html/i.test(accept);
-}
-
-/**
- * The one place that decides whether Google sign-in exists on this deployment:
- * /api/auth/config and /api/auth/google/start both read it, so they can never
- * disagree. Nothing on the site's pages offers sign-in, so in practice this is
- * false until the owner saves a Google client on the Worker.
- */
-function googleConfigured(env) {
-  return Boolean(env && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
@@ -227,39 +220,35 @@ export async function handleApi(request, env, url) {
     return contact(request, env);
   }
 
-  // The site sells nothing: the pricing contract has no tiers, and these
-  // routes say so in the way their caller can read.
-  if (path === "/api/pay/plan") {
-    return json(env, { plans: [], sales: "none", mode: "test" });
-  }
-  if (path === "/api/pay/status") {
-    return json(env, { keysBound: false, mode: "test" });
-  }
-  if (path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-    // A visitor who lands here by hand gets the home page, not JSON.
-    return page(env, "/");
-  }
-  if (path === "/api/pay/webhook") {
-    return json(env, { ok: true, ignored: "no_sales" });
-  }
+  // Payments (Waffo) — the pricing contract's tiers, sold with the keys and
+  // product ids each environment's wrangler.toml records.
+  if (path === "/api/pay/plan") return payPlans(request, env);
+  if (path === "/api/pay/status") return payStatus(env);
+  if (path === "/api/pay/checkout") return payCheckout(request, env, url);
+  if (path === "/api/pay/portal") return payPortal(request, env, url);
+  if (path === "/api/pay/return") return payReturn(request, env, url);
+  if (path === "/api/pay/webhook") return payWebhook(request, env);
   if (path === "/api/ai/blend") {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);
   }
   if (path === "/api/auth/config") {
-    // No accounts on this site: the site never shows a sign-in control. The
-    // readiness flag is read from the same configuration the start route uses,
-    // so the two can never disagree.
+    // The readiness flag is read from the same configuration the start route
+    // uses (auth.mjs's googleConfigured), so the two can never disagree.
     return json(env, { sign_in_ready: googleConfigured(env) });
   }
   if (path === "/api/auth/google/start") {
-    if (!googleConfigured(env)) {
-      // No Google client on this deployment: never redirect into an OAuth flow
-      // that does not exist. A browser is sent to the page that says so (a
-      // person's click lands on a page); a script gets JSON it can read.
-      if (wantsPage(request)) return page(env, "/sign-in-not-set-up/", 302);
-      return json(env, { error: "google_auth_not_configured" }, 409);
-    }
-    return page(env, "/", 302);
+    if (method !== "GET" && method !== "HEAD") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
+    return authStart(request, env, url);
+  }
+  if (path === "/api/auth/google/callback") {
+    return authCallback(request, env, url);
+  }
+  if (path === "/api/auth/me") {
+    return authMe(request, env);
+  }
+  if (path === "/api/auth/logout") {
+    if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return authLogout(request, env);
   }
   if (path === "/api/health") {
     return json(env, { ok: true });
