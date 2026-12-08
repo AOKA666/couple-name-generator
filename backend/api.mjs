@@ -6,6 +6,119 @@
 // answer honestly (no plans, no checkout) instead of inventing a charge. The
 // contact form is the one route that stores something, in D1.
 
+// The pricing contract's tiers (plan .shipsite/plan/pricing.md, "tiers").
+// The free tool stands on its own; Pro / Studio / credit packs add AI naming
+// runs. /api/pay/plan answers them by tier; /api/pay/checkout answers a
+// readable page (302 to /pricing/) until the owner's payment keys are in
+// place, so no visitor is charged before the provider is connected.
+const PAY_PLANS = [
+  {
+    id: "free",
+    name: "Free",
+    billing_period: "none",
+    price_usd: 0,
+    limits: { metered_units_per_month: 0, device_blends_per_pair: 60, saved_names_local: 20, name_pairs_per_run: 1 },
+    entitlements: [
+      "Every blend from your two names, worked out on your own device in under a second",
+      "Names in both orders, clipped compounds, syllable swaps and anagram pairs",
+      "Copy any name, star up to 20 favourites, download the list as a text file",
+      "No sign-in, and no cap on how many times you blend",
+    ],
+    checkout: "disabled",
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    billing_period: "month",
+    price_usd: 9,
+    limits: { metered_units_per_month: 240, name_pairs_per_run: 1, saved_names_synced: 500 },
+    entitlements: [
+      "Names written out, not just spliced: 12 names per run, each with why it works and how to say it",
+      "Nothing to wait for on your phone: the writing happens on our side and comes back in seconds",
+      "Your favourites stay saved and open on your partner's phone too",
+      "A wedding hashtag set written from your own two names",
+      "Commercial licence for invitations, couple merch and shop or social handles",
+      "240 AI naming runs a month",
+    ],
+    checkout: "enabled",
+    intro_offer: { kind: "first_period_price", price_usd: 2, label: "$2 for your first month, then $9/month" },
+  },
+  {
+    id: "pro-annual",
+    name: "Pro",
+    billing_period: "year",
+    price_usd: 90,
+    limits: { metered_units_per_month: 240, name_pairs_per_run: 1, saved_names_synced: 500 },
+    entitlements: [
+      "Names written out, not just spliced: 12 names per run, each with why it works and how to say it",
+      "Nothing to wait for on your phone: the writing happens on our side and comes back in seconds",
+      "Your favourites stay saved and open on your partner's phone too",
+      "A wedding hashtag set written from your own two names",
+      "Commercial licence for invitations, couple merch and shop or social handles",
+      "240 AI naming runs a month",
+    ],
+    checkout: "enabled",
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    billing_period: "month",
+    price_usd: 19,
+    limits: { metered_units_per_month: 640, name_pairs_per_run: 5, saved_names_synced: 5000 },
+    entitlements: [
+      "Up to five couples' names in one go, so a whole client list is done in one sitting",
+      "Names written out with why they work, ready to show someone else",
+      "Nothing to wait for on your phone: the writing happens on our side",
+      "Saved sets for every client, kept apart and synced",
+      "Commercial licence for stationery, merch and shop or social handles",
+      "640 AI naming runs a month",
+    ],
+    checkout: "enabled",
+  },
+  {
+    id: "studio-annual",
+    name: "Studio",
+    billing_period: "year",
+    price_usd: 190,
+    limits: { metered_units_per_month: 640, name_pairs_per_run: 5, saved_names_synced: 5000 },
+    entitlements: [
+      "Up to five couples' names in one go, so a whole client list is done in one sitting",
+      "Names written out with why they work, ready to show someone else",
+      "Nothing to wait for on your phone: the writing happens on our side",
+      "Saved sets for every client, kept apart and synced",
+      "Commercial licence for stationery, merch and shop or social handles",
+      "640 AI naming runs a month",
+    ],
+    checkout: "enabled",
+  },
+  {
+    id: "pack-100",
+    name: "100 AI runs",
+    billing_period: "none",
+    price_usd: 6,
+    limits: { metered_units_per_month: 100, name_pairs_per_run: 1 },
+    entitlements: [
+      "100 AI naming runs that never expire",
+      "12 written names with their reasons per run",
+      "A wedding hashtag set written from your own two names",
+    ],
+    checkout: "enabled",
+  },
+  {
+    id: "pack-300",
+    name: "300 AI runs",
+    billing_period: "none",
+    price_usd: 15,
+    limits: { metered_units_per_month: 300, name_pairs_per_run: 1 },
+    entitlements: [
+      "300 AI naming runs that never expire",
+      "12 written names with their reasons per run",
+      "A wedding hashtag set written from your own two names",
+    ],
+    checkout: "enabled",
+  },
+];
+
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -227,17 +340,19 @@ export async function handleApi(request, env, url) {
     return contact(request, env);
   }
 
-  // The site sells nothing: the pricing contract has no tiers, and these
-  // routes say so in the way their caller can read.
+  // The pricing contract's tiers (plan .shipsite/plan/pricing.md, "tiers"):
+  // the free tool stands on its own, and Pro / Studio / credit packs add AI
+  // naming runs. /api/pay/plan answers them by tier; checkout answers a
+  // readable page until the owner's payment keys are in place.
   if (path === "/api/pay/plan") {
-    return json(env, { plans: [], sales: "none", mode: "test" });
+    return json(env, { plans: PAY_PLANS, sales: PAY_PLANS.length > 0 ? "open" : "none", mode: "test" });
   }
   if (path === "/api/pay/status") {
     return json(env, { keysBound: false, mode: "test" });
   }
   if (path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-    // A visitor who lands here by hand gets the home page, not JSON.
-    return page(env, "/");
+    // A visitor who lands here by hand gets a page, not JSON.
+    return page(env, "/pricing/", 302);
   }
   if (path === "/api/pay/webhook") {
     return json(env, { ok: true, ignored: "no_sales" });

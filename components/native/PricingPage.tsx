@@ -9,7 +9,7 @@ type Section = {
   body?: string;
   items?: { title: string; body: string }[];
   steps?: { title: string; body: string }[];
-  table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
+  table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string; recordKey?: string }[] };
 };
 
 /** Pricing: a conventional, scannable pricing page — plan cards, one
@@ -17,6 +17,16 @@ type Section = {
  * this page: it renders the plans as content, with the free tool as the
  * action. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
+  // content/pricing.json's recordKeys map onto the pricing contract's tier ids
+  const TIER_ID: Record<string, string> = {
+    "plan-pro": "pro",
+    "plan-pro-yearly": "pro-annual",
+    "plan-studio": "studio",
+    "plan-studio-yearly": "studio-annual",
+    "pack-100": "pack-100",
+    "pack-300": "pack-300",
+  };
+  const tierIdFor = (key: string) => TIER_ID[key] ?? key;
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
   return (
@@ -54,7 +64,23 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     <tbody>
                       {section.table.rows.map((row, i) => (
                         <tr key={i}>
-                          {row.cells.map((cell, j) => <td key={j}>{cell}</td>)}
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>
+                              {cell}
+                              {j === 0 && row.recordKey ? (
+                                <>{" "}
+                                  <a
+                                    className="plan-buy"
+                                    href={`/api/pay/checkout?plan=${tierIdFor(row.recordKey)}`}
+                                    data-shipsite-checkout
+                                    data-product={tierIdFor(row.recordKey)}
+                                  >
+                                    Get {cell}
+                                  </a>
+                                </>
+                              ) : null}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                     </tbody>

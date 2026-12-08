@@ -1,0 +1,78 @@
+{
+  "title": "Ship Name Generator – Blend Two Names Into One",
+  "description": "Blend two names into one couple ship name. Our generator explains how the blend works, shows real examples and gives dozens of copy-ready ship names instantly.",
+  "h1": "Ship Name Generator",
+  "heroText": "A ship name is the blended nickname fans give a couple — one word made from two names, the way Brangelina joined Brad and Angelina. This couple ship name generator takes your two names and returns dozens of copy-ready blends in your browser, each labelled with how it was made. Nothing is uploaded: your names never leave your device.",
+  "ctas": [
+    {
+      "label": "Generate ship names",
+      "href": "/ship-name-generator/",
+      "primary": true
+    },
+    {
+      "label": "See couple nicknames",
+      "href": "/couple-nickname-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-ship-name",
+      "title": "What is a ship name?",
+      "body": "A ship name is a single word that stands in for two people together. Fans of a celebrity couple coined the convention — Brad and Angelina became Brangelina — and it stuck: whenever two names belong together, people blend them into one portmanteau so the pair gets a name of its own. A good blend keeps the strongest sounds of both names, so everyone who hears it can trace it back to the two people it names."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the ship name generator works",
+      "body": "The same blend engine that powers our couple name generator runs right on this page, preset for ship names. Enter two names, and it splices them several ways — first half of one into the last half of the other, and the reverse — then ranks the results so the natural-sounding blends come first.",
+      "items": [
+        {
+          "title": "Enter both names",
+          "body": "First names give the friendliest blends, but surnames work when you want something that sounds more official."
+        },
+        {
+          "title": "Review the labelled candidates",
+          "body": "Every ship name in your list shows how it was blended, so you can see why it reads the way it does — and which ones to try saying aloud."
+        },
+        {
+          "title": "Copy or save your favourite",
+          "body": "Copy any blend with one tap, or save your shortlist and download it to keep the names you and your friends liked."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "An example ship name",
+      "body": "Take Olivia and Liam. Splicing the front of Olivia onto the end of Liam gives Liviam; the other direction gives Liamvia. Liviam keeps both names recognisable in five letters — that is the kind of blend the generator puts at the top of your list, alongside dozens of further variations with their blend methods shown."
+    },
+    {
+      "id": "uses",
+      "title": "Where couples and friends use ship names",
+      "body": "A ship name earns its keep wherever one word needs to stand for the two of you: group chats, social bios, fan accounts and inside jokes. Couples often pair their ship name with a wedding hashtag — blending the same two names that way. If you want softer nicknames rather than a single portmanteau, the couple nickname generator gives you that style instead."
+    },
+    {
+      "id": "try-it",
+      "title": "Make your ship name",
+      "body": "The generator is waiting at the top of this page. Type your two names and generate ship names until one of them sticks.",
+      "items": [
+        {
+          "title": "Generate ship names",
+          "body": "Scroll back to the tool, enter both names and copy the blend that sounds most like the two of you."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a ship name?",
+      "answer": "It is one blended word that names a pair — a portmanteau like Brangelina, built from two names so the couple has a single name of its own. The section above shows how two names splice into one."
+    },
+    {
+      "question": "Can friends use ship names too, or only couples?",
+      "answer": "Anyone can ship a pair: best friends, siblings, bandmates or a favourite duo from a show. Enter any two names and the blends work the same way."
+    },
+    {
+      "question": "Is a ship name the same as a couple name?",
+      "answer": "They overlap: a couple name is any nickname a couple goes by together, and a ship name is specifically the one-word blend. If you want nicknames beyond a single portmanteau, try the couple nickname generator."
+    }
+  ]
+}

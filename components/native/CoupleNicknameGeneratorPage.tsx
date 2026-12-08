@@ -78,6 +78,11 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
           <p className="closing-line">
             <a href="#nickname-tool">{t.nicknamePrimaryReady}</a>
           </p>
+          <p className="closing-line closing-related">
+            <a href="/ship-name-generator/">Ship name generator</a>
+            {" · "}
+            <a href="/wedding-hashtag-generator/">Wedding hashtag generator</a>
+          </p>
         </div>
       </main>
       <SiteFooter config={config} />

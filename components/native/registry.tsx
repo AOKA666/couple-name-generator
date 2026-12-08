@@ -11,6 +11,7 @@ import CoupleNicknameGeneratorPage from "./CoupleNicknameGeneratorPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import WeddingHashtagGeneratorPage from "./WeddingHashtagGeneratorPage";
+import ShipNameGeneratorPage from "./ShipNameGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,5 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/wedding-hashtag-generator/": WeddingHashtagGeneratorPage,
+  "/ship-name-generator/": ShipNameGeneratorPage,
 };
 

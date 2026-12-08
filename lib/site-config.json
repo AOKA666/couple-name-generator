@@ -211,12 +211,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/ship-name-generator/",
+      "contentKey": "ship-name-generator",
+      "role": "tool_variant",
+      "title": "Ship Name Generator – Blend Two Names Into One",
+      "description": "Blend two names into one couple ship name. Our generator explains how the blend works, shows real examples and gives dozens of copy-ready ship names instantly.",
+      "index": true,
+      "navLabel": "Ship Name Generator",
+      "lastModified": "2026-12-08",
+      "canonical": "/ship-name-generator/"
     }
   ],
   "nav": [
     {
       "label": "Name Generator",
       "href": "/"
+    },
+    {
+      "label": "Ship Names",
+      "href": "/ship-name-generator/"
     }
   ],
   "navGroups": [
@@ -230,6 +245,10 @@
         {
           "label": "Nicknames",
           "href": "/couple-nickname-generator/"
+        },
+        {
+          "label": "Ship Names",
+          "href": "/ship-name-generator/"
         }
       ]
     }
@@ -1093,9 +1112,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1610,6 +1629,10 @@
         {
           "label": "Nicknames",
           "href": "/couple-nickname-generator/"
+        },
+        {
+          "label": "Ship Names",
+          "href": "/ship-name-generator/"
         }
       ]
     },
@@ -1641,13 +1664,6 @@
     }
   ],
   "footerNote": "Couple Name Generator is an independent site; example names like Bennifer belong to their owners. Free blending runs on your own device and nothing is uploaded; AI naming runs are sold on the paid plans.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "clarity": "zpdx1mp623",

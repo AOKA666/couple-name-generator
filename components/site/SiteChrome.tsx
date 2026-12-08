@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
 
@@ -53,6 +54,7 @@ export function SiteHeader({
           ))}
         </nav>
         <a className="chrome-cta" href="/#blend">Blend names</a>
+        <AccountArea />
         <button
           type="button"
           className="menu-button"
@@ -71,6 +73,7 @@ export function SiteHeader({
             </a>
           ))}
           <a href="/#blend" onClick={() => setOpen(false)}>Blend names</a>
+          <AccountArea layout="list" />
         </div>
       )}
     </header>

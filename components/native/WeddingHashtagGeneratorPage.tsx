@@ -115,6 +115,11 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
             <p className="closing-line">
               <a href="#hashtag-tool">{t.hashtagPrimaryReady}</a>
             </p>
+            <p className="closing-line closing-related">
+              <a href="/ship-name-generator/">Ship name generator</a>
+              {" · "}
+              <a href="/couple-nickname-generator/">Couple nickname generator</a>
+            </p>
           </div>
         </section>
       </main>
