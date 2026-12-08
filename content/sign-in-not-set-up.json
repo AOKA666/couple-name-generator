@@ -1,0 +1,19 @@
+{
+  "title": "Accounts are not set up yet — Couple Name Generator",
+  "description": "Google sign-in is not configured on this site yet, so paid plans cannot be purchased at the moment. The free tools still work completely.",
+  "h1": "Accounts are not set up yet",
+  "heroText": "You reached this page because signing in or buying a plan is not available on this site yet. Nothing is broken and nothing was charged: every blending tool stays free and complete in your browser.",
+  "sections": [
+    {
+      "id": "what-happens",
+      "title": "What this means",
+      "body": "Pro plans (AI-written couple names with explanations, favourites that sync across devices) are planned, but selling them is not switched on yet, so checkout cannot complete. You were not charged anything.\n\nEverything you can do today still works exactly as before: blending names, hashtags and nicknames all run on your own device, and your inputs never leave it."
+    }
+  ],
+  "ctas": [
+    {
+      "label": "Back to the free name blender",
+      "href": "/"
+    }
+  ]
+}

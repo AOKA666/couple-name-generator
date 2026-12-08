@@ -12,6 +12,20 @@ import {
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { postEvent } from "@/lib/funnel";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+
+const PRO_OFFER: PaywallOffer = {
+  id: "pro-intro",
+  tierId: "pro",
+  button: "Get Pro — $2 first month",
+  terms: "then $9/month",
+  href: "/api/pay/checkout?plan=pro",
+};
+const PRO_BULLETS = [
+  "12 AI-written names per run, each with why it works",
+  "Written on our side — back in seconds",
+  "Favourites sync across devices",
+] as const;
 
 const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
 const MAX_NAMES = 5;
@@ -188,6 +202,25 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setError("");
   };
 
+  // Funnel: one paywall_shown when the offer card first shows with results,
+  // and cta_click from its checkout button (the data attributes are on the
+  // card the OfferCard component renders).
+  const offerRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (state !== "result" || blends.length === 0) return;
+    postEvent("paywall_shown", { moment: "result", offer_id: "pro-intro", variant: "control" });
+    const card = offerRef.current;
+    if (!card) return;
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("a[data-shipsite-cta]")) {
+        postEvent("cta_click", { moment: "result", offer_id: "pro-intro", variant: "control" });
+      }
+    };
+    card.addEventListener("click", onClick);
+    return () => card.removeEventListener("click", onClick);
+  }, [state, blends.length]);
+
   const suggested = suggestedBlend(blends);
   const rest = blends.filter((b) => b !== suggested);
   const primaryLabel =
@@ -342,6 +375,18 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
             <button type="button" className="tool-secondary" onClick={startOver}>
               {t.startOver}
             </button>
+          </div>
+          <div ref={offerRef}>
+            <OfferCard
+              moment="result"
+              offer={PRO_OFFER}
+              title="Want these names written, not just spliced?"
+              bullets={PRO_BULLETS}
+              headingLevel={3}
+            />
+            <p className="paywall-secondary">
+              <a href="/pricing/">See all plans and one-off packs</a>
+            </p>
           </div>
         </div>
       )}

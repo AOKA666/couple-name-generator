@@ -211,12 +211,40 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Free Tools + Optional Pro Plan",
+      "description": "Couple name blending is free and complete in your browser. Optional Pro plans add AI-written names with explanations; one-off packs are also available.",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/"
+    },
+    {
+      "path": "/sign-in-not-set-up/",
+      "contentKey": "sign-in-not-set-up",
+      "title": "Accounts are not set up yet",
+      "description": "Google sign-in is not configured on this site yet, so paid plans cannot be purchased at the moment. The free tools still work completely.",
+      "index": false,
+      "indexPolicy": "noindex",
+      "role": "status",
+      "routeCompositionRequired": false,
+      "compositionIdOrTemplateFamily": "route:/sign-in-not-set-up/"
     }
   ],
   "nav": [
     {
       "label": "Name Generator",
       "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [
@@ -1093,9 +1121,9 @@
       "text-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1641,13 +1669,6 @@
     }
   ],
   "footerNote": "Couple Name Generator is an independent site; example names like Bennifer belong to their owners. Free blending runs on your own device and nothing is uploaded; AI naming runs are sold on the paid plans.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "clarity": "zpdx1mp623",

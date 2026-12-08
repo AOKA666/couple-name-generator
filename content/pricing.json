@@ -18,17 +18,71 @@
       "items": [
         {
           "title": "Free",
-          "body": "All device-side blending on every page of Couple Name Generator: couple names, nicknames and wedding hashtags, with no stated cap on use, no sign-up, nothing uploaded. This is the tool most visitors need, and it stays free."
+          "plan": "free",
+          "price": "$0",
+          "priceNote": "free for good",
+          "runs": "Unlimited device blending",
+          "billing": "No account, no card",
+          "features": ["Couple names, nicknames and wedding hashtags on every page", "No stated cap on use, nothing uploaded", "The tool most visitors need — it stays free"],
+          "cta": { "label": "Start blending free", "href": "/" }
         },
         {
-          "title": "Monthly AI plans",
-          "body": "- Pro: $9/month, 240 AI naming runs a month. Intro offer: $2 for your first month, then $9/month.\n- Pro yearly: $7.50/month equivalent, save 17%, billed $90 yearly.\n- Studio: $19/month, 640 AI naming runs a month.\n- Studio yearly: $15.83/month equivalent, save 17%, billed $190 yearly."
+          "title": "Pro",
+          "plan": "pro",
+          "lead": "Intro offer: $2 for your first month, then $9/month",
+          "price": "$2 first month",
+          "priceNote": "then $9/month",
+          "runs": "240 AI naming runs a month",
+          "billing": "Monthly, cancel anytime",
+          "features": ["Every run returns AI-written name ideas, each with why it works", "Written on our side and back in seconds", "Favourites sync across devices"]
         },
         {
-          "title": "One-time credit packs",
-          "body": "- 100 AI runs: $6 once, $0.060 per run, credits never expire.\n- 300 AI runs: $15 once, $0.050 per run, credits never expire.\n\nBuy when you need a fixed batch, for example every hashtag idea for one wedding. Unused credits stay in your account."
+          "title": "Pro yearly",
+          "plan": "pro-annual",
+          "price": "$90/year",
+          "priceNote": "$7.50/month, save $18 a year",
+          "runs": "240 AI naming runs a month",
+          "billing": "Yearly, cancel anytime",
+          "features": ["Everything in Pro", "Two months free against the monthly price"]
+        },
+        {
+          "title": "Studio",
+          "plan": "studio",
+          "price": "$19/month",
+          "priceNote": "billed monthly",
+          "runs": "640 AI naming runs a month",
+          "billing": "Monthly, cancel anytime",
+          "features": ["Everything in Pro", "A much larger monthly allowance for heavy naming work"]
+        },
+        {
+          "title": "Studio yearly",
+          "plan": "studio-annual",
+          "price": "$190/year",
+          "priceNote": "$15.83/month, save $38 a year",
+          "runs": "640 AI naming runs a month",
+          "billing": "Yearly, cancel anytime",
+          "features": ["Everything in Studio", "Two months free against the monthly price"]
+        },
+        {
+          "title": "100 AI runs",
+          "plan": "pack-100",
+          "price": "$6 once",
+          "priceNote": "$0.060 per run",
+          "runs": "100 runs, never expire",
+          "billing": "One-time",
+          "features": ["A fixed batch, for example every hashtag idea for one wedding", "Unused credits stay in your account"]
+        },
+        {
+          "title": "300 AI runs",
+          "plan": "pack-300",
+          "price": "$15 once",
+          "priceNote": "$0.050 per run",
+          "runs": "300 runs, never expire",
+          "billing": "One-time",
+          "features": ["Our best per-run price", "Unused credits stay in your account"]
         }
-      ]
+      ],
+      "paymentMarks": "Pay at checkout with card, Apple Pay or Google Pay."
     },
     {
       "id": "compare",

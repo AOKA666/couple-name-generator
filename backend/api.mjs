@@ -227,20 +227,37 @@ export async function handleApi(request, env, url) {
     return contact(request, env);
   }
 
-  // The site sells nothing: the pricing contract has no tiers, and these
-  // routes say so in the way their caller can read.
+  // The pricing contract's tiers. Payments are not connected on this
+  // deployment yet (no provider keys), so the routes answer honestly: the
+  // plans are listed with their contract amounts, and checkout says sales are
+  // not set up instead of inventing a charge.
+  const plans = [
+    { id: "free", name: "Free", price_usd: 0, billing_period: null, runs_per_month: null, description: "Browser-side blending, unlimited, on the visitor's device." },
+    { id: "pro", name: "Pro", price_usd: 9, billing_period: "month", runs_per_month: 240, intro_offer: { price_usd: 2, first_period: "month", label: "$2 first month, then $9/month" } },
+    { id: "pro-yearly", name: "Pro (yearly)", price_usd: 90, billing_period: "year", runs_per_month: 240, savings_usd_per_year: 18 },
+    { id: "studio", name: "Studio", price_usd: 19, billing_period: "month", runs_per_month: 640 },
+    { id: "studio-yearly", name: "Studio (yearly)", price_usd: 190, billing_period: "year", runs_per_month: 640, savings_usd_per_year: 38 },
+    { id: "pack-100", name: "One-off pack — 100 runs", price_usd: 6, billing_period: "one-time", runs_total: 100 },
+    { id: "pack-300", name: "One-off pack — 300 runs", price_usd: 15, billing_period: "one-time", runs_total: 300 },
+  ];
+  const paymentsConfigured = Boolean(env.PAYMENT_PROVIDER && (env.PAYMENT_PRIVATE_KEY || env.PAYMENT_API_KEY));
   if (path === "/api/pay/plan") {
-    return json(env, { plans: [], sales: "none", mode: "test" });
+    return json(env, { plans, sales: paymentsConfigured ? "live" : "not_set_up", mode: paymentsConfigured ? "live" : "test" });
   }
   if (path === "/api/pay/status") {
-    return json(env, { keysBound: false, mode: "test" });
+    return json(env, { keysBound: paymentsConfigured, mode: paymentsConfigured ? "live" : "test" });
   }
   if (path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-    // A visitor who lands here by hand gets the home page, not JSON.
-    return page(env, "/");
+    // No provider keys on this deployment: a person is sent to the page that
+    // says so (a click lands on a page, never raw JSON); a script gets JSON.
+    if (!paymentsConfigured) {
+      if (wantsPage(request)) return page(env, "/sign-in-not-set-up/", 302);
+      return json(env, { error: "checkout_not_configured", detail: "Sales are not set up on this deployment yet." }, 409);
+    }
+    return page(env, "/pricing/", 302);
   }
   if (path === "/api/pay/webhook") {
-    return json(env, { ok: true, ignored: "no_sales" });
+    return json(env, { ok: true, ignored: paymentsConfigured ? undefined : "no_keys" });
   }
   if (path === "/api/ai/blend") {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);

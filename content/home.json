@@ -132,7 +132,7 @@
     {
       "id": "free-vs-ai",
       "title": "Free, and private",
-      "body": "Every blend on this page is free with no stated cap, because the splicing runs in your browser, not on a server. There is no paid tier that unlocks a better blend: the same splicing takes surnames, pet names and up to five names for every visitor, and nothing you type ever leaves your device."
+      "body": "Every blend on this page is free and complete, with no stated cap, because the splicing runs in your browser, not on a server. No plan unlocks a better blend: the same splicing takes surnames, pet names and up to five names for every visitor, and nothing you type ever leaves your device. The only paid extras are the optional Pro and Studio plans on the pricing page, which buy AI-written name ideas with explanations — a separate feature that runs on our server, never a better blend than the free one here."
     },
     {
       "id": "faq",
@@ -147,7 +147,7 @@
     },
     {
       "question": "Is there a limit on how many blends I can make?",
-      "answer": "No. The blending runs on your own device, so there is no account, no daily count and no cap. Enter as many name pairs as you like and keep the blends you want — every tool on this site is free."
+      "answer": "No. The blending runs on your own device, so there is no account, no daily count and no cap, and every tool on this site stays free for blending. Enter as many name pairs as you like and keep the blends you want. The only paid options are the Pro and Studio plans on the pricing page, which buy AI-written name ideas with explanations — an optional extra, not a better blend."
     },
     {
       "question": "Can I use it for wedding hashtags?",
@@ -155,7 +155,7 @@
     },
     {
       "question": "Do you keep the names I enter?",
-      "answer": "No. The free blending happens in your browser; the names you type never leave your device and nothing is uploaded to a server."
+      "answer": "No. The free blending happens in your browser; the names you type never leave your device and nothing is uploaded to a server. The only exception is an optional paid AI naming run (Pro or Studio), which sends your input to our server to be written up — the pricing page says so before you buy one."
     }
   ],
   "schema": {

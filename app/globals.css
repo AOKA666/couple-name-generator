@@ -942,12 +942,33 @@ a:hover {
 }
 .plan-card {
   background: var(--surface, #ffffff);
+  border: 1px solid var(--edge, #7A635B);
   border-radius: 14px;
   padding: 22px;
 }
 .plan-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.2rem; }
-.plan-card--lead { background: var(--accent); color: var(--on-accent); }
-.plan-card--lead h3 { color: var(--on-accent); }
+.plan-card--lead { background: var(--accent, #B01E5B); color: #ffffff; border-color: var(--accent, #B01E5B); }
+.plan-card--lead h3 { color: #ffffff; }
+.plan-card--lead .plan-price strong { color: #ffffff; }
+.plan-card--lead .plan-price-note,
+.plan-card--lead .plan-fact { color: #fdeef4; }
+.plan-price { font-size: 1.9rem; margin: 6px 0 2px; line-height: 1.2; }
+.plan-price strong { font-family: var(--font-display); font-size: 1.9rem; color: var(--accent, #B01E5B); }
+.plan-price-note { display: block; font-size: 0.85rem; color: #5e4f55; font-weight: 400; }
+.plan-lead { font-weight: 600; margin: 0 0 6px; }
+.plan-fact { font-size: 0.9rem; color: #5e4f55; margin: 2px 0; }
+.plan-features { margin: 10px 0 16px; padding-left: 1.1rem; }
+.plan-features li { margin-bottom: 6px; }
+.plan-card .go-button { display: block; width: 100%; text-align: center; }
+.plan-card--lead .go-button { background: #ffffff; color: var(--accent, #B01E5B); border: 1px solid #ffffff; }
+.plan-card--lead .go-button:hover { background: #fdeef4; color: var(--accent, #B01E5B); }
+.payment-marks { font-size: 0.85rem; color: #5e4f55; margin-top: 12px; }
+.reading-col { max-width: 720px; }
+.pricing-head { padding: 48px 0 8px; }
+.pricing-head h1 { font-family: var(--font-display); font-size: 2.2rem; margin: 0 0 10px; }
+.pricing-head .lede { color: #5e4f55; margin: 0; }
+.status-page { padding: 48px 0; }
+.status-page p { max-width: 60ch; }
 
 @media (max-width: 900px) {
   .first-screen,
