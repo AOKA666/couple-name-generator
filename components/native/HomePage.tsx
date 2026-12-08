@@ -91,7 +91,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <div className="section-inner">
             <h2>Free to use, with Pro if you want more</h2>
             <p className="section-lede">
-              Every blend on this page is free and unlimited — no account, nothing to install. If you
+              Every blend on this page is free — no account, nothing to install, up to five names per blend. If you
               would rather have names written out for you, Pro adds AI-written names with why each one
               works: $2 for your first month, then $9/month.
             </p>

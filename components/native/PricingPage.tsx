@@ -1,5 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
+import { PlanBuy, PortalBuy } from "./PlanBuy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -68,16 +69,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                             <td key={j}>
                               {cell}
                               {j === 0 && row.recordKey ? (
-                                <>{" "}
-                                  <a
-                                    className="plan-buy"
-                                    href={`/api/pay/checkout?plan=${tierIdFor(row.recordKey)}`}
-                                    data-shipsite-checkout
-                                    data-product={tierIdFor(row.recordKey)}
-                                  >
-                                    Get {cell}
-                                  </a>
-                                </>
+                                <PlanBuy
+                                  plan={tierIdFor(row.recordKey)}
+                                  label={`Get ${cell}`}
+                                  soon="Not buyable yet — sign-in coming soon"
+                                />
                               ) : null}
                             </td>
                           ))}
@@ -118,9 +114,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               place the terms and the questions above point to.
             </p>
             <p className="closing-line">
-              <a className="plan-buy" href="/api/pay/portal" data-shipsite-billing-portal>
-                Manage your subscription
-              </a>
+              <PortalBuy label="Manage your subscription" />
             </p>
           </section>
           <p className="closing-line">

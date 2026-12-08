@@ -2,7 +2,7 @@
   "title": "Pricing – Free Tools + Optional Pro Plan",
   "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
   "h1": "Pricing",
-  "heroText": "Everything you came here to do, blending two names into one, is free and runs on your own device with no sign-up. The paid plans below exist for one thing only: AI naming runs, which send your input to our server and return written-out name ideas in bulk. Buy them as a monthly plan or as packs that never expire.",
+  "heroText": "Everything you came here to do, blending two names into one, is free now — every blend on the site, up to five names per blend, no sign-up, nothing uploaded. The paid plans below exist for one thing only: AI naming runs, which send your input to our server and return written-out name ideas in bulk. Buy them as a monthly plan or as packs that never expire.",
   "ctas": [
     {
       "label": "Start blending free",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "All device-side blending on every page of Couple Name Generator: couple names, nicknames and wedding hashtags, with no stated cap on use, no sign-up, nothing uploaded. This is the tool most visitors need, and it stays free."
+          "body": "All device-side blending on every page of Couple Name Generator is free now: couple names, nicknames and wedding hashtags, up to five names per blend, no sign-up, nothing uploaded. This is the tool most visitors need, and it stays free."
         },
         {
           "title": "Monthly AI plans",
@@ -122,7 +122,7 @@
   "faq": [
     {
       "question": "What happens when I use up my monthly AI naming runs?",
-      "answer": "The tool tells you plainly that this month's allowance is used, and you choose: upgrade to Studio for a larger monthly allowance, buy a one-time pack, or go back to the free device tool, which never runs out. Nothing produces a fake or partial result once the allowance is spent."
+      "answer": "The tool tells you plainly that this month's allowance is used, and you choose: upgrade to Studio for a larger monthly allowance, buy a one-time pack, or go back to the free device tool, where blending stays free. Nothing produces a fake or partial result once the allowance is spent."
     },
     {
       "question": "Do AI naming runs from a pack expire?",

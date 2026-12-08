@@ -2,7 +2,7 @@
   "title": "Couple Nickname Generator – Cute Names for Two, Free",
   "description": "Turn two first names into cute couple nicknames: blends, pet names and handles you can copy in one tap. Free, instant, runs on your own device, no sign-up.",
   "h1": "Couple Nickname Generator",
-  "heroText": "Type two first names and get couple nicknames built from both of them: short blends, sweet pet names and handles that fit a social media handle field. The tool is preset for nicknames on this page, every result can copy to clipboard with one tap, and the whole thing runs on your own device, so no sign-up and nothing is uploaded. Free blending, with no stated cap on tries.",
+  "heroText": "Type two first names and get couple nicknames built from both of them: short blends, sweet pet names and handles that fit a social media handle field. The tool is preset for nicknames on this page, every result can copy to clipboard with one tap, and the whole thing runs on your own device, so no sign-up and nothing is uploaded. Free blending — up to five names per blend.",
   "ctas": [
     {
       "label": "Generate my nicknames",
@@ -147,7 +147,7 @@
     {
       "id": "free-vs-paid",
       "title": "Free blending, on your device",
-      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. There is no paid upgrade that changes the results: every blend, pet name, handle, ship name and monogram on this page comes from the same free blending, and nothing you type is uploaded."
+      "body": "Blending names on your device is free here — up to five names per blend — because it costs nothing to run. There is no paid upgrade that changes the results: every blend, pet name, handle, ship name and monogram on this page comes from the same free blending, and nothing you type is uploaded."
     },
     {
       "id": "try-more",
@@ -162,7 +162,7 @@
     },
     {
       "question": "Is this couple nickname generator free to use?",
-      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous, and there is no paid tier — the whole tool is free, with no stated cap on tries."
+      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous, and there is no paid tier — the whole tool is free, up to five names per blend."
     },
     {
       "question": "Do you store the names I type?",
