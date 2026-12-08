@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Couple Name Generator – Blend Two Names Instantly, Free",
-      "description": "Blend two names into one couple name in seconds. Free name combiner in your browser — no signup, nothing uploaded. Get ship names, nicknames and wedding hashtags.",
+      "title": "Couple Name Generator – Free Couple Names & Ship Names",
+      "description": "Free couple names generator: blend two names into one couple name, ship name or nickname in seconds. No signup, nothing uploaded — try Ben + Jennifer.",
       "index": true,
       "canonical": "/",
       "navLabel": "Name Generator",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:5b43c2cc61e8ba65e177c317b5139b78a1788b688ee4dce9e8334f8820cdeb85",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/wedding-hashtag-generator/",
@@ -1648,6 +1648,7 @@
       "live_payment_keys"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-7LMY8ZC1N5",
     "clarity": "zpdx1mp623",
