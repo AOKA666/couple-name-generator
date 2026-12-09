@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_fb3c0ce6-ec5"
 NEXT_PUBLIC_SITE_URL = "https://prj-fb3c0ce6-ec5-couple-name-gen.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -39,6 +40,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_fb3c0ce6-ec5"
 NEXT_PUBLIC_SITE_URL = "https://prj-fb3c0ce6-ec5-couple-name-gen.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 PAYMENT_STORE_ID = "STO_4lIIQZrcjkfPymMZDTqCOI"
@@ -72,6 +74,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_fb3c0ce6-ec5"
 NEXT_PUBLIC_SITE_URL = "https://couplenamegenerator.online"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_STORE_ID = "STO_4lIIQZrcjkfPymMZDTqCOI"

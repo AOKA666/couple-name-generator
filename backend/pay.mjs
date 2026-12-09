@@ -107,7 +107,13 @@ async function waffoFetch(env, path, body) {
 }
 
 export function payStatus(env) {
-  return json(env, { keysBound: payKeysBound(env), mode: paymentEnv(env).mode });
+  return json(env, {
+    keysBound: payKeysBound(env),
+    mode: paymentEnv(env).mode,
+    // The project this store belongs to, and the product ids checkout charges.
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products: TIERS.map((tier) => env[PRODUCT_VAR[tier.id]]).filter(Boolean),
+  });
 }
 
 export async function payPlans(request, env) {
@@ -175,12 +181,15 @@ export async function payCheckout(request, env, url) {
   if (!tier) return page("/pricing/?checkout=unknown-plan", 302);
   const account = await readSession(request, env);
   if (!account) {
-    return page(`/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tier.id}`)}`, 302);
+    // Buying needs an account. The site's own email sign-in on the pricing
+    // page works now, so the buyer goes there (with the plan kept) instead of
+    // to a sign-in that cannot run yet.
+    return page(`/pricing/?plan=${encodeURIComponent(tier.id)}#signin`, 302);
   }
   if (!payKeysBound(env)) return page("/pricing/?checkout=not-ready", 302);
   const productId = env[PRODUCT_VAR[tier.id]];
   if (!productId) return page("/pricing/?checkout=not-ready", 302);
-  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}`, metadata: { shipsite_project_id: "prj_fb3c0ce6-ec5", shipsite_tier_id: tier.id } };
+  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}`, orderMerchantExternalId: tier.id, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: tier.id } };
   if (tier.intro && !(await hasEverBought(env, account.email, tier.id))) {
     const couponId = env.PAYMENT_COUPON_PRO_INTRO;
     if (couponId) body.couponId = couponId;
@@ -200,7 +209,7 @@ export async function payReturn(request, env, url) {
 
 export async function payPortal(request, env, url) {
   const account = await readSession(request, env);
-  if (!account) return page(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
+  if (!account) return page(`/pricing/#signin`, 302);
   if (!payKeysBound(env)) return page("/pricing/?portal=not-ready", 302);
   const created = await waffoFetch(env, "/v1/actions/auth/issue-session-token", {
     storeId: env.PAYMENT_STORE_ID,
@@ -281,8 +290,8 @@ export async function payWebhook(request, env) {
   const email = String(data.customer?.email ?? data.buyerEmail ?? data.email ?? "").toLowerCase();
   const productId = String(data.product?.id ?? data.productId ?? "");
   const orderItemTier = Object.entries(PRODUCT_VAR).find(([, varName]) => env[varName] === productId)?.[0];
-  const tierId = String(data.tierId ?? data.metadata?.shipsite_tier_id ?? orderItemTier ?? "");
-  const amount = String(data.amountUsd ?? data.amount ?? "");
+  const tierId = String(data.tierId ?? data.metadata?.shipsite_tier_id ?? data.orderMerchantExternalId ?? orderItemTier ?? "");
+  const amount = String(data.chargedAmount ?? data.amountUsd ?? data.amount ?? "");
   const eventType = String(event?.eventType ?? event?.type ?? "");
   if (!email || !tierId || !TIERS.some((tier) => tier.id === tierId)) {
     return json(env, { ok: true, ignored: true });

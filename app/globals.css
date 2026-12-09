@@ -981,3 +981,53 @@ a:hover {
 .style-select:focus-visible { outline: 2px solid var(--accent, #B01E5B); outline-offset: 2px; }
 
 .brand .brand-logo { width: 32px; height: 32px; display: block; }
+
+/* The pricing page sign-in form (the site own email sign-in). */
+.signin-block { margin-top: var(--space-6, 1.5rem); }
+.signin-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 26rem;
+  padding: 1.25rem;
+  border: 1px solid var(--edge, #7A635B);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.signin-modes { display: flex; gap: 0.5rem; }
+.signin-mode {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge, #7A635B);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink, #241b1c);
+  font: inherit;
+  cursor: pointer;
+}
+.signin-mode.is-active {
+  background: var(--accent, #B01E5B);
+  border-color: var(--accent, #B01E5B);
+  color: #fff;
+}
+.signin-field { display: grid; gap: 0.25rem; }
+.signin-field label { font-size: 0.9rem; }
+.signin-field input {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--edge, #7A635B);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #241b1c);
+  font: inherit;
+}
+.signin-error { color: #8c1230; margin: 0; }
+.signin-ok { margin: 0; }
+.signin-submit {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent, #B01E5B);
+  border-radius: 999px;
+  background: var(--accent, #B01E5B);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.signin-next { color: var(--accent, #B01E5B); }

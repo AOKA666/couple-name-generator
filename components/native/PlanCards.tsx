@@ -2,18 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-let configPromise: Promise<boolean> | null = null;
-/** Sign-in readiness, fetched once per page from the Worker's own config. */
-function authSignInReady(): Promise<boolean> {
-  if (!configPromise) {
-    configPromise = fetch("/api/auth/config")
-      .then((r) => r.json())
-      .then((c) => Boolean(c?.sign_in_ready))
-      .catch(() => false);
-  }
-  return configPromise;
-}
-
 export type PlanCard = {
   id: string;
   name: string;
@@ -51,26 +39,17 @@ function limitsLine(limits: Limits | undefined, period: string): string {
 }
 
 /**
- * The tier cards under the plan prose. Their buy controls are rendered from
- * the server: GET /api/auth/config decides the shape. While sign_in_ready is
- * false the plans are shown as coming soon with no buy control, and the page
- * says what is free now; once the owner sets up the site's Google client each
- * card turns into its own checkout link. The allowance lines come from
+ * The tier cards under the plan prose. Every paid plan carries its own
+ * checkout link: buying asks the visitor to sign in first, and the site's own
+ * email sign-in on this page works now. The allowance lines come from
  * GET /api/pay/plan, never from this page's own copy.
  */
 export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
-  const [signInReady, setSignInReady] = useState<boolean>(false);
   const [allowances, setAllowances] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let alive = true;
     (async () => {
-      try {
-        const ready = await authSignInReady();
-        if (alive) setSignInReady(ready);
-      } catch {
-        if (alive) setSignInReady(false);
-      }
       try {
         const plan = await fetch("/api/pay/plan").then((r) => r.json());
         if (alive && Array.isArray(plan?.plans)) {
@@ -102,19 +81,11 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
             data-shipsite-checkout="true"
             data-product={tier.id}
             href={`/api/pay/checkout?plan=${tier.id}`}
-            aria-disabled={signInReady === false ? "true" : undefined}
-            tabIndex={signInReady === false ? -1 : undefined}
           >
-            {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
+            {`Buy ${tier.name}`}
           </a>
         </div>
       ))}
-      {signInReady === false ? (
-        <p className="plan-free-note">
-          Paid plans are not on sale yet while sign-in is being set up. Everything here is free right
-          now: blending two names, couple nicknames and wedding hashtags, with no cap and no account.
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -126,37 +97,22 @@ export function BillingPortalLink() {
       <a href="/api/pay/portal" data-shipsite-billing-portal="true">
         Manage or cancel your plan
       </a>
-      {" "}&mdash; sign in with the Google account you bought with and cancel in one click; your plan stays
+      {" "}&mdash; sign in with the email address you bought with and cancel in one click; your plan stays
       active to the end of the period you paid for.
     </p>
   );
 }
 
-/**
- * One buy control in the comparison table: a real checkout link for its own
- * tier once sign-in is ready, a coming-soon note (no buy control) before.
- */
+/** One buy control in the comparison table: a real checkout link for its tier. */
 export function AuthBuy({ tierId, label }: { tierId: string; label: string }) {
-  const [ready, setReady] = useState<boolean>(false);
-  useEffect(() => {
-    let alive = true;
-    authSignInReady().then((v) => {
-      if (alive) setReady(v);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
   return (
     <a
       className="plan-buy"
       data-shipsite-checkout="true"
       data-product={tierId}
       href={`/api/pay/checkout?plan=${tierId}`}
-      aria-disabled={!ready ? "true" : undefined}
-      tabIndex={!ready ? -1 : undefined}
     >
-      {ready ? label : "Coming soon"}
+      {label}
     </a>
   );
 }

@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
 import PlanCards, { AuthBuy, BillingPortalLink } from "./PlanCards";
+import SignInForm from "./SignInForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -65,6 +66,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </div>
               ) : null}
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.id === "signin" ? (
+                <div className="signin-block">
+                  <SignInForm />
+                </div>
+              ) : null}
               {section.id === "plans" ? (
                 <>
                   <PlanCards tiers={TIERS} />

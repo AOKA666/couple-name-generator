@@ -49,6 +49,7 @@ function clean(value, max) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 import { googleConfigured, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
+import { emailAuth } from "./auth-email.mjs";
 import { payStatus, payPlans, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
 
 /**
@@ -232,9 +233,15 @@ export async function handleApi(request, env, url) {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);
   }
   if (path === "/api/auth/config") {
-    // The readiness flag is read from the same configuration the start route
-    // uses (auth.mjs's googleConfigured), so the two can never disagree.
-    return json(env, { sign_in_ready: googleConfigured(env) });
+    // The site's own email sign-in works now, so sign_in_ready is true; the
+    // Google flag is read from the same configuration the start route uses
+    // (auth.mjs's googleConfigured), so the two can never disagree.
+    return json(env, { sign_in_ready: true, google_ready: googleConfigured(env) });
+  }
+  if (path.startsWith("/api/auth/email/")) {
+    const answer = await emailAuth(request, env, url);
+    if (answer) return answer;
+    return json(env, { ok: false, error: "not_found" }, 404);
   }
   if (path === "/api/auth/google/start") {
     if (method !== "GET" && method !== "HEAD") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });

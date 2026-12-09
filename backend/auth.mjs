@@ -26,11 +26,31 @@ function fromB64url(text) {
   return atob(text.replace(/-/g, "+").replace(/_/g, "/") + pad);
 }
 
-async function hmacKey(env) {
-  return crypto.subtle.importKey("raw", new TextEncoder().encode(env.GOOGLE_CLIENT_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+// The session key is the site's own, not Google's: a buyer must be able to
+// sign in with an email and a password while the owner's Google client is
+// still being set up. A Worker secret wins when there is one; otherwise the
+// key is generated once and kept in D1, next to the accounts it protects.
+let secretsTableReady = false;
+async function sessionSecret(env) {
+  if (env.SESSION_SECRET) return String(env.SESSION_SECRET);
+  if (!secretsTableReady) {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)").run();
+    secretsTableReady = true;
+  }
+  const row = await env.DB.prepare("SELECT value FROM site_secrets WHERE name = 'session'").first();
+  if (row?.value) return String(row.value);
+  const secret = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  await env.DB.prepare("INSERT OR IGNORE INTO site_secrets (name, value) VALUES ('session', ?)").bind(secret).run();
+  const kept = await env.DB.prepare("SELECT value FROM site_secrets WHERE name = 'session'").first();
+  return String(kept?.value ?? secret);
 }
 
-async function signSession(env, accountId) {
+async function hmacKey(env) {
+  const secret = await sessionSecret(env);
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+
+export async function signSession(env, accountId) {
   const exp = String(Date.now() + SESSION_DAYS * 86400_000);
   const mac = b64url(await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(`${accountId}.${exp}`)));
   return `${accountId}.${exp}.${mac}`;
@@ -71,7 +91,7 @@ function safeReturnTo(url) {
   return target;
 }
 
-function sessionCookies(value) {
+export function sessionCookies(value) {
   const common = `Path=/; Max-Age=${SESSION_DAYS * 86400}; Secure; HttpOnly; SameSite=Lax`;
   return [
     `${SESSION_COOKIE}=${value}; ${common}`,
