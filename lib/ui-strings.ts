@@ -21,6 +21,10 @@ const primary = {
 
   // Blend tool (home)
   blendTitle: "Blend names",
+  blendHeading: "Name combiner",
+  blendTagline: "Mix two names into one combined name.",
+  resultHeading: "Your combined name",
+  moreBlends: "More blends",
   fieldALabel: "First name",
   fieldBLabel: "Second name",
   fieldMoreLabel: "Another name",
@@ -31,6 +35,8 @@ const primary = {
   fieldErrorShort: "A little longer, please — two letters or more.",
   fieldErrorSame: "Two different names blend best.",
   faqTitle: "Questions",
+  closingLine: "Ready to try your own two names?",
+  closingAction: "Add both names",
   hashtagAsideTitle: "Where to put it",
   tableCheckedPrefix: "Checked",
   presetsHint: "Pick a vibe to steer the blends",

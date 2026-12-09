@@ -447,8 +447,8 @@ a:hover {
 .example-button {
   background: none;
   border: none;
-  padding: 4px 2px;
-  min-height: 32px;
+  padding: 10px 2px;
+  min-height: 44px;
   font: inherit;
   font-weight: 600;
   color: var(--accent);
@@ -934,6 +934,27 @@ a:hover {
 .data-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; }
 .data-table th { background: var(--surface-alt, #f3ede4); font-family: var(--font-display); }
 .table-note { font-size: 0.85rem; color: #5e4f55; margin-top: 8px; }
+
+.blend-head { margin-bottom: 18px; }
+.blend-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--ink, #2b211d);
+  margin: 0 0 4px;
+}
+.blend-tagline {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-soft, #4a3f3a);
+  margin: 0;
+}
+.result-subheading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink, #2b211d);
+  margin: 22px 0 8px;
+}
 
 .plan-cards {
   display: grid;

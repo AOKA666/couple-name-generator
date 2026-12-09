@@ -13,6 +13,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const hero = content.hero;
+  const faqSection = content.sections.find((section) => section.id === "faq");
   return (
     <>
       <SiteHeader config={config} />
@@ -38,7 +39,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </div>
         </section>
-        {content.sections.map((section) => (
+        {content.sections
+          .filter((section) => section.id !== "faq")
+          .map((section) => (
           <section className="tool-section" key={section.id} id={section.id}>
             <div className="section-inner">
               <h2>{section.title}</h2>
@@ -62,6 +65,25 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     ))}
                   </ul>
                 </div>
+              ) : null}
+              {section.table ? (
+                <div className="data-table-wrap">
+                  <table className="data-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>{j === 0 ? cell : <Inline text={cell} />}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                                  </div>
               ) : null}
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
             </div>
@@ -100,7 +122,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {content.faq && content.faq.length > 0 && (
           <section className="tool-section" id="faq">
             <div className="section-inner">
-              <h2>{(content as { faqTitle?: string }).faqTitle ?? "Questions"}</h2>
+              <h2>{faqSection?.title ?? (content as { faqTitle?: string }).faqTitle ?? t.faqTitle}</h2>
+              {faqSection?.body ? <div className="prose"><Paragraphs text={faqSection.body} /></div> : null}
               <dl className="faq-list">
                 {content.faq.map((qa) => (
                   <div key={qa.question}>
@@ -112,6 +135,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </section>
         )}
+        <section className="tool-section">
+          <div className="section-inner">
+            <p className="closing-line">
+              {t.closingLine}{" "}
+              <a href="#blend">{t.closingAction}</a>
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

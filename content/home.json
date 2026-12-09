@@ -54,9 +54,7 @@
               "Keeps both names recognisable in one word"
             ],
             "status": "working",
-            "recordKey": "ex-liviam",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-liviam"
           },
           {
             "cells": [
@@ -65,9 +63,7 @@
               "Front of one name flows into the other with no doubled letters"
             ],
             "status": "working",
-            "recordKey": "ex-gradam",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-gradam"
           },
           {
             "cells": [
@@ -76,9 +72,7 @@
               "Softer ending sounds natural when said aloud"
             ],
             "status": "working",
-            "recordKey": "ex-danyla",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-danyla"
           },
           {
             "cells": [
@@ -87,9 +81,7 @@
               "Short names splice cleanly at the shared vowel"
             ],
             "status": "working",
-            "recordKey": "ex-mio",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-mio"
           },
           {
             "cells": [
@@ -98,12 +90,9 @@
               "Doubled letters are trimmed so the blend stays easy to spell"
             ],
             "status": "working",
-            "recordKey": "ex-hanah",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-hanah"
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
     },
     {
@@ -204,5 +193,11 @@
         ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/couple-names-hero.png",
+    "alt": "Blended couple names written on paper beside a laptop",
+    "caption": "Every blend starts with two names.",
+    "credit": "Thirdman via Pexels"
   }
 }

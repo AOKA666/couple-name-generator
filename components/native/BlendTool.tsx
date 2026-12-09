@@ -195,6 +195,10 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
 
   return (
     <div className="sheet" id="blend" data-capability="blend-names" data-operation="blend" data-state={state}>
+      <div className="blend-head">
+        <h2 className="blend-title">{t.blendHeading}</h2>
+        <p className="blend-tagline">{t.blendTagline}</p>
+      </div>
       <div className="name-inputs">
         {names.map((value, i) => (
           <div className="name-field" key={i}>
@@ -288,6 +292,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
 
       {blends.length > 0 && (
         <div className="result-arrival" data-tool-output="true">
+          <h3 className="result-heading">{t.resultHeading}</h3>
           {suggested && (
             <div className="suggested-card">
               <div>
@@ -311,6 +316,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
               </div>
             </div>
           )}
+          <h3 className="result-subheading">{t.moreBlends}</h3>
           <div className="name-list">
             {rest.map((b) => (
               <div className="name-row" key={b.word}>
