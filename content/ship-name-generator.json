@@ -1,0 +1,45 @@
+{
+  "title": "Ship Name Generator – Ampersand-Style Couple Names",
+  "description": "Blend two names into a playful ship name in ampersand style, then browse, copy, save, or download results generated in your browser.",
+  "h1": "Make an Ampersand-Style Ship Name",
+  "heroText": "Enter two names to create a playful ship name that joins you both with an ampersand.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "create-your-ship-name",
+      "title": "Create your ship name",
+      "body": "Enter two names in the generator at the top of the page. The browser-based blending engine creates dozens of ampersand-style ship name candidates.",
+      "items": [
+        {
+          "title": "See the style in the results",
+          "body": "A sample result for Olivia and Liam appears as “Olivia & Liam,” with the way it was formed shown beside the candidate."
+        }
+      ]
+    },
+    {
+      "id": "how-each-candidate-was-formed",
+      "title": "See how each candidate was formed",
+      "body": "Every candidate includes a short explanation of its blend, helping you choose a ship name that is easy to understand and pronounce."
+    },
+    {
+      "id": "copy-save-or-download",
+      "title": "Copy, save, or download",
+      "body": "Choose a candidate you like and copy it. You can also save it to the local favorites list or download the favorites list as a text file."
+    },
+    {
+      "id": "private-browser-blending",
+      "title": "Your names stay in your browser",
+      "body": "Name blending runs in your browser, and the names you enter are not uploaded to a server."
+    },
+    {
+      "id": "related-name-tools",
+      "title": "Try other name formats",
+      "body": "Use the broader [couple name generator](/) for other name combinations. If you need a short nickname, try the [couple nickname generator](/couple-nickname-generator/); for a shared wedding tag, use the [wedding hashtag generator](/wedding-hashtag-generator/)."
+    },
+    {
+      "id": "generate-a-ship-name",
+      "title": "Ready to blend your names?",
+      "body": "[Generate ship names](/ship-name-generator/#create-your-ship-name)."
+    }
+  ]
+}

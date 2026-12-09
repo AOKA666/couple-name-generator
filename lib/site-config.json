@@ -237,6 +237,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/ship-name-generator/",
+      "contentKey": "ship-name-generator",
+      "role": "tool_variant",
+      "title": "Ship Name Generator – Ampersand-Style Couple Names",
+      "description": "Blend two names into a playful ship name in ampersand style, then browse, copy, save, or download results generated in your browser.",
+      "index": true,
+      "navLabel": "Ship Name Generator",
+      "lastModified": "2026-12-09",
+      "canonical": "/ship-name-generator/"
     }
   ],
   "nav": [
@@ -258,12 +269,16 @@
           "href": "/wedding-hashtag-generator/"
         },
         {
-          "label": "Nicknames",
-          "href": "/couple-nickname-generator/"
-        }
-      ]
+     "label": "Nicknames",
+     "href": "/couple-nickname-generator/"
+    },
+    {
+     "label": "Ship Names",
+     "href": "/ship-name-generator/"
     }
-  ],
+   ]
+  }
+ ],
   "navMore": [],
   "design": {
     "background": "#f7efe9",
@@ -1638,10 +1653,14 @@
           "href": "/wedding-hashtag-generator/"
         },
         {
-          "label": "Nicknames",
-          "href": "/couple-nickname-generator/"
-        }
-      ]
+    "label": "Nicknames",
+    "href": "/couple-nickname-generator/"
+   },
+   {
+    "label": "Ship Names",
+    "href": "/ship-name-generator/"
+   }
+  ]
     },
     {
       "title": "Site",
