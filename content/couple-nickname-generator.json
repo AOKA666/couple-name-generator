@@ -76,7 +76,6 @@
             "evidenceRefs": [
               "ev_049"
             ],
-            "observedAt": "2026-12-03",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
           },
           {
@@ -90,7 +89,6 @@
             "evidenceRefs": [
               "ev_049"
             ],
-            "observedAt": "2026-12-03",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
           },
           {
@@ -104,7 +102,6 @@
             "evidenceRefs": [
               "ev_049"
             ],
-            "observedAt": "2026-12-03",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
           },
           {
@@ -118,7 +115,6 @@
             "evidenceRefs": [
               "ev_049"
             ],
-            "observedAt": "2026-12-03",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
           },
           {
@@ -132,11 +128,9 @@
             "evidenceRefs": [
               "ev_049"
             ],
-            "observedAt": "2026-12-03",
             "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       }
     },
     {

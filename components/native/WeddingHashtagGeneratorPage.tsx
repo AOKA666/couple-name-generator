@@ -82,14 +82,6 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
                       ))}
                     </tbody>
                   </table>
-                  {section.table.rows.some((r) => r.observedAt) && (
-                    <p className="table-note">
-                      {t.tableCheckedPrefix}{" "}
-                      <time dateTime={section.table.rows.find((r) => r.observedAt)?.observedAt}>
-                        {section.table.rows.find((r) => r.observedAt)?.observedAt}
-                      </time>
-                    </p>
-                  )}
                 </div>
               ) : null}
             </div>
