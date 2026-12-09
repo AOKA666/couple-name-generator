@@ -2,7 +2,7 @@
   "title": "Couple Name Generator – Free Couple Names & Ship Names",
   "description": "Free couple names generator: blend two names into one couple name, ship name or nickname in seconds. No signup, nothing uploaded — try Ben + Jennifer.",
   "h1": "Couple Name Generator",
-  "heroText": "Type your name and your partner's and this couple name generator blends the two into one word — the trick behind famous ship names like Brangelina. It is free, runs entirely in your browser with no signup, and nothing you type is uploaded to a server. Every blend is ready to copy to clipboard, to use as a couple nickname or a social media handle.",
+  "heroText": "Type your name and your partner's and this couple ship name generator blends the two into one word — the trick behind famous ship names like Brangelina. It is free, runs entirely in your browser with no signup, and nothing you type is uploaded to a server. Every blend is ready to copy to clipboard, to use as a couple nickname or a social media handle.",
   "ctas": [
     {
       "label": "Blend our names",
@@ -37,8 +37,8 @@
     },
     {
       "id": "examples",
-      "title": "Examples",
-      "body": "Real splices from real name pairs, so you can see the style before you type.",
+      "title": "Ship name examples",
+      "body": "Real splices from real name pairs, so you can see the style before you type. A ship name is any blend like these: one name joined to another.",
       "table": {
         "caption": "Sample blends from common first names",
         "columns": [
@@ -54,9 +54,7 @@
               "Keeps both names recognisable in one word"
             ],
             "status": "working",
-            "recordKey": "ex-liviam",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-liviam"
           },
           {
             "cells": [
@@ -65,9 +63,7 @@
               "Front of one name flows into the other with no doubled letters"
             ],
             "status": "working",
-            "recordKey": "ex-gradam",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-gradam"
           },
           {
             "cells": [
@@ -76,9 +72,7 @@
               "Softer ending sounds natural when said aloud"
             ],
             "status": "working",
-            "recordKey": "ex-danyla",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-danyla"
           },
           {
             "cells": [
@@ -87,9 +81,7 @@
               "Short names splice cleanly at the shared vowel"
             ],
             "status": "working",
-            "recordKey": "ex-mio",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-mio"
           },
           {
             "cells": [
@@ -98,13 +90,37 @@
               "Doubled letters are trimmed so the blend stays easy to spell"
             ],
             "status": "working",
-            "recordKey": "ex-hanah",
-            "observedAt": "2026-12-06",
-            "sourceUrl": "https://couplenamegenerator.online/"
+            "recordKey": "ex-hanah"
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
+    },
+    {
+      "id": "ship-names",
+      "title": "Cute ship names for couples",
+      "body": "A ship name is the portmanteau a fandom gives a couple or a duo: the start of one name joined to the end of the other, or the first half of one with the second half of the other. It is the same trick this tool blends for you — type two names and every result is a ship name you can use as a nickname, a handle or a hashtag.",
+      "items": [
+        {
+          "title": "Brangelina",
+          "body": "Brad Pitt and Angelina Jolie. The blend became the couple’s nickname and is the best-known ship name there is."
+        },
+        {
+          "title": "TomKat",
+          "body": "Tom Cruise and Katie Holmes. Two short first names that collide into one tidy word."
+        },
+        {
+          "title": "Bennifer",
+          "body": "Ben Affleck and Jennifer Lopez. The pair this page’s example uses, so you can see the trick before you type anything."
+        },
+        {
+          "title": "Justlyn",
+          "body": "This tool’s own output for Justin and Caitlyn: the first half of one name with the second half of the other."
+        },
+        {
+          "title": "Why couples use them",
+          "body": "A ship name says both people in one short word, so it fits a comment, a caption, a search or a group chat."
+        }
+      ]
     },
     {
       "id": "tips",
@@ -156,6 +172,18 @@
     {
       "question": "Do you keep the names I enter?",
       "answer": "No. The free blending happens in your browser; the names you type never leave your device and nothing is uploaded to a server."
+    },
+    {
+      "question": "What is a couple ship name?",
+      "answer": "A ship name is a blend of two names: the start of one joined to the end of the other, or the first half of one with the second half of the other. Brangelina (Brad Pitt and Angelina Jolie) and TomKat (Tom Cruise and Katie Holmes) are the famous examples. This page blends your two names exactly that way."
+    },
+    {
+      "question": "How do I make a cute ship name from two names?",
+      "answer": "Type both names and press Add both names. The tool tries the starts and the ends of each name, keeps the blends that read well out loud, and gives you short words that carry both people — Brangelina’s trick, in one click."
+    },
+    {
+      "question": "Is a ship name the same as a couple nickname?",
+      "answer": "Close, but not the same. A ship name is usually one joined word (Bennifer, Justlyn); a couple nickname is what you call each other out loud. This page gives you the joined-word kind, and the nickname generator further down gives you the spoken kind."
     }
   ],
   "schema": {
@@ -190,7 +218,15 @@
             "name": "Is there a limit on how many blends I can make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The blending runs on your own device, so there is no account, no daily count and no stated cap."
+              "text": "No. The blending runs on your own device, so there is no account, no daily count and no cap. Enter as many name pairs as you like and keep the blends you want — every tool on this site is free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for wedding hashtags?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A blend is the natural base for a wedding hashtag. The wedding hashtag generator takes your two names and returns ready-to-post tags built the same way. Open the wedding hashtag generator to make yours."
             }
           },
           {
@@ -198,7 +234,31 @@
             "name": "Do you keep the names I enter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free blending happens in your browser; the names you type never leave your device."
+              "text": "No. The free blending happens in your browser; the names you type never leave your device and nothing is uploaded to a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a couple ship name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A ship name is a blend of two names: the start of one joined to the end of the other, or the first half of one with the second half of the other. Brangelina (Brad Pitt and Angelina Jolie) and TomKat (Tom Cruise and Katie Holmes) are the famous examples. This page blends your two names exactly that way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make a cute ship name from two names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type both names and press Add both names. The tool tries the starts and the ends of each name, keeps the blends that read well out loud, and gives you short words that carry both people — Brangelina’s trick, in one click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a ship name the same as a couple nickname?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Close, but not the same. A ship name is usually one joined word (Bennifer, Justlyn); a couple nickname is what you call each other out loud. This page gives you the joined-word kind, and the nickname generator further down gives you the spoken kind."
             }
           }
         ]

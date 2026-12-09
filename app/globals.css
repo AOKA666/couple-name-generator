@@ -315,10 +315,10 @@ a:hover {
 /* ---------- Blend tool (home first screen) ---------- */
 .field-band {
   background: var(--accent);
-  padding: 56px 24px;
+  padding: 56px 0;
 }
 @media (max-width: 760px) {
-  .field-band { padding: 14px 20px 18px; }
+  .field-band { padding: 14px 0 18px; }
   .field-band h1 { font-size: 1.9rem; line-height: 1.12; }
   .field-band .lede { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
   .sheet { padding: 14px; }
@@ -326,13 +326,17 @@ a:hover {
   .add-name { margin-top: 6px; }
   .field-hint { margin-top: 6px; }
   .preset-row { margin-top: 8px; gap: 5px; }
-  .preset-chip { padding: 6px 12px; min-height: 38px; }
+  .preset-chip { padding: 6px 12px; min-height: 44px; }
   .go-button { margin-top: 10px; min-height: 50px; }
   .chrome-inner { padding: 4px 16px; }
 }
 .band-inner {
   max-width: 1160px;
   margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 760px) {
+  .band-inner { padding: 0 20px; }
 }
 .field-band h1 {
   color: var(--on-accent);
@@ -404,9 +408,10 @@ a:hover {
   border-color: var(--accent);
 }
 .preset-chip[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
 }
 .go-button {
   margin-top: 16px;
@@ -448,7 +453,7 @@ a:hover {
   background: none;
   border: none;
   padding: 4px 2px;
-  min-height: 32px;
+  min-height: 44px;
   font: inherit;
   font-weight: 600;
   color: var(--accent);

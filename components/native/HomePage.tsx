@@ -7,12 +7,22 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { Inline, Paragraphs } from "./Inline";
 import type { NativeRouteProps } from "@/components/native/registry";
 
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+};
+
 /** Home: the rose field band, the blend tool sheet and the photo plate side
  * by side, exactly as the approved first-screen comp draws them. */
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const h1 = (content as { h1?: string }).h1 ?? content.title;
   const hero = content.hero;
+  const sections = (content.sections ?? []) as Section[];
   return (
     <>
       <SiteHeader config={config} />
@@ -38,7 +48,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </div>
         </section>
-        {content.sections.map((section) => (
+        {sections.map((section) => (
           <section className="tool-section" key={section.id} id={section.id}>
             <div className="section-inner">
               <h2>{section.title}</h2>
@@ -64,6 +74,25 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </div>
               ) : null}
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.table ? (
+                <div className="data-table-wrap">
+                  <table className="data-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>{j === 0 ? cell : <Inline text={cell} />}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
             </div>
           </section>
         ))}
@@ -74,7 +103,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               Turn the same two names into wedding hashtags — the announcement tag, the photo tag, the
               thank-you tag — in one step.
             </p>
-            <HashtagTool strings={t} />
+            <HashtagTool strings={t} showPrivacy={false} />
           </div>
         </section>
         <section className="tool-section" id="couple-nickname-generator" data-capability="couple-nickname-generator">
@@ -84,7 +113,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               The same two names, one nickname each of you can actually say out loud — five styles to
               pick from.
             </p>
-            <NicknameTool strings={t} />
+            <NicknameTool strings={t} showPrivacy={false} />
           </div>
         </section>
         <section className="tool-section" id="contact" data-capability="contact-message">
@@ -98,6 +127,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         {content.faq && content.faq.length > 0 && (
+
           <section className="tool-section" id="faq">
             <div className="section-inner">
               <h2>{(content as { faqTitle?: string }).faqTitle ?? "Questions"}</h2>

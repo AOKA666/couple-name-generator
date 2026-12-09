@@ -7,7 +7,7 @@ import { postEvent } from "@/lib/funnel";
 
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
 
-export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
+export default function HashtagTool({ strings: t, showPrivacy = true }: { strings: UiStrings; showPrivacy?: boolean }) {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [surname, setSurname] = useState("");
@@ -127,7 +127,7 @@ export default function HashtagTool({ strings: t }: { strings: UiStrings }) {
         aria-disabled={!ready || state === "working"} aria-busy={state === "working"} onClick={run}>
         {primaryLabel}
       </button>
-      <p className="tool-privacy">{t.privacyLine}</p>
+      {showPrivacy ? <p className="tool-privacy">{t.privacyLine}</p> : null}
 
       <div className="progress-wrap" role="progressbar" aria-label={t.hashtagProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
         <div className="progress-fill" style={{ width: `${progress}%` }} />
