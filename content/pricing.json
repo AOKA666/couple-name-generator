@@ -31,6 +31,11 @@
       ]
     },
     {
+      "id": "refunds-and-cancellation",
+      "title": "Refunds and cancellation",
+      "body": "Cancel whenever you like: open Manage or cancel your plan on this page, or write to us through the contact page, and the plan stops at the end of the period you have already paid for — nothing renews after that. Refunds: tell us within 14 days of any charge and we refund that charge in full, whether the reason is that the plan was not for you or that you never got to use it. A one-off AI run pack is refundable while its runs are unspent. Cancelling never touches the free side of this site: blending two names, couple nicknames and wedding hashtags stay free and account-free afterwards."
+    },
+    {
       "id": "compare",
       "title": "What differs between the plans",
       "body": "Every paid option on one screen: what it costs, how many AI naming runs it buys, and how the billing repeats.",
@@ -130,11 +135,11 @@
     },
     {
       "question": "Can I cancel a monthly plan?",
-      "answer": "Yes, anytime, from the billing portal: use the Manage or cancel your plan link on this page (it goes to [the billing portal](/api/pay/portal)). Sign in with the Google account you bought with, and cancelling stops the next renewal while the plan stays active until the end of the period you already paid for. The free device tool keeps working with or without any plan."
+      "answer": "Yes, anytime, from the billing portal: use the Manage or cancel your plan link on this page (it goes to [the billing portal](/api/pay/portal)). Sign in with the email and password you bought with (Google sign-in when it is switched on), and cancelling stops the next renewal while the plan stays active until the end of the period you already paid for. The free device tool keeps working with or without any plan."
     },
     {
       "question": "Do you refund a plan or pack?",
-      "answer": "Refunds follow the terms of use. Ask through the contact page before checkout, and read the terms first."
+      "answer": "Yes. Tell us within 14 days of a charge and that charge is refunded in full: a monthly or yearly plan, or a one-off AI run pack while its runs are unspent. Refunds go back to the card or wallet that paid. After the 14 days a plan is not refunded and you keep the whole period you paid for."
     },
     {
       "question": "Why does checkout ask me to sign in?",

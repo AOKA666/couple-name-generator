@@ -26,8 +26,18 @@ function fromB64url(text) {
   return atob(text.replace(/-/g, "+").replace(/_/g, "/") + pad);
 }
 
+/**
+ * The key that signs session cookies. Email-and-password sign-in has to work on
+ * a Worker whose Google client is not saved yet, so the site's own
+ * SESSION_SECRET comes first; the Google secret stays the fallback the live
+ * accounts were signed with.
+ */
+function sessionSecret(env) {
+  return env.SESSION_SECRET || env.GOOGLE_CLIENT_SECRET || "couple-name-generator-local-session-key";
+}
+
 async function hmacKey(env) {
-  return crypto.subtle.importKey("raw", new TextEncoder().encode(env.GOOGLE_CLIENT_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(sessionSecret(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
 async function signSession(env, accountId) {
@@ -92,12 +102,20 @@ async function ensureTable(env) {
        updated_at TEXT NOT NULL
      )`,
   ).run();
+  // Password sign-in arrived after the table: the column is added on use, and
+  // an accounts table that already has it keeps its rows (the ALTER's
+  // duplicate-column error is ignored).
+  await env.DB.prepare("ALTER TABLE accounts ADD COLUMN password_hash TEXT").run().catch(() => null);
 }
 
 export async function authStart(request, env, url) {
   if (!googleConfigured(env)) {
-    if (wantsPage(request)) return page(env, "/sign-in-not-set-up/", 302);
-    return json(env, { error: "google_auth_not_configured" }, 409);
+    // Google is not saved on this Worker yet: send the visitor to the site's
+    // own sign-in page, which signs them in with an email and a password and
+    // carries the returnTo, instead of a dead end.
+    const back = encodeURIComponent(safeReturnTo(url));
+    if (wantsPage(request)) return page(env, `/sign-in/?returnTo=${back}`, 302);
+    return json(env, { error: "google_auth_not_configured", sign_in: `/sign-in/?returnTo=${back}` }, 409);
   }
   const returnTo = safeReturnTo(url);
   const state = b64url(crypto.getRandomValues(new Uint8Array(16)));
@@ -176,4 +194,120 @@ export async function authLogout(request, env) {
   ];
   if (wantsPage(request)) return page(env, "/", 303, { "set-cookie": clear.join(", ") });
   return json(env, { ok: true }, 200, { "set-cookie": clear.join(", ") });
+}
+
+/* ---------- Email-and-password sign-in ----------------
+ * The site's own accounts, so a visitor can reach checkout on a Worker where
+ * the Google client is not saved yet. A password is stored as PBKDF2-SHA256
+ * with a random salt; the same D1 accounts row and the same signed session
+ * cookie carry either way in. */
+
+const PASSWORD_MIN = 8;
+const PBKDF2_ITERATIONS = 60000;
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+async function pbkdf2(password, salt, iterations) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, key, 256);
+  return new Uint8Array(bits);
+}
+
+async function hashPassword(password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const bits = await pbkdf2(password, salt, PBKDF2_ITERATIONS);
+  return `pbkdf2$${PBKDF2_ITERATIONS}$${b64url(salt)}$${b64url(bits)}`;
+}
+
+async function passwordMatches(password, stored) {
+  const [scheme, iterations, salt64, hash64] = String(stored || "").split("$");
+  if (scheme !== "pbkdf2" || !iterations || !salt64 || !hash64) return false;
+  const salt = Uint8Array.from(fromB64url(salt64), (char) => char.charCodeAt(0));
+  const expected = fromB64url(hash64);
+  const bits = await pbkdf2(password, salt, Number(iterations));
+  if (bits.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < bits.length; i += 1) diff |= bits[i] ^ expected.charCodeAt(i);
+  return diff === 0;
+}
+
+/** The /sign-in/ form (a browser) and a JSON caller both read here. */
+async function readCredentials(request, url) {
+  let email = "";
+  let password = "";
+  let returnTo = safeReturnTo(url);
+  const type = String(request.headers.get("content-type") || "").toLowerCase();
+  if (type.includes("application/json")) {
+    const body = await request.json().catch(() => null);
+    email = typeof body?.email === "string" ? body.email : "";
+    password = typeof body?.password === "string" ? body.password : "";
+    const back = typeof body?.returnTo === "string" ? body.returnTo : "";
+    if (back.startsWith("/") && !back.startsWith("//")) returnTo = back;
+  } else {
+    const form = await request.formData().catch(() => null);
+    email = String(form?.get("email") ?? "");
+    password = String(form?.get("password") ?? "");
+    const back = String(form?.get("returnTo") ?? "");
+    if (back.startsWith("/") && !back.startsWith("//")) returnTo = back;
+  }
+  return { email: email.trim().toLowerCase(), password, returnTo };
+}
+
+function signInPageUrl(returnTo, error) {
+  const params = new URLSearchParams({ returnTo });
+  if (error) params.set("error", error);
+  return `/sign-in/?${params.toString()}`;
+}
+
+async function startSession(env, accountId) {
+  return sessionCookies(await signSession(env, accountId)).join(", ");
+}
+
+export async function authPasswordSignup(request, env, url) {
+  if (request.method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+  const { email, password, returnTo } = await readCredentials(request, url);
+  const asPage = wantsPage(request);
+  if (!EMAIL_SHAPE.test(email)) {
+    if (asPage) return page(env, signInPageUrl(returnTo, "invalid_email"), 303);
+    return json(env, { ok: false, error: "invalid_email" }, 400);
+  }
+  if (password.length < PASSWORD_MIN) {
+    if (asPage) return page(env, signInPageUrl(returnTo, "weak_password"), 303);
+    return json(env, { ok: false, error: "weak_password", min_length: PASSWORD_MIN }, 400);
+  }
+  await ensureTable(env);
+  const existing = await env.DB.prepare("SELECT id, password_hash FROM accounts WHERE email = ?").bind(email).first();
+  if (existing?.password_hash) {
+    if (asPage) return page(env, signInPageUrl(returnTo, "account_exists"), 303);
+    return json(env, { ok: false, error: "account_exists" }, 409);
+  }
+  const now = new Date().toISOString();
+  const hashed = await hashPassword(password);
+  let accountId = existing?.id;
+  if (accountId) {
+    await env.DB.prepare("UPDATE accounts SET password_hash = ?, updated_at = ? WHERE id = ?").bind(hashed, now, accountId).run();
+  } else {
+    accountId = `acct_${b64url(crypto.getRandomValues(new Uint8Array(12)))}`;
+    await env.DB.prepare(
+      "INSERT INTO accounts (id, email, name, picture, plan, subscription, password_hash, created_at, updated_at) VALUES (?, ?, NULL, NULL, 'free', 0, ?, ?, ?)",
+    ).bind(accountId, email, hashed, now, now).run();
+  }
+  const cookies = await startSession(env, accountId);
+  if (asPage) return page(env, returnTo, 303, { "set-cookie": cookies });
+  return json(env, { ok: true, signedIn: true, user: { email } }, 200, { "set-cookie": cookies });
+}
+
+export async function authPasswordSignin(request, env, url) {
+  if (request.method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+  const { email, password, returnTo } = await readCredentials(request, url);
+  const asPage = wantsPage(request);
+  await ensureTable(env);
+  const row = await env.DB.prepare("SELECT id, password_hash FROM accounts WHERE email = ?").bind(email).first();
+  const valid = Boolean(row?.password_hash) && (await passwordMatches(password, row.password_hash));
+  if (!valid) {
+    if (asPage) return page(env, signInPageUrl(returnTo, "invalid_credentials"), 303);
+    return json(env, { ok: false, error: "invalid_credentials" }, 401);
+  }
+  const cookies = await startSession(env, row.id);
+  if (asPage) return page(env, returnTo, 303, { "set-cookie": cookies });
+  return json(env, { ok: true, signedIn: true, user: { email } }, 200, { "set-cookie": cookies });
 }

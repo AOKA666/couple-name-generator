@@ -1,6 +1,8 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
 import PlanCards, { AuthBuy, BillingPortalLink } from "./PlanCards";
+import OfferProof from "@/components/site/OfferProof";
+import PurchaseReturn from "@/components/site/PurchaseReturn";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -68,6 +70,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {section.id === "plans" ? (
                 <>
                   <PlanCards tiers={TIERS} />
+                  <PurchaseReturn />
+                  <OfferProof />
                   <BillingPortalLink />
                 </>
               ) : null}

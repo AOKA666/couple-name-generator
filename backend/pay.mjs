@@ -175,7 +175,7 @@ export async function payCheckout(request, env, url) {
   if (!tier) return page("/pricing/?checkout=unknown-plan", 302);
   const account = await readSession(request, env);
   if (!account) {
-    return page(`/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tier.id}`)}`, 302);
+    return page(`/sign-in/?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tier.id}`)}`, 302);
   }
   if (!payKeysBound(env)) return page("/pricing/?checkout=not-ready", 302);
   const productId = env[PRODUCT_VAR[tier.id]];
@@ -195,12 +195,12 @@ export async function payCheckout(request, env, url) {
 
 export async function payReturn(request, env, url) {
   const tier = url.searchParams.get("plan") ?? "";
-  return page(tier ? `/?purchase=${encodeURIComponent(tier)}` : "/", 302);
+  return page(tier ? `/pricing/?purchase=${encodeURIComponent(tier)}#plans` : "/pricing/", 302);
 }
 
 export async function payPortal(request, env, url) {
   const account = await readSession(request, env);
-  if (!account) return page(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
+  if (!account) return page(`/sign-in/?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
   if (!payKeysBound(env)) return page("/pricing/?portal=not-ready", 302);
   const created = await waffoFetch(env, "/v1/actions/auth/issue-session-token", {
     storeId: env.PAYMENT_STORE_ID,

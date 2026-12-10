@@ -347,7 +347,11 @@ a:hover {
   margin-bottom: 20px;
 }
 .sheet {
+  /* The sheet paints its own light ground inside the rose field band, so the
+     ink is set here: labels and hints inside it never inherit the band's
+     light-on-rose colour onto white. */
   background: var(--surface);
+  color: var(--text);
   border-radius: var(--radius);
   padding: 24px;
   max-width: 640px;
@@ -846,7 +850,7 @@ a:hover {
 }
 .plate { margin: 0; }
 .plate img { display: block; width: 100%; height: auto; border-radius: 22px; }
-.plate figcaption { font-size: 0.85rem; color: #5e4f55; margin-top: 8px; }
+.plate figcaption { font-size: 0.85rem; color: inherit; margin-top: 8px; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -963,12 +967,33 @@ a:hover {
 }
 .plan-card {
   background: var(--surface, #ffffff);
+  color: var(--text);
   border-radius: 14px;
   padding: 22px;
 }
 .plan-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.2rem; }
 .plan-card--lead { background: var(--accent); color: var(--on-accent); }
 .plan-card--lead h3 { color: var(--on-accent); }
+/* The buy control carries its own ink on the ground it paints, so it reads on
+   a white card and on the rose lead card alike. */
+.plan-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.plan-buy:hover { background: var(--accent-deep, #8e1a49); }
+.plan-buy:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.plan-card--lead .plan-buy { background: var(--surface); color: var(--accent); }
+.plan-card--lead .plan-buy:hover { background: var(--surface-alt, #f3ede4); }
+.plan-buy[aria-disabled="true"] { background: var(--surface-alt, #f3ede4); color: var(--text); cursor: default; }
 
 @media (max-width: 900px) {
   .first-screen,
@@ -997,3 +1022,53 @@ a:hover {
 .style-select:focus-visible { outline: 2px solid var(--accent, #B01E5B); outline-offset: 2px; }
 
 .brand .brand-logo { width: 32px; height: 32px; display: block; }
+
+/* /sign-in/ — the site's own email-and-password form (the Worker handles it). */
+.signin-wrap {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+.signin-sheet { max-width: none; }
+.signin-form { display: grid; gap: 14px; margin-top: 12px; }
+.signin-form .plan-buy { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.signin-hint { margin: 8px 0 0; }
+.signin-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent-deep, #8e1a49);
+  font-weight: 600;
+}
+.signin-google { margin: 16px 0 0; }
+.signin-back { margin: 0; }
+
+/* The terms and the real result count beside the offer on /pricing/. */
+.offer-proof {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.offer-proof p { margin: 0; }
+.offer-proof p + p { margin-top: 8px; }
+.offer-proof-terms strong { font-weight: 700; }
+.offer-proof-count { font-weight: 600; }
+
+/* The confirmation a buyer lands on when the payment provider sends them
+   back (/pricing/?purchase=<tier>): a quiet band above the plan cards. */
+.purchase-return {
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--edge, #7a635b);
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  color: var(--text);
+}
+.purchase-return p { margin: 0; }
+.purchase-return p + p { margin-top: 8px; }
+.purchase-return a { color: var(--accent); font-weight: 600; }

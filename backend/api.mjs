@@ -48,7 +48,15 @@ function clean(value, max) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-import { googleConfigured, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
+import {
+  googleConfigured,
+  authStart,
+  authCallback,
+  authMe,
+  authLogout,
+  authPasswordSignup,
+  authPasswordSignin,
+} from "./auth.mjs";
 import { payStatus, payPlans, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
 
 /**
@@ -206,6 +214,35 @@ async function contact(request, env) {
   return json(env, { ok: true, stored: true });
 }
 
+/**
+ * GET /api/stats — the real numbers the site may show as proof. Today that is
+ * one: how many blends the tool ran in the last 7 days in this environment,
+ * counted from the event sink's own rows (nothing is invented, and the two
+ * environments never share a count).
+ */
+async function siteStats(env) {
+  if (!env.DB) return json(env, { ok: true, window_days: 7, blends_7d: null });
+  await ensureEventsTable(env);
+  const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  const environment = String(env.SHIPSITE_ENVIRONMENT || "production");
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at > ? AND environment = ?",
+    )
+      .bind(since, environment)
+      .first();
+    return json(
+      env,
+      { ok: true, window_days: 7, blends_7d: Number(row?.n ?? 0), environment },
+      200,
+      { "Cache-Control": "public, max-age=300" },
+    );
+  } catch (error) {
+    console.error(`stats-failed: ${error?.message ?? error}`);
+    return json(env, { ok: true, window_days: 7, blends_7d: null });
+  }
+}
+
 export async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
@@ -232,9 +269,16 @@ export async function handleApi(request, env, url) {
     return json(env, { error: "not_offered", detail: "AI name writing is not part of this free tool." }, 409);
   }
   if (path === "/api/auth/config") {
-    // The readiness flag is read from the same configuration the start route
-    // uses (auth.mjs's googleConfigured), so the two can never disagree.
-    return json(env, { sign_in_ready: googleConfigured(env) });
+    // The site's own email-and-password sign-in needs nothing but the D1
+    // binding (accounts table + session cookie), so it is ready whenever the
+    // database is. Google sign-in joins it once the owner's client is on the
+    // Worker, and google_ready reports that separately so the /sign-in/ page
+    // shows the Google control only when it can actually work.
+    return json(env, {
+      sign_in_ready: Boolean(env.DB),
+      password_ready: Boolean(env.DB),
+      google_ready: googleConfigured(env),
+    });
   }
   if (path === "/api/auth/google/start") {
     if (method !== "GET" && method !== "HEAD") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "GET" });
@@ -250,6 +294,18 @@ export async function handleApi(request, env, url) {
     if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
     return authLogout(request, env);
   }
+  if (path === "/api/auth/password/signup") {
+    if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return authPasswordSignup(request, env, url);
+  }
+  if (path === "/api/auth/password/signin") {
+    if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
+    return authPasswordSignin(request, env, url);
+  }
+  // The site's own proof line (the pricing page): a real count of blends run
+  // in the last 7 days, read from this environment's event rows. Never an
+  // estimate — a missing table or binding answers null, not a number.
+  if (path === "/api/stats") return siteStats(env);
   if (path === "/api/health") {
     return json(env, { ok: true });
   }

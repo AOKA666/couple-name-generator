@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { postEvent } from "@/lib/funnel";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -51,16 +53,49 @@ function limitsLine(limits: Limits | undefined, period: string): string {
 }
 
 /**
- * The tier cards under the plan prose. Their buy controls are rendered from
- * the server: GET /api/auth/config decides the shape. While sign_in_ready is
- * false the plans are shown as coming soon with no buy control, and the page
- * says what is free now; once the owner sets up the site's Google client each
- * card turns into its own checkout link. The allowance lines come from
+ * The tier cards under the plan prose. Each card is a real checkout link from
+ * the first paint: buying needs an account, and the site's sign-in works now
+ * (email and password, Google once the owner sets up its client), so the
+ * Worker's GET /api/pay/checkout sends a signed-out buyer to /sign-in/ and
+ * brings them back to the checkout. Only if GET /api/auth/config answers that
+ * sign-in is not set up at all (sign_in_ready false) do the cards fall back to
+ * a coming-soon note with no buy control. The allowance lines come from
  * GET /api/pay/plan, never from this page's own copy.
  */
 export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
-  const [signInReady, setSignInReady] = useState<boolean>(false);
+  const [signInReady, setSignInReady] = useState<boolean | null>(null);
+  const notReady = signInReady === false;
   const [allowances, setAllowances] = useState<Record<string, string>>({});
+  const cardsRef = useRef<HTMLDivElement | null>(null);
+
+  // Measurement, step "saw a paywall": the plan cards are the paywall, so the
+  // event fires once the cards actually reach the visitor's viewport (a card
+  // below the fold never seen is not counted). The buy click is its own step.
+  useEffect(() => {
+    const node = cardsRef.current;
+    if (!node) return;
+    let seen = false;
+    const markSeen = () => {
+      if (seen) return;
+      seen = true;
+      postEvent("price_view", { where: "pricing-plan-cards" });
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      markSeen();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          markSeen();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -69,7 +104,8 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
         const ready = await authSignInReady();
         if (alive) setSignInReady(ready);
       } catch {
-        if (alive) setSignInReady(false);
+        /* the Worker did not answer: keep the working checkout link rather
+           than pretending the plans are not on sale */
       }
       try {
         const plan = await fetch("/api/pay/plan").then((r) => r.json());
@@ -88,7 +124,7 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
   }, []);
 
   return (
-    <div className="plan-cards">
+    <div className="plan-cards" ref={cardsRef}>
       {tiers.map((tier, i) => (
         <div className={i === 0 ? "plan-card plan-card--lead" : "plan-card"} key={tier.id}>
           <h3>{tier.name}</h3>
@@ -102,14 +138,15 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
             data-shipsite-checkout="true"
             data-product={tier.id}
             href={`/api/pay/checkout?plan=${tier.id}`}
-            aria-disabled={signInReady === false ? "true" : undefined}
-            tabIndex={signInReady === false ? -1 : undefined}
+            aria-disabled={notReady ? "true" : undefined}
+            tabIndex={notReady ? -1 : undefined}
+            onClick={() => postEvent("checkout", { tier: tier.id, where: "pricing-plan-cards" })}
           >
-            {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
+            {notReady ? "Coming soon" : `Buy ${tier.name}`}
           </a>
         </div>
       ))}
-      {signInReady === false ? (
+      {notReady ? (
         <p className="plan-free-note">
           Paid plans are not on sale yet while sign-in is being set up. Everything here is free right
           now: blending two names, couple nicknames and wedding hashtags, with no cap and no account.
@@ -126,23 +163,29 @@ export function BillingPortalLink() {
       <a href="/api/pay/portal" data-shipsite-billing-portal="true">
         Manage or cancel your plan
       </a>
-      {" "}&mdash; sign in with the Google account you bought with and cancel in one click; your plan stays
-      active to the end of the period you paid for.
+      {" "}&mdash; sign in with the email and password you bought with (or Google once it is switched on) and
+      cancel in one click; your plan stays active to the end of the period you paid for.
     </p>
   );
 }
 
 /**
  * One buy control in the comparison table: a real checkout link for its own
- * tier once sign-in is ready, a coming-soon note (no buy control) before.
+ * tier, the same as the cards, and a coming-soon note only when the Worker
+ * says sign-in is not set up at all.
  */
 export function AuthBuy({ tierId, label }: { tierId: string; label: string }) {
-  const [ready, setReady] = useState<boolean>(false);
+  const [ready, setReady] = useState<boolean | null>(null);
+  const notReady = ready === false;
   useEffect(() => {
     let alive = true;
-    authSignInReady().then((v) => {
-      if (alive) setReady(v);
-    });
+    authSignInReady()
+      .then((v) => {
+        if (alive) setReady(v);
+      })
+      .catch(() => {
+        /* keep the working checkout link */
+      });
     return () => {
       alive = false;
     };
@@ -153,10 +196,11 @@ export function AuthBuy({ tierId, label }: { tierId: string; label: string }) {
       data-shipsite-checkout="true"
       data-product={tierId}
       href={`/api/pay/checkout?plan=${tierId}`}
-      aria-disabled={!ready ? "true" : undefined}
-      tabIndex={!ready ? -1 : undefined}
+      aria-disabled={notReady ? "true" : undefined}
+      tabIndex={notReady ? -1 : undefined}
+      onClick={() => postEvent("checkout", { tier: tierId, where: "pricing-compare-table" })}
     >
-      {ready ? label : "Coming soon"}
+      {notReady ? "Coming soon" : label}
     </a>
   );
 }

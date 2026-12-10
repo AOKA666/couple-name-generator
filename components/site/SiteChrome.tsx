@@ -53,9 +53,9 @@ function AccountControl({ here }: { here: string }) {
     <a
       className="chrome-cta chrome-signin"
       data-shipsite-google-login
-      href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`}
+      href={`/sign-in/?returnTo=${encodeURIComponent(here)}`}
     >
-      Sign in with Google
+      Sign in
     </a>
   );
 }
