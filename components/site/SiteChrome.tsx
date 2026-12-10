@@ -1,35 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { useAccount } from "@/components/AccountArea";
 
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
 
-type Me = { email?: string; plan?: string; subscription?: number } | null;
-
 /** The header's account control: Sign in with Google when signed out, the
- * signed-in identity with the plan and a way to cancel when in. */
+ * signed-in identity with the plan and a way to cancel when in. The account
+ * comes from the starter's shared store (components/AccountArea.tsx), which asks
+ * GET /api/auth/me only while the readable session-hint cookie says a session is
+ * stored: a signed-out visit logs no 401 in the visitor's console, and the
+ * Worker keeps the 401 answer /api/auth/me gives without a session. */
 function AccountControl({ here }: { here: string }) {
-  const [me, setMe] = useState<Me>(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let live = true;
-    fetch("/api/auth/me", { credentials: "same-origin" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((body) => {
-        if (!live) return;
-        setMe(body?.user?.email ? { email: body.user.email, plan: body.plan, subscription: body.subscription ? 1 : 0 } : null);
-      })
-      .catch(() => null)
-      .finally(() => {
-        if (live) setReady(true);
-      });
-    return () => {
-      live = false;
-    };
-  }, [here]);
+  const account = useAccount();
+  const me = account.status === "signed-in"
+    ? { email: account.user.email, plan: account.plan, subscription: account.subscription ? 1 : 0 }
+    : null;
+  const ready = account.status !== "loading";
   if (me?.email) {
     return (
       <span className="chrome-account">

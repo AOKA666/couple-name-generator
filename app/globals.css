@@ -37,6 +37,9 @@
   --space-related: 8px;
   --space-group: 20px;
   --space-section: 72px;
+  /* one measure for reading text: ch drifts with font size, so the reading
+     column is a length every block shares */
+  --measure: 680px;
 
   --type-display: clamp(2.5rem, 6vw, 4.25rem);
   --type-title: clamp(1.6rem, 3.4vw, 2.4rem);
@@ -299,7 +302,7 @@ a:hover {
   font-size: var(--type-heading);
 }
 .prose {
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .prose p + p {
   margin-top: 0.75em;
@@ -783,7 +786,7 @@ a:hover {
   margin-top: 8px;
 }
 .faq-list {
-  max-width: 72ch;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -793,7 +796,7 @@ a:hover {
   margin-bottom: 4px;
 }
 .steps-list {
-  max-width: 72ch;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -826,10 +829,20 @@ a:hover {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 24px;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .info-card h3 {
   margin-top: 0;
+}
+/* A list of long explanations reads as points only when each item owns a line of
+   room: the browser's default zero gap packs 2–3 line items into a wall. */
+.info-card ul,
+.info-card ol {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
 }
 .last-checked {
   font-size: 0.85rem;
@@ -841,6 +854,17 @@ a:hover {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 24px;
+}
+/* One measure for everything read line by line inside a section: ledes, prose,
+   notes, closing lines and headings all end on the same right edge, instead of
+   the 582/685/1112px mix a page showed when each block sized itself. */
+.section-inner > h2,
+.section-inner > .section-lede,
+.section-inner > .prose,
+.section-inner > .faq-list,
+.section-inner > .closing-line,
+.section-inner .table-note {
+  max-width: var(--measure);
 }
 .first-screen {
   display: grid;
