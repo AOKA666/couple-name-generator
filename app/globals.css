@@ -973,6 +973,12 @@ a:hover {
 .plan-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.2rem; }
 .plan-card--lead { background: var(--accent); color: var(--on-accent); }
 .plan-card--lead h3 { color: var(--on-accent); }
+/* The lead card paints the rose ground itself, so every ink inside it —
+   including the buy link's — is the on-accent ink, never the accent ink. */
+.plan-card--lead a,
+.plan-card--lead .plan-buy {
+  color: var(--on-accent);
+}
 
 @media (max-width: 900px) {
   .first-screen,
