@@ -109,6 +109,13 @@ export function PricingPage({ content, config, language }: PricingProps) {
               {plansSection?.title ?? "Plans"}
             </h2>
             {cellText(plansSection) ? <p className="pg-lede">{cellText(plansSection)}</p> : null}
+            <p className="pg-lede">
+              Already paying? Manage or cancel your subscription in the{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                billing portal
+              </a>
+              .
+            </p>
             <div className="plan-grid">
               <article className="plan-card">
                 <h3>{t.freePlanName}</h3>

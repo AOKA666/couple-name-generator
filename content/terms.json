@@ -83,7 +83,7 @@
         },
         {
           "title": "Cancelling a paid plan",
-          "body": "A closed account's plan is cancelled. Time and credits already used are not refunded, and unused time or credits are handled as the [refunds and cancellation page](/refunds/) states."
+          "body": "Cancel or change your plan yourself at any time in the [billing portal](/api/pay/portal). The portal shows the plan you are on and applies every change from the next billing date. A closed account's plan is cancelled. Time and credits already used are not refunded, and unused time or credits are handled as the [refunds and cancellation page](/refunds/) states."
         },
         {
           "title": "Where nothing is charged",
@@ -126,7 +126,7 @@
     },
     {
       "question": "What happens if I break the rules on this page?",
-      "answer": "Access can be limited, the account suspended while the breach is checked, or the account closed. A closed account's plan is cancelled and what was already used is not refunded; anything unused follows the [refunds and cancellation page](/refunds/)."
+      "answer": "Access can be limited, the account suspended while the breach is checked, or the account closed. You can cancel or change your plan at any time in the [billing portal](/api/pay/portal); a closed account's plan is cancelled and what was already used is not refunded; anything unused follows the [refunds and cancellation page](/refunds/)."
     },
     {
       "question": "Can I use the tool through an app or script I write?",

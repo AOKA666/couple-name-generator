@@ -105,6 +105,10 @@
   ],
   "faq": [
     {
+      "question": "How do I manage or cancel my subscription?",
+      "answer": "Open the [billing portal](/api/pay/portal). It shows the plan you are on, lets you switch tiers, update your card and cancel, and every change applies from the next billing date. The same portal is linked from the [terms](/terms/) and from the account area you reach after signing in."
+    },
+    {
       "question": "Can I get a refund?",
       "answer": "Write to the site through the [contact form](/contact/) with the email you bought with and what went wrong. Refund eligibility, the process and the timing are on the [refunds page](/refunds/), which forms the terms of every purchase."
     }
