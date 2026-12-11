@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { reportCheckout } from "@/lib/site-analytics";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -97,16 +98,23 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
             {tier.intro ? <span className="plan-intro"> {tier.intro}</span> : null}
           </p>
           <p className="plan-allowance">{allowances[tier.id] || "\u00a0"}</p>
-          <a
-            className="plan-buy"
-            data-shipsite-checkout="true"
-            data-product={tier.id}
-            href={`/api/pay/checkout?plan=${tier.id}`}
-            aria-disabled={signInReady === false ? "true" : undefined}
-            tabIndex={signInReady === false ? -1 : undefined}
-          >
-            {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
-          </a>
+          {tier.id === "free" ? (
+            <a className="plan-buy plan-buy--free" href="/">
+              Use the free tool
+            </a>
+          ) : (
+            <a
+              className="plan-buy"
+              data-shipsite-checkout="true"
+              data-product={tier.id}
+              href={`/api/pay/checkout?plan=${tier.id}`}
+              aria-disabled={signInReady === false ? "true" : undefined}
+              tabIndex={signInReady === false ? -1 : undefined}
+              onClick={() => reportCheckout(tier.id)}
+            >
+              {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
+            </a>
+          )}
         </div>
       ))}
       {signInReady === false ? (
@@ -155,6 +163,7 @@ export function AuthBuy({ tierId, label }: { tierId: string; label: string }) {
       href={`/api/pay/checkout?plan=${tierId}`}
       aria-disabled={!ready ? "true" : undefined}
       tabIndex={!ready ? -1 : undefined}
+      onClick={() => reportCheckout(tierId)}
     >
       {ready ? label : "Coming soon"}
     </a>

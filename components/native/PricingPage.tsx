@@ -26,10 +26,11 @@ const TIER_BY_RECORD: Record<string, string> = {
 // The pricing contract's tiers, each with its own checkout link. Both the
 // monthly and the annual set are rendered, so every tier for sale is buyable.
 const TIERS = [
-  { id: "pro", name: "Pro", price: "$9/month", period: "month", intro: "$2 first month, then $9/month" },
-  { id: "pro-annual", name: "Pro yearly", price: "$90/year", period: "year", intro: "$7.50 a month, billed yearly" },
+  { id: "free", name: "Free", price: "$0", period: "forever", intro: "no account needed" },
+  { id: "pro", name: "Pro", price: "$9/month", period: "month", intro: "$2 for your first month, then $9/month" },
+  { id: "pro-annual", name: "Pro", price: "$90/year", period: "year", intro: "billed yearly" },
   { id: "studio", name: "Studio", price: "$19/month", period: "month" },
-  { id: "studio-annual", name: "Studio yearly", price: "$190/year", period: "year", intro: "about $15.80 a month, billed yearly" },
+  { id: "studio-annual", name: "Studio", price: "$190/year", period: "year", intro: "billed yearly" },
   { id: "pack-100", name: "100 AI runs", price: "$6 once", period: "once" },
   { id: "pack-300", name: "300 AI runs", price: "$15 once", period: "once" },
 ];
