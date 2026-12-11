@@ -64,6 +64,33 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </div>
               ) : null}
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.table ? (
+                <div className="data-table-wrap">
+                  <table className="data-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>{j === 0 ? cell : <Inline text={cell} />}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {section.table.rows.some((r) => r.observedAt) && (
+                    <p className="table-note">
+                      {t.tableCheckedPrefix}{" "}
+                      <time dateTime={section.table.rows.find((r) => r.observedAt)?.observedAt}>
+                        {section.table.rows.find((r) => r.observedAt)?.observedAt}
+                      </time>
+                    </p>
+                  )}
+                </div>
+              ) : null}
             </div>
           </section>
         ))}

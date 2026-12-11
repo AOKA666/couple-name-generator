@@ -348,10 +348,23 @@ a:hover {
 }
 .sheet {
   background: var(--surface);
+  color: var(--text);
   border-radius: var(--radius);
   padding: 24px;
   max-width: 640px;
   box-shadow: 0 12px 32px rgba(32, 26, 23, 0.18);
+}
+.tool-heading {
+  margin-bottom: 16px;
+}
+.tool-heading h2 {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.tool-heading p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
 }
 .name-inputs {
   display: flex;
@@ -494,6 +507,18 @@ a:hover {
 }
 
 /* Results */
+.result-title {
+  margin-top: 20px;
+  font-size: 1.15rem;
+}
+.result-pair {
+  margin: 0 0 12px;
+  color: var(--ink-soft, #4a3f3a);
+  font-size: 0.95rem;
+}
+.result-title + .result-pair + .suggested-card {
+  margin-top: 10px;
+}
 .result-arrival {
   animation: rise-in 0.35s ease both;
 }

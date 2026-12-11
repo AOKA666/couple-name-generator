@@ -40,17 +40,54 @@ export function checkNames(rawA: string, rawB: string, rawMore: string[] = []): 
   return { ok: true };
 }
 
-/** Every way to cut a name in two that keeps a readable piece on each side. */
-function splits(name: string): Array<[string, string]> {
-  const out: Array<[string, string]> = [];
+/** Where the syllables of a name begin, as character indexes. A single
+ * consonant between two vowels opens the next syllable ("Tra|vis"); a cluster
+ * gives its last consonant to it ("Jen|nifer"), which is the cut real ship
+ * names are built on. */
+function syllableStarts(name: string): number[] {
+  const chars = [...name].map((c) => c.toLowerCase());
+  const groups: Array<[number, number]> = [];
+  let i = 0;
+  while (i < chars.length) {
+    if (isVowel(chars[i])) {
+      const start = i;
+      while (i < chars.length && isVowel(chars[i])) i++;
+      groups.push([start, i - 1]);
+    } else i++;
+  }
+  const starts = [0];
+  for (let g = 1; g < groups.length; g++) {
+    const gap = groups[g][0] - groups[g - 1][1] - 1;
+    starts.push(gap <= 1 ? groups[g][0] : groups[g][0] - 1);
+  }
+  return starts;
+}
+
+/** The index where a name's second syllable starts: the end of its first one,
+ * or the end of the name when it has only one syllable ("Ben"). */
+function firstSyllableEnd(name: string): number {
+  const starts = syllableStarts(name);
+  return starts.length > 1 ? starts[1] : [...name].length;
+}
+
+/** Every way to cut a name in two that keeps a readable piece on each side.
+ * `at` is where the tail starts, so a cut on a syllable can be told from a cut
+ * in the middle of a sound. */
+function splits(name: string): Array<{ head: string; tail: string; at: number }> {
+  const out: Array<{ head: string; tail: string; at: number }> = [];
   const n = [...name];
+  // The whole name counts as a head, because that is how real ship names are
+  // built: "Kim" + "ye" (Kimye), "Rey" + "lo" (Reylo), "Cait" + "vi" (Caitvi).
+  // Paired with a tail it gives the authentic form; paired with an empty tail
+  // it only repeats a name already in the set, which blendNames skips.
+  out.push({ head: name, tail: "", at: n.length });
   for (let i = 1; i <= n.length - 1; i++) {
     const head = n.slice(0, i).join("");
     const tail = n.slice(i).join("");
     // Short names ("Ben") have no interior split: allow a 1–2 letter tail
     // without its own vowel, e.g. "Be" + "n", so every name of 3+ letters splits.
     if ([...head].some(isVowel) && ([...tail].some(isVowel) || [...tail].length <= 2))
-      out.push([head, tail]);
+      out.push({ head, tail, at: i });
   }
   return out;
 }
@@ -74,9 +111,30 @@ function junctionBonus(end: string, start: string): { score: number; why: string
 function lengthScore(word: string): number {
   const len = [...word].length;
   if (len < 4 || len > 13) return -6;
+  if (len <= 5) return 1.5;
   if (len <= 8) return 3;
   if (len <= 10) return 1;
   return 0;
+}
+
+/** Real ship names keep the front of the first name short — "Ben" in Bennifer,
+ * "Tay" in Tayvis, "Kim" in Kimye. A whole six-letter first name almost never
+ * makes a name people use. */
+function headScore(head: string): number {
+  const len = [...head].length;
+  if (len <= 4) return 1;
+  if (len === 5) return 0.5;
+  if (len === 6) return -0.5;
+  return -1.5;
+}
+
+/** A tail that starts where a syllable of the second name starts ("nifer" in
+ * Jennifer, "vis" in Travis) keeps its own sound; one cut inside a syllable
+ * ("ifer") blurs the two names together. */
+function tailScore(second: string, at: number): number {
+  if (at >= [...second].length) return 0;
+  if (!syllableStarts(second).includes(at)) return 0;
+  return at === firstSyllableEnd(second) ? 1.5 : 1;
 }
 
 function hasRunOfThree(word: string): boolean {
@@ -84,13 +142,33 @@ function hasRunOfThree(word: string): boolean {
   return /(.)\1\1/.test(lower);
 }
 
-function spliceScore(a: string, b: string, preset: Preset): { word: string; score: number; why: string } {
-  const j = junctionBonus(a, b);
-  let score = j.score + lengthScore(a + b);
-  if (preset === "fandom") score += 1; // ship names favour tight splices
-  if (preset === "wedding") score += 0.5;
-  const why = `takes “${a.slice(-3).toLowerCase()}” from the first name and “${b.slice(0, 3).toLowerCase()}” from the second, at ${j.why}`;
-  return { word: a + b, score, why };
+function spliceScore(
+  first: string,
+  head: string,
+  second: string,
+  tail: string,
+  at: number,
+  preset: Preset,
+): { word: string; score: number; why: string } {
+  const word = head + tail;
+  const j = junctionBonus(head, tail);
+  let score = j.score + lengthScore(word) + headScore(head) + tailScore(second, at);
+  if (preset === "fandom") {
+    score += 1; // ship names favour tight splices
+    // The form real ship names take: the first name's first syllable, then the
+    // second name whole from its own second syllable on (Ben + nifer, Tay + vis).
+    if ([...head].length === firstSyllableEnd(first) && at === firstSyllableEnd(second)) score += 1.5;
+  } else if (preset === "couple") {
+    // Couple names keep more of both people: a longer word reads as two of them.
+    if ([...tail].length >= 3 && [...word].length >= 6) score += 1;
+  } else if (preset === "friends") {
+    // Friend names stay short enough to shout across a room.
+    if ([...word].length <= 6) score += 1;
+  } else if ([...word].length >= 6 && [...word].length <= 9) {
+    score += 1; // a wedding name should read like a name on a place card
+  }
+  const why = `takes “${head.toLowerCase()}” from the first name and “${tail.toLowerCase()}” from the second, at ${j.why}`;
+  return { word, score, why };
 }
 
 function capitalise(word: string): string {
@@ -107,13 +185,14 @@ export function blendNames(rawNames: string[], preset: Preset, limit = 18): Blen
       if (i === k) continue;
       const a = names[i];
       const b = names[k];
-      for (const [pre,] of splits(a)) {
-        for (const [, suf] of splits(b)) {
-          const { word, score, why } = spliceScore(pre, suf, preset);
+      for (const { head } of splits(a)) {
+        for (const { tail, at } of splits(b)) {
+          if (!head || !tail) continue;
+          const { word, score, why } = spliceScore(a, head, b, tail, at, preset);
           const lower = word.toLowerCase();
           if (seen.has(lower) || hasRunOfThree(word)) continue;
           seen.add(lower);
-          out.push({ word: capitalise(word), parts: [capitalise(pre), suf.toLowerCase()], score, why });
+          out.push({ word: capitalise(word), parts: [capitalise(head), tail.toLowerCase()], score, why });
         }
       }
     }
