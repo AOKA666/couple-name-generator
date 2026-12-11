@@ -980,6 +980,44 @@ a:hover {
   color: var(--on-accent);
 }
 
+/* A buy control paints its own ground, so its ink is set on the surface it
+   paints and never inherited from whatever it sits on: rose ground with the
+   on-accent ink. Without this the link would take the site-wide accent ink
+   and land rose-on-rose on the lead card, which is unreadable. */
+.plan-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.plan-buy:hover {
+  background: var(--accent-deep, var(--accent));
+  color: var(--on-accent);
+  text-decoration: none;
+}
+.plan-buy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Disabled (coming soon) buys stay readable on their own rose ground. */
+.plan-buy[aria-disabled="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-deep, var(--accent));
+}
+/* Inside the lead card the ground is already rose, so a disabled buy keeps
+   the on-accent ink on the rose ground instead of a pale ground on rose. */
+.plan-card--lead .plan-buy[aria-disabled="true"] {
+  background: transparent;
+  color: var(--on-accent);
+  border: 1px solid var(--on-accent);
+}
+
 @media (max-width: 900px) {
   .first-screen,
   .tool-stage-inner { grid-template-columns: 1fr; }
