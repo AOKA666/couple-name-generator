@@ -30,7 +30,7 @@ function SeamedWord({ blend }: { blend: Blend }) {
 
 export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   const [names, setNames] = useState<string[]>(["", ""]);
-  const [preset, setPreset] = useState<Preset | null>("couple");
+  const [preset, setPreset] = useState<Preset | null>("fandom");
   const [state, setState] = useState<ToolState>("arrival");
   const [progress, setProgress] = useState(0);
   const [blends, setBlends] = useState<Blend[]>([]);
@@ -143,7 +143,8 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
 
   const useExample = () => {
     applyNames(["Ben", "Jennifer"]);
-    setPreset("couple");
+    // The example pair is the real "Bennifer" ship name, so load it in ship mode.
+    setPreset("fandom");
     setState("ready");
     setError("");
   };
@@ -167,15 +168,16 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const downloadList = () => {
+    const ship = preset === "fandom";
     const lines = [
-      `Couple names for ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
+      `${ship ? t.shipDownloadPrefix : t.coupleDownloadPrefix} ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
       ...blends.map((b) => b.word),
     ];
     const blob = new Blob([lines.join("\n")], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "couple-names.txt";
+    a.download = ship ? "ship-names.txt" : "couple-names.txt";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -191,10 +193,20 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   const suggested = suggestedBlend(blends);
   const rest = blends.filter((b) => b !== suggested);
   const primaryLabel =
-    state === "working" ? t.primaryWorking : !ready ? t.primaryNotReady : state === "result" ? t.primaryAgain : t.primaryReady;
+    state === "working"
+      ? t.primaryWorking
+      : !ready
+        ? t.primaryNotReady
+        : preset === "fandom"
+          ? state === "result" ? t.primaryShipAgain : t.primaryShipReady
+          : state === "result" ? t.primaryAgain : t.primaryReady;
 
   return (
     <div className="sheet" id="blend" data-capability="blend-names" data-operation="blend" data-state={state}>
+      <div className="tool-heading">
+        <h2>{t.blendTitle}</h2>
+        <p>{t.blendSubtitle}</p>
+      </div>
       <div className="name-inputs">
         {names.map((value, i) => (
           <div className="name-field" key={i}>
@@ -288,6 +300,17 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
 
       {blends.length > 0 && (
         <div className="result-arrival" data-tool-output="true">
+          {preset === "fandom" && (
+            <>
+              <h3 className="result-title">{t.shipResultsTitle}</h3>
+              <p className="result-pair">
+                {formatMessage(t.shipResultsFor, {
+                  a: normalizeName(filled[0]) || "",
+                  b: normalizeName(filled[1]) || "",
+                })}
+              </p>
+            </>
+          )}
           {suggested && (
             <div className="suggested-card">
               <div>

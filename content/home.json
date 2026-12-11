@@ -107,6 +107,93 @@
       }
     },
     {
+      "id": "ship-names",
+      "title": "Ship names, explained",
+      "body": "A ship name is the one word fandom gives a romantic pairing — a portmanteau of two names, built the same way this tool blends: the front of one name joined to the back of the other. Celebrity ship names like Brangelina and Bennifer are the ones that escaped the internet, but the same trick names fictional characters, book couples and real friends. The tool above opens in fandom mode for exactly this: type the two names of the pairing — yours, a celebrity couple's, two characters' — and it returns ship names built the way fans build them. The table below is a set of real, published ship names, not samples of the tool's output.",
+      "table": {
+        "caption": "Real ship names and the pairs behind them",
+        "columns": [
+          "Ship name",
+          "The pair",
+          "How the name is built"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Brangelina",
+              "Brad Pitt + Angelina Jolie",
+              "“Br” from Brad, all of Angelina"
+            ],
+            "recordKey": "ship-brangelina",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Brangelina"
+          },
+          {
+            "cells": [
+              "Bennifer",
+              "Ben Affleck + Jennifer Lopez",
+              "Ben, then “nifer” from Jennifer"
+            ],
+            "recordKey": "ship-bennifer",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Bennifer"
+          },
+          {
+            "cells": [
+              "Kimye",
+              "Kim Kardashian + Kanye West",
+              "Kim, then “ye” from Kanye"
+            ],
+            "recordKey": "ship-kimye",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Kimye"
+          },
+          {
+            "cells": [
+              "Reylo",
+              "Rey + Kylo Ren (Star Wars)",
+              "Rey, then “lo” from Kylo"
+            ],
+            "recordKey": "ship-reylo",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+          },
+          {
+            "cells": [
+              "Destiel",
+              "Dean Winchester + Castiel (Supernatural)",
+              "“De” from Dean, “stiel” from Castiel"
+            ],
+            "recordKey": "ship-destiel",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+          },
+          {
+            "cells": [
+              "Sculder",
+              "Dana Scully + Fox Mulder (The X-Files)",
+              "“Scul” from Scully, “der” from Mulder"
+            ],
+            "recordKey": "ship-sculder",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+          },
+          {
+            "cells": [
+              "Bubbline",
+              "Princess Bubblegum + Marceline (Adventure Time)",
+              "“Bubb” from Bubblegum, “line” from Marceline"
+            ],
+            "recordKey": "ship-bubbline",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+          },
+          {
+            "cells": [
+              "Caitvi",
+              "Caitlyn + Vi (Arcane)",
+              "“Cait” from Caitlyn, “vi” from Vi"
+            ],
+            "recordKey": "ship-caitvi",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+          }
+        ]
+      }
+    },
+    {
       "id": "tips",
       "title": "Tips for a better blend",
       "body": "A little care turns a machine splice into a couple name you keep.",
@@ -152,6 +239,14 @@
     {
       "question": "Can I use it for wedding hashtags?",
       "answer": "Yes. A blend is the natural base for a wedding hashtag. The wedding hashtag generator takes your two names and returns ready-to-post tags built the same way. Open the wedding hashtag generator to make yours."
+    },
+    {
+      "question": "What is a ship name?",
+      "answer": "A ship name is a one-word name for a romantic pairing, coined by fans — Brangelina for Brad Pitt and Angelina Jolie, Reylo for Rey and Kylo Ren. Fans take the front of one name and the back of the other, the same splice this generator makes, then say it aloud until it sticks. The ship name generator above does that splice for any two names you give it."
+    },
+    {
+      "question": "Can I make a ship name for characters or celebrities?",
+      "answer": "Yes. The generator takes any two names — your own, two celebrities', two fictional characters' from a book, film or game. Keep the fandom preset selected for ship names, type the two names and pick the splice you like best. Nothing is checked against existing fandom ship names, so a pairing can already have a name elsewhere."
     },
     {
       "question": "Do you keep the names I enter?",
