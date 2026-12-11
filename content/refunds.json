@@ -1,0 +1,167 @@
+{
+  "title": "Refunds and Cancellation - Couple Name Generator",
+  "description": "How to cancel Pro, when a charge is refunded and what happens to cloud generations already used. The terms for every plan on Couple Name Generator, in one place.",
+  "h1": "Refunds and cancellation",
+  "heroText": "You cancel a plan yourself, from the page you bought it on, and the cloud generations left for the period stay usable to its end. This page gives the refund answer before you pay rather than after.",
+  "ctas": [
+    {
+      "label": "Ask about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel",
+      "title": "Cancelling Pro or its yearly version",
+      "body": "Cancelling stops the next charge and keeps what you already paid for. No minimum term and no cancellation fee applies to any plan.",
+      "items": [
+        {
+          "title": "Cancel whenever you want",
+          "body": "Every paid plan ends when you cancel it; the button sits beside the plan on the account page you bought it on."
+        },
+        {
+          "title": "Use what is left",
+          "body": "Your cloud generations stay available to the end of the paid month or year, then the account returns to the result made in your browser, which has no allowance to run out."
+        },
+        {
+          "title": "What you keep",
+          "body": "The names you made are yours and stay in your account. Cancelling does not delete them."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund is given",
+      "body": "A charge is refunded when the service did not deliver it, and not because you changed your mind after it did.",
+      "table": {
+        "caption": "Refund outcomes by situation",
+        "columns": [
+          "Situation",
+          "Outcome",
+          "What to send"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Charged after you cancelled",
+              "Full refund of that charge",
+              "The date and the last four digits of the card"
+            ],
+            "status": "working",
+            "recordKey": "refund-cancelled"
+          },
+          {
+            "cells": [
+              "Duplicated charge for the same period",
+              "One charge refunded",
+              "Both receipt numbers"
+            ],
+            "status": "working",
+            "recordKey": "refund-duplicate"
+          },
+          {
+            "cells": [
+              "Yearly plan bought by mistake, unused",
+              "Full refund within 14 days of purchase",
+              "The receipt and confirmation you did not use it"
+            ],
+            "status": "working",
+            "recordKey": "refund-yearly"
+          },
+          {
+            "cells": [
+              "Cloud generations already used this period",
+              "No refund for the used part",
+              "Nothing; the remaining period still runs"
+            ],
+            "status": "working",
+            "recordKey": "refund-used"
+          },
+          {
+            "cells": [
+              "Credit pack, credits used",
+              "No refund, and the unused credits stay usable",
+              "Nothing"
+            ],
+            "status": "working",
+            "recordKey": "refund-pack"
+          },
+          {
+            "cells": [
+              "Credit pack, no credits used",
+              "Full refund within 14 days",
+              "The receipt and confirmation you did not use it"
+            ],
+            "status": "working",
+            "recordKey": "refund-pack-unused"
+          },
+          {
+            "cells": [
+              "Payment not recognised at all",
+              "We check with the payment provider and refund if it is ours",
+              "The date, amount and card last four digits"
+            ],
+            "status": "working",
+            "recordKey": "refund-unrecognised"
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for one",
+      "body": "Write through the [message form on the contact page](/contact/) with the charge details and a reply comes within two business days.",
+      "items": [
+        {
+          "title": "What the message needs",
+          "body": "The date of the charge, the plan name, the amount, and the last four digits of the card. Without those nobody can trace the payment."
+        },
+        {
+          "title": "What not to send",
+          "body": "Never send a full card number, a password or a one-time code. Nobody here needs them."
+        }
+      ]
+    },
+    {
+      "id": "disputes",
+      "title": "If something is wrong with a payment",
+      "body": "Charges go through the payment provider, so their records decide when a charge happened. Tell us first: a message with the date and amount lets us check the same records faster than a card dispute.",
+      "items": [
+        {
+          "title": "Card disputes",
+          "body": "A chargeback pauses the account's paid access until the provider closes it. If the charge turns out to be ours, it is refunded through the form and no dispute is needed."
+        },
+        {
+          "title": "Freezes and closures",
+          "body": "Freezes follow the [terms of service](/terms/), and any unused paid time or credits are handled there, without refund for what was already used."
+        }
+      ]
+    },
+    {
+      "id": "large-plan",
+      "title": "The bigger plans",
+      "body": "Monthly Pro is not the only way to buy cloud generations: the yearly Pro plan and the credit pack sit beside it on the [pricing page](/pricing/), where each price and its allowance are given."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you offer a trial or a free tasting of the cloud model?",
+      "answer": "No. Cloud generations are sold, so there is no free trial and no sample generation to claim. The blend in your browser stays open without one, so you can try the rules before paying."
+    },
+    {
+      "question": "What happens to my names if I close the account?",
+      "answer": "Ask for deletion through the [contact page](/contact/) and the account and its names are removed. Any credits left at the moment you close are lost, so use what you want first; a refund is given only where the table above says so."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation - Couple Name Generator",
+    "url": "https://couplenamegenerator.online/refunds/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator"
+    }
+  }
+}

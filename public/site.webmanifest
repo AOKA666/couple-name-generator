@@ -1,11 +1,11 @@
 {
   "name": "Couple Name Generator",
   "short_name": "Couple Name Generator",
-  "description": "Blend two names into dozens of couple names, ship names and nicknames instantly in your browser. Free, no sign-up, unlimited – your names never leave your device.",
+  "description": "Type two names and get ranked couple names in three layers, each with the reason it was made and a share card you can post. The blending runs in your browser.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f7efe9",
-  "theme_color": "#f7efe9",
+  "background_color": "#f2eeeb",
+  "theme_color": "#f2eeeb",
   "icons": [
     {
       "src": "/favicon.svg",

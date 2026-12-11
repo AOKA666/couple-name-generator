@@ -1,34 +1,150 @@
 {
-  "title": "Terms of Use – Couple Name Generator",
-  "description": "The ground rules for using Couple Name Generator: free device-side tools, acceptable use and the site's independent status.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you accept these terms. In short: the tools are free and run on your device and come without warranty; and the site is independent of every brand or person its pages mention.",
-  "ctas": [],
+  "title": "Terms of Service - Couple Name Generator",
+  "description": "The rules for using Couple Name Generator: what you may do with the names you make, what is not allowed, and what happens when an account breaks these terms.",
+  "h1": "Terms of service",
+  "heroText": "These terms are the agreement between you and the independent owner who runs Couple Name Generator. Using the site, paying or not, means accepting them.",
+  "ctas": [
+    {
+      "label": "Read the refund terms",
+      "href": "/refunds/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Couple Name Generator blends names and generates related names and hashtags. Every tool on the site is free and runs entirely in your browser on your own device: nothing you type is sent to a server. Results are suggestions: you are responsible for checking a name or handle before you use it."
+      "id": "service",
+      "title": "What this service is",
+      "body": "Couple Name Generator makes paired names from two names you type. It is a naming tool, not a directory, and it does not decide whether a name is free to use commercially.",
+      "items": [
+        {
+          "title": "Independent and unaffiliated",
+          "body": "No brand, platform, celebrity, fandom archive or naming tool mentioned on this site sponsors it or endorses it."
+        },
+        {
+          "title": "The free result and the paid one",
+          "body": "The device result is produced in your browser. Cloud generations are sold on the [plans page](/pricing/) and drawn from an allowance that resets each month or, for a one-time pack, never expires."
+        }
+      ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the site to harass or impersonate real people, to generate names intended to deceive, or to abuse the free tools. You may use every tool as often as you like; nothing is metered and no account is needed."
+      "id": "your-names",
+      "title": "What you may do with the names",
+      "body": "Names you make belong to you, and you can use them for a wedding, a profile, a product or a joke without asking.",
+      "items": [
+        {
+          "title": "Anything lawful",
+          "body": "You keep whatever rights you have in the result. No credit to this site is required."
+        },
+        {
+          "title": "Check before you register",
+          "body": "A name may be a trademark, a handle already taken or someone else's business. Confirming that is your job, and this site cannot clear a name for you."
+        },
+        {
+          "title": "Do not name a person you have no right to",
+          "body": "Using the tool to build a name around a person who has not agreed is not a use this site supports, whatever the result looks like."
+        }
+      ]
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any brand, celebrity, fandom or platform named in its examples or guides; those names appear only as factual references, such as widely known blended pair names."
+      "id": "not-allowed",
+      "title": "What you may not do",
+      "body": "These rules protect the service and the people using it.",
+      "items": [
+        {
+          "title": "No automated or bulk access",
+          "body": "Scraping, scripting the tool in a loop, or reselling access to it is not allowed."
+        },
+        {
+          "title": "No attempt to break the site",
+          "body": "Probing the server, bypassing an allowance or checkout check, or trying to reach another account is forbidden."
+        },
+        {
+          "title": "No unlawful or harmful input",
+          "body": "Do not type content that is illegal, that attacks another person, or that targets a child. Do not use the tool to build a name around a real person for harassment."
+        },
+        {
+          "title": "No impersonation",
+          "body": "Results may not be used to pretend to be a brand, a person or this site, or to suggest that this site endorses something it has not endorsed."
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "title": "What happens when the terms are broken",
+      "body": "A breach has a stated result, and the measure matches what was broken.",
+      "items": [
+        {
+          "title": "Limiting access",
+          "body": "Scripting or a load that affects other visitors can slow the tool for that account or block it until it stops."
+        },
+        {
+          "title": "Suspending or closing an account",
+          "body": "A suspected breach suspends the account while it is checked; a confirmed one closes it. A breach that puts another person at risk closes it without the period continuing."
+        },
+        {
+          "title": "Cancelling a paid plan",
+          "body": "A closed account's plan is cancelled. Time and credits already used are not refunded, and unused time or credits are handled as the [refunds and cancellation page](/refunds/) states."
+        },
+        {
+          "title": "Where nothing is charged",
+          "body": "A breach that only touches the cloud generations does not remove the result made in your browser, which has no allowance to block."
+        },
+        {
+          "title": "Asking why",
+          "body": "Write through the [contact page](/contact/) for the reason a measure was taken, and it is given."
+        }
+      ]
     },
     {
       "id": "liability",
       "title": "Liability and changes",
-      "body": "The service is provided as is. The site is not liable for decisions made on the basis of a generated name, or for losses arising from handles or hashtags you publish. These terms and the [privacy policy](/privacy/) may change; the version on this page is the one that applies. A paid plan can be managed or cancelled at any time from the billing portal, reached through the Manage or cancel your plan link on the [pricing page](/pricing/); cancelling stops the next renewal and the plan stays active until the end of the period already paid for. Refunds follow the contact page and the terms above."
+      "body": "The service is provided as it is, and names are suggestions rather than promises of availability or originality.",
+      "items": [
+        {
+          "title": "What this site is not liable for",
+          "body": "It is not liable for a name that collides with a trademark, a cost of printing a hashtag that had to change, or a decision made from a result. That is limited to what the law allows."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "A change is published on this page before it applies. Continuing to use the site after that means accepting the new wording, and a paid plan bought before a price change keeps its price for the period paid."
+        },
+        {
+          "title": "Which law applies",
+          "body": "These terms are governed by the law of the jurisdiction where the site's owner is established. A dispute beyond a message is handled there."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I own the names this tool makes?",
+      "answer": "The names are yours to use, and no credit is needed. What this site cannot give you is certainty that a name is free of someone else's rights: a trademark search or a check of the platform you will use is your step before you register it."
+    },
+    {
+      "question": "Can I use a result for a business or a product?",
+      "answer": "Yes, if the name is lawful for that use and not already taken. The tool is a naming help, not a clearance service, and the risk of a collision sits with the business using the name."
+    },
+    {
+      "question": "What happens if I break the rules on this page?",
+      "answer": "Access can be limited, the account suspended while the breach is checked, or the account closed. A closed account's plan is cancelled and what was already used is not refunded; anything unused follows the [refunds and cancellation page](/refunds/)."
+    },
+    {
+      "question": "Can I use the tool through an app or script I write?",
+      "answer": "No. Automated, bulk or scripted use, and reselling access, is not allowed. The tool is for people making names by hand."
+    },
+    {
+      "question": "Are you owned by any name-combining site or brand?",
+      "answer": "No. Couple Name Generator is an independent site run by its owner, with no affiliation to any other naming tool, fandom archive or platform, including the ones its guides mention by name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use"
+    "name": "Terms of Service - Couple Name Generator",
+    "url": "https://couplenamegenerator.online/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator"
+    }
   }
 }

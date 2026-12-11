@@ -1,201 +1,194 @@
 {
-  "title": "Couple Nickname Generator – Cute Names for Two, Free",
-  "description": "Turn two first names into cute couple nicknames: blends, pet names and handles you can copy in one tap. Free, instant, runs on your own device, no sign-up.",
+  "title": "Couple Nickname Generator: Nicknames From Two Names",
+  "description": "Build a couple nickname from two first names: blends, initials and shared-word names, each with a one-line reason you can decide on. Runs in your browser.",
   "h1": "Couple Nickname Generator",
-  "heroText": "Type two first names and get couple nicknames built from both of them: short blends, sweet pet names and handles that fit a social media handle field. The tool is preset for nicknames on this page, every result can copy to clipboard with one tap, and the whole thing runs on your own device, so no sign-up and nothing is uploaded. Free blending, with no stated cap on tries.",
+  "heroText": "This couple nickname generator takes the two names you already use for each other and turns them into nicknames you might actually say: blends that sound like a word, initials that fit a profile field, and names built on something you share. Every result comes with a line saying why it works, plus its syllable reading and a share card you can save. Nicknames are blended in your browser; a stronger cloud model handles the awkward pairs.",
   "ctas": [
     {
-      "label": "Generate my nicknames",
-      "href": "/couple-nickname-generator/",
+      "label": "Make our nickname",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Get wedding hashtag ideas",
+      "href": "/wedding-hashtag-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The blending follows the same habit fans use when they name a pair: overlap the shared letters, keep the parts that sound best, and read the result out loud before you commit to it. Three steps, a few seconds.",
-      "steps": [
-        {
-          "title": "Enter both first names",
-          "body": "Type the two names exactly as you spell them. Some pairs blend better in one order than the other, so run both orders and keep whichever sounds right."
-        },
-        {
-          "title": "The blend happens on your device",
-          "body": "The tool overlaps letters the two names share and trims the leftovers, the way [fandom ship names](https://en.wikipedia.org/wiki/Shipping_(fandom)) such as Reylo or Destiel fold two full names into one. Nothing is uploaded; once you close the page, the names you typed are gone."
-        },
-        {
-          "title": "Copy the one you like",
-          "body": "Tap a result to copy to clipboard, then paste it into a chat, a contact card or a bio. If none of the blends land, try a nickname in the list below instead."
-        }
-      ]
-    },
-    {
-      "id": "nickname-styles",
-      "title": "The styles of nickname",
-      "body": "A blend is only one way to name a pair. The tool sorts its results into five styles — classic blends, pet names, handles, ship names and an initials monogram — so you can pick the one that fits how you two actually talk.",
+      "id": "three-kinds",
+      "title": "Three kinds of couple nickname and who each one suits",
+      "body": "Most couples want one of three things from a nickname, and they read very differently on a profile or a card.",
       "items": [
         {
-          "title": "Classic blend",
-          "body": "A portmanteau: part of each name joined into one word. Best when the two names share a sound, like Emma and Liam blending toward Emmliam territory."
+          "title": "The blend",
+          "body": "Letters from both names joined into a word, like Kim and Tal turning into Kimtal. It works when both names are easy to split and you want something that sounds like a surname."
         },
         {
-          "title": "Pet name",
-          "body": "A soft, short form of the pair, closer to what you call each other than what friends call you as a couple. Good when the blend sounds too formal."
+          "title": "The initials",
+          "body": "First letters plus a shared word, such as the J&R or the JR Duo. Short, unambiguous, and the easiest to type into a handle."
         },
         {
-          "title": "Handle for two",
-          "body": "A shorter blend built to fit a social media handle field: one word, no spaces, easy to spell after hearing it once."
-        },
-        {
-          "title": "Ship name",
-          "body": "The full fandom-style name for the two of you, the way a whole audience would refer to the pair. Fun for group chats and inside jokes."
+          "title": "The shared word",
+          "body": "A thing only you two recognise, folded into the name. Fandom naming does this too: a label from a story or a joke rather than the letters."
         }
       ]
     },
     {
-      "id": "examples",
-      "title": "Ship names that set the pattern",
-      "body": "These pairings were named by their own communities, not by this tool; they show the three shapes a good blend takes.",
+      "id": "facts-behind-a-nickname",
+      "title": "What makes a nickname stick",
+      "body": "A nickname holds when it is short, sayable and yours, in that order. The generator ranks on the first two and leaves the third to you.",
+      "steps": [
+        {
+          "title": "Count the syllables",
+          "body": "Two beats is the sweet spot, three is a mouthful. Each result comes with its syllable reading, so you know the count before you try it out loud."
+        },
+        {
+          "title": "Say it as a sentence opener",
+          "body": "\"Morning, Kimtal.\" If that sounds like a person's name, the blend works. If it sounds like a band, keep it for the group chat."
+        },
+        {
+          "title": "Check the initials against the pair",
+          "body": "If both of you share a first initial, initials tell you nothing. A blend or a shared word carries more."
+        },
+        {
+          "title": "Save the share card",
+          "body": "Copy the result or download its card. The same pair also produces names for strangers to read on the [wedding hashtag generator](/wedding-hashtag-generator/). Typing the nickname into a message to each other is the cheapest pronunciation test there is."
+        }
+      ],
       "table": {
-        "caption": "Well-known blended pair names",
+        "caption": "Nickname styles, with what each needs from the two names",
         "columns": [
-          "Names",
-          "Blend",
-          "Shape"
+          "Style",
+          "Example",
+          "Needs",
+          "Source"
         ],
         "rows": [
           {
             "cells": [
-              "Kylo Ren + Rey",
-              "Reylo",
-              "Ends overlapped"
+              "Portmanteau",
+              "Kim and Tal, Kimtal",
+              "Names with a clean split point",
+              "Fanlore, portmanteau ship names (read 11 Dec 2026)"
             ],
             "status": "working",
-            "recordKey": "ship-reylo",
+            "recordKey": "nick-blend",
             "evidenceRefs": [
-              "ev_049"
+              "ev_053"
             ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://fanlore.org/wiki/Ship_name"
           },
           {
             "cells": [
-              "Dean + Castiel",
-              "Destiel",
-              "First letters kept"
+              "Initials plus a word",
+              "J and R, the JR Duo",
+              "Two distinct initials",
+              "Shipname, ship name field guide (as of 7 Dec 2026)"
             ],
             "status": "working",
-            "recordKey": "ship-destiel",
+            "recordKey": "nick-initials",
             "evidenceRefs": [
-              "ev_049"
+              "ev_052"
             ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://shipname.net/posts/what-is-a-ship-name"
           },
           {
             "cells": [
-              "Scully + Mulder",
-              "Sculder",
-              "Surnames blended"
+              "Separated pair",
+              "Kim/Tal, Kim & Tal",
+              "Both names must stay readable",
+              "Fanlore, pairing names (read 11 Dec 2026)"
             ],
             "status": "working",
-            "recordKey": "ship-sculder",
+            "recordKey": "nick-pair",
             "evidenceRefs": [
-              "ev_049"
+              "ev_053"
             ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://fanlore.org/wiki/Ship_name"
           },
           {
             "cells": [
-              "Marceline + Princess Bubblegum",
-              "Bubbline",
-              "Second name leads"
+              "Shared word",
+              "The Kitchen Duo",
+              "A story the two of you share",
+              "Shipname, ship name field guide (as of 7 Dec 2026)"
             ],
             "status": "working",
-            "recordKey": "ship-bubbline",
+            "recordKey": "nick-shared",
             "evidenceRefs": [
-              "ev_049"
+              "ev_052"
             ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
-          },
-          {
-            "cells": [
-              "Vi + Caitlyn",
-              "Caitvi",
-              "Syllables clipped"
-            ],
-            "status": "working",
-            "recordKey": "ship-caitvi",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://shipname.net/posts/what-is-a-ship-name"
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       }
     },
     {
-      "id": "nickname-vs-hashtag",
-      "title": "Nicknames, ship names and wedding hashtags",
-      "body": "The same two names serve different jobs. A nickname is private, a ship name is how friends refer to you, and a wedding hashtag is built to be typed into a post. If the occasion is a wedding, the [wedding hashtag generator](/wedding-hashtag-generator/) sets the same blending up for that job instead."
+      "id": "name-order",
+      "title": "Name order and the nickname you get back",
+      "body": "Swap the two names and you get different results, because the join happens at different letters. Try both orders before choosing.",
+      "items": [
+        {
+          "title": "Who goes first",
+          "body": "The first name gives the opening sound; the second gives the ending. Tal and Kim read as Talkim, which sounds like a conversation, so Kimtal is the steadier blend."
+        },
+        {
+          "title": "Where the split lands",
+          "body": "The result cards show each blend whole, so a join that lands on a doubled letter is visible before you write the nickname down."
+        },
+        {
+          "title": "Fandom naming as a check",
+          "body": "In fandoms the order of names can carry meaning, so readers expect a convention. For a couple nickname nobody outside the two of you needs to follow one; use it only to test which order sounds better."
+        }
+      ]
     },
     {
-      "id": "free-vs-paid",
-      "title": "Free blending, on your device",
-      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. There is no paid upgrade that changes the results: every blend, pet name, handle, ship name and monogram on this page comes from the same free blending, and nothing you type is uploaded."
-    },
-    {
-      "id": "try-more",
-      "title": "Blend your names now",
-      "body": "Scroll up, type the two names, and see what falls out. The [full couple name generator](/) blends surnames and longer name sets too."
+      "id": "next-step",
+      "title": "Where the nickname goes from here",
+      "body": "A nickname is the private version of a couple name. The full tool, with all three layers and the share card, sits on the [Couple Name Generator home page](/). Once you have picked one, the [refunds page](/refunds/) says how the cloud model is billed and cancelled."
     }
   ],
   "faq": [
     {
-      "question": "What is the difference between a couple nickname and a ship name?",
-      "answer": "A couple nickname is what the two of you call each other or get called by close friends: short, soft, private. A ship name is the public label for the pair, the way fandoms label couples, and it often doubles as a group-chat joke. The tool sorts its results into both styles so you can choose per situation."
+      "question": "Will a nickname work as a social media handle?",
+      "answer": "Sometimes. Handles need letters or digits only and must be unique on the platform, so an initials form is usually the safest. A blend with a doubled letter or a vowel cluster is more likely to be taken or mistyped."
     },
     {
-      "question": "Is this couple nickname generator free to use?",
-      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous, and there is no paid tier — the whole tool is free, with no stated cap on tries."
+      "question": "Do you use AI names?",
+      "answer": "The three layers come from rules about how letters join and how a name is pronounced, so they are predictable and repeatable. The cloud model goes further on unusual pairs, and it is the only thing on this site that costs anything."
     },
     {
-      "question": "Do you store the names I type?",
-      "answer": "No. The blending runs in your browser on your own device and the names are never uploaded to a server. Close the tab and the input is gone."
+      "question": "Can we use the nickname on a wedding invitation?",
+      "answer": "Use it as the signing line, not as the couple's name in the headings. Guests reading an invitation need both names spelled out, which is the job of the [wedding hashtag generator](/wedding-hashtag-generator/) formats, and the nickname works better where only the two of you sign."
     },
     {
-      "question": "Can I use a result as a social media handle?",
-      "answer": "Yes, the shorter blends are built to fit a handle field: one word, no spaces. Availability on any platform is checked on that platform; the tool cannot see which handles are taken, so confirm it there before you commit."
-    },
-    {
-      "question": "Does the order of the two names matter?",
-      "answer": "It can. Blending overlaps the letters the names share, and a pair like Emma and Liam overlaps differently depending on which name comes first. Run both orders; the second try often produces the smoother blend."
+      "question": "What if both our names are long and unusual?",
+      "answer": "That is where a blend gets awkward: the join lands between two awkward letter runs. Start with the initials form, try swapping the order, and let the cloud model take a pass at a pair the rules cannot shape."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Couple Nickname Generator",
+    "name": "Couple Name Generator couple nickname generator",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "Any modern browser",
     "isAccessibleForFree": true,
-    "description": "Blends two first names into couple nicknames, pet names and handles, on the visitor's own device, free and without sign-up.",
     "url": "https://couplenamegenerator.online/couple-nickname-generator/",
     "publisher": {
       "@type": "Organization",
-      "name": "Couple Name Generator",
-      "url": "https://couplenamegenerator.online/"
-    }
-  },
-  "hero": {
-    "src": "/images/couple-names-hero.png",
-    "alt": "Two people looking at a phone together, choosing a name",
-    "credit": "Thirdman via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/"
+      "name": "Couple Name Generator"
+    },
+    "featureList": [
+      "Couple nicknames from two names",
+      "Blends, initials and shared-word names",
+      "Syllable reading per result",
+      "Downloadable share card"
+    ]
   }
 }

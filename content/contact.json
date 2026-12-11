@@ -1,12 +1,12 @@
 {
   "title": "Contact Couple Name Generator",
-  "description": "Write to the owner of Couple Name Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "description": "Write to Couple Name Generator about a wrong result, a missing feature, a billing question or a deletion request. Here is what to include so it can be acted on.",
   "h1": "Contact Couple Name Generator",
-  "heroText": "The message form below reaches the site's owner directly. Whatever you write stays on this site and is read by the person who runs it.",
+  "heroText": "Messages go through the form on this page and reach the person who runs the site. A reply comes within two business days, often sooner.",
   "ctas": [
     {
-      "label": "Write a message",
-      "href": "/contact/",
+      "label": "Make a couple name now",
+      "href": "/",
       "primary": true
     }
   ],
@@ -14,37 +14,65 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form is for anything about this site: a blend result that looks wrong, a name pattern you wish it handled, or a privacy request.",
+      "body": "Four kinds of message are worth sending, and each needs its own details to be answered in one reply.",
       "items": [
         {
-          "title": "A wrong or odd result",
-          "body": "Include the two names you entered and the result you expected instead. That is what makes the case reproducible."
+          "title": "A result that looks wrong",
+          "body": "Name one result and say what you expected, for example that a blend dropped the second name. Include the result you got if you copied it. The same pair normally gives the same results, so the detail that matters is which pair and which layer."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what you typed. Feature requests shape the next version of the blending."
+          "title": "A feature that is missing",
+          "body": "Say what you were trying to do and where it stopped, not the tool you think it should copy. A name for the kind of result beats a description of a button."
         },
         {
-          "title": "A privacy request",
-          "body": "Say which tool you used and include the email address you want the reply at, and what you want done: a correction to a page, or deletion of your data."
+          "title": "A plan or a charge",
+          "body": "Give the plan name, the amount, the date and the last four digits of the card. The [refunds page](/refunds/) already answers what is refundable, so check it before writing if you want the answer today."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say whether you want the names removed or the whole account closed. The [privacy policy](/privacy/) says what is stored; a request through this form starts the deletion."
         }
-      ],
-      "image": {
-        "src": "/images/couple-names-writing.png",
-        "alt": "A person writing notes in a notebook",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/"
-      }
+      ]
     },
     {
-      "id": "not-handled",
+      "id": "what-to-expect",
+      "title": "What to expect back",
+      "body": "Every message gets an answer, though not every message can get the answer you hoped for.",
+      "items": [
+        {
+          "title": "Two business days",
+          "body": "That is the usual reply time for anything sent through the form, often sooner, and it comes to the address you give inside your message."
+        },
+        {
+          "title": "What a reply can do",
+          "body": "A result that contradicts the rules gets checked and a fix goes out. A billing problem gets found and refunded where the refunds page says so. A new format gets read and added to the pile, with no date promised."
+        }
+      ]
+    },
+    {
+      "id": "not-here",
       "title": "What this site cannot help with",
-      "body": "Couple Name Generator is an independent site with no connection to any brand, couple or fandom you may read about here. It cannot help with another site's tools or results, with disputes that belong to a payment provider's own process, or with requests sent without enough detail to act on. For the legal ground rules, see the [terms of use](/terms/) and the [privacy policy](/privacy/)."
+      "body": "Some questions arrive that have nothing to do with names or billing, and there is no professional advice to give here: not on planning a wedding, and not on anything legal or medical.",
+      "items": [
+        {
+          "title": "Copyright and trademarks",
+          "body": "A hashtag that turns out to collide with someone else's brand is not something this site can clear for you. Check before printing."
+        },
+        {
+          "title": "Other people's accounts",
+          "body": "Nobody here can reach a payment provider account, a social platform handle or a message someone else sent you."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Couple Name Generator"
+    "@type": "ContactPage",
+    "name": "Contact Couple Name Generator",
+    "url": "https://couplenamegenerator.online/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator"
+    }
   }
 }

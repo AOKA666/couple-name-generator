@@ -1,155 +1,199 @@
 {
-  "title": "Pricing – Free Tools + Optional Pro Plan",
-  "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
+  "title": "Couple Name Generator pricing",
+  "description": "Free use on your device, Pro at $8 a month for 590 cloud generations, or a $3.99 credit pack of 140 that never expires. Cancel anytime.",
   "h1": "Pricing",
-  "heroText": "Everything you came here to do, blending two names into one, is free and runs on your own device with no sign-up. The paid plans below exist for one thing only: AI naming runs, which send your input to our server and return written-out name ideas in bulk. Buy them as a monthly plan or as packs that never expire.",
+  "heroText": "These plans are for the visitor who runs the job often and wants the result from the cloud, finished on the site's server instead of on their own device. Every subscription cancels anytime, and the full terms are on the [refunds page](/refunds/).",
   "ctas": [
     {
-      "label": "Start blending free",
-      "href": "/",
-      "primary": true
+      "label": "Subscribe to Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Subscribe to Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    },
+    {
+      "label": "Buy the credit pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the shape that matches how often you will need AI naming runs. The free device tool needs none of them.",
+      "body": "The cloud generations are the one paid value; everything else on this site already runs on your own device.",
       "items": [
         {
           "title": "Free",
-          "body": "All device-side blending on every page of Couple Name Generator: couple names, nicknames and wedding hashtags, with no stated cap on use, no sign-up, nothing uploaded. This is the tool most visitors need, and it stays free."
+          "body": "Use the whole tool on your own device, no sign-in. Free use runs on your device and spends no credits: 0 cloud generations a month."
         },
         {
-          "title": "Monthly AI plans",
-          "body": "- Pro: $9/month, 240 AI naming runs a month. Intro offer: $2 for your first month, then $9/month.\n- Pro yearly: $7.50/month equivalent, save 17%, billed $90 yearly.\n- Studio: $19/month, 640 AI naming runs a month.\n- Studio yearly: $15.83/month equivalent, save 17%, billed $190 yearly."
+          "title": "Pro, recommended",
+          "body": "590 cloud generations a month and results from the cloud instead of waiting on your device. $8 a month, or $80 a year billed yearly, which is $6.67 a month."
         },
         {
-          "title": "One-time credit packs",
-          "body": "- 100 AI runs: $6 once, $0.060 per run, credits never expire.\n- 300 AI runs: $15 once, $0.050 per run, credits never expire.\n\nBuy when you need a fixed batch, for example every hashtag idea for one wedding. Unused credits stay in your account."
+          "title": "Credit pack",
+          "body": "140 cloud generations that never expire, and you pay once with nothing to renew. $3.99."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "What differs between the plans",
-      "body": "Every paid option on one screen: what it costs, how many AI naming runs it buys, and how the billing repeats.",
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference that decides between them.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Pro (monthly and yearly) against the credit pack; free runs on your device with no cloud generations.",
         "columns": [
-          "Plan",
-          "Price",
-          "AI naming runs",
-          "Billing"
+          "Pro",
+          "Credit pack"
         ],
         "rows": [
           {
             "cells": [
-              "Pro",
-              "$9/month (first month $2)",
-              "240 a month",
-              "Monthly, cancel anytime"
+              "Cloud generations",
+              "590 a month"
             ],
             "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-06"
+            "recordKey": "row-cloud-generations",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Pro yearly",
-              "$90/year ($7.50/month)",
-              "240 a month",
-              "Yearly, cancel anytime"
+              "When the allowance resets",
+              "each month"
             ],
             "status": "working",
-            "recordKey": "plan-pro-yearly",
-            "observedAt": "2026-12-06"
+            "recordKey": "row-reset",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Studio",
-              "$19/month",
-              "640 a month",
-              "Monthly, cancel anytime"
+              "Renewal",
+              "renews monthly or yearly"
             ],
             "status": "working",
-            "recordKey": "plan-studio",
-            "observedAt": "2026-12-06"
+            "recordKey": "row-renewal",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Studio yearly",
-              "$190/year ($15.83/month)",
-              "640 a month",
-              "Yearly, cancel anytime"
+              "Reach for the result",
+              "there is a paid column of sizes to choose from"
             ],
             "status": "working",
-            "recordKey": "plan-studio-yearly",
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "100 AI runs",
-              "$6 once",
-              "100, never expire",
-              "One-time"
-            ],
-            "status": "working",
-            "recordKey": "pack-100",
-            "observedAt": "2026-12-06"
-          },
-          {
-            "cells": [
-              "300 AI runs",
-              "$15 once",
-              "300, never expire",
-              "One-time"
-            ],
-            "status": "working",
-            "recordKey": "pack-300",
-            "observedAt": "2026-12-06"
+            "recordKey": "row-billing-choice",
+            "observedAt": "2026-12-07"
           }
         ],
-        "lastCheckedAt": "2026-12-06"
+        "lastCheckedAt": "2026-12-07"
       }
     },
     {
-      "id": "buying",
-      "title": "How buying works",
-      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once. You can manage or cancel your plan at any time from the billing portal — the Manage or cancel your plan link on this page goes to [the billing portal](/api/pay/portal)."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, as the terms state them."
     }
   ],
   "faq": [
     {
-      "question": "What happens when I use up my monthly AI naming runs?",
-      "answer": "The tool tells you plainly that this month's allowance is used, and you choose: upgrade to Studio for a larger monthly allowance, buy a one-time pack, or go back to the free device tool, which never runs out. Nothing produces a fake or partial result once the allowance is spent."
-    },
-    {
-      "question": "Do AI naming runs from a pack expire?",
-      "answer": "No. Pack credits never expire; they stay in your account until you spend them. Monthly plans give a fresh allowance of 240 or 640 runs each month."
-    },
-    {
-      "question": "Can I cancel a monthly plan?",
-      "answer": "Yes, anytime, from the billing portal: use the Manage or cancel your plan link on this page (it goes to [the billing portal](/api/pay/portal)). Sign in with the Google account you bought with, and cancelling stops the next renewal while the plan stays active until the end of the period you already paid for. The free device tool keeps working with or without any plan."
-    },
-    {
-      "question": "Do you refund a plan or pack?",
-      "answer": "Refunds follow the terms of use. Ask through the contact page before checkout, and read the terms first."
-    },
-    {
-      "question": "Why does checkout ask me to sign in?",
-      "answer": "So the runs you buy land in an account you control and survive a cleared browser. Browsing prices and using the free tools never requires an account; only the payment step does."
+      "question": "Can I get a refund?",
+      "answer": "Write to the site through the [contact form](/contact/) with the email you bought with and what went wrong. Refund eligibility, the process and the timing are on the [refunds page](/refunds/), which forms the terms of every purchase."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Pricing",
-    "description": "Free device-side name blending; Pro and Studio plans and one-time packs for AI naming runs.",
-    "url": "https://couplenamegenerator.online/pricing/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Couple Name Generator"
-    }
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://couplenamegenerator.online/pricing/#product",
+        "name": "Couple Name Generator Pro",
+        "description": "Cloud generations of couple name blends for Couple Name Generator, 590 a month, with a one-time credit pack of 140 also sold.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Couple Name Generator"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "8",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro, billed yearly",
+            "price": "80",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Credit pack",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://couplenamegenerator.online/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Pro billed, and how often?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro charges $8 a month, or $80 a year if you pick the yearly plan, through the hosted checkout. It renews each period until you cancel. The checkout states any tax before you pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account at any time; the plan stays active to the end of the period you paid for and does not renew after it. The refunds page sets out the whole procedure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write to the site through the contact form with the email you bought with and the reason. Refund eligibility, the process and the timing are on the refunds page, which forms the terms of every purchase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do credit packs expire, and can I cancel one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A pack is 140 cloud generations bought once, and they never expire, so there is nothing to renew and nothing to cancel. Subscriptions work the other way and renew until cancelled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to buy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Buying comes with sign-in, so the plan and the cloud generations left this month are tied to you. The tool itself, on your own device, needs no account; see it on the home page."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

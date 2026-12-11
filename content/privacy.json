@@ -1,39 +1,124 @@
 {
-  "title": "Privacy Policy – Couple Name Generator",
-  "description": "How Couple Name Generator handles what you type: free blending never leaves your device, paid AI runs send only your input to the server, and you can ask for deletion.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built to need as little of your data as possible. The free tools run entirely on your own device; the paid AI runs are the only place anything is sent, and then only what you typed.",
-  "ctas": [],
+  "title": "Privacy Policy - Couple Name Generator",
+  "description": "What Couple Name Generator keeps, what stays on your device, how cloud generations are handled and how to have your data deleted.",
+  "h1": "Privacy policy",
+  "heroText": "This policy covers couplenamegenerator.online and both ways it makes names: the blend made in your browser and the cloud generation made on the site's server. It says what each one does with the names you type.",
+  "ctas": [
+    {
+      "label": "Read the cookies page",
+      "href": "/cookies/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-stays-local",
-      "title": "What never leaves your device",
-      "body": "Name blending, nicknames and wedding hashtags are computed in your browser. The names you type are not uploaded, not logged and not stored anywhere; closing the page erases them. No account is needed for any of it."
+      "id": "device",
+      "title": "The result made in your browser",
+      "body": "When you blend two names in your browser, they are processed there and are never sent to this site.",
+      "items": [
+        {
+          "title": "Nothing is stored by this site",
+          "body": "The names are not written to a cookie, a local record or a server log, so there is nothing here to delete later."
+        },
+        {
+          "title": "The share card is made in the browser too",
+          "body": "The image is drawn on your device from the result; you decide whether to download it or post it."
+        },
+        {
+          "title": "Your browser may keep things",
+          "body": "Browser history, a cached page or a downloaded image lives on your device under your browser's settings, and clearing them is done there."
+        }
+      ]
     },
     {
-      "id": "what-is-sent",
-      "title": "What a paid AI run sends",
-      "body": "When you buy and use an AI naming run, the input you give that run is sent to this site's server to produce the result. It is used to fulfil that run and is not sold or shared. Your payment is processed by Waffo under its own privacy terms; this site receives the billing status, not your card details."
+      "id": "cloud",
+      "title": "When you buy a cloud generation",
+      "body": "The cloud model is the paid path: choosing it sends your input to the site's server for that one generation.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "The two names you typed and the settings for the layer you chose. Nothing else from your device is included."
+        },
+        {
+          "title": "Who processes it",
+          "body": "The generation runs through a model provider under the site's account, which receives the names for that request. No other part of your device is shared with it."
+        },
+        {
+          "title": "How long it is kept",
+          "body": "The request is kept long enough to answer it and to count the generation against your allowance; it is not kept afterwards, and it is not used to train anything."
+        },
+        {
+          "title": "Account details",
+          "body": "Signing in to buy stores your email address and what you bought. Card details go to the payment provider and are never stored here."
+        }
+      ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "payments",
+      "title": "Payments and the payment provider",
+      "body": "Card details are handled by the payment provider on its own secure page. This site receives a confirmation that a plan was bought, never a card number.",
+      "items": [
+        {
+          "title": "Name and contact",
+          "body": "If the provider needs a billing name for the invoice, it collects it during checkout. This site sees the plan and the amount, not the card."
+        },
+        {
+          "title": "Records",
+          "body": "Receipts and the dates of charges are kept for accounting and for answering a refund question, and are removed when the law no longer requires them."
+        }
+      ]
     },
     {
-      "id": "cookies",
-      "title": "Cookies and local storage",
-      "body": "The site keeps your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. Details are in the [cookie policy](/cookies/)."
+      "id": "your-controls",
+      "title": "Your controls over what is held",
+      "body": "Everything held about a paid account is held for you to see, change or delete on request.",
+      "items": [
+        {
+          "title": "Ask for a copy",
+          "body": "Write through the [message form on the contact page](/contact/) and say what you want to see: the account details, or the purchases on it."
+        },
+        {
+          "title": "Ask for deletion",
+          "body": "The same form closes an account and removes its names. Purchases that a tax rule requires to be kept are shortened to the numbers needed and nothing more."
+        },
+        {
+          "title": "Correcting an address",
+          "body": "A wrong email address is changed from the same message; confirmation of the change goes to the old address as well, so a mistake is visible to both."
+        }
+      ]
     },
     {
-      "id": "your-requests",
-      "title": "Your requests",
-      "body": "You can ask what data is held about you, ask for it to be corrected or deleted, or withdraw consent, through the form on the [contact page](/contact/). Include the email address on the account so the request can be matched to it."
+      "id": "cookies-scope",
+      "title": "Cookies and the rest",
+      "body": "Only what is needed to keep you signed in and to finish a payment is set, and the [cookies page](/cookies/) lists those. A change to this policy is published here before it takes effect, and the wording of it is part of the [terms of service](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are the names I type uploaded?",
+      "answer": "On the browser path, no: the names stay on your device and this site never receives them. On the cloud path the input reaches the site's server for that one request."
+    },
+    {
+      "question": "Can I use the site without giving an email address?",
+      "answer": "Yes. The blend in your browser runs with no sign-in and no email address. An address is needed only to buy a plan, because a receipt and a way to cancel need an account to attach to."
+    },
+    {
+      "question": "How old do I have to be to use the site?",
+      "answer": "Thirteen and over. A paid plan needs an adult to make the payment, and a parent or guardian should be the one who does if you are under eighteen."
+    },
+    {
+      "question": "What happens if the policy changes?",
+      "answer": "New wording is published on this page before it applies, and the change is noted on the home page while it takes effect."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy - Couple Name Generator",
+    "url": "https://couplenamegenerator.online/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator"
+    }
   }
 }

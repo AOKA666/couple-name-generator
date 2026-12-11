@@ -1,0 +1,224 @@
+{
+  "title": "Couple Name Generator – Refunds and Cancellation",
+  "description": "How to cancel a Couple Name Generator plan, which charges are refunded and inside what window, and the four details a request sent through the contact form should carry.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "This page explains how a charge from Couple Name Generator is refunded, how to cancel, and what to write in a request sent through the [contact form](/contact/). Every request gets a written decision. The free result on your own device is not sold, so nothing is ever charged for it.",
+  "ctas": [
+    {
+      "label": "Send a refund request",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the plans before you buy",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-covers",
+      "title": "Which charges can be refunded",
+      "body": "Each of the three things sold here is refunded by its own rule, so check the row that matches your receipt.",
+      "table": {
+        "caption": "Charges and how each one is refunded",
+        "columns": [
+          "Charge",
+          "Price",
+          "Billing",
+          "Refund we give"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$8",
+              "Monthly, renews",
+              "Full refund at any time inside the first 14 days; after that we prorate from the day the request arrives"
+            ],
+            "status": "working",
+            "recordKey": "pro",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "cells": [
+              "Pro (yearly)",
+              "$80",
+              "Yearly, renews",
+              "Full refund at any time inside the first 14 days; after that we prorate from the day the request arrives"
+            ],
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "$3.99",
+              "Once, never renews",
+              "Full refund while none of its 140 cloud generations is spent"
+            ],
+            "status": "working",
+            "recordKey": "credit-pack",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling takes one click",
+      "body": "Cancel in your account whenever you like and the plan keeps working to the end of the period you paid for, with its 590 cloud generations a month still available. The button that does it sits on the same page as the subscription, with no step that asks you to write first. Look over the [plans and billing periods](/pricing/) so you know which date the plan stops at.",
+      "items": [
+        {
+          "title": "The next charge date is on the receipt",
+          "body": "Every subscription confirmation names the day the next payment is taken, so the end of the paid period is written down."
+        },
+        {
+          "title": "What a refund changes",
+          "body": "When a refund is approved, that subscription closes and no further payment is taken; cloud generations left on the refunded period do not carry over to a new one."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Send the request through the form on the [contact page](/contact/) with the four details below, so the first reply can carry a decision.",
+      "steps": [
+        {
+          "title": "Name the charge",
+          "body": "Pro, Pro (yearly) or the credit pack, exactly as it reads on the receipt."
+        },
+        {
+          "title": "Give the address you paid with",
+          "body": "The email or sign-in account used at checkout."
+        },
+        {
+          "title": "Give the day it was charged",
+          "body": "The day the money left your card, which is on the receipt and on your statement."
+        },
+        {
+          "title": "Say how much you used",
+          "body": "How many cloud generations ran on that period, if you know; that decides whether part of it is prorated."
+        }
+      ]
+    },
+    {
+      "id": "renewals",
+      "title": "Renewals are charged only after you are told",
+      "body": "Before a renewal is taken, an email names the amount, the date and a link that stops the subscription. The [US Federal Trade Commission's Negative Option Rule](https://www.ftc.gov/legal-library/browse/rules/negative-option-rule) is being reviewed for the same reason: consumers should not pay for recurring orders they did not mean to place, and should be able to cancel without unwarranted obstacles."
+    },
+    {
+      "id": "device-free-path",
+      "title": "Nothing to refund from the free result",
+      "body": "The names, syllable readings and share cards made on your own device cost nothing and never ask for a card, so there is no charge behind them to reverse. The paid side is the cloud generations alone, and the [plans page](/pricing/) lists what each plan includes."
+    },
+    {
+      "id": "statutory-rights",
+      "title": "Your statutory rights still apply",
+      "body": "The rules on this page are what Couple Name Generator offers on top of the rights the law of your country gives you, and they cannot take those rights away.",
+      "items": [
+        {
+          "title": "EU and UK withdrawal",
+          "body": "A buyer there may be able to withdraw from a purchase inside a set period; [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/returns-guarantee/index_en.htm), the European Union's consumer rights guide, sets out the period and the cases where it ends early."
+        },
+        {
+          "title": "When the law gives more",
+          "body": "Where a consumer law offers a longer window or a stronger remedy than the rules above, the longer one stands and we act on a request that names it."
+        }
+      ]
+    },
+    {
+      "id": "errors-and-other-items",
+      "title": "A charge you did not expect",
+      "body": "Two kinds of request are handled outside the windows above, and neither needs you to explain why you want the money back.",
+      "items": [
+        {
+          "title": "A charge you do not recognise",
+          "body": "Write in with the date and the last four digits of the card; once it matches an account, the charge is refunded in full even where the window has passed."
+        },
+        {
+          "title": "A price that does not match the page",
+          "body": "If a sticker price and the amount charged differ because of a fault here, the difference is refunded in full."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a refund take to reach my card?",
+      "answer": "We approve or decline each request in writing and say which day the refund is sent. Your bank then completes it within a few business days, at the speed its own rules set. A refunded credit pack closes at the same time."
+    },
+    {
+      "question": "Can I cancel a yearly plan partway through the year?",
+      "answer": "Yes. Cancelling stops the next payment at once and the plan keeps its 590 cloud generations a month until the paid year ends. Inside the first 14 days the refund is full; after that it is prorated from the day the request arrives."
+    },
+    {
+      "question": "Does a refund end my account?",
+      "answer": "No. The account stays open, only the paid plan closes, and the result made on your own device keeps working the next time you want another set of names."
+    },
+    {
+      "question": "Can I get money back for cloud generations I did not use?",
+      "answer": "A credit pack is refunded in full while none of its 140 cloud generations is spent. On a subscription that is past the 14-day window, the share of the paid period left after the request arrives is prorated back, so unused generations count in your favour there too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellation",
+    "url": "https://couplenamegenerator.online/refund/",
+    "description": "How to cancel a Couple Name Generator plan, which charges are refunded and inside what window, and the four details a request sent through the contact form should carry.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    },
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a refund take to reach my card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We approve or decline each request in writing and say which day the refund is sent. Your bank then completes it within a few business days, at the speed its own rules set. A refunded credit pack closes at the same time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel a yearly plan partway through the year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Cancelling stops the next payment at once and the plan keeps its 590 cloud generations a month until the paid year ends. Inside the first 14 days the refund is full; after that it is prorated from the day the request arrives."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a refund end my account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The account stays open, only the paid plan closes, and the result made on your own device keeps working the next time you want another set of names."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get money back for cloud generations I did not use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A credit pack is refunded in full while none of its 140 cloud generations is spent. On a subscription that is past the 14-day window, the share of the paid period left after the request arrives is prorated back, so unused generations count in your favour there too."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,358 +1,571 @@
 {
-  "title": "Couple Name Generator – Blend Two Names Instantly, Free",
-  "description": "Blend two names into dozens of couple names, ship names and nicknames instantly in your browser. Free, no sign-up, unlimited – your names never leave your device.",
+  "title": "Couple Name Generator - Blend Two Names Into One",
+  "description": "Type two names and get ranked couple names in three layers, each with the reason it was made and a share card you can post. The blending runs in your browser.",
   "brandName": "Couple Name Generator",
   "domain": "couplenamegenerator.online",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Couple Name Generator – Free Couple Names & Ship Names",
-      "description": "Free couple names generator: blend two names into one couple name, ship name or nickname in seconds. No signup, nothing uploaded — try Ben + Jennifer.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Name Generator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "8372f27376cf496ec87fb88ba90f6e12314d8be7d34f87e23b45edb0faba841a",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:5b43c2cc61e8ba65e177c317b5139b78a1788b688ee4dce9e8334f8820cdeb85",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/wedding-hashtag-generator/",
-      "contentKey": "wedding-hashtag-generator",
-      "title": "Wedding Hashtag Generator – Free & Instant",
-      "description": "Turn your two names into memorable wedding hashtags, free and instant. Enter both names and copy ready-to-post tags — no signup, nothing leaves your device.",
-      "index": true,
-      "canonical": "/wedding-hashtag-generator/",
-      "navLabel": "Wedding Hashtags",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/wedding-hashtag-generator/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "a5ddf4399f44eb4431b7481a26ca376c6e7930eb4c031836d9145126540aeca9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3c206dc931dc5869dea96e402984a96a0a4498d8e6bb726c976d3c7ceeffaf89",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/couple-nickname-generator/",
-      "contentKey": "couple-nickname-generator",
-      "title": "Couple Nickname Generator – Cute Names for Two, Free",
-      "description": "Turn two first names into cute couple nicknames: blends, pet names and handles you can copy in one tap. Free, instant, runs on your own device, no sign-up.",
-      "index": true,
-      "canonical": "/couple-nickname-generator/",
-      "navLabel": "Nicknames",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/couple-nickname-generator/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "44fbf02fb0bd0840a6362e5e2273b2a4303dcea670551523f6ea470511d8b49d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:f290e324fdd837e10fc701e58b43a4fb14f45598518827b83c18174039fdc58f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing – Free Tools + Optional Pro Plan",
-      "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": false,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Couple Name Generator",
-      "description": "Write to the owner of Couple Name Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "9f95a4177d9c0514eb639e13ce3ccb09f2c756916726f0fec4103c9f58ca05ee",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:b631c20940029073c5a493a48a794ef84eaec0bc70bc86243b0a56f7645b4498",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Couple Name Generator",
-      "description": "How Couple Name Generator handles what you type: free blending never leaves your device, paid AI runs send only your input to the server, and you can ask for deletion.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "799aa00a0939c07b3ac14d56f88e170ccf56f778faaaec3e6723fe2ab2a8d92a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8601f23cc37c35a6276cf97745874de8a4d94a1767f210c659445e925effdc4e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use – Couple Name Generator",
-      "description": "The ground rules for using Couple Name Generator: free device-side tools, paid AI naming runs sold per plan, acceptable use and the site's independent status.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "773c1ac091bba3e4150d692d6e3329b26243e791435d58f6d7985272d15fb2a0",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:91c8c1f82990067dd02c28ab3460a7a95099b9fc0098189a69d51cc892c901bb",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy – Couple Name Generator",
-      "description": "How Couple Name Generator uses cookies: the free tools run in your browser with no tracking cookies, and what third parties may set when you buy a plan.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ab69387975b3eaa08b997098f232d7b0d09b087df0f8f252d3487511298f345d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:eb698fe0019dcf47a1255526912395e0dbff2f8905c6b422d6308f35b70f4493",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Couple Name Generator: Blend Two Names Into One",
+    "description": "Type two names and get couple names in three ranked layers, each with a reason, a syllable reading and a share card. Free to use on your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "75c96b22b7dc1b2300a8835abf71b89abf876f8f46e508f52f7fef210a273b31",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:0c9557fc915e76f44b7bca608c0e4b9e7874413f4e5dd0bc17ca1bdf4de1747b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/wedding-hashtag-generator/",
+    "contentKey": "wedding-hashtag-generator",
+    "title": "Wedding Hashtag Generator: Hashtags From Two Names",
+    "description": "Turn two first names into a wedding hashtag worth printing. Get blends, initials and pair formats, each with a reading, explanation and share card.",
+    "index": true,
+    "canonical": "/wedding-hashtag-generator/",
+    "navLabel": "Wedding hashtags",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/wedding-hashtag-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d363d6f4bbb1e24c0466d169c0aa6dd55b18e6c9a8a7b6f6891a75a3849adc4c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:851e0e2e24697ceaf7eda7a5f00d0e08b484d44ec05b9fa966f9d824c2b97c6a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/couple-nickname-generator/",
+    "contentKey": "couple-nickname-generator",
+    "title": "Couple Nickname Generator: Nicknames From Two Names",
+    "description": "Build a couple nickname from two first names: blends, initials and shared-word names, each with a one-line reason you can decide on. Runs in your browser.",
+    "index": true,
+    "canonical": "/couple-nickname-generator/",
+    "navLabel": "Nicknames",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/couple-nickname-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d088898b944d6252c0a58228999692fb8fb89e2df550f887223642572517b17d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f62aa82a0ca6adaef97b7ea75b7eb6234bbdcbb172adfeb2a4ec0c19729e3a0f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Couple Name Generator pricing",
+    "description": "Free use on your device, Pro at $8 a month for 590 cloud generations, or a $3.99 credit pack of 140 that never expires. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "f4cd2183d955da7838ca9df3d274a0f1c0d589a02d85765a547460b5cc11c70d",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:892aec4ce38a2936a6e73ae913c0c1c286dd1f2dc2280625f6bd83c77bfd6aa3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Refunds and Cancellation - Couple Name Generator",
+    "description": "How to cancel Pro, when a charge is refunded and what happens to cloud generations already used. The terms for every plan on Couple Name Generator, in one place.",
+    "index": true,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "542d4d17d6b466f20224bad01fa8a12b5efd70d1542dd141131e5ab4d3b28180",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:067b894a63c38d492623916ad3195bbaf1a6a43affa02ac2fb2bd13bca893e81",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Couple Name Generator",
+    "description": "Write to Couple Name Generator about a wrong result, a missing feature, a billing question or a deletion request. Here is what to include so it can be acted on.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "98c156f54e583460d930034248369fc64f0bfb046fa737b54552c9c3d82eca11",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b477f6b8418218e215a494955619559ba8ebd65ad92593f9dc56ca757a772f3e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy - Couple Name Generator",
+    "description": "What Couple Name Generator keeps, what stays on your device, how cloud generations are handled and how to have your data deleted.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6caa304fa330b52aa2b3b50126517baae2018ec0c6e162232876fec283b595e3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a7cec3b8e73cd38be6478083492fd59aab448ca09f5cef8396b37ad5d185d0b1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service - Couple Name Generator",
+    "description": "The rules for using Couple Name Generator: what you may do with the names you make, what is not allowed, and what happens when an account breaks these terms.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e5f5ae323a911070d78de36ba2f551d14e57ecb04f29d6ed80ec5a94a8a6d2c0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f8baafcd936e1fd381a873212283ad1738cfbc6404e577b0c6909d0663642cad",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies - Couple Name Generator",
+    "description": "The short list of cookies Couple Name Generator sets, what each one keeps working, and how to clear them.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6f641eac259a9c0b5e6dabed4192af544d4b0f052950d4505d270a4890eeb3e5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b807009489731fd5cff7f72212f29056a3d23e74b8737cf33ea2df1365eefbb8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Couple Name Generator – Refunds and Cancellation",
+    "description": "How to cancel a Couple Name Generator plan, which charges are refunded and inside what window, and the four details a request sent through the contact form should carry.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Couple Name Generator – Refunds and Cancellation",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d0bfbe158832aa463c64caa34a4af40f0418e8c7ffd0a312bac4282f11452fc6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b19aee1eac5c2af127689da96d86bcd1070452ff6a7e790a4995ec41aaa115cc",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  }
+],
   "nav": [
-    {
-      "label": "Name Generator",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [
-    {
-      "label": "Guides",
-      "items": [
-        {
-          "label": "Wedding Hashtags",
-          "href": "/wedding-hashtag-generator/"
-        },
-        {
-          "label": "Nicknames",
-          "href": "/couple-nickname-generator/"
-        }
-      ]
-    }
-  ],
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Wedding hashtags",
+        "href": "/wedding-hashtag-generator/"
+      },
+      {
+        "label": "Nicknames",
+        "href": "/couple-nickname-generator/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#f7efe9",
-    "surface": "#ffffff",
-    "text": "#2b2126",
-    "accent": "#b01e5b",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#f2eeeb",
+  "surface": "#ffffff",
+  "text": "#23131a",
+  "accent": "#b01e5b",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "one committed-colour field band per page holding the page's",
-    "navigationModel": "header: brand mark left, four grouped links, main action far",
-    "heroComposition": "rose field band: display headline and one sentence top-left,",
-    "radiusFamily": "cards 22px, controls 14px, nothing pill-shaped except the se",
-    "buttonGeometry": "primary 52px tall solid accent, 14px radius; secondary outli",
-    "surfaceTreatment": "surfaces are fills one tone step from the ground; no outline",
-    "backgroundTexture": "none — the ground is a flat warm porcelain",
-    "dataDisplay": "results as a suggested card plus seam-marked rows; tables on",
-    "iconLanguage": "1.5px line marks in text or accent colour, only where a cont",
-    "sectionSequence": [
-      "field-band-with-tool",
-      "how-it-works",
-      "real-examples",
-      "tips",
-      "what-paid-adds",
-      "faq",
-      "closing-action-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "result rows fade up 140ms staggered",
-      "primary button deepens on press (translateY 2px)",
-      "star toggle fills accent"
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 68,
-    "maxWidth": 1160,
-    "colors": {
-      "background": "#f7efe9",
-      "surface": "#ffffff",
-      "text": "#2b2126",
-      "accent": "#b01e5b",
-      "secondary": "#3e6577",
-      "gradient": {
-        "angle": 180,
-        "from": "#eed6d8",
-        "to": "#e2b0be"
-      },
-      "font": "'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
-      "headingFont": "'Fraunces', Georgia, 'Times New Roman', serif"
+  "layoutArchetype": "One content line at most 1200px wide. The first screen is a",
+  "navigationModel": "One header row: the mark and the wordmark at the left, the f",
+  "heroComposition": "The approved h1 centred above the card (max 22ch, text-wrap",
+  "radiusFamily": "the tool card 18px, layer panels and pictures 14px, fields a",
+  "buttonGeometry": "Primary 56px tall, full width of the card's field row, 10px",
+  "surfaceTreatment": "Surfaces are fills, one tone step from what sits under them:",
+  "backgroundTexture": "None: the ground is flat porcelain #F2EEEB. The only repeate",
+  "dataDisplay": "Blend names in the display serif at 34px with a three-dash r",
+  "iconLanguage": "Two marks only: the three-dash seam (stacked or inline, 3px",
+  "sectionSequence": [
+    "first-screen-centred-h1-one-sentence-the-tool-card-with-its-three-layer-panels",
+    "what-comes-back-where-your-names-go-the-device-lane-and-the-cloud-lane-once",
+    "how-the-blending-works-the-visitor-s-own-moment-as-one-plate",
+    "what-has-been-made-here-this-week-as-a-real-table",
+    "the-blend-rules",
+    "questions",
+    "one-text-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "When a result moment appears, each layer panel rises 8px and",
+    "The working moment stitches five rose dashes in sequence alo",
+    "Under prefers-reduced-motion: reduce every entrance shows it"
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 64,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f2eeeb",
+    "surface": "#ffffff",
+    "text": "#23131a",
+    "accent": "#b01e5b",
+    "secondary": "#6e5a61",
+    "gradient": {
+      "angle": 180,
+      "from": "#ead5da",
+      "to": "#deb0c0"
     },
-    "variantDefaults": {
-      "hero": "left-aligned display headline on the committed field, one se",
-      "faq": "questions at body-plus size, answers at 62ch",
-      "media": "photos cut to a fixed ratio, edges aligned with the neighbou",
-      "tool": "one white card holding the whole loop inside the field band;"
-    },
-    "aestheticDirection": "the seam — committed rose field, warm porcelain ground, seri",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.25
-      },
-      "headingTracking": "-0.02em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.9,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Two names, one worth keeping.",
-      "lede": "Blend two names into dozens of couple names, hashtags and nicknames — instantly, free, on your device."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk', system-ui, -apple-system, sans-serif",
+    "headingFont": "Gloock, 'Playfair Display', Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "The h1 in Gloock at 64px (32px on a phone) with -0.015em tra",
+    "tool": "One white card holding the whole loop: a row of two Gloock-s",
+    "cards": "Unboxed items on the ground: a 22px heading, one sentence at",
+    "steps": "Four moves top to bottom, each with its numeral set at body",
+    "table": "A real table with no outer frame, a 15px header row in the m",
+    "media": "A plate cut 4:5, 14px corners, its top edge level with the f",
+    "faq": "Questions at 22px in Gloock, answers at 17px on the 64ch mea",
+    "prose": "Reading text at 17px on a 64ch measure; the section's aside",
+    "actions": "One underlined ink text action using the tool's own verb, po",
+    "alert": "A status line inside the tool card, directly under the field",
+    "input": "54px tall, 10px corners, 2px #7A635B edge, white fill, the n"
+  },
+  "aestheticDirection": "thread pulled through porcelain — an unglazed porcelain grou",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.25
+    },
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0.06,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Two names, one seam.",
+    "lede": "Type two names and get three ranked layers of couple names, each with its reason, its reading and a share card."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "variant": "porcelain page, 1200px content line, sections told apart by",
+    "children": [
+      {
+        "type": "nav",
+        "label": "Home · Wedding hashtags · Nicknames · Pricing, sign-in quiet at the right"
+      },
+      {
+        "type": "group",
+        "variant": "first screen: the approved h1 and one sentence above the too",
+        "children": [
+          {
+            "type": "hero",
+            "label": "Couple Name Generator",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one white card: two name fields on one row with a stitch-mar",
+            "capability": "couple-name-blend",
+            "motion": "the three seam dashes stitch closed and each layer's name ri"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "one unboxed list: the three layers as heading plus one sente",
+                "source": "tool",
+                "label": "What you get back"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "one paragraph at the reading measure, the device lane and th",
+                "source": "privacy",
+                "label": "Where your names go"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "four moves top to bottom, the numeral at body size in rose a",
+                "source": "how-it-works",
+                "label": "How the blending works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "a 4:5 plate, 14px radius, its top edge level with the first",
+                "source": "how-it-works",
+                "label": "Two people deciding on one phone"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "table",
+                "variant": "a real table, no outer frame, tabular figures, one tone step",
+                "source": "proof",
+                "label": "What has been made here this week",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three rules as heading plus one sentence, each opened by a s",
+                "source": "blend-rules",
+                "label": "The blend rules"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "questions at heading size, answers at the reading measure, n",
+        "label": "Questions"
+      },
+      {
+        "type": "actions",
+        "variant": "one underlined ink text action that smooth-scrolls to #tool",
+        "label": "Blend two names",
+        "emphasis": "quiet"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/wedding-hashtag-generator/": {
     "root": {
       "type": "shell",
       "children": [
         {
           "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "first screen: the page h1, one sentence, then the same tool",
+          "children": [
+            {
+              "type": "hero",
+              "label": "Wedding hashtag generator",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "the home's card, preset: the fields are labelled with the co",
+              "source": "try-two-names",
+              "capability": "couple-name-blend"
+            }
+          ]
         },
         {
           "type": "row",
@@ -362,15 +575,10 @@
               "span": 7,
               "children": [
                 {
-                  "type": "hero",
-                  "variant": "field-band: headline and one sentence on the committed rose",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "tool",
-                  "variant": "white card: two name fields, preset row, primary button, sea",
-                  "capability": "blend-names",
-                  "motion": "result rows fade up 140ms staggered on arrival"
+                  "type": "cards",
+                  "variant": "an unboxed list, each item opened by a short rose seam mark",
+                  "source": "what-you-get",
+                  "label": "What you get"
                 }
               ]
             },
@@ -380,8 +588,9 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "portrait plate with caption, top aligned with the tool card",
-                  "source": "examples"
+                  "variant": "a 4:5 plate at the column's width, 14px radius, a 13px capti",
+                  "source": "before-you-print",
+                  "label": "Printed invitations with names on them"
                 }
               ]
             }
@@ -391,68 +600,36 @@
           "type": "row",
           "children": [
             {
-              "type": "prose",
-              "source": "how-it-works",
-              "span": 4
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one paragraph at the reading measure",
+                  "source": "before-you-print",
+                  "label": "Before you print"
+                }
+              ]
             },
             {
-              "type": "steps",
-              "variant": "three plain steps, numerals at body size",
-              "source": "how-it-works",
-              "span": 8
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one paragraph at the reading measure",
+                  "source": "more-help",
+                  "label": "More help"
+                }
+              ]
             }
           ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "real blend results as named cards with seam marks",
-              "source": "examples",
-              "span": 7
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "media",
-              "variant": "photo of a hand shortlisting names in a notebook",
-              "source": "tips",
-              "span": 5
-            },
-            {
-              "type": "prose",
-              "source": "tips",
-              "span": 7
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "free-vs-ai",
-              "span": 7
-            },
-            {
-              "type": "cards",
-              "variant": "two quiet contrast cards: free blend vs AI naming run",
-              "source": "free-vs-ai",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
         },
         {
           "type": "actions",
-          "variant": "one closing link saying the tool's own verb, scrolling to th"
+          "variant": "one underlined ink text action scrolling to #tool",
+          "label": "Build our hashtag",
+          "emphasis": "quiet"
         },
         {
           "type": "footer"
@@ -460,1230 +637,1255 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/wedding-hashtag-generator/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline on the rose field, one sentence",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same white card as home, preset to wedding fields with optio",
-            "capability": "wedding-hashtag-generator"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "span": 4
-              },
-              {
-                "type": "steps",
-                "source": "how-it-works",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "real hashtag groups as cards with notes",
-                "source": "examples",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "source": "choosing",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "choosing"
-          },
-          {
-            "type": "actions",
-            "variant": "closing link back to this page's tool"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/couple-nickname-generator/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline on the rose field, one sentence",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "same white card, preset to nickname styles",
-            "capability": "couple-nickname-generator"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "span": 4
-              },
-              {
-                "type": "steps",
-                "source": "how-it-works",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "four style cards, one per nickname style",
-            "source": "nickname-styles"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "source": "nickname-styles",
-                "span": 5
-              },
-              {
-                "type": "cards",
-                "source": "examples",
-                "span": 7
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "nickname-vs-hashtag"
-          },
-          {
-            "type": "prose",
-            "source": "free-vs-paid"
-          },
-          {
-            "type": "actions",
-            "variant": "closing link back to this page's tool",
-            "source": "try-more"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "form",
-                "span": 6,
-                "capability": "contact-message",
-                "children": [
-                  {
-                    "type": "input",
-                    "label": "Your email",
-                    "name": "email",
-                    "required": true,
-                    "inputType": "email"
-                  },
-                  {
-                    "type": "textarea",
-                    "label": "Your message",
-                    "name": "message",
-                    "required": true
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "source": "what-to-write",
-                "span": 6
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "not-handled"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-stays-local"
-          },
-          {
-            "type": "prose",
-            "source": "what-is-sent"
-          },
-          {
-            "type": "prose",
-            "source": "cookies"
-          },
-          {
-            "type": "prose",
-            "source": "your-requests"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "independence"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "document headline",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "what-cookies-are"
-          },
-          {
-            "type": "prose",
-            "source": "what-this-site-sets"
-          },
-          {
-            "type": "prose",
-            "source": "third-party-cookies"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-control"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "field-band: headline and one sentence on the committed rose",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "tool",
-                    "variant": "white card: two name fields, preset row, primary button, sea",
-                    "capability": "blend-names",
-                    "motion": "result rows fade up 140ms staggered on arrival"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "portrait plate with caption, top aligned with the tool card",
-                    "source": "examples"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "span": 4
-              },
-              {
-                "type": "steps",
-                "variant": "three plain steps, numerals at body size",
-                "source": "how-it-works",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "real blend results as named cards with seam marks",
-                "source": "examples",
-                "span": 7
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "variant": "photo of a hand shortlisting names in a notebook",
-                "source": "tips",
-                "span": 5
-              },
-              {
-                "type": "prose",
-                "source": "tips",
-                "span": 7
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "free-vs-ai",
-                "span": 7
-              },
-              {
-                "type": "cards",
-                "variant": "two quiet contrast cards: free blend vs AI naming run",
-                "source": "free-vs-ai",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "one closing link saying the tool's own verb, scrolling to th"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/couple-nickname-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "first screen: the page h1, one sentence, then the same tool",
+          "children": [
+            {
+              "type": "hero",
+              "label": "Couple nickname generator",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "the home's card, preset to nicknames: the same three layers,",
+              "source": "three-kinds",
+              "capability": "couple-name-blend"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "an unboxed list, each item opened by a short rose seam mark",
+                  "source": "three-kinds",
+                  "label": "Three kinds of nickname"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "a 4:5 plate at the column's width, 14px radius, a 13px capti",
+                  "source": "name-order",
+                  "label": "Two people deciding whose name opens"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "one paragraph at the reading measure",
+          "source": "facts-behind-a-nickname",
+          "label": "Facts behind a nickname"
+        },
+        {
+          "type": "prose",
+          "variant": "one paragraph at the reading measure",
+          "source": "name-order",
+          "label": "Which name goes first"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined ink text action scrolling to #tool",
+          "label": "Nickname us",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Pricing",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "a billing toggle above three columns standing side by side:",
+          "source": "plans",
+          "label": "Plans"
+        },
+        {
+          "type": "table",
+          "variant": "rows grouped under small headings, the recommended column ti",
+          "source": "comparison",
+          "label": "Compare the plans",
+          "mobilePresentation": "priority"
+        },
+        {
+          "type": "faq",
+          "variant": "collapsed questions at heading size, answers at the reading",
+          "label": "Billing questions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Contact",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "a short list at the reading measure, no boxes",
+                  "source": "what-to-write",
+                  "label": "What to write"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one paragraph at the reading measure",
+                  "source": "what-to-expect",
+                  "label": "What to expect"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one paragraph at the reading measure",
+                  "source": "not-here",
+                  "label": "What this form is not for"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Refunds and cancellation",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "group",
+          "variant": "one reading column per section, sections told apart by space",
+          "children": [
+            {
+              "type": "prose",
+              "source": "cancel"
+            },
+            {
+              "type": "prose",
+              "source": "refunds"
+            },
+            {
+              "type": "prose",
+              "source": "how-to-ask"
+            },
+            {
+              "type": "prose",
+              "source": "disputes"
+            },
+            {
+              "type": "prose",
+              "source": "large-plan"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Privacy policy",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "group",
+          "variant": "one reading column per section, sections told apart by space",
+          "children": [
+            {
+              "type": "prose",
+              "source": "device"
+            },
+            {
+              "type": "prose",
+              "source": "cloud"
+            },
+            {
+              "type": "prose",
+              "source": "payments"
+            },
+            {
+              "type": "prose",
+              "source": "your-controls"
+            },
+            {
+              "type": "prose",
+              "source": "cookies-scope"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Terms of service",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "group",
+          "variant": "one reading column per section, sections told apart by space",
+          "children": [
+            {
+              "type": "prose",
+              "source": "service"
+            },
+            {
+              "type": "prose",
+              "source": "your-names"
+            },
+            {
+              "type": "prose",
+              "source": "not-allowed"
+            },
+            {
+              "type": "prose",
+              "source": "consequences"
+            },
+            {
+              "type": "prose",
+              "source": "liability"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Cookies",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "group",
+          "variant": "one reading column per section, sections told apart by space",
+          "children": [
+            {
+              "type": "prose",
+              "source": "what-is-set"
+            },
+            {
+              "type": "prose",
+              "source": "nothing-for-the-device-result"
+            },
+            {
+              "type": "prose",
+              "source": "clearing"
+            },
+            {
+              "type": "prose",
+              "source": "closing"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "label": "Refunds and cancellation",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "group",
+          "variant": "one reading column per section, sections told apart by space",
+          "children": [
+            {
+              "type": "prose",
+              "source": "what-this-covers"
+            },
+            {
+              "type": "prose",
+              "source": "cancelling"
+            },
+            {
+              "type": "prose",
+              "source": "how-to-ask"
+            },
+            {
+              "type": "prose",
+              "source": "renewals"
+            },
+            {
+              "type": "prose",
+              "source": "device-free-path"
+            },
+            {
+              "type": "prose",
+              "source": "statutory-rights"
+            },
+            {
+              "type": "prose",
+              "source": "errors-and-other-items"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "variant": "porcelain page, 1200px content line, sections told apart by",
+      "children": [
+        {
+          "type": "nav",
+          "label": "Home · Wedding hashtags · Nicknames · Pricing, sign-in quiet at the right"
+        },
+        {
+          "type": "group",
+          "variant": "first screen: the approved h1 and one sentence above the too",
+          "children": [
+            {
+              "type": "hero",
+              "label": "Couple Name Generator",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "one white card: two name fields on one row with a stitch-mar",
+              "capability": "couple-name-blend",
+              "motion": "the three seam dashes stitch closed and each layer's name ri"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "one unboxed list: the three layers as heading plus one sente",
+                  "source": "tool",
+                  "label": "What you get back"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one paragraph at the reading measure, the device lane and th",
+                  "source": "privacy",
+                  "label": "Where your names go"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "four moves top to bottom, the numeral at body size in rose a",
+                  "source": "how-it-works",
+                  "label": "How the blending works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "a 4:5 plate, 14px radius, its top edge level with the first",
+                  "source": "how-it-works",
+                  "label": "Two people deciding on one phone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "a real table, no outer frame, tabular figures, one tone step",
+                  "source": "proof",
+                  "label": "What has been made here this week",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three rules as heading plus one sentence, each opened by a s",
+                  "source": "blend-rules",
+                  "label": "The blend rules"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "questions at heading size, answers at the reading measure, n",
+          "label": "Questions"
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined ink text action that smooth-scrolls to #tool",
+          "label": "Blend two names",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "blend-names",
-      "title": "Couple Name Blender",
-      "jtbd": "Given two (up to five) names and a use-case preset, generate dozens of readable blended couple names instantly in the browser, each labelled with its blend recipe and pronunciation, copyable, savable and exportable.",
-      "inputs": [
-        {
-          "id": "name-one",
+  {
+    "id": "couple-name-blend",
+    "title": "Blend two names into ranked couple names",
+    "jtbd": "Two typed names come back as couple names ranked in three labelled layers (most name-like, most couple-like, funniest), each with a one-line reason, a syllable reading, copy, and a downloadable share card image.",
+    "inputs": [
+      {
+        "id": "firstname",
+        "kind": "text",
+        "label": "First name",
+        "placeholder": "Maria",
+        "required": true,
+        "typical": {
           "kind": "text",
-          "label": "First name",
-          "required": true
-        },
-        {
-          "id": "name-two",
-          "kind": "text",
-          "label": "Second name",
-          "required": true
-        },
-        {
-          "id": "preset",
-          "kind": "select",
-          "label": "Where will you use it?",
-          "options": [
-            {
-              "value": "couple",
-              "label": "Couple"
-            },
-            {
-              "value": "fandom",
-              "label": "Fandom"
-            },
-            {
-              "value": "friends",
-              "label": "Friends"
-            },
-            {
-              "value": "wedding",
-              "label": "Wedding"
-            }
-          ]
-        },
-        {
-          "id": "extra-names",
-          "kind": "text",
-          "label": "Add another name (up to 5 total)"
+          "profile": "one first name as a person types it, 2-15 letters, Latin script"
         }
-      ],
-      "output": {
-        "label": "Blended names",
-        "description": "One suggested card plus a ranked grid of blends; every row shows its blend recipe, how to say it, copy and save; Copy all and export .txt above the grid; taken-check search links per result."
       },
-      "acceptance": [
-        {
-          "id": "blend-basic",
-          "given": {
-            "name-one": "Ben",
-            "name-two": "Jennifer"
-          },
-          "expect": [
-            {
-              "kind": "non-empty"
-            },
-            {
-              "kind": "contains",
-              "value": "Ben"
-            },
-            {
-              "kind": "not-contains",
-              "value": "Jaa"
-            }
-          ]
-        },
-        {
-          "id": "blend-example",
-          "given": {
-            "name-one": "Ben",
-            "name-two": "Jennifer"
-          },
-          "expect": [
-            {
-              "kind": "non-empty"
-            },
-            {
-              "kind": "contains",
-              "value": "Jennifer"
-            }
-          ]
-        },
-        {
-          "id": "blend-invalid",
-          "given": {
-            "name-one": "123",
-            "name-two": "Jennifer"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "letters"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The free blend never sends your names anywhere; the paid AI naming run is the only feature that sends input to the server, and the page says so before you buy."
-    },
-    {
-      "id": "wedding-hashtag-generator",
-      "title": "Wedding Hashtag Generator",
-      "jtbd": "Given both partners' names and an optional shared surname, produce grouped wedding hashtags (surname group, blend group, readable A-and-B group) in the browser, each with a one-line why-it-works note.",
-      "inputs": [
-        {
-          "id": "name-one",
+      {
+        "id": "secondname",
+        "kind": "text",
+        "label": "Second name",
+        "placeholder": "Elena",
+        "required": true,
+        "typical": {
           "kind": "text",
-          "label": "Partner one",
-          "required": true
-        },
-        {
-          "id": "name-two",
-          "kind": "text",
-          "label": "Partner two",
-          "required": true
-        },
-        {
-          "id": "surname",
-          "kind": "text",
-          "label": "Shared surname (optional)"
+          "profile": "one first name as a person types it, 2-15 letters, Latin script"
         }
-      ],
-      "output": {
-        "label": "Wedding hashtags",
-        "description": "Grouped hashtag sets, each tag with a short memorability note; copy per tag, copy group, save and export .txt."
-      },
-      "acceptance": [
-        {
-          "id": "tag-basic",
-          "given": {
-            "name-one": "Taylor",
-            "name-two": "Travis"
-          },
-          "expect": [
-            {
-              "kind": "non-empty"
-            },
-            {
-              "kind": "contains",
-              "value": "#"
-            }
-          ]
-        },
-        {
-          "id": "tag-surname",
-          "given": {
-            "name-one": "Taylor",
-            "name-two": "Travis",
-            "surname": "Smith"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Smith"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Your names stay in this browser tab."
-    },
-    {
-      "id": "couple-nickname-generator",
-      "title": "Couple Nickname Generator",
-      "jtbd": "Given two first names, produce cute couple nicknames in four styles (portmanteau, pet name, social handle, ship name) in the browser, copyable in one tap.",
-      "inputs": [
-        {
-          "id": "name-one",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "name-two",
-          "kind": "text",
-          "label": "Their name",
-          "required": true
-        },
-        {
-          "id": "style",
-          "kind": "select",
-          "label": "Style",
-          "options": [
-            {
-              "value": "all",
-              "label": "All styles"
-            },
-            {
-              "value": "portmanteau",
-              "label": "Portmanteau"
-            },
-            {
-              "value": "pet-name",
-              "label": "Pet name"
-            },
-            {
-              "value": "social-handle",
-              "label": "Social handle"
-            },
-            {
-              "value": "ship-name",
-              "label": "Ship name"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Couple nicknames",
-        "description": "Nicknames grouped by style, each with how to say it; copy, save, export."
-      },
-      "acceptance": [
-        {
-          "id": "nick-basic",
-          "given": {
-            "name-one": "Sam",
-            "name-two": "Alex"
-          },
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ]
-        },
-        {
-          "id": "nick-style",
-          "given": {
-            "name-one": "Sam",
-            "name-two": "Alex",
-            "style": "social-handle"
-          },
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Your names stay in this browser tab."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "text-transform"
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
+    "output": {
+      "label": "Three layers of couple names",
+      "description": "Three labelled panels — Most name-like, Most couple-like, Funniest — each ranking three blends from the two names given; every blend carries the one-line reason it is ranked there, its syllable readin"
+    },
+    "acceptance": [
+      {
+        "id": "maria-elena",
+        "given": {
+          "firstname": "Maria",
+          "secondname": "Elena"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Mariel"
+          },
+          {
+            "kind": "contains",
+            "value": "Most name-like"
+          },
+          {
+            "kind": "contains",
+            "value": "Most couple-like"
+          },
+          {
+            "kind": "contains",
+            "value": "Funniest"
+          },
+          {
+            "kind": "contains",
+            "value": "Copy"
+          }
+        ]
+      },
+      {
+        "id": "order-swap",
+        "given": {
+          "firstname": "Elena",
+          "secondname": "Maria"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "Most name-like"
+          }
+        ]
+      },
+      {
+        "id": "too-short",
+        "given": {
+          "firstname": "M",
+          "secondname": "Elena"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "at least 2 letters"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "letters-only",
+        "given": {
+          "firstname": "R2D2",
+          "secondname": "Elena"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "letters only"
+          }
+        ],
+        "expectedState": "error"
+      },
+      {
+        "id": "share-card",
+        "given": {
+          "firstname": "Ben",
+          "secondname": "Jennifer"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Share card"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Both names are split and blended in the visitor's own browser; nothing is uploaded and no account is needed. The paid cloud lane is the only path that sends the two names to the site's server, and it"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Two typed names come back as couple names ranked in three labelled layers (most name-like, most couple-like, funniest), each with a one-line reason, a syllable reading, copy, and a downloadable share card image."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "b4886c5be717fc1c53b8bc14d65f13dcd089f10224703eb0b35edc554b614acd",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "973637c6b4b715edb3539360ac4de3332bfb52794c535554bda21cf7618ac7ac",
   "assetPlan": [
-    {
-      "path": "/images/couple-names-hero.png",
-      "subject": "Two people sitting side by side on a bed, holding phones and looking toward one screen, warm lamp light",
-      "purpose": "",
-      "alt": "Two people sit side by side on a bed, looking at one phone screen together.",
-      "source": "https://images.pexels.com/photos/7236956/pexels-photo-7236956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/",
-      "license": "pexels-license",
-      "attribution": "Thirdman via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "cut to a 4:5 plate, rounded 22px corners, placed in the field band's right column top-aligned with the tool card, caption in accent-ink small type",
-      "caption": "One phone, one list, two people arguing over it."
-    },
-    {
-      "path": "/images/couple-names-choosing.png",
-      "subject": "A woman holds a smartphone while a man stands behind her, both looking at the screen",
-      "purpose": "",
-      "alt": "A woman holds a phone while a man leans in to look at the screen with her.",
-      "source": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-man-and-woman-holding-a-mobile-phone-8554932/",
-      "license": "pexels-license",
-      "attribution": "Liliana Drew via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "examples",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "cut to a 3:2 figure beside the example cards, aligned to the examples column's top edge"
-    },
-    {
-      "path": "/images/couple-names-writing.png",
-      "subject": "A hand with a pen over an open notebook, shortlisting by hand",
-      "purpose": "",
-      "alt": "A hand holds a pen over an open blank notebook.",
-      "source": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/",
-      "license": "pexels-license",
-      "attribution": "Thirdman via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "tips",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "cut to a 3:2 figure in the tips row's left column, caption naming the star-and-export habit"
-    },
-    {
-      "path": "/images/couple-names-stationery.png",
-      "subject": "Printed wedding invitations with names and text on a dark surface beside an envelope and wax seal",
-      "purpose": "",
-      "alt": "Printed wedding invitations lie on a dark surface beside an envelope and a wax seal.",
-      "source": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/elegant-wedding-invitation-with-floral-design-39903985/",
-      "license": "pexels-license",
-      "attribution": "Alexander Mass via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "free-vs-ai",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "cut to a 3:2 figure beside the two contrast cards, caption tying the printed name to the AI naming run"
-    },
-    {
-      "path": "/images/pricing-stationery.png",
-      "subject": "A close pile of white deckled cards with handwritten 'His vows' and 'Her vows'",
-      "purpose": "",
-      "alt": "A pile of white cards with handwriting sits on a table.",
-      "source": "https://images.pexels.com/photos/20235414/pexels-photo-20235414.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/stack-of-invitation-cards-with-ribbons-20235414/",
-      "license": "pexels-license",
-      "attribution": "Eugenia Remark via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": null,
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "small 3:2 figure, visually subordinate to the text beside it"
-    },
-    {
-      "path": "/images/entities/ex-liviam.svg",
-      "subject": "Olivia + Liam",
-      "purpose": "",
-      "alt": "Olivia + Liam",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ex-liviam",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ex-gradam.svg",
-      "subject": "Grace + Adam",
-      "purpose": "",
-      "alt": "Grace + Adam",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ex-gradam",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ex-danyla.svg",
-      "subject": "Daniel + Kayla",
-      "purpose": "",
-      "alt": "Daniel + Kayla",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ex-danyla",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ex-mio.svg",
-      "subject": "Mia + Theo",
-      "purpose": "",
-      "alt": "Mia + Theo",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ex-mio",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ex-hanah.svg",
-      "subject": "Hannah + Noah",
-      "purpose": "",
-      "alt": "Hannah + Noah",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ex-hanah",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ht-liviam.svg",
-      "subject": "Plain blend",
-      "purpose": "",
-      "alt": "Plain blend",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ht-liviam",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ht-liviam-saysido.svg",
-      "subject": "Phrase blend",
-      "purpose": "",
-      "alt": "Phrase blend",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ht-liviam-saysido",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ht-liviam-forever.svg",
-      "subject": "Forever tag",
-      "purpose": "",
-      "alt": "Forever tag",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ht-liviam-forever",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ht-olivia-liam.svg",
-      "subject": "Full names",
-      "purpose": "",
-      "alt": "Full names",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ht-olivia-liam",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ht-liviam-knot.svg",
-      "subject": "Knot tag",
-      "purpose": "",
-      "alt": "Knot tag",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ht-liviam-knot",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ship-reylo.svg",
-      "subject": "Kylo Ren + Rey",
-      "purpose": "",
-      "alt": "Kylo Ren + Rey",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ship-reylo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ship-destiel.svg",
-      "subject": "Dean + Castiel",
-      "purpose": "",
-      "alt": "Dean + Castiel",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ship-destiel",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ship-sculder.svg",
-      "subject": "Scully + Mulder",
-      "purpose": "",
-      "alt": "Scully + Mulder",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ship-sculder",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ship-bubbline.svg",
-      "subject": "Marceline + Princess Bubblegum",
-      "purpose": "",
-      "alt": "Marceline + Princess Bubblegum",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ship-bubbline",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/ship-caitvi.svg",
-      "subject": "Vi + Caitlyn",
-      "purpose": "",
-      "alt": "Vi + Caitlyn",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "ship-caitvi",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-pro.svg",
-      "subject": "Pro",
-      "purpose": "",
-      "alt": "Pro",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-pro",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-pro-yearly.svg",
-      "subject": "Pro yearly",
-      "purpose": "",
-      "alt": "Pro yearly",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-pro-yearly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-studio.svg",
-      "subject": "Studio",
-      "purpose": "",
-      "alt": "Studio",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-studio",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-studio-yearly.svg",
-      "subject": "Studio yearly",
-      "purpose": "",
-      "alt": "Studio yearly",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-studio-yearly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pack-100.svg",
-      "subject": "100 AI runs",
-      "purpose": "",
-      "alt": "100 AI runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pack-100",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pack-300.svg",
-      "subject": "300 AI runs",
-      "purpose": "",
-      "alt": "300 AI runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pack-300",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#F7EFE9;--surface:#FFFFFF;--surface-2:#F1E4DE;--text:#2B2126;--text-soft:#5E4F55;--accent:#B01E5B;--accent-deep:#8E1247;--on-accent:#FFF6FA;--secondary:#3E6577;--edge:#7A635B;--maxw:1160px;--r-lg:22px;--r-md:14px;--t--1:14px;--t-0:17px;--t-1:24px;--t-2:34px;--t-4:58px;--font-display:'Fraunces',Georgia,serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--t-0);line-height:1.65}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;text-wrap:balance}\np,li,figcaption{text-wrap:pretty}\n.prose{max-width:72ch}\n.seam-mark{display:inline-block;width:.26em;height:.5em;border-radius:2px;background:var(--accent);margin:0 .1em;vertical-align:-.06em}\n.field-band{background:var(--accent);color:var(--on-accent)}\n.btn-primary{min-height:52px;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-weight:600}\n.btn-primary:hover{background:var(--accent-deep)}\n.btn-primary:active{background:#760E3C;transform:translateY(2px)}\n.btn-primary[aria-disabled=true]{opacity:.55}\n.btn-secondary{min-height:48px;border-radius:var(--r-md);border:1.5px solid var(--edge);background:transparent;color:var(--text)}\n.btn-secondary:hover{border-color:var(--text);background:var(--surface-2)}\ninput,select,textarea{min-height:48px;border:1.5px solid var(--edge);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-size:var(--t-0)}\ninput:hover,select:hover,textarea:hover{border-color:var(--text)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n@keyframes result-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}\nhtml[data-state=result] .results{animation:result-in 220ms var(--ease)}\n@media (max-width:680px){.site-header .wrap{flex-wrap:wrap}.nav-links{order:3;width:100%;overflow-x:auto}.nav-action{display:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html[data-state=result] .results{animation:none;opacity:1;transform:none}}",
+  {
+    "path": "/images/couple-names-choosing.png",
+    "subject": "A woman in the foreground holds a phone while a man leans in behind her; both look at the same screen.",
+    "purpose": "",
+    "alt": "Two people standing close together, both looking at the phone the woman is holding.",
+    "source": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-man-and-woman-holding-a-mobile-phone-8554932/",
+    "license": "pexels-license",
+    "attribution": "Liliana Drew via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Cut to a 4:5 plate that sits in the right-hand column beside the four steps, its top edge level with the first step's heading and its bottom edge short of the l",
+    "shape": "4:5 portrait plate with 14px corners",
+    "caption": "Two names, one screen: the blend is decided by both people, not by one."
+  },
+  {
+    "path": "/images/couple-names-stationery.png",
+    "subject": "Printed wedding invitations with names set on them, lying on a dark surface beside an envelope and a wax seal.",
+    "purpose": "",
+    "alt": "Printed wedding invitations with names on them, laid on a dark surface next to an envelope and a wax seal.",
+    "source": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/elegant-wedding-invitation-with-floral-design-39903985/",
+    "license": "pexels-license",
+    "attribution": "Alexander Mass via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/wedding-hashtag-generator/",
+    "sectionId": "before-you-print",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a 4:5 plate in the narrow column beside the before-you-print text, its top edge on the section heading's line, caption in the quiet ink at 13px beneath i",
+    "shape": "4:5 portrait plate with 14px corners",
+    "caption": "The name on the invitation and the hashtag on the post come from the same two names."
+  },
+  {
+    "path": "/images/entities/week-2026-12-07.svg",
+    "subject": "2026-12-07",
+    "purpose": "",
+    "alt": "2026-12-07",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "week-2026-12-07",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/week-2026-11-30.svg",
+    "subject": "2026-11-30",
+    "purpose": "",
+    "alt": "2026-11-30",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "week-2026-11-30",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hashtag-blend.svg",
+    "subject": "Name blend",
+    "purpose": "",
+    "alt": "Name blend",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hashtag-blend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hashtag-weld.svg",
+    "subject": "Weld with no separator",
+    "purpose": "",
+    "alt": "Weld with no separator",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hashtag-weld",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/hashtag-pair.svg",
+    "subject": "Pair format",
+    "purpose": "",
+    "alt": "Pair format",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "hashtag-pair",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nick-blend.svg",
+    "subject": "Portmanteau",
+    "purpose": "",
+    "alt": "Portmanteau",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nick-blend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nick-initials.svg",
+    "subject": "Initials plus a word",
+    "purpose": "",
+    "alt": "Initials plus a word",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nick-initials",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nick-pair.svg",
+    "subject": "Separated pair",
+    "purpose": "",
+    "alt": "Separated pair",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nick-pair",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/nick-shared.svg",
+    "subject": "Shared word",
+    "purpose": "",
+    "alt": "Shared word",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "nick-shared",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-cloud-generations.svg",
+    "subject": "Cloud generations",
+    "purpose": "",
+    "alt": "Cloud generations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-cloud-generations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-reset.svg",
+    "subject": "When the allowance resets",
+    "purpose": "",
+    "alt": "When the allowance resets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-reset",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-renewal.svg",
+    "subject": "Renewal",
+    "purpose": "",
+    "alt": "Renewal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-renewal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/row-billing-choice.svg",
+    "subject": "Reach for the result",
+    "purpose": "",
+    "alt": "Reach for the result",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "row-billing-choice",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-cancelled.svg",
+    "subject": "Charged after you cancelled",
+    "purpose": "",
+    "alt": "Charged after you cancelled",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-cancelled",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-duplicate.svg",
+    "subject": "Duplicated charge for the same period",
+    "purpose": "",
+    "alt": "Duplicated charge for the same period",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-duplicate",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-yearly.svg",
+    "subject": "Yearly plan bought by mistake, unused",
+    "purpose": "",
+    "alt": "Yearly plan bought by mistake, unused",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-used.svg",
+    "subject": "Cloud generations already used this period",
+    "purpose": "",
+    "alt": "Cloud generations already used this period",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-used",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-pack.svg",
+    "subject": "Credit pack, credits used",
+    "purpose": "",
+    "alt": "Credit pack, credits used",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-pack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-pack-unused.svg",
+    "subject": "Credit pack, no credits used",
+    "purpose": "",
+    "alt": "Credit pack, no credits used",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-pack-unused",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-unrecognised.svg",
+    "subject": "Payment not recognised at all",
+    "purpose": "",
+    "alt": "Payment not recognised at all",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-unrecognised",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-session.svg",
+    "subject": "Session cookie",
+    "purpose": "",
+    "alt": "Session cookie",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-session",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-checkout.svg",
+    "subject": "Checkout cookie",
+    "purpose": "",
+    "alt": "Checkout cookie",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-consent.svg",
+    "subject": "Consent choice",
+    "purpose": "",
+    "alt": "Consent choice",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-consent",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro.svg",
+    "subject": "Pro",
+    "purpose": "",
+    "alt": "Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro-yearly.svg",
+    "subject": "Pro (yearly)",
+    "purpose": "",
+    "alt": "Pro (yearly)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pro-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/credit-pack.svg",
+    "subject": "Credit pack",
+    "purpose": "",
+    "alt": "Credit pack",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "credit-pack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--bg:#F2EEEB;--surface:#FFFFFF;--surface-alt:#EAE2DE;--ink:#23131A;--muted:#6E5A61;--accent:#B01E5B;--accent-deep:#96174C;--on-accent:#FFF8F6;--edge:#7A635B;--not-ready:#D8A7BA;--not-ready-ink:#3A0F22;--r-card:18px;--r-panel:14px;--r-control:10px}body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6}h1,h2,.ss-display{font-family:'Gloock',Georgia,serif;font-weight:400;letter-spacing:-0.015em;line-height:1.02}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--r-control);min-height:56px;font-weight:700}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{background:#7E1340}.ss-primary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.ss-primary[aria-disabled=\"true\"]{background:var(--not-ready);color:var(--not-ready-ink)}.ss-field-control input,.ss-field-control select,.ss-field-control textarea{border:2px solid var(--edge);border-radius:var(--r-control);background:var(--surface);color:var(--ink);min-height:54px}.ss-field-control input:focus-visible,.ss-field-control textarea:focus-visible,.ss-field-control select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}.seam-mark{display:inline-flex;flex-direction:column;gap:3px;width:14px}.seam-mark i{display:block;height:3px;border-radius:2px;background:var(--accent)}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "blend-names",
-      "wedding-hashtag-generator",
-      "couple-nickname-generator"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "couple-name-blend"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gloock&display=swap"],
   "ogImage": "/images/couple-names-hero.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tools",
-      "links": [
-        {
-          "label": "Name Generator",
-          "href": "/"
-        },
-        {
-          "label": "Wedding Hashtags",
-          "href": "/wedding-hashtag-generator/"
-        },
-        {
-          "label": "Nicknames",
-          "href": "/couple-nickname-generator/"
-        }
-      ]
-    },
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Couple Name Generator is an independent site; example names like Bennifer belong to their owners. Free blending runs on your own device and nothing is uploaded; AI naming runs are sold on the paid plans.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-7LMY8ZC1N5",
-    "clarity": "zpdx1mp623",
-    "cloudflare": "7872ab7681a44f67b3edd30baae86cd8",
-    "gtm": "GTM-5RZFN6BQ",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "couplenamegenerator.online"
-    }
+  {
+    "title": "The tool",
+    "links": [
+      {
+        "label": "Couple Name Generator",
+        "href": "/"
+      },
+      {
+        "label": "Wedding hashtags",
+        "href": "/wedding-hashtag-generator/"
+      },
+      {
+        "label": "Nicknames",
+        "href": "/couple-nickname-generator/"
+      }
+    ]
+  },
+  {
+    "title": "Plans and refunds",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      },
+      {
+        "label": "Refund and cancellation policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "The site",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "Couple Name Generator is an independent site, not affiliated with any brand, app or community whose names a blend may resemble. Blending runs on your device; Pro is $8 a month or $80 a year and cancels anytime, with a full refund inside the first 14 days."
 }
