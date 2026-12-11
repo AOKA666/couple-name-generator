@@ -111,7 +111,7 @@ const en: UiStrings = {
   copyAll: "Copy all the names",
   copiedAll: "All names copied",
   copyLabel: "Copy {name}",
-  shareCard: "Download the share card",
+  shareCard: "Download the Share card",
   shareLink: "Copy the link to these names",
   shareCopied: "Link copied",
   sharing: "Making the card…",

@@ -49,7 +49,7 @@ a:hover{ color:var(--accent); }
 .site-drawer a{ display:flex; align-items:center; min-block-size:44px; padding-inline:.7rem; border-radius:var(--r-control); color:var(--ink); text-decoration:none; font-weight:600; }
 .site-drawer a[aria-current="page"]{ color:var(--accent-deep); background:var(--surface-alt); }
 @media (max-width:1023px){
-  .site-nav{ display:none; }
+  .site-nav, .header-account{ display:none; }
   .site-actions{ margin-inline-start:auto; }
   .site-menu{ display:block; position:relative; }
 }

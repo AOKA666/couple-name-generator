@@ -81,6 +81,8 @@ export function BlendTool({ t, preset = "couple", toolId = "blender" }: Props) {
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  /** The message a failed press explained: a validation error, or the engine's. */
+  const [failure, setFailure] = useState<"validation" | "engine" | null>(null);
   const [progress, setProgress] = useState(0);
   const [layers, setLayers] = useState<BlendLayer[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
@@ -104,17 +106,36 @@ export function BlendTool({ t, preset = "couple", toolId = "blender" }: Props) {
   const firstError = first.trim() && !check.ok && check.error === "letters" ? t.errorLetters : first.trim() && !check.ok && check.error === "short" ? t.errorShort : null;
   const secondError = second.trim() && !check.ok && check.error === "letters" ? t.errorLetters : second.trim() && !check.ok && check.error === "short" ? t.errorShort : null;
   const sameError = check.ok === false && check.error === "same" ? t.errorSame : null;
+  const validationMessage = !bothTyped
+    ? t.errorShort
+    : check.error === "same"
+      ? t.errorSame
+      : check.error === "letters"
+        ? t.errorLetters
+        : t.errorShort;
 
   const run = useCallback(() => {
     if (!bothTyped) {
+      setFailure("validation");
+      setState("error");
       if (!first.trim()) firstRef.current?.focus();
       else secondRef.current?.focus();
       return;
     }
     if (!check.ok) {
+      setFailure("validation");
+      setState("error");
       if (check.error === "same") secondRef.current?.focus();
+      else if (check.error === "letters") {
+        if (/[^a-z]/i.test(first)) firstRef.current?.focus();
+        else secondRef.current?.focus();
+      } else {
+        if (first.trim().length < 2) firstRef.current?.focus();
+        else secondRef.current?.focus();
+      }
       return;
     }
+    setFailure(null);
     setState("working");
     setProgress(12);
     setCopied(null);
@@ -129,6 +150,7 @@ export function BlendTool({ t, preset = "couple", toolId = "blender" }: Props) {
         setProgress(100);
         setState("success");
       } catch {
+        setFailure("engine");
         setState("error");
       }
     }, 420);
@@ -278,7 +300,6 @@ export function BlendTool({ t, preset = "couple", toolId = "blender" }: Props) {
           className="ss-primary primary"
           data-shipsite-primary="couple-name-blend"
           data-jtbd-action="couple-name-blend"
-          aria-disabled={ready ? undefined : "true"}
           aria-busy={state === "working" ? "true" : undefined}
           onClick={run}
         >
@@ -303,8 +324,8 @@ export function BlendTool({ t, preset = "couple", toolId = "blender" }: Props) {
       )}
 
       {state === "error" ? (
-        <div className="tool-error" role="alert">
-          <p>{t.errorEngine}</p>
+        <div className="tool-error" role="alert" data-tool-error>
+          <p>{failure === "validation" ? validationMessage : t.errorEngine}</p>
           <button type="button" className="linklike" onClick={run}>
             {t.retry}
           </button>

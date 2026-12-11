@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
@@ -28,8 +29,9 @@ function isCurrent(pathname: string | null, href: string): boolean {
   return normalize(pathname) === normalize(href);
 }
 
-export function SiteHeader({ config, language }: ChromeProps) {
-  const pathname = usePathname();
+export function SiteHeader({ config, language, currentPath }: ChromeProps & { currentPath?: string }) {
+  const routePath = usePathname();
+  const pathname = currentPath ?? routePath;
   const t: UiStrings = uiStringsFor(language ?? config.language);
   const [open, setOpen] = useState(false);
   const links = headerLinks(config);
@@ -68,6 +70,7 @@ export function SiteHeader({ config, language }: ChromeProps) {
             ))}
           </nav>
           <div className="site-actions">
+            <div className="header-account"><AccountArea /></div>
             <details className="site-menu" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
               <summary aria-label={t.menu}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -76,6 +79,7 @@ export function SiteHeader({ config, language }: ChromeProps) {
                 <span>{t.menu}</span>
               </summary>
               <div className="site-drawer" role="navigation" aria-label={t.menu}>
+                <AccountArea layout="list" />
                 <a className="chrome-link chrome-signin" href="/pricing/" aria-current={isCurrent(pathname, "/pricing/") ? "page" : undefined}>
                   {t.planBadge}
                 </a>
