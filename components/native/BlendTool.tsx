@@ -12,6 +12,7 @@ import {
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { postEvent } from "@/lib/funnel";
+import { reportExport } from "@/lib/site-analytics";
 import { attemptId, track } from "@/lib/shipsite-events";
 
 const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
@@ -214,6 +215,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     a.download = ship ? "ship-names.txt" : "couple-names.txt";
     a.click();
     URL.revokeObjectURL(url);
+    reportExport("txt");
   };
 
   const startOver = () => {

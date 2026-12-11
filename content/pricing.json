@@ -22,7 +22,7 @@
         },
         {
           "title": "Monthly AI plans",
-          "body": "- Pro: $9/month, 240 AI naming runs a month. Intro offer: $2 for your first month, then $9/month.\n- Pro yearly: $7.50/month equivalent, save 17%, billed $90 yearly.\n- Studio: $19/month, 640 AI naming runs a month.\n- Studio yearly: $15.83/month equivalent, save 17%, billed $190 yearly."
+          "body": "- Pro: $9/month, 240 AI naming runs a month. Intro offer: $2 for your first month, then $9/month.\n- Pro: $90/year, billed yearly, 240 AI naming runs a month.\n- Studio: $19/month, 640 AI naming runs a month.\n- Studio: $190/year, billed yearly, 640 AI naming runs a month."
         },
         {
           "title": "One-time credit packs",
@@ -45,25 +45,32 @@
         "rows": [
           {
             "cells": [
+              "Free",
+              "$0",
+              "No AI naming runs needed",
+              "Free forever, no account"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
               "Pro",
               "$9/month (first month $2)",
               "240 a month",
               "Monthly, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-06"
+            "recordKey": "plan-pro"
           },
           {
             "cells": [
-              "Pro yearly",
-              "$90/year ($7.50/month)",
+              "Pro",
+              "$90/year, billed yearly",
               "240 a month",
               "Yearly, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "plan-pro-yearly",
-            "observedAt": "2026-12-06"
+            "recordKey": "plan-pro-yearly"
           },
           {
             "cells": [
@@ -73,19 +80,17 @@
               "Monthly, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "plan-studio",
-            "observedAt": "2026-12-06"
+            "recordKey": "plan-studio"
           },
           {
             "cells": [
-              "Studio yearly",
-              "$190/year ($15.83/month)",
+              "Studio",
+              "$190/year, billed yearly",
               "640 a month",
               "Yearly, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "plan-studio-yearly",
-            "observedAt": "2026-12-06"
+            "recordKey": "plan-studio-yearly"
           },
           {
             "cells": [
@@ -95,8 +100,7 @@
               "One-time"
             ],
             "status": "working",
-            "recordKey": "pack-100",
-            "observedAt": "2026-12-06"
+            "recordKey": "pack-100"
           },
           {
             "cells": [
@@ -106,17 +110,15 @@
               "One-time"
             ],
             "status": "working",
-            "recordKey": "pack-300",
-            "observedAt": "2026-12-06"
+            "recordKey": "pack-300"
           }
-        ],
-        "lastCheckedAt": "2026-12-06"
+        ]
       }
     },
     {
       "id": "buying",
       "title": "How buying works",
-      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once. You can manage or cancel your plan at any time from the billing portal — the Manage or cancel your plan link on this page goes to [the billing portal](/api/pay/portal)."
+      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once."
     }
   ],
   "faq": [
@@ -130,7 +132,7 @@
     },
     {
       "question": "Can I cancel a monthly plan?",
-      "answer": "Yes, anytime, from the billing portal: use the Manage or cancel your plan link on this page (it goes to [the billing portal](/api/pay/portal)). Sign in with the Google account you bought with, and cancelling stops the next renewal while the plan stays active until the end of the period you already paid for. The free device tool keeps working with or without any plan."
+      "answer": "Yes, anytime. Cancelling stops the next renewal while your plan stays active until the end of the period you already paid for, and the free device tool keeps working with or without any plan."
     },
     {
       "question": "Do you refund a plan or pack?",

@@ -224,6 +224,24 @@ a:hover {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.menu-button:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.menu-button:active {
+  background: var(--accent-soft);
+}
+.menu-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+.menu-button[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .phone-menu {
   border-top: 1px solid var(--line);
@@ -417,9 +435,9 @@ a:hover {
   border-color: var(--accent);
 }
 .preset-chip[aria-pressed="true"] {
-  background: var(--accent);
+  background: var(--accent-soft);
   border-color: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent);
 }
 .go-button {
   margin-top: 16px;

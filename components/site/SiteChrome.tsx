@@ -4,10 +4,24 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { reportPageView } from "@/lib/site-analytics";
 
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
 
 type Me = { email?: string; plan?: string; subscription?: number } | null;
+
+/**
+ * The site's own visit record (P29): every page view of the tab is reported to
+ * this site's Worker, and the first view of the tab carries entrance: true, so
+ * the visit is measurable here and not only on the platform's sink.
+ */
+function SiteVisitRecord() {
+  const pathname = usePathname();
+  useEffect(() => {
+    reportPageView(pathname ?? undefined);
+  }, [pathname]);
+  return null;
+}
 
 /** The header's account control: Sign in with Google when signed out, the
  * signed-in identity with the plan and a way to cancel when in. */
@@ -88,6 +102,7 @@ export function SiteHeader({
   const links = config.nav ?? [];
   return (
     <header className="chrome-bar">
+      <SiteVisitRecord />
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <div className="chrome-inner">
         <a className="brand" href="/" aria-label={config.brandName}>
