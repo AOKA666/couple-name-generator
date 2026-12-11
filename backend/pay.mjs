@@ -15,12 +15,9 @@ import { readSession } from "./auth.mjs";
 // The page's prices, verbatim (content/pricing.json is the source of the words;
 // these are the amounts checkout charges).
 export const TIERS = [
-  { id: "pro", name: "Pro", amountUsd: "9.00", period: "month", intro: { firstPeriodUsd: "2.00", note: "first month $2, then $9/month" } },
-  { id: "pro-annual", name: "Pro yearly", amountUsd: "90.00", period: "year" },
-  { id: "studio", name: "Studio", amountUsd: "19.00", period: "month" },
-  { id: "studio-annual", name: "Studio yearly", amountUsd: "190.00", period: "year" },
-  { id: "pack-100", name: "100 AI runs", amountUsd: "6.00", period: "once" },
-  { id: "pack-300", name: "300 AI runs", amountUsd: "15.00", period: "once" },
+  { id: "pro", name: "Pro", amountUsd: "8.00", period: "month" },
+  { id: "pro-annual", name: "Pro yearly", amountUsd: "80.00", period: "year" },
+  { id: "pack", name: "Credit pack", amountUsd: "3.99", period: "once" },
 ];
 
 // The allowances each plan carries (pricing.md). /api/pay/plan answers every
@@ -28,23 +25,18 @@ export const TIERS = [
 // map, and the pricing page renders its allowance lines from that answer.
 export const PLAN_LIMITS = {
   free: { plan: "free", ai_runs_per_month: 0, pairs_per_run: 1, saved_results: 0 },
-  pro: { plan: "pro", ai_runs_per_month: 240, pairs_per_run: 1, saved_results: 500 },
-  "pro-annual": { plan: "pro", ai_runs_per_month: 240, pairs_per_run: 1, saved_results: 500 },
-  studio: { plan: "studio", ai_runs_per_month: 640, pairs_per_run: 5, saved_results: 5000 },
-  "studio-annual": { plan: "studio", ai_runs_per_month: 640, pairs_per_run: 5, saved_results: 5000 },
-  "pack-100": { plan: "pack-100", ai_runs_per_month: 0, ai_runs_total: 100, never_expires: true },
-  "pack-300": { plan: "pack-300", ai_runs_per_month: 0, ai_runs_total: 300, never_expires: true },
+  pro: { plan: "pro", ai_runs_per_month: 590, pairs_per_run: 1, saved_results: 500 },
+  "pro-annual": { plan: "pro", ai_runs_per_month: 590, pairs_per_run: 1, saved_results: 500 },
+  pack: { plan: "pack", ai_runs_per_month: 0, ai_runs_total: 140, never_expires: true },
 };
 
 const PRODUCT_VAR = {
   pro: "PAYMENT_PRODUCT_PRO",
-  // The yearly product ids are recorded under these var names in wrangler.toml
-  // for both environments; only the tier id (checkout URL, metadata) changed.
+  // The yearly and pack product ids are recorded under these var names in
+  // wrangler.toml for both environments; only the tier id (checkout URL,
+  // metadata) changed.
   "pro-annual": "PAYMENT_PRODUCT_PRO_YEARLY",
-  studio: "PAYMENT_PRODUCT_STUDIO",
-  "studio-annual": "PAYMENT_PRODUCT_STUDIO_YEARLY",
-  "pack-100": "PAYMENT_PRODUCT_PACK_100",
-  "pack-300": "PAYMENT_PRODUCT_PACK_300",
+  pack: "PAYMENT_PRODUCT_PACK",
 };
 
 function paymentEnv(env) {
@@ -184,8 +176,7 @@ export async function payCheckout(request, env, url) {
   if (tier.intro && !(await hasEverBought(env, account.email, tier.id))) {
     const couponId = env.PAYMENT_COUPON_PRO_INTRO;
     if (couponId) body.couponId = couponId;
-  }
-  const created = await waffoFetch(env, "/v1/actions/checkout/create-session", body);
+  }  const created = await waffoFetch(env, "/v1/actions/checkout/create-session", body);
   const checkoutUrl = created?.body?.checkoutUrl ?? created?.body?.data?.checkoutUrl ?? created?.body?.url;
   if (!created.ok || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
     return page("/pricing/?checkout=failed", 302);

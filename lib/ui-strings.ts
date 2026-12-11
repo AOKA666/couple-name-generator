@@ -1,54 +1,164 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
-
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+// Every word the site's own components write for a visitor, by key. Pages pass
+// uiStringsFor(language) to their client tools as props; a client component
+// never imports lib/site-config.
+export type UiStrings = {
+  menuOpen: string;
+  menuClose: string;
+  skipToTool: string;
+  firstLabel: string;
+  firstPlaceholder: string;
+  secondLabel: string;
+  secondPlaceholder: string;
+  swap: string;
+  primaryReady: string;
+  primaryWorking: string;
+  hintMissing: string;
+  hintOne: string;
+  exampleTry: string;
+  exampleCredit: string;
+  errorLetters: string;
+  errorShort: string;
+  errorSame: string;
+  errorEngine: string;
+  retry: string;
+  layerName: string;
+  layerCouple: string;
+  layerFunny: string;
+  layerNameNote: string;
+  layerCoupleNote: string;
+  layerFunnyNote: string;
+  copy: string;
+  copied: string;
+  copyAll: string;
+  copiedAll: string;
+  copyLabel: string;
+  shareCard: string;
+  shareLink: string;
+  shareCopied: string;
+  sharing: string;
+  pronunciation: string;
+  privacyLine: string;
+  planLine: string;
+  workingLine: string;
+  workingDone: string;
+  resultsTitle: string;
+  weddingSwapHint: string;
+  nicknameStyleLabel: string;
+  styleAll: string;
+  stylePortmanteau: string;
+  stylePet: string;
+  styleHandle: string;
+  styleInitials: string;
+  styleShip: string;
+  contactName: string;
+  contactEmail: string;
+  contactMessage: string;
+  contactFormTitle: string;
+  contactTopic: string;
+  topicResult: string;
+  topicFeature: string;
+  topicBilling: string;
+  topicPrivacy: string;
+  contactEmailPlaceholder: string;
+  contactMessagePlaceholder: string;
+  contactMessageHint: string;
+  errorEmail: string;
+  errorMessage: string;
+  contactSubmit: string;
+  contactSending: string;
+  contactSent: string;
+  contactFailed: string;
+  contactPrivacyLine: string;
+  requiredMark: string;
+  navLabel: string;
+  menu: string;
+  contact: string;
+  planBadge: string;
+  footerTagline: string;
+  freePlanName: string;
+  useFreeNow: string;
+  blendNames: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+const en: UiStrings = {
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  skipToTool: "Skip to the name blender",
+  firstLabel: "First name",
+  firstPlaceholder: "Maria",
+  secondLabel: "Second name",
+  secondPlaceholder: "Elena",
+  swap: "Swap the two names",
+  primaryReady: "Blend the two names",
+  primaryWorking: "Blending…",
+  hintMissing: "Type both names to blend them.",
+  hintOne: "Add the second name to blend them.",
+  exampleTry: "Try the example: Ben and Jennifer",
+  exampleCredit: "Ben Affleck and Jennifer Lopez became “Bennifer” in 2002 — the ship name that made the form famous.",
+  errorLetters: "Use letters only — no numbers or punctuation.",
+  errorShort: "Each name needs at least 2 letters.",
+  errorSame: "The two names are the same. Try a second name.",
+  errorEngine: "The blend did not finish. Your names are still here — try again.",
+  retry: "Try again",
+  layerName: "Most name-like",
+  layerCouple: "Most couple-like",
+  layerFunny: "Funniest",
+  layerNameNote: "Reads like a real name",
+  layerCoupleNote: "Keeps both of you in it",
+  layerFunnyNote: "Best said out loud",
+  copy: "Copy",
+  copied: "Copied",
+  copyAll: "Copy all the names",
+  copiedAll: "All names copied",
+  copyLabel: "Copy {name}",
+  shareCard: "Download the share card",
+  shareLink: "Copy the link to these names",
+  shareCopied: "Link copied",
+  sharing: "Making the card…",
+  pronunciation: "Say it",
+  privacyLine: "Runs in your browser. Your names never leave this device.",
+  planLine: "Every blend here is free.",
+  workingLine: "Splicing the two names and ranking the cut…",
+  workingDone: "Done",
+  resultsTitle: "Three layers of names",
+  weddingSwapHint: "Add the two names the hashtag is for.",
+  nicknameStyleLabel: "Kind of nickname",
+  styleAll: "A mix of all kinds",
+  stylePortmanteau: "Blended names",
+  stylePet: "Pet names",
+  styleHandle: "Handles",
+  styleInitials: "Initials",
+  styleShip: "Couple names",
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactFormTitle: "Write to us",
+  contactTopic: "What is it about?",
+  topicResult: "A result that looks wrong",
+  topicFeature: "A feature that is missing",
+  topicBilling: "A plan or a charge",
+  topicPrivacy: "A privacy or deletion request",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessagePlaceholder: "Which two names, what the page did, and what you expected.",
+  contactMessageHint: "The pair of names and what you expected get the fastest reply.",
+  errorEmail: "This address cannot receive a reply — check the domain part.",
+  errorMessage: "Add a sentence or two so the message can be answered.",
+  contactSubmit: "Send the message",
+  contactSending: "Sending…",
+  contactSent: "Message received. A reply comes within two business days.",
+  contactFailed: "The message did not send. Please try again in a moment.",
+  contactPrivacyLine: "Your address is used only to reply to this message.",
+  requiredMark: "required",
+  navLabel: "Main navigation",
+  menu: "Menu",
+  contact: "Contact",
+  planBadge: "Plans",
+  footerTagline: "Blend two names into one. Free, in your browser, no sign-up.",
+  freePlanName: "Free",
+  useFreeNow: "Use the free generator",
+  blendNames: "Blend names",
+};
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(_language?: string): UiStrings {
+  return en;
 }
