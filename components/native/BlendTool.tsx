@@ -12,6 +12,7 @@ import {
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { postEvent } from "@/lib/funnel";
+import { attemptId, track } from "@/lib/shipsite-events";
 
 const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
 const MAX_NAMES = 5;
@@ -38,6 +39,13 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   const [copied, setCopied] = useState("");
   const [error, setError] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Counters for the tool events: every press of the main button counts,
+  // retries included, and every rendered result set counts as its own event.
+  // Each one carries its own attempt id, so the analytics client's repeat
+  // window (which dedupes on name|path|attempt_id) cannot swallow a second,
+  // third or n-th try.
+  const pressCount = useRef(0);
+  const resultCount = useRef(0);
 
   // The inputs are uncontrolled, so text typed before React hydrates survives
   // in the DOM. Read it into state on mount so the tool becomes ready.
@@ -73,13 +81,39 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setState("result");
   };
 
+  // The result step: fired when a result set is actually rendered, not when it
+  // is computed. Each rendering of a result set is its own event (a counter in
+  // the attempt id keeps the analytics client's 1s repeat window from
+  // swallowing a re-render or a second run).
+  useEffect(() => {
+    if (blends.length === 0) return;
+    resultCount.current += 1;
+    track("tool_result", {
+      tool: "blend_names",
+      attempt_id: `${attemptId()}-${pressCount.current}-${resultCount.current}`,
+      count: blends.length,
+      preset: preset ?? "couple",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [blends]);
+
   const run = () => {
+    // Every press of the main button is a tool use, retries included. The
+    // event goes through the site's analytics client, so it lands in the same
+    // provider as the pageview tracking.
+    pressCount.current += 1;
     // Read the inputs at click time: a click can arrive in the same task as
     // the input events, before React commits the new state (stale closure).
     const vals = names.map(
       (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? names[i],
     );
     const liveFilled = vals.filter((v) => v.trim().length > 0);
+    track("tool_use", {
+      tool: "blend_names",
+      attempt_id: `${attemptId()}-${pressCount.current}`,
+      names: liveFilled.length,
+      preset: preset ?? "couple",
+    });
     const liveReady = liveFilled.length >= 2;
     const liveVerdict = liveReady ? checkNames(liveFilled[0], liveFilled[1], liveFilled.slice(2)) : null;
     if (!liveReady) {

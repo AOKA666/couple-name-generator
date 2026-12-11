@@ -1,0 +1,39 @@
+{
+  "title": "Refund Policy – Couple Name Generator",
+  "description": "How refunds work on Couple Name Generator: 14 days from your first charge for a full refund, credit packs refundable while runs are unused, and cancelling never touches the free tools.",
+  "h1": "Refund Policy",
+  "heroText": "The paid plans here buy AI naming runs and nothing else, so the refund terms are short: ask within 14 days of your first charge and a monthly plan is refunded in full; credit packs are refundable while their runs are still unused. The free tools on this site never cost anything and cancelling never touches them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "monthly-plans",
+      "title": "Monthly plans",
+      "body": "Ask for a refund within 14 days of your first charge for a plan and it is refunded in full. After 14 days a monthly plan is not refunded, but you can cancel it at any time from the billing portal: cancelling stops the next renewal and the plan stays active until the end of the period you have already paid for. The link to the billing portal is on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "credit-packs",
+      "title": "Credit packs",
+      "body": "A one-time credit pack is refundable while its AI naming runs are still unused. Once any run from the pack has been spent the pack is used and cannot be refunded, and the credits never expire while they remain."
+    },
+    {
+      "id": "free-tools",
+      "title": "The free tools",
+      "body": "Every free tool on this site — blending names, nicknames and wedding hashtags — is free, runs on your own device and is never billed. Cancelling a plan changes nothing about them: they keep working with or without a plan, and there is nothing to refund because nothing was charged."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send the request through the form on the [contact page](/contact/), with the email address you bought with and the plan or pack you paid for. The plan details are also in your billing portal, where you can cancel directly."
+    },
+    {
+      "id": "other-terms",
+      "title": "Other terms",
+      "body": "Payment is handled by Waffo under its own terms; this site receives the billing status, not your card details. This policy sits alongside the [terms of use](/terms/) and the [privacy policy](/privacy/), and it may change: the version on this page is the one that applies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy"
+  }
+}
