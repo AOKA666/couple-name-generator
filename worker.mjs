@@ -102,6 +102,21 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - An old address of the site's own that is not a page any more answers 301
+//   to the page that replaced it, so a bookmarked or linked URL does not end
+//   on a 404. "/refund" was the name the copy used before the refund policy
+//   page settled on "/refunds/"; it is a redirect, never a page of its own,
+//   and it is not in the navigation or the sitemap.
+export function legacyRedirectFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const path = url.pathname.replace(/\/+$/, "");
+  if (path !== "/refund") return null;
+  const target = new URL("/refunds/", url);
+  target.search = url.search;
+  return target.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -160,6 +175,19 @@ export default {
     if (apiUrl.pathname.startsWith("/api/")) {
       const answer = await handleApi(request, env, apiUrl);
       if (answer) return answer;
+    }
+    // An old address of the site's own page answers 301 to the page that
+    // replaced it, before the asset layer is asked (which would 404 it).
+    const legacyUrl = legacyRedirectFor(request.url);
+    if (legacyUrl) {
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: legacyUrl,
+          "Cache-Control": "public, max-age=3600",
+          ...(noindex ? { "X-Robots-Tag": "noindex, nofollow" } : {}),
+        },
+      });
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
