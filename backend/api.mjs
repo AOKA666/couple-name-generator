@@ -50,6 +50,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 import { googleConfigured, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { payStatus, payPlans, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
+import { recentResults } from "./stats.mjs";
 
 /**
  * Whether the caller is a browser navigating (it accepts HTML), as opposed to
@@ -222,6 +223,14 @@ export async function handleApi(request, env, url) {
 
   // Payments (Waffo) — the pricing contract's tiers, sold with the keys and
   // product ids each environment's wrangler.toml records.
+  if (path === "/api/stats/recent") {
+    // The site's own counter: how many results the tools produced in the last
+    // seven days, read from the events table. Never a made-up number.
+    const stats = await recentResults(env);
+    return new Response(JSON.stringify(stats), {
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   if (path === "/api/pay/plan") return payPlans(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/pay/checkout") return payCheckout(request, env, url);

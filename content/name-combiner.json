@@ -1,0 +1,103 @@
+{
+  "title": "Name Combiner: Blend Two Names Into One",
+  "description": "Combine two names into readable, pronounceable portmanteaus in your browser and compare different blending styles for couples and ship names.",
+  "h1": "Combine Two Names Into One",
+  "heroText": "Enter two names and this name combiner blends them in your browser, updating readable, pronounceable portmanteaus in real time. Compare several spelling methods for each pair, from simple syllable blends to tighter portmanteau constructions, then copy the result that feels right to say.",
+  "ctas": [
+    {
+      "label": "Try the couple name generator",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "name-combiner",
+      "title": "Try the two-name combiner",
+      "body": "Type a first name for each person and the results update without sending the names to a server. The tool builds several readable blends so you can compare different ways of joining the same pair.",
+      "items": [
+        {
+          "title": "Syllable blending",
+          "body": "Combines a sound or syllable from each name while keeping enough of each word intact for the result to be familiar."
+        },
+        {
+          "title": "Portmanteau construction",
+          "body": "Joins overlapping sounds into a tighter single name, with the spelling adjusted so people can recognize and pronounce it."
+        },
+        {
+          "title": "Compare and choose",
+          "body": "Read every result aloud and compare the spellings before choosing one to copy for a couple, fan project or shared username."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Name combiner examples",
+      "body": "These real pairings show how the same names can produce different blends depending on the spelling method.",
+      "items": [
+        {
+          "title": "Bennifer",
+          "body": "Ben + Jennifer = Bennifer. Say it like “BEN-ih-fer”: the two names overlap around the “n” sound and keep a familiar rhythm."
+        },
+        {
+          "title": "Liviam",
+          "body": "Olivia + Liam = Liviam. Say it like “LIV-ee-am,” carrying the “i” sound from Olivia into Liam for a smooth, short blend."
+        }
+      ]
+    },
+    {
+      "id": "what-is-name-blending",
+      "title": "What is name blending?",
+      "body": "Name blending combines parts of two names into one new name. A portmanteau is a blend in which the meeting sounds overlap, while a syllable blend keeps recognizable pieces of each name. The best choice depends on how the result sounds to you, not on a single objectively correct combination.",
+      "items": [
+        {
+          "title": "Couple name",
+          "body": "A couple name is a shared blended name for two people in a relationship. It can work on social profiles, wedding details, team names and everyday nicknames."
+        },
+        {
+          "title": "Ship name",
+          "body": "A ship name usually identifies a fictional or celebrity pairing that fans support together. The same blending method can create it, but the audience and context are different."
+        },
+        {
+          "title": "When a nickname fits better",
+          "body": "Use a couple nickname when you want a name you can use naturally without sounding like a new word. The [couple nickname generator](/couple-nickname-generator/) creates nickname-style alternatives from the same two names."
+        }
+      ]
+    },
+    {
+      "id": "how-to-combine-names",
+      "title": "How to combine two names",
+      "body": "Start with two names, try different joining points, and say each result aloud. A blend feels easy when people can recognize both source names, land on the right stresses and sounds without an awkward pause or letter cluster.",
+      "items": [
+        {
+          "title": "Blend a clean vowel sound",
+          "body": "Moving one name into a vowel that can continue naturally often makes the transition easier to hear."
+        },
+        {
+          "title": "Keep the rhythm clear",
+          "body": "A result with balanced syllables is often easier to say and remember than one that forces a long or crowded middle section."
+        },
+        {
+          "title": "Test the spelling",
+          "body": "Read the result silently, then say it aloud. If someone could spell it from hearing it once, it is easier to use in a profile, invitation or group chat."
+        }
+      ]
+    },
+    {
+      "id": "more-name-tools",
+      "title": "Other tools for your shared name",
+      "body": "If a blended name is not the format you need, use a tool built for that task. The [main couple name generator](/) offers the broader list of couple-name ideas, while the [wedding hashtag generator](/wedding-hashtag-generator/) turns two names into a phrase guests can use for wedding posts and signs."
+    },
+    {
+      "id": "combine-now",
+      "title": "Make your own blended name",
+      "body": "Return to the combiner, enter both names and compare the results as they update. Choose the spelling you can say most easily, then copy it.",
+      "items": [
+        {
+          "title": "Combine two names",
+          "body": "Use the browser-based name combiner above to create your readable, pronounceable blend."
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

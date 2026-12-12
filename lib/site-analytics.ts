@@ -50,3 +50,14 @@ export function reportExport(format: string): void {
 export function reportCheckout(plan: string): void {
   postEvent("checkout", { plan });
 }
+
+/** The visitor saw the paid offer. The first paid step of the funnel, so the
+ * site knows how many people reached it (the owner's step "saw a paywall").
+ *
+ * Reported once per offer, from the card's own place on the page, when the
+ * card actually comes into view — not when the page merely contains it. The
+ * name is the site's own ("paywall_view") so it never doubles the platform
+ * kit's "paywall_shown" row in the same table. */
+export function reportPaywallView(offer: string): void {
+  postEvent("paywall_view", { offer });
+}
