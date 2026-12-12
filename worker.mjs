@@ -242,6 +242,12 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
+    // A bodyless status (304 Not Modified, 204, 101, 205) must be answered
+    // without a body: the Response constructor throws on it, which turned a
+    // normal revalidation of a cached asset into a 500 on the page that asked
+    // for it. Such a response carries its own caching headers already.
+    const bodyless = status === 304 || status === 204 || status === 101 || status === 205;
+    if (bodyless) return new Response(null, { status, statusText: response.statusText, headers });
     return new Response(responseBody, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
