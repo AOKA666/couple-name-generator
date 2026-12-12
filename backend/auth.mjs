@@ -159,7 +159,10 @@ export async function authCallback(request, env, url) {
 
 export async function authMe(request, env) {
   const account = await readSession(request, env);
-  if (!account) return json(env, { signedIn: false }, 401);
+  // "Not signed in" is a normal state, not an error: the contract answers
+  // {user: null} for a visitor without a session, so the page never carries a
+  // failed request (a 401 here logged a console error on every page load).
+  if (!account) return json(env, { signedIn: false, user: null });
   return json(env, {
     signedIn: true,
     user: { email: account.email, name: account.name, picture: account.picture },

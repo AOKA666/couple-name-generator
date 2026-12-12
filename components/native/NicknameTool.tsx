@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { checkNames, coupleNicknames, normalizeName, type Nickname } from "@/lib/naming";
+import { postEvent } from "@/lib/funnel";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Style = Nickname["style"];
@@ -68,8 +69,12 @@ export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
     setTimeout(() => {
       if (timer.current) clearInterval(timer.current);
       setProgress(100);
-      setNames(coupleNicknames(liveA, liveB, style));
+      const made = coupleNicknames(liveA, liveB, style);
+      setNames(made);
       setState("result");
+      // The site's own real count of results (shown beside the offer) counts
+      // this event, so the nickname tool's results are counted too.
+      postEvent("result", { count: made.length, tool: "couple-nickname-generator" });
     }, 1000);
   };
 

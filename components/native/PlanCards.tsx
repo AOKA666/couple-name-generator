@@ -66,11 +66,10 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
   const [signInReady, setSignInReady] = useState<boolean>(false);
   const [allowances, setAllowances] = useState<Record<string, string>>({});
   const [recent, setRecent] = useState<RecentResults>(null);
-  // The paid card's node is held through a callback ref, so the observer is
-  // set up exactly when the card attaches — never depending on the order of
-  // effects and refs.
-  const paidCardRef = useRef<HTMLDivElement | null>(null);
-  const paidCardObserver = useRef<IntersectionObserver | null>(null);
+  // Each paid card's node is held in its own slot, so every paid offer is
+  // observed on its own: one shared ref would keep only the last card, and
+  // the owner's funnel would lose the offers above it.
+  const paidCardNodes = useRef(new Map<string, HTMLDivElement>());
 
   useEffect(() => {
     let alive = true;
@@ -105,25 +104,26 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
     };
   }, []);
 
-  // The owner's first paid step ("saw a paywall"): recorded once, when the
-  // paid card actually comes into the visitor's viewport — not when the page
-  // merely carries it in the markup.
+  // The owner's first paid step ("saw a paywall"): recorded once per paid
+  // offer, when that card actually comes into the visitor's viewport — not
+  // when the page merely carries it in the markup. A card is watched on its
+  // own, so the offer a visitor scrolled to is the offer that is counted.
   useEffect(() => {
-    const node = paidCardRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    let reported = false;
+    if (typeof IntersectionObserver === "undefined") return;
+    const reported = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (reported || !entry.isIntersecting) continue;
-          reported = true;
-          reportPaywallView(node.getAttribute("data-shipsite-offer") || "paid");
-          observer.disconnect();
+          const offer = (entry.target as HTMLElement).getAttribute("data-shipsite-offer");
+          if (!offer || reported.has(offer) || !entry.isIntersecting) continue;
+          reported.add(offer);
+          reportPaywallView(offer);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.5 },
     );
-    observer.observe(node);
+    for (const node of paidCardNodes.current.values()) observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
@@ -135,7 +135,14 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
           <div
             className={i === 0 ? "plan-card plan-card--lead" : "plan-card"}
             key={tier.id}
-            ref={paid ? paidCardRef : undefined}
+            ref={
+              paid
+                ? (node: HTMLDivElement | null) => {
+                    if (node) paidCardNodes.current.set(tier.id, node);
+                    else paidCardNodes.current.delete(tier.id);
+                  }
+                : undefined
+            }
             {...(paid
               ? {
                   "data-shipsite-paywall": "true",
