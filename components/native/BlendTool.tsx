@@ -395,7 +395,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
             <button type="button" className="tool-secondary" onClick={copyAll}>
               {copied === "__all__" ? t.copiedAll : t.copyAll}
             </button>
-            <button type="button" className="tool-secondary" onClick={downloadList}>
+            <button type="button" className="tool-secondary" onClick={downloadList} data-shipsite-export="txt">
               {t.downloadList}
             </button>
             <button type="button" className="tool-secondary" onClick={startOver}>

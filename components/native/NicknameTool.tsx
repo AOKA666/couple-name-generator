@@ -7,7 +7,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 type Style = Nickname["style"];
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
-const STYLES: Array<Style | "all"> = ["all", "portmanteau", "pet-name", "social-handle", "ship-name"];
+const STYLES = ["all", "portmanteau", "pet-name", "social-handle", "ship-name"] as const;
 
 const STYLE_LABEL = {
   all: "nicknameStyleLabelAll",
