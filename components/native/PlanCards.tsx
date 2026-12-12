@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { reportCheckout } from "@/lib/site-analytics";
+import { useEffect, useRef, useState } from "react";
+import { reportCheckout, reportPaywallView } from "@/lib/site-analytics";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -22,6 +22,9 @@ export type PlanCard = {
   period: string;
   intro?: string;
 };
+
+/** The site's own real count: results the tools produced in the last seven days. */
+type RecentResults = { results: number | null; days: number; countedAt: string } | null;
 
 type Limits = {
   ai_runs_per_month?: number;
@@ -62,6 +65,12 @@ function limitsLine(limits: Limits | undefined, period: string): string {
 export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
   const [signInReady, setSignInReady] = useState<boolean>(false);
   const [allowances, setAllowances] = useState<Record<string, string>>({});
+  const [recent, setRecent] = useState<RecentResults>(null);
+  // The paid card's node is held through a callback ref, so the observer is
+  // set up exactly when the card attaches — never depending on the order of
+  // effects and refs.
+  const paidCardRef = useRef<HTMLDivElement | null>(null);
+  const paidCardObserver = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -82,47 +91,111 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
       } catch {
         /* the allowance lines stay empty rather than inventing numbers */
       }
+      try {
+        const stats = await fetch("/api/stats/recent").then((r) => r.json());
+        if (alive && stats && typeof stats.results === "number") {
+          setRecent({ results: stats.results, days: stats.days ?? 7, countedAt: stats.countedAt ?? "" });
+        }
+      } catch {
+        /* no count is shown rather than an invented one */
+      }
     })();
     return () => {
       alive = false;
     };
   }, []);
 
+  // The owner's first paid step ("saw a paywall"): recorded once, when the
+  // paid card actually comes into the visitor's viewport — not when the page
+  // merely carries it in the markup.
+  useEffect(() => {
+    const node = paidCardRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    let reported = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (reported || !entry.isIntersecting) continue;
+          reported = true;
+          reportPaywallView(node.getAttribute("data-shipsite-offer") || "paid");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="plan-cards">
-      {tiers.map((tier, i) => (
-        <div className={i === 0 ? "plan-card plan-card--lead" : "plan-card"} key={tier.id}>
-          <h3>{tier.name}</h3>
-          <p className="plan-price">
-            {tier.price}
-            {tier.intro ? <span className="plan-intro"> {tier.intro}</span> : null}
-          </p>
-          <p className="plan-allowance">{allowances[tier.id] || "\u00a0"}</p>
-          {tier.id === "free" ? (
-            <a className="plan-buy plan-buy--free" href="/">
-              Use the free tool
-            </a>
-          ) : (
-            <a
-              className="plan-buy"
-              data-shipsite-checkout="true"
-              data-product={tier.id}
-              href={`/api/pay/checkout?plan=${tier.id}`}
-              aria-disabled={signInReady === false ? "true" : undefined}
-              tabIndex={signInReady === false ? -1 : undefined}
-              onClick={() => reportCheckout(tier.id)}
-            >
-              {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
-            </a>
-          )}
-        </div>
-      ))}
+      {tiers.map((tier, i) => {
+        const paid = tier.id !== "free";
+        return (
+          <div
+            className={i === 0 ? "plan-card plan-card--lead" : "plan-card"}
+            key={tier.id}
+            ref={paid ? paidCardRef : undefined}
+            {...(paid
+              ? {
+                  "data-shipsite-paywall": "true",
+                  "data-shipsite-moment": "page",
+                  "data-shipsite-offer": tier.id,
+                }
+              : {})}
+          >
+            <h3>{tier.name}</h3>
+            <p className="plan-price">
+              {tier.price}
+              {tier.intro ? <span className="plan-intro"> {tier.intro}</span> : null}
+            </p>
+            <p className="plan-allowance">{allowances[tier.id] || "\u00a0"}</p>
+            {tier.id === "free" ? (
+              <a className="plan-buy plan-buy--free" href="/">
+                Use the free tool
+              </a>
+            ) : (
+              <a
+                className="plan-buy"
+                data-shipsite-cta="true"
+                data-shipsite-moment="page"
+                data-shipsite-offer={tier.id}
+                data-shipsite-checkout="true"
+                data-product={tier.id}
+                href={`/api/pay/checkout?plan=${tier.id}`}
+                aria-disabled={signInReady === false ? "true" : undefined}
+                tabIndex={signInReady === false ? -1 : undefined}
+                onClick={() => reportCheckout(tier.id)}
+              >
+                {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
+              </a>
+            )}
+          </div>
+        );
+      })}
       {signInReady === false ? (
         <p className="plan-free-note">
           Paid plans are not on sale yet while sign-in is being set up. Everything here is free right
           now: blending two names, couple nicknames and wedding hashtags, with no cap and no account.
         </p>
       ) : null}
+      <div className="plan-trust">
+        <p className="plan-trust-count">
+          {recent && Number.isFinite(recent.results) ? (
+            <>
+              <strong>{recent.results}</strong>{" "}
+              {recent.results === 1 ? "name" : "names"} blended on this site in the last{" "}
+              {recent.days ?? 7} days.
+            </>
+          ) : (
+            <>Every blend runs on your own device, in your browser.</>
+          )}
+        </p>
+        <p className="plan-trust-refund">
+          Cancel anytime, and ask within 14 days of your first charge for a full refund &mdash; read
+          the <a href="/refunds/">refund policy</a> before you buy.
+        </p>
+      </div>
     </div>
   );
 }

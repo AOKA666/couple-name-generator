@@ -1063,3 +1063,18 @@ a:hover {
 .style-select:focus-visible { outline: 2px solid var(--accent, #B01E5B); outline-offset: 2px; }
 
 .brand .brand-logo { width: 32px; height: 32px; display: block; }
+
+/* The offer's trust lines: what really happened in the last week, and the
+   refund and cancel terms, beside the price. */
+.plan-trust {
+  margin-block-start: var(--space-2xs, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.plan-trust p { margin: 0; font-size: 0.95rem; }
+.plan-trust-count { color: var(--text-muted, inherit); }
+.plan-trust-count strong { color: var(--text, inherit); font-variant-numeric: tabular-nums; }
+.plan-trust-refund a { color: inherit; text-decoration: underline; }
+.plan-card--lead ~ .plan-trust .plan-trust-refund a,
+.plan-trust-refund a { text-underline-offset: 2px; }

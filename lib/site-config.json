@@ -263,6 +263,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/name-combiner/",
+      "contentKey": "name-combiner",
+      "role": "tool_variant",
+      "title": "Name Combiner: Blend Two Names Into One",
+      "description": "Combine two names into readable, pronounceable portmanteaus in your browser and compare different blending styles for couples and ship names.",
+      "index": true,
+      "navLabel": "Name Combiner",
+      "lastModified": "2026-12-12",
+      "canonical": "/name-combiner/"
     }
   ],
   "nav": [
@@ -286,6 +297,10 @@
         {
           "label": "Nicknames",
           "href": "/couple-nickname-generator/"
+        },
+        {
+          "label": "Name Combiner",
+          "href": "/name-combiner/"
         }
       ]
     }
@@ -1666,6 +1681,10 @@
         {
           "label": "Nicknames",
           "href": "/couple-nickname-generator/"
+        },
+        {
+          "label": "Name Combiner",
+          "href": "/name-combiner/"
         }
       ]
     },
