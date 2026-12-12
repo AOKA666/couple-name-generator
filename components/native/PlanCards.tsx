@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { reportCheckout, reportPriceView } from "@/lib/site-analytics";
+import { reportCheckout, reportPaywallShown, reportPriceView } from "@/lib/site-analytics";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -144,10 +144,12 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
   // merely carries it in the markup. A card is watched on its own, so the
   // offer a visitor scrolled to is the offer that is counted.
   //
-  // The "saw a paywall" step needs no code here: the platform's one selling
-  // delegate (lib/shipsite-funnel.js) reports it from the paid card's
-  // data-shipsite-paywall mark as soon as the card is visible, so a visitor
-  // is counted once for that step and never twice.
+  // The "saw a paywall" step: the owner's missing funnel step. It is
+  // reported here, from the paid card the visitor actually saw, because the
+  // platform delegate's report for the same card is dropped when the site has
+  // reported it itself (components/site/SellingFunnel.tsx reports the
+  // delegate's steps through trackSeen, which skips a step the site's own
+  // helper already sent). One visitor, one step, counted once.
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const reported = new Set<string>();
@@ -158,6 +160,9 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
           if (!offer || reported.has(offer) || !entry.isIntersecting) continue;
           reported.add(offer);
           reportPriceView("pricing");
+          // The owner's step "saw a paywall": the visitor really has this
+          // paid card in front of them now (half of it on screen).
+          reportPaywallShown(offer);
           observer.unobserve(entry.target);
         }
       },
@@ -233,11 +238,18 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
       ) : null}
       <div className="plan-trust">
         <p className="plan-trust-count">
-          {recent && Number.isFinite(recent.results) && recent.results !== null && recent.results > 0 ? (
+          {recent && Number.isFinite(recent.results) && recent.results !== null ? (
             <>
               <strong>{recent.results}</strong>{" "}
               {recent.results === 1 ? "name" : "names"} blended on this site in the last{" "}
-              {recent.days ?? 7} days.
+              {recent.days ?? 7} days
+              {recent.countedAt ? (
+                <>
+                  {" "}
+                  (counted {recent.countedAt.slice(0, 10)})
+                </>
+              ) : null}
+              .
             </>
           ) : (
             <>

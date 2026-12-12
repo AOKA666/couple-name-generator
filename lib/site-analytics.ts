@@ -12,10 +12,13 @@
  *   - page_view      — every page view of the tab; the first one carries
  *                      props.entrance = true, the way an entrance is marked.
  *   - result         — the tools report it themselves when they produce one.
- *   - paywall_shown  — the visitor saw a paid card. Reported by the platform's
- *                      one selling-funnel delegate (lib/shipsite-funnel.js) from
- *                      the marks the card carries; the site never reports this
- *                      step itself, so a visitor is counted once for it.
+ *   - paywall_shown  — the visitor saw a paid card. The site reports this
+ *                      step itself, from the paid card that was really on
+ *                      screen (components/native/PlanCards.tsx), and the
+ *                      platform's selling-funnel delegate reports the same
+ *                      step through trackSeen, which drops its report when
+ *                      the site has already sent one: a visitor is counted
+ *                      once for this step.
  *   - price_view     — a priced offer was viewed, with the place it was seen.
  *   - cta_click      — the visitor pressed a buy or upgrade control. Reported
  *                      by the platform's one delegate; the site never reports
@@ -82,4 +85,19 @@ export function reportPriceView(where: string): void {
  */
 export function reportFirstPaidUse(planId: string): void {
   track("first_paid_use", { plan_id: planId });
+}
+
+/**
+ * The visitor saw a paid card: the step the owner's funnel was missing.
+ *
+ * The platform's selling delegate (lib/shipsite-funnel.js) sees the same
+ * step from the card's data-shipsite-paywall mark, but only the first
+ * delegate that installs wins and its report did not reach this site's own
+ * event table. So this site reports the step itself, from the card the
+ * visitor actually saw, and the delegate's report for the same card is
+ * dropped rather than counted twice: a visitor is one person who saw the
+ * offer, not two.
+ */
+export function reportPaywallShown(offerId: string): void {
+  track("paywall_shown", { offer_id: offerId });
 }
