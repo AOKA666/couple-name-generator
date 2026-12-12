@@ -35,7 +35,6 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
             <aside className="stage-aside">
               <h2>{t.hashtagAsideTitle}</h2>
               <p>{t.hashtagTipLine}</p>
-              <p>{t.privacyLine}</p>
             </aside>
           </div>
         </section>

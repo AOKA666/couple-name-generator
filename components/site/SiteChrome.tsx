@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { reportPageView } from "@/lib/site-analytics";
+import { SellingFunnel } from "./SellingFunnel";
 
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
 
@@ -103,6 +104,7 @@ export function SiteHeader({
   return (
     <header className="chrome-bar">
       <SiteVisitRecord />
+      <SellingFunnel />
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <div className="chrome-inner">
         <a className="brand" href="/" aria-label={config.brandName}>
