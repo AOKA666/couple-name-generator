@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { reportCheckout, reportPaywallShown, reportPriceView } from "@/lib/site-analytics";
+import {
+  RECENT_RESULTS_FALLBACK,
+  RECENT_RESULTS_SLOT,
+  recentResultsSentence,
+} from "@/lib/recent-results";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -34,6 +39,9 @@ type RecentResults = { results: number | null; days: number; countedAt: string }
  * first paint on a page already shows the site's own number instead of
  * waiting for a request to come back. Nothing is shown when the counter
  * could not be read: a made-up number never stands in for the real one.
+ *
+ * The day the count was taken comes back with it, so the sentence the client
+ * renders is the very same sentence the Worker wrote into the served HTML.
  */
 function recentFromDocument(): RecentResults {
   if (typeof document === "undefined") return null;
@@ -41,7 +49,7 @@ function recentFromDocument(): RecentResults {
   const value = Number(meta?.getAttribute("content"));
   if (!meta || !Number.isFinite(value)) return null;
   const days = Number(meta.getAttribute("data-days")) || 7;
-  return { results: value, days, countedAt: "" };
+  return { results: value, days, countedAt: meta.getAttribute("data-counted-at") ?? "" };
 }
 
 type Limits = {
@@ -124,14 +132,6 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
         }
       } catch {
         /* the allowance lines stay empty rather than inventing numbers */
-      }
-      try {
-        const stats = await fetch("/api/stats/recent").then((r) => r.json());
-        if (alive && stats && typeof stats.results === "number") {
-          setRecent({ results: stats.results, days: stats.days ?? 7, countedAt: stats.countedAt ?? "" });
-        }
-      } catch {
-        /* no count is shown rather than an invented one */
       }
     })();
     return () => {
@@ -237,26 +237,18 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
         </p>
       ) : null}
       <div className="plan-trust">
-        <p className="plan-trust-count">
-          {recent && Number.isFinite(recent.results) && recent.results !== null ? (
-            <>
-              <strong>{recent.results}</strong>{" "}
-              {recent.results === 1 ? "name" : "names"} blended on this site in the last{" "}
-              {recent.days ?? 7} days
-              {recent.countedAt ? (
-                <>
-                  {" "}
-                  (counted {recent.countedAt.slice(0, 10)})
-                </>
-              ) : null}
-              .
-            </>
-          ) : (
-            <>
-              Every blend runs on your own device, in your browser — nothing is uploaded and no
-              account is needed.
-            </>
-          )}
+        {/*
+          The count paragraph. The Worker reads the site's own events table and
+          writes the real sentence into this paragraph in the served HTML; the
+          client renders the very same sentence from the meta tag the Worker
+          left beside it, so the first paint carries the number and hydration
+          matches the page. With no count to show, the honest line stands
+          instead: a number is never invented.
+        */}
+        <p className="plan-trust-count" {...{ [RECENT_RESULTS_SLOT]: "true" }}>
+          {recent && Number.isFinite(recent.results) && recent.results !== null
+            ? recentResultsSentence(recent.results, recent.days ?? 7, recent.countedAt)
+            : RECENT_RESULTS_FALLBACK}
         </p>
       </div>
     </div>

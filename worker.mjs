@@ -21,6 +21,7 @@
 // observable.
 import { handleApi } from "./backend/api.mjs";
 import { recentResults } from "./backend/stats.mjs";
+import { recentResultsMeta, resolveRecentResultsSlot } from "./lib/recent-results.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -206,10 +207,12 @@ export default {
       // number in its very first paint (no invented number, no flash of a
       // placeholder). Nothing is injected when the counter cannot be read.
       let countTag = "";
+      let recentStats = null;
       try {
         const stats = await recentResults(env);
         if (stats && Number.isFinite(stats.results)) {
-          countTag = `<meta name="shipsite-recent-results" content="${stats.results}" data-days="${stats.days}"/>`;
+          countTag = recentResultsMeta(stats.results, stats.days, stats.countedAt);
+          recentStats = stats;
         }
       } catch (error) {
         console.error(`recent-results-tag-failed: ${error?.message ?? error}`);
@@ -219,6 +222,17 @@ export default {
       responseBody = open
         ? `${html.slice(0, open.index + open[0].length)}${injected}${html.slice(open.index + open[0].length)}`
         : `${injected}${html}`;
+      // The count the page shows in its first paint is the same sentence the
+      // Worker resolves the placeholder into, so the number a visitor reads
+      // is the site's own number and the served HTML and the hydrated page
+      // say the same thing. When the counter could not be read, the honest
+      // fallback sentence is served instead of a made-up figure.
+      responseBody = resolveRecentResultsSlot(
+        responseBody,
+        recentStats ? recentStats.results : null,
+        recentStats ? recentStats.days : 7,
+        recentStats ? recentStats.countedAt : null,
+      );
       headers.delete("Content-Length");
     }
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
