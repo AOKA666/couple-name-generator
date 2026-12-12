@@ -976,6 +976,9 @@ a:hover {
 .data-table th,
 .data-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; }
 .data-table th { background: var(--surface-alt, #f3ede4); font-family: var(--font-display); }
+/* A short column heading such as "Name pair" must not break onto two lines on
+   a phone: the table scrolls sideways inside .data-table-wrap instead. */
+.data-table th { white-space: nowrap; }
 .table-note { font-size: 0.85rem; color: #5e4f55; margin-top: 8px; }
 
 .plan-cards {
@@ -1078,3 +1081,26 @@ a:hover {
 .plan-trust-refund a { color: inherit; text-decoration: underline; }
 .plan-card--lead ~ .plan-trust .plan-trust-refund a,
 .plan-trust-refund a { text-underline-offset: 2px; }
+
+/* The terms that sit directly under a buy control: what the plan renews at,
+   that it can be cancelled, and the refund window. It is part of the offer, so
+   it keeps the ink of the ground it sits on — on the lead card that ground is
+   rose, so the terms carry the on-accent ink and not the muted text ink. */
+.plan-terms {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-muted, inherit);
+}
+.plan-terms a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.plan-card--lead .plan-terms {
+  color: var(--on-accent);
+}
+.plan-card--lead .plan-terms a {
+  color: var(--on-accent);
+}

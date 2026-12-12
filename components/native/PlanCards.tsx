@@ -23,8 +23,26 @@ export type PlanCard = {
   intro?: string;
 };
 
-/** The site's own real count: results the tools produced in the last seven days. */
+/**
+ * The site's own real count: results the tools produced in the last seven days.
+ */
 type RecentResults = { results: number | null; days: number; countedAt: string } | null;
+
+/**
+ * The count the Worker read from the live events table and put in the served
+ * HTML (meta[name="shipsite-recent-results"]). Reading it here means the
+ * first paint on a page already shows the site's own number instead of
+ * waiting for a request to come back. Nothing is shown when the counter
+ * could not be read: a made-up number never stands in for the real one.
+ */
+function recentFromDocument(): RecentResults {
+  if (typeof document === "undefined") return null;
+  const meta = document.querySelector('meta[name="shipsite-recent-results"]');
+  const value = Number(meta?.getAttribute("content"));
+  if (!meta || !Number.isFinite(value)) return null;
+  const days = Number(meta.getAttribute("data-days")) || 7;
+  return { results: value, days, countedAt: "" };
+}
 
 type Limits = {
   ai_runs_per_month?: number;
@@ -55,6 +73,23 @@ function limitsLine(limits: Limits | undefined, period: string): string {
 }
 
 /**
+ * The terms that sit beside each offer, so a buyer sees what happens after
+ * they pay without hunting for it. What each line may say is fixed by the
+ * pricing contract: a renewing plan states what it renews at and that it can
+ * be cancelled, a one-time pack states that it never expires and does not
+ * renew. The refund terms are the site's own (content/refunds.json): a plan
+ * bought is refunded in full when the refund is asked for within 14 days of
+ * the first charge, and a pack is refunded while its runs are unused.
+ */
+function termsLine(tier: PlanCard): string {
+  if (tier.period === "once") {
+    return "One-time payment: these runs never expire and do not renew. Refundable while the runs are unused.";
+  }
+  const renewal = tier.period === "year" ? "yearly" : "monthly";
+  return `Renews ${renewal}. Cancel anytime. Full refund if you ask within 14 days of your first charge.`;
+}
+
+/**
  * The tier cards under the plan prose. Their buy controls are rendered from
  * the server: GET /api/auth/config decides the shape. While sign_in_ready is
  * false the plans are shown as coming soon with no buy control, and the page
@@ -65,7 +100,7 @@ function limitsLine(limits: Limits | undefined, period: string): string {
 export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
   const [signInReady, setSignInReady] = useState<boolean>(false);
   const [allowances, setAllowances] = useState<Record<string, string>>({});
-  const [recent, setRecent] = useState<RecentResults>(null);
+  const [recent, setRecent] = useState<RecentResults>(() => recentFromDocument());
   // Each paid card's node is held in its own slot, so every paid offer is
   // observed on its own: one shared ref would keep only the last card, and
   // the owner's funnel would lose the offers above it.
@@ -182,6 +217,11 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
                 {signInReady === false ? "Coming soon" : `Buy ${tier.name}`}
               </a>
             )}
+            {paid ? (
+              <p className="plan-terms">
+                {termsLine(tier)} <a href="/refunds/">Refund policy</a>
+              </p>
+            ) : null}
           </div>
         );
       })}
@@ -193,19 +233,18 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
       ) : null}
       <div className="plan-trust">
         <p className="plan-trust-count">
-          {recent && Number.isFinite(recent.results) ? (
+          {recent && Number.isFinite(recent.results) && recent.results !== null && recent.results > 0 ? (
             <>
               <strong>{recent.results}</strong>{" "}
               {recent.results === 1 ? "name" : "names"} blended on this site in the last{" "}
               {recent.days ?? 7} days.
             </>
           ) : (
-            <>Every blend runs on your own device, in your browser.</>
+            <>
+              Every blend runs on your own device, in your browser — nothing is uploaded and no
+              account is needed.
+            </>
           )}
-        </p>
-        <p className="plan-trust-refund">
-          Cancel anytime, and ask within 14 days of your first charge for a full refund &mdash; read
-          the <a href="/refunds/">refund policy</a> before you buy.
         </p>
       </div>
     </div>

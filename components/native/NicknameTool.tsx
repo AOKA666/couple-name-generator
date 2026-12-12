@@ -17,7 +17,18 @@ const STYLE_LABEL = {
   "ship-name": "nicknameStyleLabelShipName",
 } as const;
 
-export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
+/**
+ * The tool's own privacy note. It is shown when the page has not already
+ * stated the same thing: on the home page the note appears once, in the
+ * blend tool above, so it is not repeated here.
+ */
+export default function NicknameTool({
+  strings: t,
+  showPrivacy = true,
+}: {
+  strings: UiStrings;
+  showPrivacy?: boolean;
+}) {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [style, setStyle] = useState<Style>("portmanteau");
@@ -131,7 +142,7 @@ export default function NicknameTool({ strings: t }: { strings: UiStrings }) {
         aria-disabled={!ready || state === "working"} aria-busy={state === "working"} onClick={run}>
         {primaryLabel}
       </button>
-      <p className="tool-privacy">{t.privacyLine}</p>
+      {showPrivacy ? <p className="tool-privacy">{t.privacyLine}</p> : null}
 
       <div className="progress-wrap" role="progressbar" aria-label={t.nicknameProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
         <div className="progress-fill" style={{ width: `${progress}%` }} />

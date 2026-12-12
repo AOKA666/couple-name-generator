@@ -101,7 +101,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               Turn the same two names into wedding hashtags — the announcement tag, the photo tag, the
               thank-you tag — in one step.
             </p>
-            <HashtagTool strings={t} />
+            <HashtagTool strings={t} showPrivacy={false} />
           </div>
         </section>
         <section className="tool-section" id="couple-nickname-generator" data-capability="couple-nickname-generator">
@@ -111,7 +111,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               The same two names, one nickname each of you can actually say out loud — five styles to
               pick from.
             </p>
-            <NicknameTool strings={t} />
+            <NicknameTool strings={t} showPrivacy={false} />
           </div>
         </section>
         <section className="tool-section" id="contact" data-capability="contact-message">

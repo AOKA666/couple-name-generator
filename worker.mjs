@@ -20,6 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/api.mjs";
+import { recentResults } from "./backend/stats.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -200,10 +201,24 @@ export default {
       const environment = String(env.SHIPSITE_ENVIRONMENT || "production");
       const html = await response.text();
       const tag = `<meta name="shipsite-environment" content="${environment.replace(/[^a-zA-Z0-9_-]/g, "")}"/>`;
+      // The site's own seven-day result count, read from the live events
+      // table, travels in the served HTML so the page can show the real
+      // number in its very first paint (no invented number, no flash of a
+      // placeholder). Nothing is injected when the counter cannot be read.
+      let countTag = "";
+      try {
+        const stats = await recentResults(env);
+        if (stats && Number.isFinite(stats.results)) {
+          countTag = `<meta name="shipsite-recent-results" content="${stats.results}" data-days="${stats.days}"/>`;
+        }
+      } catch (error) {
+        console.error(`recent-results-tag-failed: ${error?.message ?? error}`);
+      }
       const open = /<head[^>]*>/i.exec(html);
+      const injected = `${tag}${countTag}`;
       responseBody = open
-        ? `${html.slice(0, open.index + open[0].length)}${tag}${html.slice(open.index + open[0].length)}`
-        : `${tag}${html}`;
+        ? `${html.slice(0, open.index + open[0].length)}${injected}${html.slice(open.index + open[0].length)}`
+        : `${injected}${html}`;
       headers.delete("Content-Length");
     }
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
