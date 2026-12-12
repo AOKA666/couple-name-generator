@@ -28,7 +28,7 @@ const TIER_BY_RECORD: Record<string, string> = {
 const TIERS = [
   { id: "free", name: "Free", price: "$0", period: "forever", intro: "no account needed" },
   { id: "pro", name: "Pro", price: "$9/month", period: "month", intro: "$2 for your first month, then $9/month" },
-  { id: "pro-annual", name: "Pro", price: "$90/year", period: "year", intro: "billed yearly" },
+  { id: "pro-annual", name: "Pro", price: "$7.50/mo", period: "year", intro: "save 17% — billed $90 yearly" },
   { id: "studio", name: "Studio", price: "$19/month", period: "month" },
   { id: "studio-annual", name: "Studio", price: "$190/year", period: "year", intro: "billed yearly" },
   { id: "pack-100", name: "100 AI runs", price: "$6 once", period: "once" },

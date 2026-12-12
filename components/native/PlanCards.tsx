@@ -89,12 +89,20 @@ function limitsLine(limits: Limits | undefined, period: string): string {
  * bought is refunded in full when the refund is asked for within 14 days of
  * the first charge, and a pack is refunded while its runs are unused.
  */
-function termsLine(tier: PlanCard): string {
+function termsLine(tier: PlanCard, primary: boolean): string {
   if (tier.period === "once") {
-    return "One-time payment: these runs never expire and do not renew. Refundable while the runs are unused.";
+    // The full terms are stated once, on the first pack; the second pack
+    // keeps its own terms without repeating the same sentence verbatim.
+    return primary
+      ? "One-time payment: these runs never expire and do not renew. Refundable while the runs are unused."
+      : "One-time payment. Refundable while the runs are unused.";
   }
   const renewal = tier.period === "year" ? "yearly" : "monthly";
-  return `Renews ${renewal}. Cancel anytime. Full refund if you ask within 14 days of your first charge.`;
+  // The refund terms are stated once, on the first renewing card; the other
+  // renewing cards keep their renewal and cancellation terms.
+  return primary
+    ? `Renews ${renewal}. Cancel anytime. Full refund if you ask within 14 days of your first charge.`
+    : `Renews ${renewal}. Cancel anytime.`;
 }
 
 /**
@@ -172,6 +180,11 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
     return () => observer.disconnect();
   }, []);
 
+  // The card that states the full terms: the first renewing plan and the
+  // first one-time pack. The rest keep their own terms without repeating
+  // the same sentence.
+  const firstRenewing = tiers.findIndex((t) => t.id !== "free" && t.period !== "once");
+  const firstOnce = tiers.findIndex((t) => t.period === "once");
   return (
     <div className="plan-cards">
       {tiers.map((tier, i) => {
@@ -224,7 +237,7 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
             )}
             {paid ? (
               <p className="plan-terms">
-                {termsLine(tier)} <a href="/refunds/">Refund policy</a>
+                {termsLine(tier, i === firstRenewing || i === firstOnce)} <a href="/refunds/">Refund policy</a>
               </p>
             ) : null}
           </div>
