@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { track } from "@/lib/shipsite-events";
+import { trackSeen } from "@/lib/shipsite-events";
 import { installShipsiteFunnel } from "@/lib/shipsite-funnel";
 
 /**
@@ -19,7 +19,11 @@ import { installShipsiteFunnel } from "@/lib/shipsite-funnel";
 export function SellingFunnel() {
   useEffect(() => {
     try {
-      installShipsiteFunnel((name, props) => track(name, props, { kit: true }));
+      // trackSeen (not track): the site's own helper reports the steps it
+      // measures itself (paywall_shown from the paid card the visitor saw),
+      // and trackSeen drops the delegate's report for a step the site has
+      // already sent. One visitor, one step, counted once.
+      installShipsiteFunnel((name, props) => trackSeen(name, props));
     } catch {
       /* the page keeps working without the funnel */
     }
