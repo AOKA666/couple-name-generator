@@ -2,19 +2,34 @@
  * The site's own event reporting (P29: the owner's growth decisions rest on
  * measured visitor behaviour).
  *
- * The platform's measurement kit reports to the platform's own sink. This
- * module reports the same key moments to *this site's* Worker
- * (POST /api/_site/events, handled by backend/api.mjs), which stores them in
- * the D1 bound as DB. The three moments QA looked for and did not find here:
+ * The platform's measurement kit (lib/shipsite-events.ts, lib/shipsite-funnel.js,
+ * components/SiteEvents.tsx — platform-owned, rewritten on every build) reports
+ * the funnel's own steps to *this site's* Worker as well (POST /api/_site/events,
+ * handled by backend/api.mjs), which stores them in the D1 bound as DB. Studio's
+ * data view reads production's own table for the owner's funnel, so the names
+ * here are the contract's names:
  *
- *   - page_view  — every page view of the tab; the first one carries
- *                  props.entrance = true, the way an entrance is marked.
- *   - export    — the visitor takes a result away (download of the blend list).
- *   - checkout  — the visitor starts a purchase.
+ *   - page_view      — every page view of the tab; the first one carries
+ *                      props.entrance = true, the way an entrance is marked.
+ *   - result         — the tools report it themselves when they produce one.
+ *   - paywall_shown  — the visitor saw a paid card. Reported by the platform's
+ *                      one selling-funnel delegate (lib/shipsite-funnel.js) from
+ *                      the marks the card carries; the site never reports this
+ *                      step itself, so a visitor is counted once for it.
+ *   - price_view     — a priced offer was viewed, with the place it was seen.
+ *   - cta_click      — the visitor pressed a buy or upgrade control. Reported
+ *                      by the platform's one delegate; the site never reports
+ *                      this step itself.
+ *   - checkout       — the visitor started a purchase.
+ *   - first_paid_use — the buyer's first paid-lane use after the purchase.
+ *
+ * Every event is reported through the measurement kit's own track(), so it
+ * carries the visit's id and the environment the page was built for, and lands
+ * in the same table as the kit's events.
  *
  * It never throws and never blocks the page; errors are swallowed on purpose.
  */
-import { postEvent } from "./funnel";
+import { track } from "./shipsite-events";
 
 const ENTRANCE_KEY = "shipsite-entrance-seen";
 
@@ -34,7 +49,7 @@ function firstViewInTab(): boolean {
 /** One page view of the tab. The first one of the tab is the entrance. */
 export function reportPageView(path?: string): void {
   const entrance = firstViewInTab();
-  postEvent("page_view", {
+  track("page_view", {
     path: path ?? (typeof window !== "undefined" ? window.location.pathname : ""),
     entrance,
     referrer: typeof document !== "undefined" ? document.referrer : "",
@@ -43,21 +58,28 @@ export function reportPageView(path?: string): void {
 
 /** The visitor took a result away. */
 export function reportExport(format: string): void {
-  postEvent("export", { format });
+  track("export", { format });
 }
 
 /** The visitor started a purchase. */
 export function reportCheckout(plan: string): void {
-  postEvent("checkout", { plan });
+  track("checkout", { plan });
 }
 
-/** The visitor saw the paid offer. The first paid step of the funnel, so the
- * site knows how many people reached it (the owner's step "saw a paywall").
- *
- * Reported once per offer, from the card's own place on the page, when the
- * card actually comes into view — not when the page merely contains it. The
- * name is the site's own ("paywall_view") so it never doubles the platform
- * kit's "paywall_shown" row in the same table. */
-export function reportPaywallView(offer: string): void {
-  postEvent("paywall_view", { offer });
+/**
+ * A priced offer was viewed. Reported with the place the price was seen
+ * ("pricing" for the pricing page's cards, "tool" for an offer shown beside
+ * a tool), as the contract asks.
+ */
+export function reportPriceView(where: string): void {
+  track("price_view", { where });
+}
+
+/**
+ * The buyer's first paid-lane use after the purchase: the moment a subscriber
+ * runs the paid job they bought. Reported once per buyer (the Worker keeps
+ * the first one), so the step counts people, not sessions.
+ */
+export function reportFirstPaidUse(planId: string): void {
+  track("first_paid_use", { plan_id: planId });
 }

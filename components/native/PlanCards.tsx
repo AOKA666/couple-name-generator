@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { reportCheckout, reportPaywallView } from "@/lib/site-analytics";
+import { reportCheckout, reportPriceView } from "@/lib/site-analytics";
 
 let configPromise: Promise<boolean> | null = null;
 /** Sign-in readiness, fetched once per page from the Worker's own config. */
@@ -104,10 +104,15 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
     };
   }, []);
 
-  // The owner's first paid step ("saw a paywall"): recorded once per paid
-  // offer, when that card actually comes into the visitor's viewport — not
-  // when the page merely carries it in the markup. A card is watched on its
-  // own, so the offer a visitor scrolled to is the offer that is counted.
+  // The owner's "saw the price" step: recorded once per paid offer, when that
+  // card actually comes into the visitor's viewport — not when the page
+  // merely carries it in the markup. A card is watched on its own, so the
+  // offer a visitor scrolled to is the offer that is counted.
+  //
+  // The "saw a paywall" step needs no code here: the platform's one selling
+  // delegate (lib/shipsite-funnel.js) reports it from the paid card's
+  // data-shipsite-paywall mark as soon as the card is visible, so a visitor
+  // is counted once for that step and never twice.
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const reported = new Set<string>();
@@ -117,7 +122,7 @@ export default function PlanCards({ tiers }: { tiers: PlanCard[] }) {
           const offer = (entry.target as HTMLElement).getAttribute("data-shipsite-offer");
           if (!offer || reported.has(offer) || !entry.isIntersecting) continue;
           reported.add(offer);
-          reportPaywallView(offer);
+          reportPriceView("pricing");
           observer.unobserve(entry.target);
         }
       },
