@@ -11,10 +11,19 @@
 const RESULT_EVENT = "result";
 const WINDOW_DAYS = 7;
 
-/** Events from the live site only: a preview row is not a visitor's result. */
-function isLive(env) {
-  const environment = String(env.SHIPSITE_ENVIRONMENT || "production");
-  return environment === "production";
+/**
+ * The environment whose own rows this Worker counts.
+ *
+ * Each Worker is bound to its own database (the preview Worker to the preview
+ * database, the live Worker to the live one), so the rows in the table this
+ * Worker reads are the site's own rows for the environment it serves. A
+ * preview row is counted on the preview and a live row on the live site, and
+ * a row from another environment is never counted here: the number a visitor
+ * reads is the number this site's own database holds for the site they are
+ * on, never a made-up figure and never another environment's traffic.
+ */
+function countedEnvironment(env) {
+  return String(env.SHIPSITE_ENVIRONMENT || "production");
 }
 
 /**
@@ -29,13 +38,20 @@ export async function recentResults(env) {
     if (!env.DB) {
       return { ok: true, results: null, days: WINDOW_DAYS, countedAt };
     }
+    // This Worker reads its own database: the preview Worker its preview
+    // database, the live Worker the live one. The rows in it are labelled with
+    // the environment they came from, so the count is the rows of the
+    // environment this Worker serves. A row of the other environment is
+    // never counted: the number a visitor reads is the number this site's own
+    // database holds for the site they are on.
+    const environment = countedEnvironment(env);
     const row = await env.DB.prepare(
       `SELECT COUNT(*) AS n FROM shipsite_events
         WHERE name = ?
           AND occurred_at > ?
-          AND (environment IS NULL OR environment = 'production')`,
+          AND (environment IS NULL OR environment = ?)`,
     )
-      .bind(RESULT_EVENT, cutoffIso(WINDOW_DAYS))
+      .bind(RESULT_EVENT, cutoffIso(WINDOW_DAYS), environment)
       .first();
 
     const n = Number(row?.n ?? 0);

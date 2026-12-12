@@ -36,6 +36,13 @@ import { track } from "./shipsite-events";
 
 const ENTRANCE_KEY = "shipsite-entrance-seen";
 
+/**
+ * Whether this page load already reported the "saw a paywall" step. The step
+ * is one moment in a visit, so it is reported once even when the page shows
+ * more than one paid card.
+ */
+let paywallShownReported = false;
+
 /** True the first time it is called in this tab, false afterwards. */
 function firstViewInTab(): boolean {
   try {
@@ -97,7 +104,14 @@ export function reportFirstPaidUse(planId: string): void {
  * visitor actually saw, and the delegate's report for the same card is
  * dropped rather than counted twice: a visitor is one person who saw the
  * offer, not two.
+ *
+ * The step is counted once for the visitor, not once for every paid card on
+ * the page: "saw a paywall" is one moment in a visit, and a pricing page
+ * with two paid offers must not count the same person twice. The offer the
+ * visitor saw first is the one recorded.
  */
 export function reportPaywallShown(offerId: string): void {
+  if (paywallShownReported) return;
+  paywallShownReported = true;
   track("paywall_shown", { offer_id: offerId });
 }
