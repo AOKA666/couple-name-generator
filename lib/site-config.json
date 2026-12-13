@@ -53,6 +53,7 @@
       "canonical": "/wedding-hashtag-generator/",
       "navLabel": "Wedding Hashtags",
       "role": "tool",
+      "lastModified": "2026-12-12",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
