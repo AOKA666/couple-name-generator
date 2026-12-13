@@ -251,7 +251,10 @@ a:hover {
   flex-direction: column;
   gap: 4px;
 }
-@media (max-width: 760px) {
+/* The brand keeps one line at every width: at mid widths a wrapped third
+   brand line lands under the header's rose CTA, so the links give way to the
+   phone menu before the brand is ever squeezed. */
+@media (max-width: 999px) {
   .chrome-nav {
     display: none;
   }
@@ -340,6 +343,7 @@ a:hover {
   .field-band h1 { font-size: 1.9rem; line-height: 1.12; }
   .field-band .lede { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
   .sheet { padding: 14px; }
+  .tool-stage .sheet { margin-inline: -14px; }
   .name-inputs { gap: 8px; }
   .add-name { margin-top: 6px; }
   .field-hint { margin-top: 6px; }
@@ -363,6 +367,11 @@ a:hover {
   margin-top: 36px;
 }
 .band-follow .lede { margin-bottom: 0; }
+.updated-note {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #fbe9f1;
+}
 .field-band h1 {
   color: var(--on-accent);
   font-size: var(--type-display);
@@ -919,6 +928,8 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
   color: #2b2126;
   font-family: var(--font-display);
@@ -964,6 +975,10 @@ a:hover {
   margin: 0;
 }
 .tool-stage { margin-top: -72px; padding-bottom: 56px; }
+/* The tool card's text shares the page's left edge with the sections above:
+   the sheet bleeds out to the container's padding edge, so its own padding
+   puts its first text on the same x the rest of the page reads at. */
+.tool-stage .sheet { margin-inline: -24px; }
 .tool-stage-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

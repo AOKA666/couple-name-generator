@@ -26,6 +26,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="band-follow">
               <div>
                 <p className="lede">{content.description}</p>
+                {route.lastModified && (
+                  <p className="updated-note">
+                    {t.lastUpdated}{" "}
+                    <time dateTime={route.lastModified}>{route.lastModified}</time>
+                  </p>
+                )}
               </div>
               {hero && (
                 <figure className="plate">
@@ -127,7 +133,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         {content.faq && content.faq.length > 0 && (
-          <section className="tool-section" id="faq">
+          <section className="tool-section" id="faq-answers">
             <div className="section-inner">
               <h2>{(content as { faqTitle?: string }).faqTitle ?? "Questions"}</h2>
               <dl className="faq-list">

@@ -172,7 +172,7 @@ async function ensureContactTable(env) {
   if (contactTableReady) return;
   try {
     await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, topic TEXT, message TEXT NOT NULL, environment TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))",
+      "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, environment TEXT NOT NULL DEFAULT 'production', created_at TEXT NOT NULL DEFAULT (datetime('now')))",
     ).run();
     contactTableReady = true;
   } catch (error) {
@@ -180,7 +180,16 @@ async function ensureContactTable(env) {
   }
 }
 
-async function contact(request, env) {
+function contactMessageId() {
+  const hex = "0123456789abcdef";
+  let id = "msg_";
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  for (const byte of bytes) id += hex[byte >> 4] + hex[byte & 15];
+  return id;
+}
+
+async function contact(request, env, url) {
   let body;
   try {
     body = await request.json();
@@ -196,9 +205,14 @@ async function contact(request, env) {
   await ensureContactTable(env);
   try {
     await env.DB.prepare(
-      "INSERT INTO contact_messages (email, topic, message, environment) VALUES (?, ?, ?, ?)",
+      "INSERT INTO shipsite_contact_messages (id, path, payload, environment) VALUES (?, ?, ?, ?)",
     )
-      .bind(email, topic || null, message, env.SHIPSITE_ENVIRONMENT === "preview" ? "preview" : "production")
+      .bind(
+        contactMessageId(),
+        clean(url?.pathname ?? "/contact", 300) || "/contact",
+        JSON.stringify({ name: clean(body?.name, 120) || null, email, message }),
+        env.SHIPSITE_ENVIRONMENT === "preview" ? "preview" : "production",
+      )
       .run();
   } catch (error) {
     console.error(`contact-insert-failed: ${error?.message ?? error}`);
@@ -218,7 +232,7 @@ export async function handleApi(request, env, url) {
 
   if (path === "/api/contact") {
     if (method !== "POST") return json(env, { ok: false, error: "method_not_allowed" }, 405, { Allow: "POST" });
-    return contact(request, env);
+    return contact(request, env, url);
   }
 
   // Payments (Waffo) — the pricing contract's tiers, sold with the keys and
