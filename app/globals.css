@@ -37,6 +37,9 @@
   --space-related: 8px;
   --space-group: 20px;
   --space-section: 72px;
+  /* One reading measure for every body block, headings get their own. */
+  --measure: 685px;
+  --measure-head: 30ch;
 
   --type-display: clamp(2.5rem, 6vw, 4.25rem);
   --type-title: clamp(1.6rem, 3.4vw, 2.4rem);
@@ -320,7 +323,7 @@ a:hover {
   font-size: var(--type-heading);
 }
 .prose {
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .prose p + p {
   margin-top: 0.75em;
@@ -336,7 +339,7 @@ a:hover {
 /* ---------- Blend tool (home first screen) ---------- */
 .field-band {
   background: var(--accent);
-  padding: 56px 24px;
+  padding: 28px 24px 48px;
 }
 @media (max-width: 760px) {
   .field-band { padding: 14px 20px 18px; }
@@ -366,22 +369,27 @@ a:hover {
   align-items: start;
   margin-top: 36px;
 }
-.band-follow .lede { margin-bottom: 0; }
+.band-follow .lede { margin-bottom: 0; max-width: var(--measure); }
 .updated-note {
   margin: 8px 0 0;
+  max-width: var(--measure);
   font-size: 0.85rem;
   color: #fbe9f1;
 }
 .field-band h1 {
   color: var(--on-accent);
-  font-size: var(--type-display);
+  /* One line on desktop: the tool opens the first screen directly under it. */
+  font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+  line-height: 1.08;
   font-weight: 600;
-  max-width: 15ch;
+  max-width: none;
+  margin: 0 0 12px;
+  text-wrap: balance;
 }
 .field-band .lede {
   color: #fbe9f1;
   font-size: var(--type-lead);
-  max-width: 52ch;
+  max-width: var(--measure);
   margin-bottom: 20px;
 }
 .sheet {
@@ -391,6 +399,11 @@ a:hover {
   padding: 24px;
   max-width: 640px;
   box-shadow: 0 12px 32px rgba(32, 26, 23, 0.18);
+}
+/* The home tool opens the first screen: its sheet spans more of the content
+   line directly under the one-line h1. */
+.first-screen .sheet {
+  max-width: 880px;
 }
 .tool-heading {
   margin-bottom: 16px;
@@ -693,7 +706,7 @@ a:hover {
 /* ---------- Result tools (hashtag / nickname) ---------- */
 .tool-section {
   background: var(--surface-alt);
-  padding: 56px 20px;
+  padding: var(--space-section) 20px;
 }
 .tool-shell {
   max-width: 760px;
@@ -838,11 +851,11 @@ a:hover {
 .page-head .lede {
   color: var(--text-muted);
   font-size: var(--type-lead);
-  max-width: 60ch;
+  max-width: var(--measure);
   margin-top: 8px;
 }
 .faq-list {
-  max-width: 72ch;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -852,7 +865,7 @@ a:hover {
   margin-bottom: 4px;
 }
 .steps-list {
-  max-width: 72ch;
+  max-width: var(--measure);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -885,7 +898,7 @@ a:hover {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 24px;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .info-card h3 {
   margin-top: 0;
@@ -900,6 +913,7 @@ a:hover {
   gap: 0.6em;
 }
 .last-checked {
+  max-width: var(--measure);
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -913,8 +927,18 @@ a:hover {
 /* One reading measure, centred, for a page whose sections have nothing that
    belongs beside them: the column never hugs the container's left edge with
    half the screen empty on the right. */
+/* The lede of a section sits at the page's one reading measure, like the
+   prose beside it. */
+.section-lede {
+  max-width: var(--measure);
+}
+/* Headings keep their own narrower measure across the page. */
+.tool-section h2 {
+  max-width: var(--measure-head);
+  text-wrap: balance;
+}
 .section-inner.reading-col {
-  max-width: 720px;
+  max-width: var(--measure);
 }
 .first-screen {
   display: grid;
@@ -929,11 +953,19 @@ a:hover {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   text-decoration: none;
   color: #2b2126;
   font-family: var(--font-display);
   font-weight: 600;
+}
+/* On narrow screens the brand name yields, so the sign-in and menu buttons
+   stay inside the viewport. */
+.brand > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tool-secondary {
   appearance: none;
@@ -971,7 +1003,7 @@ a:hover {
 .tool-head .lede {
   color: #fbe9f1;
   font-size: 1.15rem;
-  max-width: 56ch;
+  max-width: var(--measure);
   margin: 0;
 }
 .tool-stage { margin-top: -72px; padding-bottom: 56px; }
@@ -1001,11 +1033,11 @@ a:hover {
 .tool-lede {
   margin: 32px 0 0;
   font-size: 1.1rem;
-  max-width: 62ch;
+  max-width: var(--measure);
   color: var(--text);
 }
 
-.closing-line { font-size: 1.05rem; font-weight: 600; }
+.closing-line { max-width: var(--measure); font-size: 1.05rem; font-weight: 600; }
 .closing-line a { color: var(--accent, #b01e5b); text-underline-offset: 3px; }
 
 .data-table-wrap { overflow-x: auto; }
@@ -1153,4 +1185,88 @@ a:hover {
 }
 .plan-card--lead .plan-terms a {
   color: var(--on-accent);
+}
+
+/* ---------- Section split: prose beside an aside the eye can land on ---------- */
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
+}
+.split-main { min-width: 0; }
+.section-aside {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #e5dcd2);
+  border-radius: 14px;
+  padding: 20px;
+  font-size: 0.95rem;
+  color: #5e4f55;
+}
+.aside-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2b2126;
+}
+.aside-figure { margin: 0; }
+.aside-figure figcaption { font-size: 0.8rem; color: #5e4f55; margin-top: 8px; }
+.aside-splice { margin: 0 0 6px; color: #2b2126; font-weight: 600; }
+.aside-result {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent, #b01e5b);
+  overflow-wrap: anywhere;
+}
+.aside-note { margin: 10px 0 0; font-size: 0.85rem; }
+.key-numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.key-numbers li { border-top: 1px solid var(--line, #e5dcd2); padding: 10px 0 0; }
+.key-numbers li:first-child { border-top: none; padding-top: 0; }
+.key-numbers .num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent, #b01e5b);
+}
+.key-numbers .label { display: block; }
+.aside-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tag-word-sm {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--accent, #b01e5b);
+  background: var(--accent-soft, #fbe9f1);
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+/* A stack of long list items reads as a wall: each item's bold lead sits on
+   its own line and a hairline separates the items, so the list scans. */
+.fact-list { display: flex; flex-direction: column; }
+.info-card ul.fact-list { gap: 0; }
+.fact-list li { padding: 14px 0; border-top: 1px solid var(--line, #e5dcd2); }
+.fact-list li:first-child { border-top: none; padding-top: 0; }
+.fact-list h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.fact-list p { margin: 0; max-width: var(--measure); }
+.tool-head .last-checked { margin: 0; color: #fbe9f1; }
+@media (max-width: 900px) {
+  .section-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
