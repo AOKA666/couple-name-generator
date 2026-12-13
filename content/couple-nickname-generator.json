@@ -3,7 +3,7 @@
   "description": "Turn two first names into cute couple nicknames: blends, pet names and handles you can copy in one tap. Free, instant, runs on your own device, no sign-up.",
   "h1": "Couple Nickname Generator",
   "heroText": "Use this page's nickname generator — enter two names and get pet names, cute nicknames and handle-style results.",
-  "faqTitle": "Common questions",
+  "faqTitle": "FAQ",
   "ctas": [
     {
       "label": "Generate my nicknames",
@@ -13,23 +13,55 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The blending follows the same habit fans use when they name a pair: overlap the shared letters, keep the parts that sound best, and read the result out loud before you commit to it. Three steps, a few seconds.",
-      "steps": [
-        {
-          "title": "Enter both first names",
-          "body": "Type the two names exactly as you spell them. Some pairs blend better in one order than the other, so run both orders and keep whichever sounds right."
-        },
-        {
-          "title": "The blend happens on your device",
-          "body": "The tool overlaps letters the two names share and trims the leftovers, the way [fandom ship names](https://en.wikipedia.org/wiki/Shipping_(fandom)) such as Reylo or Destiel fold two full names into one. Nothing is uploaded; once you close the page, the names you typed are gone."
-        },
-        {
-          "title": "Copy the one you like",
-          "body": "Tap a result to copy to clipboard, then paste it into a chat, a contact card or a bio. If none of the blends land, try a nickname in the list below instead."
-        }
-      ]
+      "id": "nickname-vs-ship",
+      "title": "Nickname vs ship name — the difference",
+      "body": "A couple nickname is what the two of you call each other: private, soft, said face to face. A ship name is the public label a friend group or fandom uses for the pair — **Bennifer** is a ship name; the **Bebee** you text at midnight is a nickname. This page names the pair the nickname way. When the job is a public one-word label for the two of you, the [ship name generator](/ship-name-generator/) builds that instead.",
+      "table": {
+        "caption": "Same two names, two different jobs",
+        "columns": [
+          "What it answers",
+          "Couple nickname",
+          "Ship name"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Who uses it",
+              "The two of you, and close friends",
+              "Fans, followers, the group chat"
+            ],
+            "status": "working",
+            "recordKey": "nick-vs-ship-who"
+          },
+          {
+            "cells": [
+              "Where it lives",
+              "Texts, calls, pet names in private",
+              "Posts, tags, comment sections"
+            ],
+            "status": "working",
+            "recordKey": "nick-vs-ship-where"
+          },
+          {
+            "cells": [
+              "What it sounds like",
+              "Short, soft, often silly (Bebee)",
+              "One bold blend said as a title (Bennifer)"
+            ],
+            "status": "working",
+            "recordKey": "nick-vs-ship-sound"
+          },
+          {
+            "cells": [
+              "Where it is built",
+              "This page's nickname generator",
+              "The ship name generator"
+            ],
+            "status": "working",
+            "recordKey": "nick-vs-ship-built"
+          }
+        ]
+      }
     },
     {
       "id": "nickname-styles",
@@ -64,7 +96,7 @@
     },
     {
       "id": "examples",
-      "title": "Real examples: enter two names, get nicknames",
+      "title": "Real examples: two names in → nicknames out",
       "body": "Every row below is exactly what this page's tool returns for that pair — type the same two names in the generator above and these results come back.",
       "table": {
         "caption": "What the generator returns, copied from its own results",
@@ -117,72 +149,16 @@
           }
         ]
       }
-    },
-    {
-      "id": "nickname-vs-hashtag",
-      "title": "Nickname or ship name: the difference",
-      "body": "A couple nickname is what the two of you call each other: private, soft, said face to face. A ship name is the public label a friend group or fandom uses for the pair — **Bennifer** is a ship name; the **Bebee** you text at midnight is a nickname. This page names the pair the nickname way. When the job is a public one-word label for the two of you, the [ship name generator](/ship-name-generator/) builds that instead.",
-      "table": {
-        "caption": "Same two names, two different jobs",
-        "columns": [
-          "What it answers",
-          "Couple nickname",
-          "Ship name"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Who uses it",
-              "The two of you, and close friends",
-              "Fans, followers, the group chat"
-            ],
-            "status": "working",
-            "recordKey": "nick-vs-ship-who"
-          },
-          {
-            "cells": [
-              "Where it lives",
-              "Texts, calls, pet names in private",
-              "Posts, tags, comment sections"
-            ],
-            "status": "working",
-            "recordKey": "nick-vs-ship-where"
-          },
-          {
-            "cells": [
-              "What it sounds like",
-              "Short, soft, often silly (Bebee)",
-              "One bold blend said as a title (Bennifer)"
-            ],
-            "status": "working",
-            "recordKey": "nick-vs-ship-sound"
-          },
-          {
-            "cells": [
-              "Where it is built",
-              "This page's nickname generator",
-              "The ship name generator"
-            ],
-            "status": "working",
-            "recordKey": "nick-vs-ship-built"
-          }
-        ]
-      }
-    },
-    {
-      "id": "free-vs-paid",
-      "title": "Free blending, paid AI naming",
-      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. If you want the AI naming runs, which send your input to the server and return fully written name ideas in bulk, those are sold on the [pricing page](/pricing/), never given away free."
     }
   ],
   "faq": [
     {
       "question": "What is the difference between a couple nickname and a ship name?",
-      "answer": "A couple nickname is what the two of you call each other or get called by close friends: short, soft, private. A ship name is the public label for the pair, the way fandoms label couples, and it often doubles as a group-chat joke. The tool sorts its results into both styles so you can choose per situation."
+      "answer": "The first section on this page, [Nickname vs ship name — the difference](#nickname-vs-ship), answers this with a side-by-side table. In one line: the nickname is the private name the two of you actually call each other; the ship name is the public label the group chat and fandom use."
     },
     {
       "question": "Is this couple nickname generator free to use?",
-      "answer": "Yes. Blending runs on your own device, so every try is free and anonymous, and there is no paid tier — the whole tool is free, with no stated cap on tries."
+      "answer": "Yes. The blending runs on your own device, so every try on this page is free and anonymous, with no account and no stated cap on tries."
     },
     {
       "question": "Do you store the names I type?",
