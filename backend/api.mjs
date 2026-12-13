@@ -95,7 +95,7 @@ function eventId() {
  * applied yet still takes events instead of answering 500 to every page.
  */
 let eventsTableReady = false;
-async function ensureEventsTable(env) {
+export async function ensureEventsTable(env) {
   if (eventsTableReady) return;
   try {
     await env.DB.prepare(

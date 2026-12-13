@@ -10,6 +10,7 @@ import {
   type Blend,
   type Preset,
 } from "@/lib/naming";
+import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { postEvent } from "@/lib/funnel";
 import { reportExport } from "@/lib/site-analytics";
@@ -402,6 +403,7 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
               {t.startOver}
             </button>
           </div>
+          <ResultOfferCard t={t} />
         </div>
       )}
     </div>

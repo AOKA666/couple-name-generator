@@ -113,6 +113,14 @@ const primary = {
   nicknameStyleLabelSocialHandle: "Social handles — tag-ready",
   nicknameStyleLabelShipName: "Ship names — with an ampersand",
 
+  // Result offer card (experiment exp-paywall-result-card-1213)
+  offerTitle: "Want names written for you?",
+  offerButton: "Get Pro — $2 first month",
+  offerTerms: "then $9/month",
+  offerBulletAi: "AI-written names with reasons",
+  offerBulletPhone: "Works on your phone",
+  offerBulletSync: "Favourites sync across devices",
+
   // Contact form
   contactEmailLabel: "Your email",
   contactEmailPh: "you@example.com",

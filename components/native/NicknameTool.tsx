@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { checkNames, coupleNicknames, normalizeName, type Nickname } from "@/lib/naming";
 import { postEvent } from "@/lib/funnel";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import ResultOfferCard from "@/components/native/ResultOfferCard";
 
 type Style = Nickname["style"];
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
@@ -170,6 +171,7 @@ export default function NicknameTool({
           <div className="result-actions">
             <button type="button" className="tool-secondary" onClick={startOver}>{t.startOver}</button>
           </div>
+          <ResultOfferCard t={t} />
         </div>
       )}
     </div>
