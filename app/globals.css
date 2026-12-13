@@ -980,6 +980,15 @@ a:hover {
 }
 .stage-aside h2 { font-size: 1rem; color: #2b2126; margin: 0 0 10px; font-family: var(--font-display); }
 .stage-aside p { margin: 0 0 10px; }
+/* The page's lede sits below the tool: the first screen opens on the h1 and
+   the tool alone. It renders on the porcelain ground, so plain text ink —
+   never the rose band's light .lede ink. */
+.tool-lede {
+  margin: 32px 0 0;
+  font-size: 1.1rem;
+  max-width: 62ch;
+  color: var(--text);
+}
 
 .closing-line { font-size: 1.05rem; font-weight: 600; }
 .closing-line a { color: var(--accent, #b01e5b); text-underline-offset: 3px; }

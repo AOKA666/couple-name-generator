@@ -26,7 +26,6 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
         <section className="tool-head">
           <div className="section-inner">
             <h1>{content.h1 ?? content.title}</h1>
-            <p className="lede">{content.heroText ?? content.description}</p>
           </div>
         </section>
         <section className="tool-stage" id="tool">
@@ -36,6 +35,9 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
               <h2>{t.hashtagAsideTitle}</h2>
               <p>{t.hashtagTipLine}</p>
             </aside>
+          </div>
+          <div className="section-inner tool-stage-solo">
+            <p className="tool-lede">{content.heroText ?? content.description}</p>
           </div>
         </section>
         {sections.map((section) => (
