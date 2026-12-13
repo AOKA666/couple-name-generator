@@ -95,7 +95,7 @@ function termsLine(tier: PlanCard, primary: boolean): string {
     // keeps its own terms without repeating the same sentence verbatim.
     return primary
       ? "One-time payment: these runs never expire and do not renew. Refundable while the runs are unused."
-      : "One-time payment. Refundable while the runs are unused.";
+      : "One-time payment: no subscription and nothing to cancel; the runs stay in your account until you spend them.";
   }
   const renewal = tier.period === "year" ? "yearly" : "monthly";
   // The refund terms are stated once, on the first renewing card; the other

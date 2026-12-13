@@ -26,12 +26,12 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
         <section className="tool-head">
           <div className="section-inner tool-stage-solo">
             <h1>{content.h1 ?? content.title}</h1>
-            <p className="lede">{content.heroText ?? content.description}</p>
           </div>
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-solo">
             <NicknameTool strings={t} showOffer={false} />
+            <p className="tool-lede">{content.heroText ?? content.description}</p>
           </div>
         </section>
         {sections.map((section) => (
@@ -105,7 +105,7 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
             </div>
           </section>
         )}
-        <section className="tool-section">
+        <section className="tool-section" id="try-more">
           <div className="section-inner reading-col">
             <p className="closing-line">
               {/* The closing action repeats the tool's own words, so it reads
