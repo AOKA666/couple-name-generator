@@ -183,7 +183,7 @@ async function ensureContactTable(env) {
 function contactMessageId() {
   const hex = "0123456789abcdef";
   let id = "msg_";
-  const bytes = new Uint8Array(16);
+  const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
   for (const byte of bytes) id += hex[byte >> 4] + hex[byte & 15];
   return id;
