@@ -98,7 +98,21 @@
     {
       "id": "ship-names",
       "title": "Ship names, explained",
-      "body": "A ship name is the one word fandom gives a romantic pairing — a portmanteau of two names, built the same way this tool blends: the front of one name joined to the back of the other. Celebrity ship names like Brangelina and Bennifer are the ones that escaped the internet, but the same trick names fictional characters, book couples and real friends. The tool above opens in fandom mode for exactly this: type the two names of the pairing — yours, a celebrity couple's, two characters' — and it returns ship names built the way fans build them. The table below is a set of real, published ship names, not samples of the tool's output.",
+      "body": "A ship name is the one word fandom gives a romantic pairing — a portmanteau of two names, built the same way this tool blends: the front of one name joined to the back of the other. The table below is a set of real, published ship names, not samples of the tool's output.",
+      "items": [
+        {
+          "title": "The famous ones escaped the internet",
+          "body": "Celebrity ship names like Brangelina and Bennifer are the ones everyone recognises."
+        },
+        {
+          "title": "It works for any pairing",
+          "body": "The same trick names fictional characters, book couples and real friends."
+        },
+        {
+          "title": "The tool opens in fandom mode",
+          "body": "Type the two names of the pairing — yours, a celebrity couple's, two characters' — and it returns ship names built the way fans build them."
+        }
+      ],
       "table": {
         "caption": "Real ship names and the pairs behind them",
         "columns": [

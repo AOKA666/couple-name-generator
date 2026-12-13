@@ -274,6 +274,17 @@
       "navLabel": "Name Combiner",
       "lastModified": "2026-12-12",
       "canonical": "/name-combiner/"
+    },
+    {
+      "path": "/ship-name-generator/",
+      "contentKey": "ship-name-generator",
+      "role": "tool_variant",
+      "title": "Ship Name Generator – Blend Two Names Into a Ship Name",
+      "description": "Blend two names into a couple ship name that sounds good said aloud. Works for fandom pairings too — and it's not the boat kind of ship name.",
+      "index": true,
+      "navLabel": "Ship Name Generator",
+      "lastModified": "2026-12-13",
+      "canonical": "/ship-name-generator/"
     }
   ],
   "nav": [
@@ -301,6 +312,10 @@
         {
           "label": "Name Combiner",
           "href": "/name-combiner/"
+        },
+        {
+          "label": "Ship Name Generator",
+          "href": "/ship-name-generator/"
         }
       ]
     }

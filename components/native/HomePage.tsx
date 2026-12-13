@@ -21,14 +21,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <div className="band-inner">
             <h1>{h1}</h1>
             <div className="first-screen">
+              <BlendTool strings={t} />
+            </div>
+            <div className="band-follow">
               <div>
                 <p className="lede">{content.description}</p>
-                <BlendTool strings={t} />
               </div>
               {hero && (
                 <figure className="plate">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={hero.src} alt={hero.alt} width={960} height={1200} loading="eager" />
+                  <img src={hero.src} alt={hero.alt} width={960} height={1200} loading="lazy" />
                   <figcaption>
                     {hero.caption}
                     {hero.credit ? ` ${hero.credit}` : ""}
@@ -52,7 +54,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   ))}
                 </ol>
               ) : null}
-              {section.items && !section.steps ? (
+              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+              {section.items ? (
                 <div className="info-card">
                   <ul>
                     {section.items.map((item) => (
@@ -63,7 +66,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </ul>
                 </div>
               ) : null}
-              {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
               {section.table ? (
                 <div className="data-table-wrap">
                   <table className="data-table">
@@ -139,6 +141,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </section>
         )}
+        <section className="tool-section" id="start-blending">
+          <div className="section-inner">
+            <p className="closing-line">
+              <a href="#blend">Add both names — blend yours free</a>
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
