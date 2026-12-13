@@ -11,6 +11,7 @@
 
 import { createHash, createSign, createVerify, createPublicKey, createPrivateKey } from "node:crypto";
 import { readSession } from "./auth.mjs";
+import { ensureEventsTable } from "./api.mjs";
 
 // The page's prices, verbatim (content/pricing.json is the source of the words;
 // these are the amounts checkout charges).
@@ -189,6 +190,24 @@ export async function payCheckout(request, env, url) {
   const checkoutUrl = created?.body?.checkoutUrl ?? created?.body?.data?.checkoutUrl ?? created?.body?.url;
   if (!created.ok || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
     return page("/pricing/?checkout=failed", 302);
+  }
+  // The funnel's checkout_start: recorded here, where the checkout actually
+  // opens — the visitor follows a plain link, so no client page reports it.
+  try {
+    await ensureEventsTable(env);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, environment) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      "checkout_started",
+      url.pathname,
+      JSON.stringify({ plan_id: tier.id, offer_id: url.searchParams.get("offer") ?? null }),
+      new Date().toISOString(),
+      null,
+      env.SHIPSITE_ENVIRONMENT ?? "production",
+    ).run();
+  } catch (error) {
+    console.error(`checkout-start-record-failed: ${error?.message ?? error}`);
   }
   return page(checkoutUrl, 302);
 }

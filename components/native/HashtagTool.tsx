@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { postEvent } from "@/lib/funnel";
 
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
@@ -168,6 +169,7 @@ export default function HashtagTool({
             <button type="button" className="tool-secondary" onClick={copyAll}>{copied === "__all__" ? t.copiedAll : t.copyAll}</button>
             <button type="button" className="tool-secondary" onClick={startOver}>{t.startOver}</button>
           </div>
+          <ResultOfferCard t={t} />
           <p className="tool-privacy">{t.hashtagTipLine}</p>
         </div>
       )}
