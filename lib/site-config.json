@@ -597,47 +597,17 @@
             "capability": "couple-nickname-generator"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "span": 4
-              },
-              {
-                "type": "steps",
-                "source": "how-it-works",
-                "span": 8
-              }
-            ]
+            "type": "prose",
+            "source": "nickname-vs-ship"
           },
           {
             "type": "cards",
-            "variant": "four style cards, one per nickname style",
+            "variant": "six pattern cards, one per nickname pattern",
             "source": "nickname-styles"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "source": "nickname-styles",
-                "span": 5
-              },
-              {
-                "type": "cards",
-                "source": "examples",
-                "span": 7
-              }
-            ]
-          },
-          {
             "type": "prose",
-            "source": "nickname-vs-hashtag"
-          },
-          {
-            "type": "prose",
-            "source": "free-vs-paid"
+            "source": "examples"
           },
           {
             "type": "actions",
