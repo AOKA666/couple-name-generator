@@ -26,9 +26,13 @@ const STYLE_LABEL = {
 export default function NicknameTool({
   strings: t,
   showPrivacy = true,
+  showOffer = true,
 }: {
   strings: UiStrings;
   showPrivacy?: boolean;
+  /** The result-moment offer card. Off where the page sells nothing —
+   * the couple-nickname page is a pure free tool with no paid offer. */
+  showOffer?: boolean;
 }) {
   const [a, setA] = useState("");
   const [b, setB] = useState("");
@@ -171,7 +175,7 @@ export default function NicknameTool({
           <div className="result-actions">
             <button type="button" className="tool-secondary" onClick={startOver}>{t.startOver}</button>
           </div>
-          <ResultOfferCard t={t} />
+          {showOffer ? <ResultOfferCard t={t} /> : null}
         </div>
       )}
     </div>

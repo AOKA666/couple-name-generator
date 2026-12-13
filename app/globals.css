@@ -901,6 +901,12 @@ a:hover {
   margin: 0 auto;
   padding: 0 24px;
 }
+/* One reading measure, centred, for a page whose sections have nothing that
+   belongs beside them: the column never hugs the container's left edge with
+   half the screen empty on the right. */
+.section-inner.reading-col {
+  max-width: 720px;
+}
 .first-screen {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

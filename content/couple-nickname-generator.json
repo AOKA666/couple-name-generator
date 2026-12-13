@@ -2,7 +2,8 @@
   "title": "Couple Nickname Generator – Cute Names for Two, Free",
   "description": "Turn two first names into cute couple nicknames: blends, pet names and handles you can copy in one tap. Free, instant, runs on your own device, no sign-up.",
   "h1": "Couple Nickname Generator",
-  "heroText": "Type two first names and get couple nicknames built from both of them: short blends, sweet pet names and handles that fit a social media handle field. The tool is preset for nicknames on this page, every result can copy to clipboard with one tap, and the whole thing runs on your own device, so no sign-up and nothing is uploaded. Free blending, with no stated cap on tries.",
+  "heroText": "Use this page's nickname generator — enter two names and get pet names, cute nicknames and handle-style results.",
+  "faqTitle": "Common questions",
   "ctas": [
     {
       "label": "Generate my nicknames",
@@ -12,147 +13,152 @@
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The blending follows the same habit fans use when they name a pair: overlap the shared letters, keep the parts that sound best, and read the result out loud before you commit to it. Three steps, a few seconds.",
-      "steps": [
-        {
-          "title": "Enter both first names",
-          "body": "Type the two names exactly as you spell them. Some pairs blend better in one order than the other, so run both orders and keep whichever sounds right."
-        },
-        {
-          "title": "The blend happens on your device",
-          "body": "The tool overlaps letters the two names share and trims the leftovers, the way [fandom ship names](https://en.wikipedia.org/wiki/Shipping_(fandom)) such as Reylo or Destiel fold two full names into one. Nothing is uploaded; once you close the page, the names you typed are gone."
-        },
-        {
-          "title": "Copy the one you like",
-          "body": "Tap a result to copy to clipboard, then paste it into a chat, a contact card or a bio. If none of the blends land, try a nickname in the list below instead."
-        }
-      ]
-    },
-    {
-      "id": "nickname-styles",
-      "title": "The styles of nickname",
-      "body": "A blend is only one way to name a pair. The tool sorts its results into five styles — classic blends, pet names, handles, ship names and an initials monogram — so you can pick the one that fits how you two actually talk.",
-      "items": [
-        {
-          "title": "Classic blend",
-          "body": "A portmanteau: part of each name joined into one word. Best when the two names share a sound, like Emma and Liam blending toward Emmliam territory."
-        },
-        {
-          "title": "Pet name",
-          "body": "A soft, short form of the pair, closer to what you call each other than what friends call you as a couple. Good when the blend sounds too formal."
-        },
-        {
-          "title": "Handle for two",
-          "body": "A shorter blend built to fit a social media handle field: one word, no spaces, easy to spell after hearing it once."
-        },
-        {
-          "title": "Ship name",
-          "body": "The full fandom-style name for the two of you, the way a whole audience would refer to the pair. Fun for group chats and inside jokes."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "Ship names that set the pattern",
-      "body": "These pairings were named by their own communities, not by this tool; they show the three shapes a good blend takes.",
+      "id": "nickname-vs-ship-name",
+      "title": "Nickname or ship name: the difference",
+      "body": "A couple nickname is what the two of you call each other: private, soft, said face to face. A ship name is the public label a friend group or fandom uses for the pair — **Bennifer** is a ship name; the **Bebee** you text at midnight is a nickname. This page names the pair the nickname way. When the job is a public one-word label for the two of you, the [ship name generator](/ship-name-generator/) builds that instead.",
       "table": {
-        "caption": "Well-known blended pair names",
+        "caption": "Same two names, two different jobs",
         "columns": [
-          "Names",
-          "Blend",
-          "Shape"
+          "What it answers",
+          "Couple nickname",
+          "Ship name"
         ],
         "rows": [
           {
             "cells": [
-              "Kylo Ren + Rey",
-              "Reylo",
-              "Ends overlapped"
+              "Who uses it",
+              "The two of you, and close friends",
+              "Fans, followers, the group chat"
             ],
             "status": "working",
-            "recordKey": "ship-reylo",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "recordKey": "nick-vs-ship-who",
+            "observedAt": "2026-12-13"
           },
           {
             "cells": [
-              "Dean + Castiel",
-              "Destiel",
-              "First letters kept"
+              "Where it lives",
+              "Texts, calls, pet names in private",
+              "Posts, tags, comment sections"
             ],
             "status": "working",
-            "recordKey": "ship-destiel",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "recordKey": "nick-vs-ship-where",
+            "observedAt": "2026-12-13"
           },
           {
             "cells": [
-              "Scully + Mulder",
-              "Sculder",
-              "Surnames blended"
+              "What it sounds like",
+              "Short, soft, often silly (Bebee)",
+              "One bold blend said as a title (Bennifer)"
             ],
             "status": "working",
-            "recordKey": "ship-sculder",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "recordKey": "nick-vs-ship-sound",
+            "observedAt": "2026-12-13"
           },
           {
             "cells": [
-              "Marceline + Princess Bubblegum",
-              "Bubbline",
-              "Second name leads"
+              "Where it is built",
+              "This page's nickname generator",
+              "The ship name generator"
             ],
             "status": "working",
-            "recordKey": "ship-bubbline",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
-          },
-          {
-            "cells": [
-              "Vi + Caitlyn",
-              "Caitvi",
-              "Syllables clipped"
-            ],
-            "status": "working",
-            "recordKey": "ship-caitvi",
-            "evidenceRefs": [
-              "ev_049"
-            ],
-            "observedAt": "2026-12-03",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Shipping_(fandom)"
+            "recordKey": "nick-vs-ship-built",
+            "observedAt": "2026-12-13"
           }
         ],
-        "lastCheckedAt": "2026-12-03"
+        "lastCheckedAt": "2026-12-13"
       }
     },
     {
-      "id": "nickname-vs-hashtag",
-      "title": "Nicknames, ship names and wedding hashtags",
-      "body": "The same two names serve different jobs. A nickname is private, a ship name is how friends refer to you, and a wedding hashtag is built to be typed into a post. If the occasion is a wedding, the [wedding hashtag generator](/wedding-hashtag-generator/) sets the same blending up for that job instead. If you want the two names folded into one word instead of a nickname, the [name combiner](/name-combiner/) builds a single readable blend from the same pair. And when the pairing to name is a fandom one, the [ship name generator](/ship-name-generator/) makes the one-word ship name its fans use as the tag."
+      "id": "nickname-patterns",
+      "title": "Nickname patterns: doubling, clipping, suffixes and more",
+      "body": "Every nickname in the tool's results comes from one of a handful of habits. Learn the patterns and you can spot why a nickname works — or coin one yourself tonight.",
+      "items": [
+        {
+          "title": "Doubling",
+          "body": "Repeat a syllable: Lucy becomes Lulu, one sound doubled into Coco."
+        },
+        {
+          "title": "Clipping",
+          "body": "Cut the name short: Alexander becomes Al, Jessica becomes Jess."
+        },
+        {
+          "title": "Soft suffixes",
+          "body": "Add a small ending: Ben becomes Benny, Ben and a suffix make Bebee."
+        },
+        {
+          "title": "Plus a small word",
+          "body": "Bolt on a pet word: Ben-bear, my Sun, little Jen."
+        },
+        {
+          "title": "The blend",
+          "body": "Join parts of both names: Ben and Jennifer fold into Bennifer."
+        },
+        {
+          "title": "Initials",
+          "body": "Say the letters: Jay and Bee, or a simple B & J."
+        }
+      ]
     },
     {
-      "id": "free-vs-paid",
-      "title": "Free blending, on your device",
-      "body": "Blending names on your device is free here, with no stated cap, because it costs nothing to run. There is no paid upgrade that changes the results: every blend, pet name, handle, ship name and monogram on this page comes from the same free blending, and nothing you type is uploaded."
-    },
-    {
-      "id": "try-more",
-      "title": "Blend your names now",
-      "body": "Scroll up, type the two names, and see what falls out. The [full couple name generator](/) blends surnames and longer name sets too."
+      "id": "nickname-examples",
+      "title": "Real examples: enter two names, get nicknames",
+      "body": "Every row below is exactly what this page's tool returns for that pair — type the same two names in the generator above and these results come back.",
+      "table": {
+        "caption": "What the generator returns, copied from its own results",
+        "columns": [
+          "Name pair",
+          "Portmanteau",
+          "Pet name",
+          "Initials"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ben + Jennifer",
+              "Bennifer",
+              "Bebee",
+              "B & J"
+            ],
+            "status": "working",
+            "recordKey": "nick-example-ben-jennifer",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Emma + Liam",
+              "Liamma",
+              "Emmbee",
+              "E & L"
+            ],
+            "status": "working",
+            "recordKey": "nick-example-emma-liam",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Luna + Oliver",
+              "Luniver",
+              "Olibee",
+              "L & O"
+            ],
+            "status": "working",
+            "recordKey": "nick-example-luna-oliver",
+            "observedAt": "2026-12-13"
+          },
+          {
+            "cells": [
+              "Sofia + Marco",
+              "Sofico",
+              "Marbee",
+              "M & S"
+            ],
+            "status": "working",
+            "recordKey": "nick-example-sofia-marco",
+            "observedAt": "2026-12-13"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     }
   ],
   "faq": [

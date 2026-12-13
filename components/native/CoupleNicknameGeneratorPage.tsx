@@ -31,12 +31,12 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-solo">
-            <NicknameTool strings={t} />
+            <NicknameTool strings={t} showOffer={false} />
           </div>
         </section>
-        <div className="section-inner reading-col">
-          {sections.map((section) => (
-            <section className="tool-section" key={section.id} id={section.id}>
+        {sections.map((section) => (
+          <section className="tool-section" key={section.id} id={section.id}>
+            <div className="section-inner reading-col">
               <h2>{section.title}</h2>
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
               {section.steps ? (
@@ -60,11 +60,40 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
                   </ul>
                 </div>
               ) : null}
-            </section>
-          ))}
-          {content.faq && content.faq.length > 0 && (
-            <section className="tool-section" id="faq">
-              <h2>{t.faqTitle}</h2>
+              {section.table ? (
+                <div className="data-table-wrap">
+                  <table className="data-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{section.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.cells.map((cell, j) => (
+                            <td key={j}>{j === 0 ? cell : <Inline text={cell} />}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {section.table.rows.some((r) => r.observedAt) && (
+                    <p className="table-note">
+                      {t.tableCheckedPrefix}{" "}
+                      <time dateTime={section.table.rows.find((r) => r.observedAt)?.observedAt}>
+                        {section.table.rows.find((r) => r.observedAt)?.observedAt}
+                      </time>
+                    </p>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ))}
+        {content.faq && content.faq.length > 0 && (
+          <section className="tool-section" id="faq">
+            <div className="section-inner reading-col">
+              <h2>{(content as { faqTitle?: string }).faqTitle ?? t.faqTitle}</h2>
               <dl className="faq-list">
                 {content.faq.map((qa) => (
                   <div key={qa.question}>
@@ -73,12 +102,21 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
                   </div>
                 ))}
               </dl>
-            </section>
-          )}
-          <p className="closing-line">
-            <a href="#nickname-tool">{t.nicknamePrimaryReady}</a>
-          </p>
-        </div>
+            </div>
+          </section>
+        )}
+        <section className="tool-section">
+          <div className="section-inner reading-col">
+            <p className="closing-line">
+              {/* The closing action repeats the tool's own words, so it reads
+                  as the same action the visitor just learned, not a new offer. */}
+              <a href="#nickname-tool">
+                {t.nicknamePrimaryNotReady} and {t.nicknamePrimaryReady.charAt(0).toLowerCase()}
+                {t.nicknamePrimaryReady.slice(1)}
+              </a>
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
