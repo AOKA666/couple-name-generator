@@ -67,7 +67,7 @@ const primary = {
   startOver: "Start over",
   emptyResult: "No readable blend came out of those names — try shortening one.",
   invalidResult: "Please use letters only in both names.",
-  privacyLine: "Everything happens in your browser: the names you type never leave your device.",
+  privacyLine: "Your names never leave your browser.",
   namesNote: "You can blend up to five names.",
 
   // Wedding hashtag tool

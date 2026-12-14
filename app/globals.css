@@ -501,6 +501,12 @@ a:hover {
   color: #5e2139;
   cursor: not-allowed;
 }
+/* Before both names are in, the primary keeps a button's footprint instead of
+   spanning the sheet like a banner; once ready it fills the tool again. */
+.sheet[data-state="arrival"] .go-button {
+  width: auto;
+  min-width: 220px;
+}
 .example-row {
   margin-top: 14px;
   display: flex;

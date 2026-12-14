@@ -313,19 +313,23 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
       </div>
       <p className="tool-privacy">{t.privacyLine}</p>
 
-      <div
-        className="progress-wrap"
-        role="progressbar"
-        aria-label={t.progressLabel}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={progress}
-      >
-        <div className="progress-fill" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="working-line">
-        {formatMessage(t.workingLine, { a: normalizeName(filled[0]) || "…", b: normalizeName(filled[1]) || "…" })}
-      </p>
+      {state === "working" && (
+        <>
+          <div
+            className="progress-wrap"
+            role="progressbar"
+            aria-label={t.progressLabel}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
+            <div className="progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="working-line">
+            {formatMessage(t.workingLine, { a: normalizeName(filled[0]) || "…", b: normalizeName(filled[1]) || "…" })}
+          </p>
+        </>
+      )}
 
       {error && <p className="status-line" role="alert" data-tool-error="true">{error}</p>}
 
