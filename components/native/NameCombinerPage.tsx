@@ -1,5 +1,4 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import BlendTool from "./BlendTool";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -13,13 +12,15 @@ type Section = {
   table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
 };
 
-/** Name combiner: the same family as the wedding hashtag page — slim rose
- * band, the blend tool pulled up onto it with the tool's own notes beside it,
- * then the page's sections. A tool variant of the home blend engine, so it
- * reuses the engine the home page runs. */
+/** Name combiner guide: the same family as the wedding hashtag page — slim
+ * rose band with the page's lede and a hand-off to the homepage blend tool
+ * (the dual-name combiner, which runs in the visitor's browser), then the
+ * page's sections, FAQ and final hand-off. The tool itself lives on the home
+ * page; this page explains the splices and links there. */
 export default function NameCombinerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
+  const handoff = (content as { handoff?: Section }).handoff;
   return (
     <>
       <SiteHeader config={config} />
@@ -30,16 +31,11 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
           </div>
         </section>
         <section className="tool-stage" id="tool">
-          <div className="section-inner tool-stage-inner">
-            <BlendTool strings={t} />
-            <aside className="stage-aside">
-              <h2>{t.blendTitle}</h2>
-              <p>{t.blendSubtitle}</p>
-              <p>{t.privacyLine}</p>
-            </aside>
-          </div>
           <div className="section-inner tool-stage-solo">
             <p className="tool-lede">{content.heroText ?? content.description}</p>
+            <p className="closing-line">
+              <a href="/#blend">{t.primaryReady}</a>
+            </p>
           </div>
         </section>
         {sections.map((section) => (
@@ -113,10 +109,18 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
             </div>
           </section>
         )}
+        {handoff && (
+          <section className="tool-section" id={handoff.id}>
+            <div className="section-inner">
+              <h2>{handoff.title}</h2>
+              {handoff.body ? <div className="prose"><Paragraphs text={handoff.body} /></div> : null}
+            </div>
+          </section>
+        )}
         <section className="tool-section">
           <div className="section-inner">
             <p className="closing-line">
-              <a href="#blend">{t.primaryReady}</a>
+              <a href="/#blend">{t.primaryReady}</a>
             </p>
           </div>
         </section>
