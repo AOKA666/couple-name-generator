@@ -70,7 +70,7 @@ function AccountControl({ here }: { here: string }) {
       data-shipsite-google-login
       href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`}
     >
-      Sign in with Google
+      Sign in<span className="chrome-signin-ctx"> with Google</span>
     </a>
   );
 }
