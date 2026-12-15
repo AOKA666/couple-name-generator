@@ -15,7 +15,7 @@ type Section = {
 
 /** Sections this long read with the tool's own result beside them, so the eye
  * has something to land on in every screen of prose. */
-const ASIDE_TITLES = new Set(["Choosing a tag guests will use"]);
+const ASIDE_TITLES = new Set(["Choosing a tag guests will use", "How it works"]);
 
 /** Wedding hashtag generator: slim rose band, the tag tool pulled up onto it,
  * an aside of the tool's own notes, then the page's sections. Its own
@@ -25,6 +25,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
   const sections = (content.sections ?? []) as Section[];
   const exampleTable = sections.find((section) => section.table)?.table;
   const exampleTags = exampleTable?.rows.map((row) => row.cells[0]) ?? [];
+  const phraseTag = exampleTable?.rows.find((row) => row.cells[0] === "Phrase blend")?.cells[1] ?? "";
   return (
     <>
       <SiteHeader config={config} />
@@ -53,7 +54,16 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
           </div>
         </section>
         {sections.map((section) => {
-          const aside = ASIDE_TITLES.has(section.title ?? "") ? (
+          const aside = !ASIDE_TITLES.has(section.title ?? "") ? null : section.title === "How it works" ? (
+            <aside className="section-aside">
+              <figure className="aside-figure">
+                <figcaption>Worked example</figcaption>
+                <p className="aside-splice">Olivia + Liam</p>
+                <p className="aside-result">{phraseTag || "#LiviamSaysIDo"}</p>
+                <p className="aside-note">Olivia and Liam blend into “Liviam”; the tool then wraps that blend in wedding phrases guests already type.</p>
+              </figure>
+            </aside>
+          ) : (
             <aside className="section-aside">
               <h3 className="aside-title">{exampleTable?.caption ?? "The tool's own tags"}</h3>
               <ul className="aside-tags">
@@ -62,7 +72,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
                 ))}
               </ul>
             </aside>
-          ) : null;
+          );
           return (
             <section className="tool-section" key={section.id} id={section.id}>
               <div className={aside ? "section-inner section-split" : "section-inner"}>
@@ -166,16 +176,35 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
         })}
         {content.faq && content.faq.length > 0 && (
           <section className="tool-section" id="faq">
-            <div className="section-inner">
-              <h2>{t.faqTitle}</h2>
-              <dl className="faq-list">
-                {content.faq.map((qa) => (
-                  <div key={qa.question}>
-                    <dt>{qa.question}</dt>
-                    <dd><Inline text={qa.answer} /></dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="section-inner section-split">
+              <div className="split-main">
+                <h2>{t.faqTitle}</h2>
+                <dl className="faq-list">
+                  {content.faq.map((qa) => (
+                    <div key={qa.question}>
+                      <dt>{qa.question}</dt>
+                      <dd><Inline text={qa.answer} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <aside className="section-aside" aria-label="Quick facts">
+                <h3 className="aside-title">Quick facts</h3>
+                <ul className="key-numbers">
+                  <li>
+                    <span className="num">Free</span>
+                    <span className="label">no account, no cap</span>
+                  </li>
+                  <li>
+                    <span className="num">In-browser</span>
+                    <span className="label">nothing you type is uploaded</span>
+                  </li>
+                  <li>
+                    <span className="num">Several</span>
+                    <span className="label">styles: plain blends, phrase tags, full names</span>
+                  </li>
+                </ul>
+              </aside>
             </div>
           </section>
         )}
