@@ -41,6 +41,11 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
           </div>
           <div className="section-inner tool-stage-solo">
             <p className="tool-lede">{content.heroText ?? content.description}</p>
+            {route.lastModified && (
+              <p className="last-checked">
+                Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            )}
           </div>
         </section>
         {sections.map((section) => (
