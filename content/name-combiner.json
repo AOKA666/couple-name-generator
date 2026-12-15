@@ -2,6 +2,7 @@
   "title": "Name Combiner: Blend Two Names Into One",
   "description": "Combine two names into readable, pronounceable portmanteaus in your browser and compare different blending styles for couples and ship names.",
   "h1": "Combine Two Names Into One",
+  "updated": "2026-12-12",
   "heroText": "How two names become one readable blend: the four splices, real examples each marked with the splice that built it and a read-aloud test, and how couple names, baby names and group names differ. Run your own pair on the homepage combiner when you are ready.",
   "ctas": [
     {
@@ -11,12 +12,12 @@
   ],
   "sections": [
     {
-      "id": "what-is-name-combining",
+      "id": "what-is-name-blending",
       "title": "What name combining is, in one sentence",
       "body": "Name combining splices two names into one new word that keeps a recognizable piece of each — the way Ben and Jennifer became Bennifer — so the result can be said in one breath, spelled after hearing it once, and handed to other people to use. The [homepage tool](/#blend) runs every splice on the pair you type and ranks the results by how easily they are read."
     },
     {
-      "id": "four-splice-methods",
+      "id": "how-to-combine-names",
       "title": "Four ways to splice: head-to-tail, dedup, syllable cut, initials",
       "body": "The homepage tool runs the first three splices on the pair you type and shows every readable result at once. Knowing which splice produced a result makes it easier to judge it — and to fix it when a result lands badly.",
       "items": [
@@ -63,6 +64,7 @@
     },
     {
       "id": "couple-baby-group",
+      "anchor": "more-name-tools",
       "title": "Couple names, baby names and group names",
       "body": "The same splices serve three different jobs. What changes is who has to accept the result and how long it has to live.",
       "items": [
@@ -123,7 +125,7 @@
     }
   ],
   "handoff": {
-    "id": "combine-your-names",
+    "id": "combine-now",
     "title": "Combine your names with the homepage tool",
     "body": "Everything on this page comes out of the [homepage blend tool](/#blend): enter two names, and the ranked candidates appear in your browser instantly — the names you type never leave your device, and every result is ready to copy. Open the tool, type both names, and read the top candidates aloud."
   }

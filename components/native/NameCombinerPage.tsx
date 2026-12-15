@@ -5,6 +5,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 
 type Section = {
   id: string;
+  anchor?: string;
   title?: string;
   body?: string;
   items?: { title: string; body: string }[];
@@ -21,6 +22,7 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
   const handoff = (content as { handoff?: Section }).handoff;
+  const updated = (content as { updated?: string }).updated;
   return (
     <>
       <SiteHeader config={config} />
@@ -30,9 +32,14 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
             <h1>{content.h1 ?? content.title}</h1>
           </div>
         </section>
-        <section className="tool-stage" id="tool">
+        <section className="tool-stage" id="name-combiner">
           <div className="section-inner tool-stage-solo">
             <p className="tool-lede">{content.heroText ?? content.description}</p>
+            {updated ? (
+              <p className="last-checked">
+                {t.lastUpdated} <time dateTime={updated}>{updated}</time>
+              </p>
+            ) : null}
             <p className="closing-line">
               <a href="/#blend">{t.primaryReady}</a>
             </p>
@@ -41,6 +48,7 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
         {sections.map((section) => (
           <section className="tool-section" key={section.id} id={section.id}>
             <div className="section-inner">
+              {section.anchor ? <span id={section.anchor} className="anchor-target" aria-hidden="true" /> : null}
               <h2>{section.title}</h2>
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
               {section.steps ? (

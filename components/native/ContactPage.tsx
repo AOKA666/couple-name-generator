@@ -38,10 +38,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
               {section.items ? (
                 <div className="info-card">
-                  <ul>
+                  <ul className="fact-list">
                     {section.items.map((item) => (
                       <li key={item.title}>
-                        <strong>{item.title}</strong> — <Inline text={item.body} />
+                        <h3>{item.title}</h3>
+                        <p><Inline text={item.body} /></p>
                       </li>
                     ))}
                   </ul>
