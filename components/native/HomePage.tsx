@@ -204,7 +204,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </section>
         {faqSection && (
           <section className="tool-section" id="faq">
-            <div className="section-inner section-split">
+            <div className="section-inner section-split section-split--lead">
+              <KeyNumbers />
               <div className="split-main">
                 <h2>{faqSection.title}</h2>
                 {faqSection.body ? <div className="prose"><Paragraphs text={faqSection.body} /></div> : null}
@@ -219,7 +220,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </dl>
                 )}
               </div>
-              <KeyNumbers />
             </div>
           </section>
         )}
