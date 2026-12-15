@@ -47,20 +47,16 @@
         "columns": ["Pair", "Blend", "Splice used", "Read-aloud test"],
         "rows": [
           {
-            "cells": ["Ben + Jennifer", "Bennifer", "Head-to-tail at the doubled n", "Say “BEN-nih-fer”: both names are still there"],
-            "observedAt": "2026-12-14"
+            "cells": ["Ben + Jennifer", "Bennifer", "Head-to-tail at the doubled n", "Say “BEN-nih-fer”: both names are still there"]
           },
           {
-            "cells": ["Ben + Jennifer", "Benifer", "Dedup — the shared n written once", "Says the same sounds with one n; check the shorter spelling reads clean"],
-            "observedAt": "2026-12-14"
+            "cells": ["Ben + Jennifer", "Benifer", "Dedup — the shared n written once", "Says the same sounds with one n; check the shorter spelling reads clean"]
           },
           {
-            "cells": ["Mia + Ethan", "Miathan", "Syllable cut — “Mia” + “than”", "Say “mee-AH-than”: no pause at the join"],
-            "observedAt": "2026-12-14"
+            "cells": ["Mia + Ethan", "Miathan", "Syllable cut — “Mia” + “than”", "Say “mee-AH-than”: no pause at the join"]
           },
           {
-            "cells": ["Sophia + Daniel", "Sophiel", "Head-to-tail — “soph” + “iel”", "Say “soh-FEEL”: Daniel is reduced to its ending"],
-            "observedAt": "2026-12-14"
+            "cells": ["Sophia + Daniel", "Sophiel", "Head-to-tail — “soph” + “iel”", "Say “soh-FEEL”: Daniel is reduced to its ending"]
           }
         ]
       }
