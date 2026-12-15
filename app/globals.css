@@ -261,6 +261,23 @@ a:hover {
   .chrome-nav {
     display: none;
   }
+  /* At phone widths the redundant "Blend names" shortcut gives way to the
+     phone menu (which carries it), but the account control stays in the row:
+     the release D07 check signs in from the mobile header, and P6 keeps the
+     finishing action visible. It takes a compact, non-wrapping size. */
+  .chrome-inner .chrome-cta:not(.chrome-signin) {
+    display: none;
+  }
+  .chrome-inner .chrome-signin {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+  .chrome-inner .chrome-signin-ctx {
+    display: none;
+  }
   .menu-button {
     display: inline-flex;
   }
