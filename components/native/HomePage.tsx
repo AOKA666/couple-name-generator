@@ -1,3 +1,4 @@
+import { Section as LayoutSection } from "@/components/Layout";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import BlendTool from "@/components/native/BlendTool";
@@ -203,25 +204,19 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         {faqSection && (
-          <section className="tool-section" id="faq">
-            <div className="section-inner section-split section-split--lead">
-              <KeyNumbers />
-              <div className="split-main">
-                <h2>{faqSection.title}</h2>
-                {faqSection.body ? <div className="prose"><Paragraphs text={faqSection.body} /></div> : null}
-                {content.faq && content.faq.length > 0 && (
-                  <dl className="faq-list">
-                    {content.faq.map((qa) => (
-                      <div key={qa.question}>
-                        <dt>{qa.question}</dt>
-                        <dd><Inline text={qa.answer} /></dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-              </div>
-            </div>
-          </section>
+          <LayoutSection id="faq" title={faqSection.title} aside={<KeyNumbers />}>
+            {faqSection.body ? <div className="prose"><Paragraphs text={faqSection.body} /></div> : null}
+            {content.faq && content.faq.length > 0 && (
+              <dl className="faq-list">
+                {content.faq.map((qa) => (
+                  <div key={qa.question}>
+                    <dt>{qa.question}</dt>
+                    <dd><Inline text={qa.answer} /></dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </LayoutSection>
         )}
         <section className="tool-section" id="start-blending">
           <div className="section-inner">
