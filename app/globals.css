@@ -1214,9 +1214,13 @@ a:hover {
 }
 
 /* ---------- Section split: prose beside an aside the eye can land on ---------- */
+/* The reading column is the measure, not the leftover width: at 1440px a
+   1fr track beside a short aside left most of the column empty. The aside
+   keeps its own width and stays pinned to the right edge. */
 .section-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, var(--measure)) 300px;
+  justify-content: space-between;
   gap: 56px;
   align-items: start;
 }
@@ -1293,6 +1297,10 @@ a:hover {
 .fact-list h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .fact-list p { margin: 0; max-width: var(--measure); }
 .tool-head .last-checked { margin: 0; color: #fbe9f1; }
+/* Invisible anchor target a section carries when a strategy-committed id
+   differs from the section's own id; keeps the landing clear of the header. */
+.anchor-target { display: block; height: 0; scroll-margin-top: 84px; }
+section[id] { scroll-margin-top: 84px; }
 @media (max-width: 900px) {
   .section-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
