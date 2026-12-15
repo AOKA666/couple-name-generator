@@ -497,8 +497,8 @@ a:hover {
   outline-offset: 2px;
 }
 .go-button[aria-disabled="true"] {
-  background: #d99bb5;
-  color: #5e2139;
+  background: var(--accent);
+  color: var(--on-accent);
   cursor: not-allowed;
 }
 /* Before both names are in, the primary keeps a button's footprint instead of
@@ -1023,7 +1023,10 @@ a:hover {
   gap: 32px;
   align-items: start;
 }
-.tool-stage-solo { max-width: 680px; margin: 0 auto; }
+.tool-stage-solo { max-width: 860px; margin: 0 auto; }
+/* The nickname page's one-line headline gives the tool the first screen:
+   its sheet spans the same width as the stage below it. */
+.tool-stage-solo .sheet { max-width: 860px; }
 .stage-aside {
   background: var(--surface-alt, #f3ede4);
   border-radius: 14px;

@@ -19,6 +19,7 @@ type Section = {
 export default function CoupleNicknameGeneratorPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
+  const updated = (content as { updated?: string }).updated;
   return (
     <>
       <SiteHeader config={config} />
@@ -32,6 +33,11 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
           <div className="section-inner tool-stage-solo">
             <NicknameTool strings={t} showOffer={false} />
             <p className="tool-lede">{content.heroText ?? content.description}</p>
+            {updated ? (
+              <p className="last-checked">
+                {t.lastUpdated} <time dateTime={updated}>{updated}</time>
+              </p>
+            ) : null}
           </div>
         </section>
         {sections.map((section) => (
