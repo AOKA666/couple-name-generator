@@ -261,6 +261,12 @@ a:hover {
   .chrome-nav {
     display: none;
   }
+  /* At phone widths the header's rose CTAs ("Blend names", "Sign in with
+     Google") plus the brand no longer fit one row; the phone menu already
+     carries both actions, so the in-row CTAs give way to it. */
+  .chrome-inner .chrome-cta {
+    display: none;
+  }
   .menu-button {
     display: inline-flex;
   }
