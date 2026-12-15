@@ -1225,6 +1225,30 @@ a:hover {
   align-items: start;
 }
 .split-main { min-width: 0; }
+/* A short aside beside a much taller column leaves the rest of its track
+   empty: the --lead variant lets the short part lead, spanning the full
+   measure above the long column, its facts set in one scanning row. */
+.section-split--lead {
+  grid-template-columns: minmax(0, var(--measure));
+  grid-template-areas: "aside" "main";
+  row-gap: 28px;
+}
+.section-split--lead .split-main { grid-area: main; }
+.section-split--lead .section-aside { grid-area: aside; }
+.section-split--lead .key-numbers {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.section-split--lead .key-numbers li {
+  border-top: none;
+  padding: 0;
+  flex: 1 1 160px;
+}
+.section-split--lead .key-numbers li + li {
+  border-left: 1px solid var(--line, #e5dcd2);
+  padding-left: 32px;
+}
 .section-aside {
   background: var(--surface, #ffffff);
   border: 1px solid var(--line, #e5dcd2);
