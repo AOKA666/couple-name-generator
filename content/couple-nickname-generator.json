@@ -1,8 +1,8 @@
 {
   "title": "Couple Nickname Generator – Cute Couple Nicknames from Two Names, Free",
-  "description": "The free nickname generator for couples turns two first names into couple nicknames: pet names for couples, cute blends and handles you can copy in one tap. Instant, runs on your own device, no sign-up.",
+  "description": "The nickname generator for couples turns two first names into couple nicknames — pet names for couples, cute blends and handle-style results you can copy in one tap. It runs on your own device, with no sign-up.",
   "h1": "Couple Nickname Generator",
-  "heroText": "Type two names above and the tool returns couple nicknames from two names — pet names for couples, cute blends and handle-style results to copy in one tap.",
+  "heroText": "Type two names above and the tool returns couple nicknames — pet names for couples, cute blends and handle-style results to copy in one tap.",
   "faqTitle": "Common questions",
   "updated": "2026-12-15",
   "ctas": [
@@ -16,38 +16,38 @@
     {
       "id": "from-two-names",
       "title": "How a couple nickname grows out of two names",
-      "body": "Every nickname this generator for couples returns comes from one of a handful of habits that real couples use without thinking about them. Learn the patterns and you can spot why a nickname works — or coin one yourselves tonight.",
+      "body": "Real couples coin nicknames from a handful of habits they use without thinking about them. Learn the patterns and you can spot why a nickname works — or coin one yourselves tonight.",
       "items": [
         {
           "title": "Doubling",
-          "body": "Repeat a syllable: Lucy becomes Lulu, one sound doubled into Coco."
+          "body": "Repeat a syllable: Lucy becomes Lulu, Amelia becomes Mimi, and a C-name like Chloe or Cora doubles into Coco."
         },
         {
           "title": "Clipping",
-          "body": "Cut the name short: Alexander becomes Al, Jessica becomes Jess."
+          "body": "Cut the name short: Alexander becomes Al, Jessica becomes Jess, Penelope becomes Penny before it softens into Poppy."
         },
         {
           "title": "Soft suffixes",
-          "body": "Add a small ending: Ben becomes Benny, Ben and a suffix make Bebee."
+          "body": "Add a small ending: Ben becomes Benny, Chris becomes Chrissy, Sophie plays down to Fifi when the -ie is all that is left."
         },
         {
           "title": "Plus a small word",
-          "body": "Bolt on a pet word: Ben-bear, my Sun, little Jen."
+          "body": "Bolt on a pet word: Ben-bear, little Jen, my Sunny — the pet word carries the warmth, the clipped name carries the person."
         },
         {
           "title": "The blend",
-          "body": "Join parts of both names: Ben and Jennifer fold into Bennifer — couple nicknames from two names in their purest form."
+          "body": "Join parts of both names: Ben and Jennifer fold into Bennifer, Brad and Angelina into Brangelina. If a pure portmanteau is what you are after, the [name combiner](/name-combiner/) runs this one pattern on its own with more blend candidates."
         },
         {
           "title": "Initials",
-          "body": "Say the letters: Jay and Bee, or a simple B & J."
+          "body": "Say the letters: a couple called James and Bella becomes Jay and Bee, or it is written plainly as B & J."
         }
       ]
     },
     {
       "id": "real-examples",
       "title": "Real examples: how couples say them out loud",
-      "body": "Every row below is exactly what the generator above returns for that pair — type the same two names in and these results come back. Said aloud day to day, the pet names are the ones that stick: Bebee for Ben, Marbee for Marco — cute couple nicknames soft enough to use every morning.",
+      "body": "Every row below is exactly what the generator above returns for that pair — type the same two names in and these results come back. Said aloud day to day, the pet names are the ones that stick: Bebee for Ben, Marbee for Marco — soft enough to use every morning.",
       "table": {
         "caption": "What the generator returns, copied from its own results",
         "columns": [
@@ -102,7 +102,7 @@
     },
     {
       "id": "read-aloud-test",
-      "title": "Say it out loud before you commit: the read-aloud test",
+      "title": "Say it out loud before you commit: the pronunciation test",
       "body": "A nickname lives in your mouth, not on the page, so the final choice is a speaking choice. Run each candidate through three quick tests before either of you commits.",
       "steps": [
         {
@@ -115,7 +115,7 @@
         },
         {
           "title": "Whisper it",
-          "body": "Say it the way you would at the end of a phone call. Nicknames are said softly more often than loudly, and the whisper test is where a cute couple nickname either lands or sounds like a joke."
+          "body": "Say it the way you would at the end of a phone call. Nicknames are said softly more often than loudly, and the whisper test is where one either lands or sounds like a joke."
         }
       ]
     },
@@ -132,20 +132,20 @@
   ],
   "faq": [
     {
-      "question": "What is the difference between a couple nickname and a ship name?",
-      "answer": "It depends on who is listening. [Nickname or ship name?](#nickname-vs-ship) settles it in one sentence."
+      "question": "What makes a good couple nickname?",
+      "answer": "Three things: it is easy to say, it survives the read-aloud test above without embarrassing either of you, and you both actually like hearing it. A nickname one partner tolerates quietly dies within a month; one you both reach for naturally is the one that lasts."
     },
     {
-      "question": "Is this couple nickname generator free to use?",
-      "answer": "Yes. The blending runs on your own device, so every try on this page is free and anonymous, with no account and no stated cap on tries."
+      "question": "Can we use these nicknames on Instagram or TikTok?",
+      "answer": "Yes for the handle-style results — they are one word with no spaces, built to fit a handle field. Availability on any platform is checked on that platform; the tool cannot see which handles are taken, so confirm it there before you commit. If you want more blend candidates to try as a handle, the [name combiner](/name-combiner/) makes one-word portmanteaus from the same two names."
     },
     {
-      "question": "Do you store the names I type?",
+      "question": "What nicknames work for long-distance couples?",
+      "answer": "The ones tied to a ritual you share. A name you open every call with, initials that work in a text — L & O — and blends said the same way over video as across a kitchen all travel well. Distance does not change which nickname works; the daily use is what makes it stick."
+    },
+    {
+      "question": "Do you store the names we type?",
       "answer": "No. The blending runs in your browser on your own device and the names are never uploaded to a server. Close the tab and the input is gone."
-    },
-    {
-      "question": "Can I use a result as a social media handle?",
-      "answer": "Yes, the shorter blends are built to fit a handle field: one word, no spaces. Availability on any platform is checked on that platform; the tool cannot see which handles are taken, so confirm it there before you commit."
     },
     {
       "question": "Does the order of the two names matter?",
@@ -159,7 +159,7 @@
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "isAccessibleForFree": true,
-    "description": "Blends two first names into couple nicknames, pet names and handles, on the visitor's own device, free and without sign-up.",
+    "description": "Blends two first names into couple nicknames, pet names and handles, on the visitor's own device, without sign-up.",
     "url": "https://couplenamegenerator.online/couple-nickname-generator/",
     "publisher": {
       "@type": "Organization",
