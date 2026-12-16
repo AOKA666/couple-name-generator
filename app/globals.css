@@ -1336,6 +1336,20 @@ a:hover {
 .fact-list li:first-child { border-top: none; padding-top: 0; }
 .fact-list h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .fact-list p { margin: 0; max-width: var(--measure); }
+/* The contact page's "what to write about" items: at reading width each
+   bold term gets its own left column, so the list scans term-first and the
+   instruction sits beside it instead of running on from the bold lead.
+   Under the shared 900px breakpoint the term returns to its own line. */
+.fact-list--terms li {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 2px 32px;
+  align-items: baseline;
+}
+.fact-list--terms h3 { margin: 0; }
+@media (max-width: 900px) {
+  .fact-list--terms li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 .tool-head .last-checked { margin: 0; color: #fbe9f1; }
 /* Invisible anchor target a section carries when a strategy-committed id
    differs from the section's own id; keeps the landing clear of the header. */
