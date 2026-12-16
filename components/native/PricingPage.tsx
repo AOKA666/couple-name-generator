@@ -30,7 +30,7 @@ const TIERS = [
   { id: "pro", name: "Pro", price: "$9/month", period: "month", intro: "$2 for your first month, then $9/month" },
   { id: "pro-annual", name: "Pro", price: "$7.50/mo", period: "year", intro: "billed $90 yearly — saves $18 a year vs the regular monthly price" },
   { id: "studio", name: "Studio", price: "$19/month", period: "month" },
-  { id: "studio-annual", name: "Studio", price: "$15.83/mo", period: "year", intro: "billed $190 yearly — saves $38 a year vs the regular monthly price" },
+  { id: "studio-annual", name: "Studio", price: "$15.83/mo", period: "year", intro: "billed $190 yearly — the full 640-run allowance still lands fresh every month, not as one upfront batch" },
   { id: "pack-100", name: "100 AI runs", price: "$6 once", period: "once" },
   { id: "pack-300", name: "300 AI runs", price: "$15 once", period: "once" },
 ];
