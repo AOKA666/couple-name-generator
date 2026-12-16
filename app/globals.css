@@ -942,8 +942,12 @@ a:hover {
 }
 
 /* ---------- Inner pages (wedding, nickname, pricing, contact, legal) ---------- */
+/* Inner pages share the platform section's content box: 1200px of content
+   plus the 24px padding each side, so a .section-split aside pinned right
+   in it lands on the same column line the section kit puts its own aside
+   on (x=999 at 1440). */
 .section-inner {
-  max-width: 1160px;
+  max-width: 1248px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -962,6 +966,10 @@ a:hover {
 }
 .section-inner.reading-col {
   max-width: var(--measure);
+  /* A grid item with auto margins is sized fit-content and floored at its
+     min-content, so a nowrap table inside would widen it past its track on
+     phones: size it to the track and let the table scroll inside its wrap. */
+  width: 100%;
 }
 .first-screen {
   display: grid;
@@ -1151,6 +1159,11 @@ a:hover {
   .band-follow,
   .tool-stage-inner { grid-template-columns: 1fr; }
   .tool-stage-inner { margin-top: -56px; }
+  /* The stage overlaps 72px of .tool-head plus these extra 56px; the head's
+     104px of bottom padding alone would let the sheet cover the head's last
+     line (the "Last updated" note). Deepen the padding so the overlap only
+     eats padding, never text. */
+  .tool-head { padding-bottom: 168px; }
 }
 
 /* Style select (nickname tool) */
@@ -1219,7 +1232,10 @@ a:hover {
    keeps its own width and stays pinned to the right edge. */
 .section-split {
   display: grid;
-  grid-template-columns: minmax(0, var(--measure)) 300px;
+  /* The aside is pinned right in the .section-inner content box (right edge
+     1276px at 1440px), so a 277px track starts it on the same column line
+     (x=999) as the platform section's aside column. */
+  grid-template-columns: minmax(0, var(--measure)) 277px;
   justify-content: space-between;
   gap: 56px;
   align-items: start;
