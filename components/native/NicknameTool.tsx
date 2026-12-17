@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { checkNames, coupleNicknames, normalizeName, type Nickname } from "@/lib/naming";
-import { postEvent } from "@/lib/funnel";
+import { newJobId, postEvent } from "@/lib/funnel";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 
@@ -78,6 +78,7 @@ export default function NicknameTool({
     setState("working");
     setProgress(8);
     setCopied("");
+    const job = newJobId();
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
@@ -88,9 +89,13 @@ export default function NicknameTool({
       const made = coupleNicknames(liveA, liveB, style);
       setNames(made);
       setState("result");
+      if (made.length === 0) {
+        postEvent("tool_error", { job, tool: "couple-nickname-generator", reason: "empty_result" });
+        return;
+      }
       // The site's own real count of results (shown beside the offer) counts
       // this event, so the nickname tool's results are counted too.
-      postEvent("result", { count: made.length, tool: "couple-nickname-generator" });
+      postEvent("result", { count: made.length, tool: "couple-nickname-generator", job });
     }, 1000);
   };
 

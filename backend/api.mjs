@@ -51,6 +51,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 import { googleConfigured, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { payStatus, payPlans, payCheckout, payReturn, payPortal, payWebhook } from "./pay.mjs";
 import { recentResults } from "./stats.mjs";
+import { settleClientEvents } from "./trial-task.mjs";
 
 /**
  * Whether the caller is a browser navigating (it accepts HTML), as opposed to
@@ -134,9 +135,13 @@ async function siteEvents(request, env) {
   for (const item of list) {
     const name = typeof item?.name === "string" ? item.name : "";
     if (!EVENT_NAME.test(name)) return json(env, { ok: false, error: "invalid_name" }, 400);
+    // trial_task is server-only: it is the site's settled job measurement
+    // (backend/trial-task.mjs), never something a browser may post.
+    if (name === "trial_task") return json(env, { ok: false, error: "reserved_name" }, 400);
     const path = clean(item?.path, 200) || "/";
     const sid = typeof item?.sid === "string" && VISIT_ID.test(item.sid) ? item.sid : null;
-    rows.push({ name, path, props: JSON.stringify(cleanProps(item?.props)), sid });
+    const propsObj = cleanProps(item?.props);
+    rows.push({ name, path, propsObj, props: JSON.stringify(propsObj), sid });
   }
   if (!env.DB) return json(env, { ok: false, error: "storage_unavailable" }, 503);
   await ensureEventsTable(env);
@@ -155,8 +160,12 @@ async function siteEvents(request, env) {
       ).bind(eventId(), row.name, row.path, row.props, now, row.sid, String(env.SHIPSITE_ENVIRONMENT || "production")),
     );
     if (statements.length) await env.DB.batch(statements);
+    // Settle the trial jobs these reports carried (server-only, best-effort).
+    await settleClientEvents(env, rows);
+    // Page-event retention stays 90 days; the settled trial_task rows are
+    // exempt, so a settled job's measurement record survives it.
     await env.DB
-      .prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .prepare("DELETE FROM shipsite_events WHERE occurred_at < ? AND name != 'trial_task'")
       .bind(new Date(Date.now() - 90 * 86_400_000).toISOString())
       .run()
       .catch(() => null);
