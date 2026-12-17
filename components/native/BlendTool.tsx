@@ -12,7 +12,7 @@ import {
 } from "@/lib/naming";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { postEvent } from "@/lib/funnel";
+import { newJobId, postEvent } from "@/lib/funnel";
 import { reportExport } from "@/lib/site-analytics";
 import { attemptId, track } from "@/lib/shipsite-events";
 
@@ -141,7 +141,8 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setSaved([]);
     setCopied("");
     setState("working");
-    postEvent("tool_start", { lane: "browser" });
+    const job = newJobId();
+    postEvent("tool_start", { lane: "browser", job });
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
     const a = normalizeName(liveFilled[0]);
@@ -160,11 +161,12 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
         setError(t.emptyResult);
         setResult([]);
         setState("ready");
+        postEvent("tool_error", { job, reason: "empty_result" });
         return;
       }
       setResult(list);
       setState("result");
-      postEvent("result", { count: list.length });
+      postEvent("result", { count: list.length, job });
     }, 1000);
   };
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
-import { postEvent } from "@/lib/funnel";
+import { newJobId, postEvent } from "@/lib/funnel";
 
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
 
@@ -65,6 +65,7 @@ export default function HashtagTool({
     setState("working");
     setProgress(8);
     setCopied("");
+    const job = newJobId();
     postEvent("tool_start", { lane: "browser" });
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
@@ -76,7 +77,11 @@ export default function HashtagTool({
       const made = weddingHashtags(liveA, liveB, liveSurname);
       setTags(made);
       setState("result");
-      postEvent("result", { count: made.length });
+      if (made.length === 0) {
+        postEvent("tool_error", { job, reason: "empty_result" });
+        return;
+      }
+      postEvent("result", { count: made.length, job });
     }, 1050);
   };
 

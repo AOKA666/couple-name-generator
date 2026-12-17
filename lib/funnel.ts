@@ -22,6 +22,17 @@ function sessionId(): string {
   return sid;
 }
 
+export function newJobId(): string {
+  // A stable id for one logical tool job. The server settles each job once
+  // (INSERT OR IGNORE keyed on it), so network replays cannot double-count.
+  try {
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return Date.now().toString(16).padStart(16, "0").slice(-16);
+  }
+}
+
 export function postEvent(name: string, props?: Record<string, string | number | boolean>): void {
   if (typeof window === "undefined") return;
   try {
