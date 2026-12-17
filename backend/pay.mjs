@@ -108,7 +108,17 @@ async function waffoFetch(env, path, body) {
 }
 
 export function payStatus(env) {
-  return json(env, { keysBound: payKeysBound(env), mode: paymentEnv(env).mode });
+  return json(env, {
+    keysBound: payKeysBound(env),
+    mode: paymentEnv(env).mode,
+    project: env.SHIPSITE_PROJECT_ID ?? "",
+    // Only tiers whose public product id is actually bound: no empty entries.
+    products: Object.fromEntries(
+      Object.entries(PRODUCT_VAR)
+        .map(([tier, varName]) => [tier, env[varName] ?? ""])
+        .filter(([, id]) => id !== ""),
+    ),
+  });
 }
 
 export async function payPlans(request, env) {
@@ -181,7 +191,7 @@ export async function payCheckout(request, env, url) {
   if (!payKeysBound(env)) return page("/pricing/?checkout=not-ready", 302);
   const productId = env[PRODUCT_VAR[tier.id]];
   if (!productId) return page("/pricing/?checkout=not-ready", 302);
-  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}`, metadata: { shipsite_project_id: "prj_fb3c0ce6-ec5", shipsite_tier_id: tier.id } };
+  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}`, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: tier.id } };
   if (tier.intro && !(await hasEverBought(env, account.email, tier.id))) {
     const couponId = env.PAYMENT_COUPON_PRO_INTRO;
     if (couponId) body.couponId = couponId;
@@ -222,7 +232,7 @@ export async function payPortal(request, env, url) {
   if (!account) return page(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
   if (!payKeysBound(env)) return page("/pricing/?portal=not-ready", 302);
   const created = await waffoFetch(env, "/v1/actions/auth/issue-session-token", {
-    storeId: env.PAYMENT_STORE_ID,
+    storeId: env.WAFFO_STORE_ID,
     buyerIdentity: account.email,
     purpose: "portal",
     returnUrl: `${url.origin}/`,
