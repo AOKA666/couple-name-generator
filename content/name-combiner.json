@@ -2,7 +2,7 @@
   "title": "Name Combiner: Blend Two Names Into One",
   "description": "Combine two names into readable, pronounceable portmanteaus in your browser and compare different blending styles for couples and ship names.",
   "h1": "Combine Two Names Into One",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "heroText": "How two names become one readable blend: the four splices, real examples each marked with the splice that built it and a read-aloud test, and how couple names, baby names and group names differ. Run your own pair on the homepage combiner when you are ready.",
   "ctas": [
     {
@@ -11,6 +11,72 @@
     }
   ],
   "sections": [
+    {
+      "id": "mix-two-names-direct-answer",
+      "title": "How to mix two names into one: the direct answer",
+      "body": "To mix names for a couple, keep the start of the first name, add the end of the second, and check the result says in one breath: Ben + Jennifer becomes Bennifer. Whether a search says mix name for couple or names it another way, that one move is the whole method. The [homepage tool](/#blend) is the couple mix name generator that automates it — type both names and it runs every splice in your browser, nothing uploaded, and the ranked candidates appear in seconds."
+    },
+    {
+      "id": "where-to-use-mixed-name",
+      "title": "Where the mixed name goes: everyday address, social bios, wedding tags",
+      "body": "Why mix names together for couples at all? Because a blend is short, private and instantly recognised as yours, and a couple name combiner result lives in the same three places for almost every pair.",
+      "items": [
+        {
+          "title": "Everyday address",
+          "body": "Couples use the blend as the name they actually call each other in texts and group chats — a shared word nobody outside the pair would think to use."
+        },
+        {
+          "title": "Social bios and handles",
+          "body": "Blends are letters only, so they type cleanly into a handle or the first line of a bio. Check the exact spelling is free on the platform before you commit — the most readable blend is usually taken first."
+        },
+        {
+          "title": "Wedding tags",
+          "body": "One step from a name to a tag guests can post: the [wedding hashtag generator](/wedding-hashtag-generator/) wraps the same two names in wedding phrases like forever and says I do."
+        }
+      ]
+    },
+    {
+      "id": "more-real-examples",
+      "title": "Two more real runs: very long names and the same first letter",
+      "body": "Both pairs below came out of the engine the homepage tool runs, the same one that built the table above. They stress the two cases a short example hides: a pair of very long names, where the cut has to keep only a short carry from each, and a pair whose first letters match, where a doubled sound is easy to miss until you say the blend aloud.",
+      "table": {
+        "caption": "Long-name and same-initial pairs, run through the engine",
+        "columns": ["Pair", "Blend", "Splice used", "Read-aloud check"],
+        "rows": [
+          {
+            "cells": ["Alexandra + Maximilian", "Alilian", "Head-to-tail — “Al” + “ilian”", "Say “AL-ih-lee-an”: long on paper, but it flows in one breath"]
+          },
+          {
+            "cells": ["Alexandra + Maximilian", "Alexian", "Head-to-tail — “Alex” + “ian”", "Say “ah-LEK-see-an”: Maximilian survives only as its ending — audible enough for a couple name, thin for a baby name"]
+          },
+          {
+            "cells": ["Marco + Miranda", "Marcanda", "Head-to-tail — “Marc” + “anda”", "Say “mar-CAN-da”: no pause at the join and both names still audible"]
+          },
+          {
+            "cells": ["Marco + Miranda", "Marranda", "Dedup at the doubled r — “Mar” + “randa”", "Say it aloud next to Miranda: it sits one r from sounding like one name, so test it on someone who does not know the pair"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pick-the-main-name",
+      "title": "How to pick the main name: say it three times, send it to a friend, check it isn't taken",
+      "body": "Three steps turn a shortlist of blends into the one mixed name you actually use. Run all three on the top two or three candidates; the one that survives them is the main name, and the runner-up is your backup.",
+      "steps": [
+        {
+          "title": "Say it three times",
+          "body": "Once slowly, once at talking speed, once calling across a room. If the third call collapses into shouting letters, the blend loses."
+        },
+        {
+          "title": "Send it to a friend",
+          "body": "Send the blend with no explanation and ask them to read it back. A friend who spells it right on the first try has confirmed it; one who guesses twice has found the spelling to drop."
+        },
+        {
+          "title": "Check it isn't taken",
+          "body": "Search the blend as a handle and as a hashtag before you commit. If a name collision turns up, take the blend back into the tool and cut one letter differently — a fresh spelling usually clears the collision without losing the sound."
+        }
+      ]
+    },
     {
       "id": "what-is-name-blending",
       "title": "What name combining is, in one sentence",
