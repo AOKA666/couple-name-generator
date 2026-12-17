@@ -131,7 +131,21 @@
     {
       "id": "same-names-example",
       "title": "The same couple, both ways: Olivia + Liam",
-      "body": "Run one couple, Olivia and Liam, through each kind of tool and the difference shows. A portal-style generator, once it has your surname and date, tends toward long full-name tags like #OliviaAndLiam and #OliverWaitNo — #OliviaAndLiamGetHitched-style date and phrase tags built around the wedding day. A name-blind mash tool can return strings that have nothing to do with either name. This page, from the same pair, returns the blends and phrase tags shown in the example hashtags table above: #Liviam, #LiviamSaysIDo, #LiviamForever, #OliviaAndLiamSayIDo and #LiviamTiesTheKnot — every one built from the actual names, ranked, and ready to copy."
+      "body": "Run one couple, Olivia and Liam, through each kind of tool and the difference shows.",
+      "items": [
+        {
+          "title": "A portal-style generator",
+          "body": "Once it has your surname and date, it tends toward long full-name tags like #OliviaAndLiam and #OliverWaitNo — #OliviaAndLiamGetHitched-style date and phrase tags built around the wedding day."
+        },
+        {
+          "title": "A name-blind mash tool",
+          "body": "Can return strings that have nothing to do with either name."
+        },
+        {
+          "title": "This page, from the same pair",
+          "body": "Returns the blends and phrase tags shown in the example hashtags table above: #Liviam, #LiviamSaysIDo, #LiviamForever, #OliviaAndLiamSayIDo and #LiviamTiesTheKnot — every one built from the actual names, ranked, and ready to copy."
+        }
+      ]
     },
     {
       "id": "when-which",
