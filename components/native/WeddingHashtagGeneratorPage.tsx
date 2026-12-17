@@ -15,7 +15,7 @@ type Section = {
 
 /** Sections this long read with the tool's own result beside them, so the eye
  * has something to land on in every screen of prose. */
-const ASIDE_TITLES = new Set(["Choosing a tag guests will use", "How it works"]);
+const ASIDE_TITLES = new Set(["Choosing a tag guests will use", "How the hashtag tool builds your tags"]);
 
 /** Wedding hashtag generator: slim rose band, the tag tool pulled up onto it,
  * an aside of the tool's own notes, then the page's sections. Its own
@@ -54,7 +54,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
           </div>
         </section>
         {sections.map((section) => {
-          const aside = !ASIDE_TITLES.has(section.title ?? "") ? null : section.title === "How it works" ? (
+          const aside = !ASIDE_TITLES.has(section.title ?? "") ? null : section.title === "How the hashtag tool builds your tags" ? (
             <aside className="section-aside">
               <figure className="aside-figure">
                 <figcaption>Worked example</figcaption>
