@@ -1,39 +1,185 @@
 {
   "title": "Refund Policy – Couple Name Generator",
-  "description": "How refunds work on Couple Name Generator: 14 days from your first charge for a full refund, credit packs refundable while runs are unused.",
-  "h1": "Refund Policy",
-  "heroText": "The paid plans here buy AI naming runs and nothing else, so the refund terms are short: ask within 14 days of your first charge and a monthly plan is refunded in full; credit packs are refundable while their runs are still unused. The free tools on this site never cost anything and cancelling never touches them.",
-  "ctas": [],
+  "description": "Refund policy on Couple Name Generator: ask within 14 days of your first charge for a plan, and credit packs are refundable while their runs are unused.",
+  "h1": "Refund Policy – Couple Name Generator",
+  "heroText": "This is the refund policy for Couple Name Generator's paid plans. It sets out what a monthly plan and a credit pack can get back, how to send a request, and who handles the money.",
+  "ctas": [
+    {
+      "label": "Ask for a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "monthly-plans",
-      "title": "Monthly plans",
-      "body": "Ask for a refund within 14 days of your first charge for a plan and it is refunded in full. After 14 days a monthly plan is not refunded, but you can cancel it at any time from the billing portal: cancelling stops the next renewal and the plan stays active until the end of the period you have already paid for. The link to the billing portal is on the [pricing page](/pricing/)."
+      "id": "what-this-covers",
+      "title": "What this policy covers",
+      "body": "This refund policy covers the paid plans on Couple Name Generator. The plans buy AI naming runs and nothing else.",
+      "items": [
+        {
+          "title": "The free tools cost nothing",
+          "body": "The name combiner that gives you blend names from two first names, the couple nickname tool and the wedding hashtag tool run on your own device."
+        },
+        {
+          "title": "Cancelling does not touch them",
+          "body": "Cancelling a plan changes nothing about the free tools. They keep working with or without a plan, and there is nothing to refund because nothing was charged."
+        },
+        {
+          "title": "Ready to write?",
+          "body": "The [refund request checklist](/refund/) sets out what to gather and where to send it."
+        }
+      ]
+    },
+    {
+      "id": "monthly-and-yearly-plans",
+      "title": "Monthly and yearly plans",
+      "body": "A plan is refunded in full when you ask within 14 days of your first charge.",
+      "items": [
+        {
+          "title": "Inside 14 days",
+          "body": "Ask within 14 days of the first charge on the plan and the full amount is refunded. The clock runs from the first charge, whichever amount that charge was."
+        },
+        {
+          "title": "After 14 days",
+          "body": "No refund. You can still cancel the plan at any time from the billing portal."
+        },
+        {
+          "title": "What cancelling does",
+          "body": "Cancelling stops the next renewal while the plan stays active until the end of the period you have already paid for. The portal link sits on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Yearly charges",
+          "body": "Pro and Studio are also billed as a single charge for the year. Name that plan and the date of the charge in your request, and it is read against these same terms."
+        }
+      ]
     },
     {
       "id": "credit-packs",
       "title": "Credit packs",
-      "body": "A one-time credit pack is refundable while its AI naming runs are still unused. Once any run from the pack has been spent the pack is used and cannot be refunded, and the credits never expire while they remain."
-    },
-    {
-      "id": "free-tools",
-      "title": "The free tools",
-      "body": "Every free tool on this site — blending names, nicknames and wedding hashtags — is free, runs on your own device and is never billed. Cancelling a plan changes nothing about them: they keep working with or without a plan, and there is nothing to refund because nothing was charged."
+      "body": "A pack is refundable while its AI naming runs are still unused.",
+      "items": [
+        {
+          "title": "An unused pack",
+          "body": "The full amount is refunded as long as not one run from the pack has been spent."
+        },
+        {
+          "title": "A partly used pack",
+          "body": "Once a run is spent the pack counts as used and cannot be refunded. Count what is left before you write."
+        },
+        {
+          "title": "Credits do not expire",
+          "body": "While the runs remain, they never expire. Unused credits are not lost to a deadline."
+        }
+      ]
     },
     {
       "id": "how-to-ask",
       "title": "How to ask",
-      "body": "Send the request through the form on the [contact page](/contact/), with the email address you bought with and the plan or pack you paid for. The plan details are also in your billing portal, where you can cancel directly."
+      "body": "Requests come through the site's own message form.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you bought with, the plan or pack, and the date of the charge. That is enough to match the request to the billing record."
+        },
+        {
+          "title": "Where to write",
+          "body": "Use the form on the [contact page](/contact/); it reaches the person who runs the site and needs no account."
+        },
+        {
+          "title": "One request is enough",
+          "body": "One message covers a plan or a pack. If you bought both, write about them separately so each one can be read on its own."
+        }
+      ]
     },
     {
-      "id": "other-terms",
-      "title": "Other terms",
-      "body": "Payment is handled by Waffo under its own terms; this site receives the billing status, not your card details. This policy sits alongside the [terms of use](/terms/) and the [privacy policy](/privacy/), and it may change: the version on this page is the one that applies."
+      "id": "payment-and-other-terms",
+      "title": "Payment and other terms",
+      "body": "Payment is handled by Waffo under its own terms; this site receives the billing status, not your card details.",
+      "items": [
+        {
+          "title": "Where the money goes",
+          "body": "The payment provider sends the refund back to the card or account you paid with, so it lands where you expect it."
+        },
+        {
+          "title": "Card details stay out of it",
+          "body": "The site never sees a card number, an expiry date or a security code, and no request needs them."
+        },
+        {
+          "title": "Where this policy sits",
+          "body": "It applies alongside the [terms of use](/terms/) and the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "If this page changes",
+          "body": "The version on this page is the one that applies."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I have to cancel my plan before I ask for a refund?",
+      "answer": "No. Cancelling and refunding are separate steps. Cancelling happens in the billing portal; a refund request is read on its own, so you can send one without touching the plan first."
+    },
+    {
+      "question": "Can I see what I bought and when?",
+      "answer": "Yes. The billing portal lists the plan you bought and its billing details, and the portal link sits on the pricing page. Sign in with the Google account you bought with to open it once paid plans go on sale."
+    },
+    {
+      "question": "What is the difference between a refund and a chargeback?",
+      "answer": "A refund is money the payment provider sends back to you after you ask; a chargeback is a dispute you raise with your bank or card issuer. They are separate routes and separate clocks. If you are claiming with your bank as well, say so in your message so the two records do not contradict each other."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://couplenamegenerator.online/refunds/",
+        "url": "https://couplenamegenerator.online/refunds/",
+        "name": "Refund Policy – Couple Name Generator",
+        "description": "Refund policy on Couple Name Generator: ask within 14 days of your first charge for a plan, and credit packs are refundable while their runs are unused.",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/refunds/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I have to cancel my plan before I ask for a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cancelling and refunding are separate steps. Cancelling happens in the billing portal; a refund request is read on its own, so you can send one without touching the plan first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see what I bought and when?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The billing portal lists the plan you bought and its billing details, and the portal link sits on the pricing page. Sign in with the Google account you bought with to open it once paid plans go on sale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a refund and a chargeback?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A refund is money the payment provider sends back to you after you ask; a chargeback is a dispute you raise with your bank or card issuer. They are separate routes and separate clocks. If you are claiming with your bank as well, say so in your message so the two records do not contradict each other."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

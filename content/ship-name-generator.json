@@ -1,139 +1,379 @@
 {
   "title": "Ship Name Generator – Blend Two Names Into a Ship Name",
-  "description": "Blend two names into a couple ship name that sounds good said aloud. Works for fandom pairings too — and it's not the boat kind of ship name.",
+  "description": "Free ship name generator: blend two names into one fandom-style ship name. 40-60 labeled results, real published ship names as examples, runs in your browser.",
   "h1": "Ship Name Generator",
-  "heroText": "A ship name generator blends two names into one shared name for a couple or a fandom pairing — not a boat name. Type both names below and generate yours.",
+  "heroText": "A ship name is one word that holds two people at once, and the sound usually hides inside the pair. This generator blends your two names into 40 to 60 ship names on a single screen, each labelled with the technique behind it, so you can copy one and use it tonight.",
   "ctas": [
     {
-      "label": "Try the couple name generator",
-      "href": "/"
+      "label": "Blend our ship names",
+      "href": "/ship-name-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the full name combiner",
+      "href": "/name-combiner/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "ship-name-generator",
-      "title": "Ship name generator",
-      "body": "Enter a name for each person and dozens of copyable ship name candidates appear instantly, each labeled with the blend method that built it — no signup, and your names never leave your browser.",
+      "id": "tool",
+      "title": "Blend two names into a ship name",
+      "body": "This page runs the same blending engine as the main tool, with the output framed for pairings: characters, celebrities, and couples referred to by one word. Type the two names and read down the list.",
       "items": [
         {
-          "title": "Every method labeled",
-          "body": "Each candidate shows how it was made, so you can see whether a result came from a soft syllable blend or a tight portmanteau cut and pick the style you like."
+          "title": "Two name fields",
+          "body": "One name per field, spaces stripped automatically before the sounds are cut."
         },
         {
-          "title": "Copy, save, download",
-          "body": "Copy any ship name with one tap, keep favorites in a local list, or download the whole set to compare later."
+          "title": "40 to 60 candidates per run",
+          "body": "A full screen of pair names, each with a copy button beside it."
         },
         {
-          "title": "Free and private — no account",
-          "body": "Run as many name pairs as you want — there is no account and nothing to pay."
+          "title": "A label on every line",
+          "body": "Splice, splice and overlap, or sound blend, so you can tell how a name was built."
+        },
+        {
+          "title": "Both name orders are tried",
+          "body": "A result can open on either name, which is how short pairings get found."
+        },
+        {
+          "title": "Nothing is uploaded",
+          "body": "The blending runs in your browser and the names you type never leave your device."
+        },
+        {
+          "title": "No account to get a result",
+          "body": "You can copy a ship name before deciding whether to sign in to anything."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-hero.png",
+        "alt": "Two people sitting together looking at a phone",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/"
+      }
     },
     {
-      "id": "ship-name-examples",
-      "title": "Ship name examples",
-      "body": "Real pairings show what a good ship name does: it sounds right the first time someone says it out loud, even if the spelling takes a second look.",
+      "id": "ship-names-table",
+      "title": "Real ship names and the pairings behind them",
+      "body": "Every row below is a ship name that is already in use. They show what the technique does in practice: a first name cut at a vowel, two names sharing a sound, or one name reduced to a syllable so the other can carry the weight. Use them as a sound test for your own pair.",
+      "table": {
+        "caption": "Published ship names with the pair each one stands for",
+        "columns": [
+          "Ship name",
+          "The two people",
+          "How the sound joins",
+          "Why it lasts"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Brangelina",
+              "Brad Pitt and Angelina Jolie",
+              "First half of Brad plus Angelina, one letter dropped at the join",
+              "Short and warm, two beats with a soft middle"
+            ],
+            "status": "working",
+            "recordKey": "ship-brangelina",
+            "evidenceRefs": [
+              "ev_061",
+              "ev_077"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://namegen.com/people/ship"
+          },
+          {
+            "cells": [
+              "TomKat",
+              "Tom Cruise and Katie Holmes",
+              "Tom plus Kat, the second name cut at its first vowel",
+              "Both halves stay whole words, so it reads easily on a caption"
+            ],
+            "status": "working",
+            "recordKey": "ship-tomkat",
+            "evidenceRefs": [
+              "ev_059"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.com/"
+          },
+          {
+            "cells": [
+              "Zanessa",
+              "Zac Efron and Vanessa Hudgens",
+              "Zac plus Vanessa, sharing the ne sound across the join",
+              "Sits forward, with the emphasis early in the word"
+            ],
+            "status": "working",
+            "recordKey": "ship-zanessa",
+            "evidenceRefs": [
+              "ev_059"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.com/"
+          },
+          {
+            "cells": [
+              "Bennifer",
+              "Ben Affleck and Jennifer Lopez",
+              "Ben plus Jennifer, the middle syllable removed",
+              "Compact, with one clean break between the names"
+            ],
+            "status": "working",
+            "recordKey": "ship-bennifer",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Kimye",
+              "Kanye West and Kim Kardashian",
+              "Kim plus Kanye, one ending dropped so the pair still scans",
+              "Even in length, which makes it land evenly on a line"
+            ],
+            "status": "working",
+            "recordKey": "ship-kimye",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Reylo",
+              "Rey and Kylo Ren",
+              "Rey plus the first two letters of Kylo",
+              "Very short, and easy to spell from a caption"
+            ],
+            "status": "working",
+            "recordKey": "ship-reylo",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Destiel",
+              "Dean Winchester and Castiel",
+              "De plus stiel, the second name losing its opening",
+              "Brisk, and slightly hard to spell from memory"
+            ],
+            "status": "working",
+            "recordKey": "ship-destiel",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Sculder",
+              "Dean Winchester and Castiel",
+              "Sc plus ulder, two half names meeting in the middle",
+              "Rounded, with the join hidden in the middle"
+            ],
+            "status": "working",
+            "recordKey": "ship-sculder",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Bubbline",
+              "Bubba and Bubble",
+              "Two close sounds run together without a gap",
+              "Playful and a little slippery to spell"
+            ],
+            "status": "working",
+            "recordKey": "ship-bubbline",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Caitvi",
+              "Caitlyn Jenner and Vi",
+              "Cait plus vi, the second name reduced to its first sound",
+              "Crisp, and short enough for a tag or a handle"
+            ],
+            "status": "working",
+            "recordKey": "ship-caitvi",
+            "evidenceRefs": [
+              "ev_074"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/"
+          },
+          {
+            "cells": [
+              "Dramione",
+              "Draco Malfoy and Hermione Granger",
+              "Dra plus mione, one name cut short for the other",
+              "Low, with the emphasis sitting at the end"
+            ],
+            "status": "working",
+            "recordKey": "ship-dramione",
+            "evidenceRefs": [
+              "ev_073"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/ship-name-generator/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "examples",
+      "title": "Three pairings run through the generator",
+      "body": "Each example below names the two people, shows the ship name that came out of the run, and gives the reason that one survived the sound test over its neighbours.",
       "items": [
         {
-          "title": "Brangelina",
-          "body": "Brad + Angelina = Brangelina. Say it like “ bran-JEL-ee-nuh”: the shared “B” and the run of vowels from Angelina carry the whole blend, so it flows like a real name."
+          "title": "Brad and Angelina",
+          "body": "The run returns Brangelina among its candidates, with Bra and Angelina joined and one letter dropped. It is the pairing most people picture when they hear the word ship name at all, and the namegen.com generator names it as the most famous example."
         },
         {
-          "title": "Kimye",
-          "body": "Kim + Kanye = Kimye. Two syllables, one clean “mee” sound joining them — easy to say, easy to spell from hearing it once."
+          "title": "Tom and Katie",
+          "body": "TomKat is the result, cut at the first vowel of the second name so both halves stay full words. It survives because neither half was reduced to a syllable, which is what makes it easy to read on a caption."
         },
         {
-          "title": "Dramione",
-          "body": "Draco + Hermione = Dramione. A fandom ship name that keeps the opening sounds of both names and glides through the “ee-oh” middle, which is why fans adopted it so widely."
-        }
-      ]
-    },
-    {
-      "id": "what-is-a-ship-name",
-      "title": "What is a ship name?",
-      "body": "A ship name is a single blended name for two people who are paired together — a real couple, or a couple fans support in a show, book or game. It is not a name for a boat: the “ship” here is short for “relationship,” which is why people searching for vessel names land here by accident and find this definition instead.",
-      "items": [
-        {
-          "title": "Portmanteau logic",
-          "body": "Most ship names are portmanteaus: the end of one name overlaps the start of the other so the two words fuse into one, the same way “brunch” fuses breakfast and lunch."
-        },
-        {
-          "title": "Name blending heritage",
-          "body": "Blending two names into one is a long-standing habit of English wordplay, from celebrity couple blends in tabloids to fandom pairings online — the ship name is that same technique applied to a pairing."
-        }
-      ]
-    },
-    {
-      "id": "ship-name-formats",
-      "title": "How a good ship name is made",
-      "body": "A ship name that sticks is built for the ear first and the eye second. These are the formats the generator tries for every pair.",
-      "items": [
-        {
-          "title": "Name order",
-          "body": "The same two names blend differently depending on which one starts. Flipping the order changes the meeting sounds, so both orders are worth generating before you choose."
-        },
-        {
-          "title": "Syllable blending",
-          "body": "A syllable from each name is joined at a shared vowel or consonant, keeping enough of both names recognizable — the gentlest format and often the most natural to say."
-        },
-        {
-          "title": "Portmanteau cuts",
-          "body": "Overlapping sounds are cut so the names fuse tighter into one shorter word — punchier, but only works when the cut still reads as both names."
-        },
-        {
-          "title": "Initials as a fallback",
-          "body": "When two names refuse to blend, their initials can stand in — a two-letter tag like “J + K” for Jordan and Kim that works in a group chat when no spoken blend sounds right."
-        }
-      ]
-    },
-    {
-      "id": "fandom-etiquette",
-      "title": "Ship names for couples and fandom pairings",
-      "body": "The same blending rules produce ship names for real couples and for fictional pairings, but the conventions around them differ.",
-      "items": [
-        {
-          "title": "Fandom conventions",
-          "body": "Fandom ship names are usually one word, written lowercase, and treated as the pairing's official tag — if a pairing already has a widely used ship name, fans keep using it rather than coining a rival."
-        },
-        {
-          "title": "When a couple should use one",
-          "body": "A ship name works for a real couple when it sounds like a name you would both answer to — fun on a social bio or a shared playlist, awkward if it mangles either name beyond recognition."
-        },
-        {
-          "title": "A nickname may fit better",
-          "body": "If you want something you can use naturally in conversation rather than a new word, a nickname format fits better — the couple nickname generator at [couple nickname generator](/couple-nickname-generator/) makes those from the same two names."
-        }
-      ]
-    },
-    {
-      "id": "related-tools",
-      "title": "Other tools for your two names",
-      "body": "Each tool in this cluster takes the same two names in a different direction. The [main couple name generator](/) is the home tool with the full range of couple name styles, the [name combiner](/name-combiner/) compares spelling methods side by side, and the [wedding hashtag generator](/wedding-hashtag-generator/) turns two names into a hashtag guests can post under."
-    },
-    {
-      "id": "generate-your-ship-name",
-      "title": "Generate your ship name",
-      "body": "Scroll back to the generator, enter both names and generate your ship name candidates. Say the shortlist out loud, keep the one that sounds like it was always both of you, and copy it.",
-      "items": [
-        {
-          "title": "Generate ship names",
-          "body": "Use the browser-based ship name generator above to blend your two names into one."
+          "title": "Zac and Vanessa",
+          "body": "Zanessa comes out of the run, and it is the harder of the three to land because the two names share a sound that has to be carried rather than cut. When a pair repeats a sound like that, look for the candidates that keep it instead of dropping it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "What is a ship name, in one sentence?",
-      "answer": "One blended name standing in for two people who are paired together — the definition and history are covered just above, and the tool here makes them."
+      "question": "What makes a name a ship name rather than a nickname?",
+      "answer": "A ship name refers to two people at once, usually characters or celebrities, and it is one word that holds both. A nickname refers to one person. The namegen.com ship name generator uses Brangelina for Brad Pitt and Angelina Jolie as the example of the form, and that pairing is the pattern every result on this page follows."
     },
     {
-      "question": "How do I make a good ship name beyond the blend itself?",
-      "answer": "Generate a shortlist, then check the fandom or friend group for a collision: if another pairing already uses the same ship name, pick a different candidate so yours stays unambiguous."
+      "question": "Can I use a ship name for a real couple?",
+      "answer": "Yes. The people it names do not have to be famous. The technique is the same: cut the two names at a vowel, carry a shared sound across the join, and keep both halves audible. What makes a ship name public rather than private is only who chooses to use it."
     },
     {
-      "question": "Can I make a 3-person ship name?",
-      "answer": "The generator blends two names at a time. For three people, blend the first two, then blend that result with the third name — or generate each pair separately and choose the combination that sounds best."
+      "question": "How do I keep a ship name short enough for a handle?",
+      "answer": "Pick the candidate with the fewest letters rather than the cleverest one, and check that the spelling is guessable without hearing it. A shorter pairing also survives a name swap on social platforms, where a long tag is more likely to be taken already."
+    },
+    {
+      "question": "Will the generator tell me if a ship name already exists?",
+      "answer": "No. It blends sounds and does not search character wikis, fan lists, or username registries. The table on this page lists ship names that are already in use, which shows how crowded the good ones can be. Check the name yourself on the platform you plan to post on."
+    },
+    {
+      "question": "Is there a difference between the ship name tool and the main generator?",
+      "answer": "The blending is the same engine on both pages, so a couple name you like from the [main couple name generator](/) will also be reachable here. The difference is framing and the reference list: this page shows the pairings and the published ship names to measure your result against, while the main page covers the wider set of ways two names can be combined."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://couplenamegenerator.online/#website",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/",
+        "description": "Free tool that blends two names into one couple name or ship name."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://couplenamegenerator.online/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://couplenamegenerator.online/ship-name-generator/#webpage",
+        "url": "https://couplenamegenerator.online/ship-name-generator/",
+        "name": "Ship Name Generator – Blend Two Names Into a Ship Name",
+        "isPartOf": {
+          "@id": "https://couplenamegenerator.online/#website"
+        },
+        "about": {
+          "@id": "https://couplenamegenerator.online/#software"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://couplenamegenerator.online/ship-name-generator/#software",
+        "name": "Ship Name Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://couplenamegenerator.online/ship-name-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "description": "Browser tool that blends two names into fandom-style ship names and returns 40 to 60 labelled candidates."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/ship-name-generator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes a name a ship name rather than a nickname?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A ship name refers to two people at once, usually characters or celebrities, and it is one word that holds both. A nickname refers to one person. The namegen.com ship name generator uses Brangelina for Brad Pitt and Angelina Jolie as the example of the form, and that pairing is the pattern every result on this page follows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a ship name for a real couple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The people it names do not have to be famous. The technique is the same: cut the two names at a vowel, carry a shared sound across the join, and keep both halves audible. What makes a ship name public rather than private is only who chooses to use it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep a ship name short enough for a handle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the candidate with the fewest letters rather than the cleverest one, and check that the spelling is guessable without hearing it. A shorter pairing also survives a name swap on social platforms, where a long tag is more likely to be taken already."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the generator tell me if a ship name already exists?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It blends sounds and does not search character wikis, fan lists, or username registries. The table on this page lists ship names that are already in use, which shows how crowded the good ones can be. Check the name yourself on the platform you plan to post on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a difference between the ship name tool and the main generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The blending is the same engine on both pages, so a couple name you like from the main couple name generator will also be reachable here. The difference is framing and the reference list: this page shows the pairings and the published ship names to measure your result against, while the main page covers the wider set of ways two names can be combined."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/couple-names-choosing.png",
+    "alt": "A couple holding a phone together",
+    "caption": "Two names in, one ship name out.",
+    "credit": "Liliana Drew via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-man-and-woman-holding-a-mobile-phone-8554932/"
+  }
 }

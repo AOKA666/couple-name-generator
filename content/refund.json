@@ -1,0 +1,218 @@
+{
+  "title": "Refund Request – Couple Name Generator",
+  "description": "Refund request guide for Couple Name Generator plans and packs: what to gather, where to send it, and what happens after your message arrives.",
+  "h1": "Refund Request – Couple Name Generator",
+  "heroText": "A refund request travels one way: from you, through the site's own contact form, to the person who runs the site. Before you write, gather four details.",
+  "ctas": [
+    {
+      "label": "Open the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "check-what-you-bought",
+      "title": "Check what you bought first",
+      "body": "Start by finding the purchase. Each row says where that kind of purchase is recorded and what to write about it. Paid plans are not on sale yet while sign-in is being set up, so no purchase has been made yet and there is nothing to look up.",
+      "table": {
+        "caption": "Where each purchase is recorded",
+        "columns": [
+          "What you bought",
+          "Where to see it",
+          "What to write in the request"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free tools",
+              "No purchase to look up",
+              "Nothing — no request needed"
+            ],
+            "status": "working",
+            "recordKey": "purchase-free-tools",
+            "evidenceRefs": [
+              "ev_076"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "cells": [
+              "Pro or Studio plan, billed monthly",
+              "The billing portal on the pricing page once plans go on sale",
+              "The plan name and the date of the charge"
+            ],
+            "status": "working",
+            "recordKey": "purchase-plan-monthly",
+            "evidenceRefs": [
+              "ev_076"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "cells": [
+              "Pro or Studio plan, billed yearly",
+              "The billing portal on the pricing page once plans go on sale",
+              "The plan name and the date of the single yearly charge"
+            ],
+            "status": "working",
+            "recordKey": "purchase-plan-yearly",
+            "evidenceRefs": [
+              "ev_076"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          },
+          {
+            "cells": [
+              "100 AI Runs Pack or 300 AI Runs Pack",
+              "The billing portal on the pricing page once packs go on sale",
+              "The pack name and how many runs are left"
+            ],
+            "status": "working",
+            "recordKey": "purchase-credit-pack",
+            "evidenceRefs": [
+              "ev_076"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "what-to-gather",
+      "title": "What to gather before you write",
+      "body": "The form asks for nothing special, but four details make a request answerable.",
+      "items": [
+        {
+          "title": "The email address you paid with",
+          "body": "It is what a request is matched by. Use the same address you bought with."
+        },
+        {
+          "title": "The plan or the pack",
+          "body": "Pro, Studio, the 100 AI Runs Pack or the 300 AI Runs Pack. What each one includes is listed on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "The date of the charge",
+          "body": "One line: the day, or the month, the payment went through."
+        },
+        {
+          "title": "What the runs were used for",
+          "body": "A line about the project — the wedding announcement you were building, for instance — helps the request be read at a glance."
+        }
+      ]
+    },
+    {
+      "id": "send-the-request",
+      "title": "Send the request",
+      "body": "Three steps, and none of them needs an account.",
+      "steps": [
+        {
+          "title": "Open the contact form",
+          "body": "The message form on the [contact page](/contact/) reaches the person who runs this site, and it works without an account."
+        },
+        {
+          "title": "Say what it is",
+          "body": "Put the refund request in the first lines, then the details you gathered."
+        },
+        {
+          "title": "Watch for the reply",
+          "body": "The answer comes by email to the address the request was sent from, so keep that inbox handy."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Two things follow a refund request, and neither needs a second step from you.",
+      "items": [
+        {
+          "title": "The policy decides the outcome",
+          "body": "The [refund policy](/refunds/) holds the window, the pack rules and what cancelling does. It is short."
+        },
+        {
+          "title": "The money returns to the card you paid with",
+          "body": "The payment provider that took the payment sends it back, so it lands on the card or account you used."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long does a refund take?",
+      "answer": "This policy sets no fixed number of days, so no promise is made here. The request goes to the person who runs the site, who answers by email, and the payment provider moves the money once the request is confirmed."
+    },
+    {
+      "question": "Do I need an account to ask for a refund?",
+      "answer": "No. Browsing the free tools and sending a message never asks for one. Signing in happens at the payment step, where the runs you buy are attached to an account you control."
+    },
+    {
+      "question": "What if I cannot remember the email address I bought with?",
+      "answer": "Write anyway with what you remember: an approximate date, the plan or pack name and the amount you paid. Say in the message that the address may have changed, and the reply can follow the one you can read."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://couplenamegenerator.online/refund/",
+        "url": "https://couplenamegenerator.online/refund/",
+        "name": "Refund Request – Couple Name Generator",
+        "description": "Refund request guide for Couple Name Generator plans and packs: what to gather, where to send it, and what happens after your message arrives.",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/refund/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does a refund take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This policy sets no fixed number of days, so no promise is made here. The request goes to the person who runs the site, who answers by email, and the payment provider moves the money once the request is confirmed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to ask for a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Browsing the free tools and sending a message never asks for one. Signing in happens at the payment step, where the runs you buy are attached to an account you control."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I cannot remember the email address I bought with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write anyway with what you remember: an approximate date, the plan or pack name and the amount you paid. Say in the message that the address may have changed, and the reply can follow the one you can read."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/couple-names-stationery.png",
+    "alt": "Printed invitation card with a floral design",
+    "caption": "The kinds of names this site makes: invitation, announcement and hashtag.",
+    "credit": "Alexander Mass via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  }
+}

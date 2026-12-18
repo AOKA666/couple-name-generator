@@ -1,39 +1,98 @@
 {
   "title": "Privacy Policy – Couple Name Generator",
-  "description": "How Couple Name Generator handles what you type: free blending never leaves your device, paid AI runs send only your input to the server, and you can ask for deletion.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built to need as little of your data as possible. The free tools run entirely on your own device; the paid AI runs are the only place anything is sent, and then only what you typed.",
+  "description": "What Couple Name Generator does with the names you type, the account details it holds and the payments it records, and how to ask us to delete them.",
+  "h1": "Privacy Policy for Couple Name Generator",
+  "heroText": "This site is run by one person, and the tool is built to need as little as it can from you. Here is what reaches the site, what happens to it, and how to ask us to remove it.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-stays-local",
-      "title": "What never leaves your device",
-      "body": "Name blending, nicknames and wedding hashtags are computed in your browser. The names you type are not uploaded, not logged and not stored anywhere; closing the page erases them. No account is needed for any of it."
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "The site keeps as little as the job needs. These are the only things that reach it.",
+      "items": [
+        {
+          "title": "The names you type",
+          "body": "The two names you enter are used to build the recipe list you see. They are not sold, and they are not shared with advertisers."
+        },
+        {
+          "title": "Your account",
+          "body": "If you sign in, we hold the email address you signed up with, the recipes you save as favourites, and the plan and payment history tied to that account."
+        },
+        {
+          "title": "Payments",
+          "body": "Card details are entered on the payment provider's checkout, so a card number never reaches this site. We see the plan, the amount and whether the payment went through."
+        },
+        {
+          "title": "Visit records",
+          "body": "Basic records show which pages are used and which fail, so we can fix what breaks. They carry nothing you typed into the tool."
+        }
+      ]
     },
     {
-      "id": "what-is-sent",
-      "title": "What a paid AI run sends",
-      "body": "When you buy and use an AI naming run, the input you give that run is sent to this site's server to produce the result. It is used to fulfil that run and is not sold or shared. Your payment is processed by Waffo under its own privacy terms; this site receives the billing status, not your card details."
+      "id": "what-we-do-not-do",
+      "title": "What we do not do",
+      "body": "Two things stay true whatever plan you are on.",
+      "items": [
+        {
+          "title": "No selling of personal data",
+          "body": "We do not sell, rent or trade your personal data, and there is no advertising tracker on the tool page."
+        },
+        {
+          "title": "No affiliation claims",
+          "body": "This site is independent. It is not affiliated with, sponsored by or endorsed by any couple, brand, game or fandom it mentions."
+        }
+      ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask what we hold, ask us to correct it, or ask us to delete it.",
+      "items": [
+        {
+          "title": "Ask what we hold",
+          "body": "Write through the [contact page](/contact/) with the email address you signed up with and we will tell you what is tied to it."
+        },
+        {
+          "title": "Ask us to delete",
+          "body": "We will remove your account and the recipes saved in it on request. Records we must keep for an accounting obligation stay only for as long as that obligation lasts."
+        },
+        {
+          "title": "Ask about a payment",
+          "body": "A payment itself is recorded by the provider. We can confirm which plan and amount were charged to your email address, but we never see card numbers."
+        }
+      ]
     },
     {
       "id": "cookies",
-      "title": "Cookies and local storage",
-      "body": "The site keeps your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. Details are in the [cookie policy](/cookies/)."
+      "title": "Cookies",
+      "body": "The files your browser stores for this site are listed in the [cookie policy](/cookies/), including which ones you can block without losing the tool."
     },
     {
-      "id": "your-requests",
-      "title": "Your requests",
-      "body": "You can ask what data is held about you, ask for it to be corrected or deleted, or withdraw consent, through the form on the [contact page](/contact/). Include the email address on the account so the request can be matched to it."
+      "id": "policy-changes",
+      "title": "Changes to this policy",
+      "body": "This policy was last updated on 18 December 2026. When it changes, the new text and a new date are published on this page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy"
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Couple Name Generator",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://couplenamegenerator.online/privacy/"
+          }
+        ]
+      }
+    ]
   }
 }

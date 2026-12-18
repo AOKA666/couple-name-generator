@@ -1,34 +1,92 @@
 {
-  "title": "Terms of Use – Couple Name Generator",
-  "description": "The ground rules for using Couple Name Generator: free device-side tools, acceptable use and the site's independent status.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you accept these terms. In short: the tools are free and run on your device and come without warranty; and the site is independent of every brand or person its pages mention.",
+  "title": "Terms of Service – Couple Name Generator",
+  "description": "The rules for using the name combiner and the paid plans: what you may do with generated names, what a plan buys, and what we do not promise.",
+  "h1": "Terms of Service for Couple Name Generator",
+  "heroText": "Couple Name Generator is an independent site run by one person. These terms cover the pages and the tool on this domain.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Couple Name Generator blends names and generates related names and hashtags. Every tool on the site is free and runs entirely in your browser on your own device: nothing you type is sent to a server. Results are suggestions: you are responsible for checking a name or handle before you use it."
+      "id": "using-this-site",
+      "title": "Using this site",
+      "body": "The tool is free to run and the pages are free to read. A few rules keep it usable for everyone.",
+      "items": [
+        {
+          "title": "Your use",
+          "body": "You can use the name combiner and read every page for yourself, your family and your friends. Please do not resell generated names as a service, scrape the pages at scale, or use the site to make content that targets anyone."
+        },
+        {
+          "title": "The recipes",
+          "body": "Generated names are suggestions. Check a name before you print it on stationery, publish it, or use it as a handle, because a recipe can collide with a surname, a brand or an existing fandom label."
+        }
+      ]
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the site to harass or impersonate real people, to generate names intended to deceive, or to abuse the free tools. You may use every tool as often as you like; nothing is metered and no account is needed."
+      "id": "accounts-and-plans",
+      "title": "Accounts and plans",
+      "body": "Paid plans are subscriptions or one-time packs, billed by our payment provider. What each plan includes and costs is set out on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "What you buy",
+          "body": "A subscription renews on its billing period. A one-time pack is paid for once and does not renew. The run allowance and favourite limits for each are on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "When something goes wrong",
+          "body": "If a plan you paid for stops working, write through the [contact page](/contact/) with the plan name and the date of the charge. Refunds follow the [refund policy](/refunds/)."
+        }
+      ]
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any brand, celebrity, fandom or platform named in its examples or guides; those names appear only as factual references, such as widely known blended pair names."
+      "id": "no-warranty",
+      "title": "What we do not promise",
+      "body": "The site is provided as it is, without a promise that any recipe will be free to use or free of collisions.",
+      "items": [
+        {
+          "title": "Availability",
+          "body": "We aim to keep the tool working, but we do not guarantee that it will be available at every moment or that a recipe will suit every use."
+        },
+        {
+          "title": "Names belong to people",
+          "body": "This site is not affiliated with, sponsored by or endorsed by any couple, brand, game or fandom named in the results. Names belong to the people who carry them."
+        }
+      ]
     },
     {
-      "id": "liability",
-      "title": "Liability and changes",
-      "body": "The service is provided as is. The site is not liable for decisions made on the basis of a generated name, or for losses arising from handles or hashtags you publish. These terms and the [privacy policy](/privacy/) may change; the version on this page is the one that applies. A paid plan can be managed or cancelled at any time from the billing portal, reached through the Manage or cancel your plan link on the [pricing page](/pricing/); cancelling stops the next renewal and the plan stays active until the end of the period already paid for. Refunds follow the [refund policy](/refunds/) and the terms above."
+      "id": "your-content-and-privacy",
+      "title": "Your data and your privacy",
+      "body": "How the site handles the names you type and any account data is set out in the [privacy policy](/privacy/), and the cookies it sets are listed in the [cookie policy](/cookies/)."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "These terms were last updated on 18 December 2026. If they change, the new text and a new date are published here.",
+      "items": [
+        {
+          "title": "Reach us",
+          "body": "Questions about these terms go to the owner through the [contact page](/contact/)."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use"
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Couple Name Generator",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://couplenamegenerator.online/terms/"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,50 +1,149 @@
 {
-  "title": "Contact Couple Name Generator",
-  "description": "Write to the owner of Couple Name Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "title": "Contact – Couple Name Generator",
+  "description": "Send the site owner a message about a blend result that looks wrong, a missing feature, a plan or billing question, or a privacy and deletion request.",
   "h1": "Contact Couple Name Generator",
-  "heroText": "The message form below reaches the site's owner directly. Whatever you write stays on this site and is read by the person who runs it.",
+  "heroText": "The message form below reaches the person who runs Couple Name Generator. Whatever you write stays on this site, and it is read by that owner rather than by a support queue.",
   "ctas": [
     {
-      "label": "Write a message",
+      "label": "Send a message",
       "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "The form is for anything about this site: a blend result that looks wrong, a name pattern you wish it handled, or a privacy request.",
+      "body": "The form reaches the person who runs this site, so anything about the tool can go through it. Pick the kind of message that fits what you need, and put the detail that section asks for underneath.",
       "items": [
         {
-          "title": "A wrong or odd result",
-          "body": "Include the two names you entered and the result you expected instead. That is what makes the case reproducible."
+          "title": "A result that looks wrong",
+          "body": "Tell us which pairing produced it and what you expected to come out instead."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what you typed. Feature requests shape the next version of the blending."
+          "title": "A blend the tool does not handle",
+          "body": "Describe the case you tried, such as a surname pair or two names that share a sound."
         },
         {
-          "title": "A privacy request",
-          "body": "Say which tool you used and include the email address you want the reply at, and what you want done: a correction to a page, or deletion of your data."
+          "title": "A plan or billing question",
+          "body": "Ask about a charge on your account. The [plans page](/pricing/) already lists every option and price, so start there if the answer is there."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which tool you used and what you want done with the data you gave it."
         }
-      ],
-      "image": {
-        "src": "/images/couple-names-writing.png",
-        "alt": "A person writing notes in a notebook",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/"
-      }
+      ]
     },
     {
-      "id": "not-handled",
+      "id": "what-to-include",
+      "title": "What to include so the message can be acted on",
+      "body": "Every message below needs one thing: enough detail for the owner to see what you saw. Anything you send stays on this site and is read by that owner.",
+      "items": [
+        {
+          "title": "The two names you typed",
+          "body": "Both names, exactly as you entered them, so the run can be reproduced."
+        },
+        {
+          "title": "The result and what you expected",
+          "body": "The line that came out and the line you were hoping for. That difference is the whole report."
+        },
+        {
+          "title": "Your email address",
+          "body": "The address you want the reply sent to, if you are asking about an account, a charge or your data."
+        },
+        {
+          "title": "The date of a charge",
+          "body": "For a billing question, the date and the amount, which is what a payment provider needs to locate the record."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
       "title": "What this site cannot help with",
-      "body": "Couple Name Generator is an independent site with no connection to any brand, couple or fandom you may read about here. It cannot help with another site's tools or results, with disputes that belong to a payment provider's own process, or with requests sent without enough detail to act on. For the legal ground rules, see the [terms of use](/terms/) and the [privacy policy](/privacy/)."
+      "body": "Couple Name Generator is an independent site. It has no connection to any brand, couple or fandom you may read about here, and it does not answer for anyone else's tool or results.",
+      "items": [
+        {
+          "title": "Another site's tools or results",
+          "body": "A blend produced on a different site is outside anything this one can check or correct."
+        },
+        {
+          "title": "Disputes that belong to a payment provider",
+          "body": "A charge made through a hosted checkout is handled by that provider's own process, not by this form."
+        },
+        {
+          "title": "Messages with nothing to act on",
+          "body": "A note that names no pairing, no result and no account cannot be turned into a fix."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What happens next",
+      "body": "The message reaches the owner of this site, who reads it. There is no ticket number and no support desk, so keep any exchange on this page as the record of what was asked.",
+      "items": [
+        {
+          "title": "Tool problems get acted on first",
+          "body": "A wrong result or a missing case is a bug report about the generator, and that is the kind of message that changes the tool."
+        },
+        {
+          "title": "Privacy requests are answered in writing",
+          "body": "A request about your data is answered by email, so the address you give is the one the answer goes to."
+        },
+        {
+          "title": "Ground rules live in the legal pages",
+          "body": "The [terms of use](/terms/) and the [privacy policy](/privacy/) set what happens to a message and to the data behind it."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Couple Name Generator"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://couplenamegenerator.online/#website",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/",
+        "description": "Free tool that blends two names into one couple name."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://couplenamegenerator.online/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/"
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://couplenamegenerator.online/contact/#webpage",
+        "url": "https://couplenamegenerator.online/contact/",
+        "name": "Contact – Couple Name Generator",
+        "isPartOf": {
+          "@id": "https://couplenamegenerator.online/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://couplenamegenerator.online/contact/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://couplenamegenerator.online/contact/"
+          }
+        ]
+      }
+    ]
   }
 }
