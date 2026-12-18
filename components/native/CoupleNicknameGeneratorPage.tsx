@@ -1,5 +1,5 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import NicknameTool from "./NicknameTool";
+import BlendTool from "./BlendTool";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -31,7 +31,7 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-solo">
-            <NicknameTool strings={t} showOffer={false} />
+            <BlendTool strings={t} defaultPreset="nickname" />
             <p className="tool-lede">{content.heroText ?? content.description}</p>
             {updated ? (
               <p className="last-checked">
@@ -117,10 +117,7 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
             <p className="closing-line">
               {/* The closing action repeats the tool's own words, so it reads
                   as the same action the visitor just learned, not a new offer. */}
-              <a href="#nickname-tool">
-                {t.nicknamePrimaryNotReady} and {t.nicknamePrimaryReady.charAt(0).toLowerCase()}
-                {t.nicknamePrimaryReady.slice(1)}
-              </a>
+              <a href="#tool">{content.ctas[0].label}</a>
             </p>
           </div>
         </section>

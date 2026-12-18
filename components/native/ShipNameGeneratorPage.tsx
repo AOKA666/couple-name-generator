@@ -32,7 +32,7 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-inner">
-            <BlendTool strings={t} />
+            <BlendTool strings={t} defaultPreset="fandom" />
             <aside className="stage-aside">
               <h2>{t.blendTitle}</h2>
               <p>{t.blendSubtitle}</p>
@@ -114,7 +114,7 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
         <section className="tool-section">
           <div className="section-inner">
             <p className="closing-line">
-              <a href="#tool">{t.primaryReady}</a>
+              <a href="#tool">{content.ctas[0].label}</a>
             </p>
           </div>
         </section>

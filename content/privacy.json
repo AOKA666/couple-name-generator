@@ -44,6 +44,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the tool you used and the number of names produced), never the names you typed, the results you generated or anything else you entered. If you save a name to your favourites, it stays in your own browser's local storage and never leaves your device. We do not use your names for advertising, and we do not sell or share them with anyone."
+    },
+    {
       "id": "your-choices",
       "title": "Your choices",
       "body": "You can ask what we hold, ask us to correct it, or ask us to delete it.",

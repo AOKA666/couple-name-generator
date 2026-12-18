@@ -1,14 +1,22 @@
 "use client";
 
+// The blend tool: two (or up to five) names in, 40–60 ranked blends out,
+// laid over three labelled layers. Every card carries its technique, its
+// syllable reading and an expandable "how this was made"; every result can
+// be copied and saved (localStorage — saved names survive a reload); the
+// top pick exports a PNG share card, and every name carries a link to
+// check whether the handle is already taken. Everything runs in this tab:
+// the names never leave the visitor's browser.
 import { useEffect, useMemo, useRef, useState } from "react";
+
 import {
   blendNames,
   checkNames,
   normalizeName,
-  pronunciation,
-  suggestedBlend,
   type Blend,
+  type Layer,
   type Preset,
+  type Technique,
 } from "@/lib/naming";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -16,229 +24,306 @@ import { newJobId, postEvent } from "@/lib/funnel";
 import { reportExport } from "@/lib/site-analytics";
 import { attemptId, track } from "@/lib/shipsite-events";
 
-const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
+const PRESETS: Preset[] = ["couple", "fandom", "wedding", "nickname"];
+const LAYERS: Layer[] = ["name-like", "couple-like", "funny"];
+const LIMITS = [40, 50, 60];
 const MAX_NAMES = 5;
-type ToolState = "arrival" | "ready" | "working" | "result";
+const SAVED_KEY = "cng.saved.v1";
 
-function SeamedWord({ blend }: { blend: Blend }) {
+type ToolState = "arrival" | "ready" | "working" | "result";
+type Bad = "" | "letters" | "short" | "same";
+
+function presetString(t: UiStrings, preset: Preset): string {
+  if (preset === "couple") return t.presetCouple;
+  if (preset === "fandom") return t.presetFandom;
+  if (preset === "wedding") return t.presetWedding;
+  return t.presetNickname;
+}
+
+function layerString(t: UiStrings, layer: Layer): string {
+  if (layer === "name-like") return t.layerNameLike;
+  if (layer === "couple-like") return t.layerCoupleLike;
+  return t.layerFunny;
+}
+
+function techString(t: UiStrings, tech: Technique): string {
+  if (tech === "splice") return t.techSplice;
+  if (tech === "overlap") return t.techOverlap;
+  return t.techSound;
+}
+
+/** The name with the seam drawn where the two halves join. `prefix` carries
+ * the hashtag marker on the wedding variant. */
+function SeamedWord({ blend, prefix = "" }: { blend: Blend; prefix?: string }) {
   const [pre, suf] = blend.parts;
+  if (pre && suf && (pre + suf).toLowerCase() === blend.word.toLowerCase()) {
+    return (
+      <span className="word">
+        {prefix}
+        {pre}
+        <span className="seam" aria-hidden="true" />
+        {suf}
+      </span>
+    );
+  }
   return (
     <span className="word">
-      {pre}
-      <span className="seam" aria-hidden="true" />
-      {suf}
+      {prefix}
+      {blend.word}
     </span>
   );
 }
 
-export default function BlendTool({ strings: t }: { strings: UiStrings }) {
-  const [names, setNames] = useState<string[]>(["", ""]);
-  const [preset, setPreset] = useState<Preset | null>("fandom");
-  const [state, setState] = useState<ToolState>("arrival");
-  const [progress, setProgress] = useState(0);
-  const [blends, setBlends] = useState<Blend[]>([]);
-  const [saved, setSaved] = useState<string[]>([]);
-  const [copied, setCopied] = useState("");
-  const [error, setError] = useState("");
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  // Counters for the tool events: every press of the main button counts,
-  // retries included, and every rendered result set counts as its own event.
-  // Each one carries its own attempt id, so the analytics client's repeat
-  // window (which dedupes on name|path|attempt_id) cannot swallow a second,
-  // third or n-th try.
-  const pressCount = useRef(0);
-  const resultCount = useRef(0);
+function availabilityUrl(word: string): string {
+  return `https://www.google.com/search?q=${encodeURIComponent(`instagram.com ${word.toLowerCase()}`)}`;
+}
 
-  // The inputs are uncontrolled, so text typed before React hydrates survives
-  // in the DOM. Read it into state on mount so the tool becomes ready.
+/** Draw and download a PNG share card for one blend, on the spot. */
+function downloadShareCard(blend: Blend, pair: string, credit: string, aria: string, display?: string) {
+  const word = display ?? blend.word;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#F7F8F5";
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#A6253F";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(44, 44, 992, 992);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#4C5A5F";
+  ctx.font = "600 30px 'Hanken Grotesk', Arial, sans-serif";
+  ctx.fillText(pair.toUpperCase().split("").join(" "), 540, 290);
+  ctx.fillStyle = "#1E2A2E";
+  ctx.font = "italic 700 124px Fraunces, Georgia, 'Times New Roman', serif";
+  ctx.fillText(word, 540, 520);
+  // The three-dash seam mark, drawn where the halves join.
+  ctx.strokeStyle = "#A6253F";
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  for (const offset of [-40, 0, 40]) {
+    ctx.beginPath();
+    ctx.moveTo(540 + offset - 12, 600);
+    ctx.lineTo(540 + offset + 12, 574);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#A6253F";
+  ctx.font = "600 28px 'Hanken Grotesk', Arial, sans-serif";
+  ctx.fillText(credit, 540, 946);
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${word.toLowerCase().replace(/^#/, "")}-share-card.png`;
+    link.setAttribute("aria-label", aria);
+    link.click();
+    URL.revokeObjectURL(url);
+  }, "image/png");
+  reportExport("png");
+}
+
+export default function BlendTool({
+  strings: t,
+  defaultPreset = "couple",
+}: {
+  strings: UiStrings;
+  defaultPreset?: Preset;
+}) {
+  const [names, setNames] = useState<string[]>(["", ""]);
+  const [preset, setPreset] = useState<Preset>(defaultPreset);
+  // The wedding variant reads every result as a hashtag built from both names.
+  const tagPrefix = preset === "wedding" ? "#" : "";
+  const tagged = (b: Blend) => (tagPrefix ? `${tagPrefix}${b.word}` : b.word);
+  const [state, setState] = useState<ToolState>("arrival");
+  const [blends, setBlends] = useState<Blend[]>([]);
+  const [limit, setLimit] = useState<number>(40);
+  const [progress, setProgress] = useState<number>(0);
+  const [copied, setCopied] = useState<string>("");
+  const [savedList, setSavedList] = useState<string[]>([]);
+  const [pair, setPair] = useState<string>("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ticker = useRef<ReturnType<typeof setInterval> | null>(null);
+  const job = useRef<string>("");
+  const first = useRef<HTMLInputElement | null>(null);
+  const lastRun = useRef<{ names: string[]; preset: Preset } | null>(null);
+
+  // Favourites live in localStorage, so they survive a reload.
   useEffect(() => {
-    const vals = names.map(
-      (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? "",
-    );
-    if (vals.some((v) => v.trim().length > 0)) {
-      setNames(vals);
-      setState((s) => (s === "arrival" ? "ready" : s));
+    try {
+      const raw = window.localStorage.getItem(SAVED_KEY);
+      if (raw) setSavedList(JSON.parse(raw) as string[]);
+    } catch {
+      /* a broken store is not a broken tool */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+      if (ticker.current) clearInterval(ticker.current);
+    };
   }, []);
 
-  const applyNames = (vals: string[]) => {
-    setNames(vals);
-    for (let i = 0; i < vals.length; i++) {
-      const el = document.getElementById(`blend-name-${i}`) as HTMLInputElement | null;
-      if (el) el.value = vals[i];
+  const savedSet = useMemo(() => new Set(savedList.map((w) => w.toLowerCase())), [savedList]);
+  const persistSaved = (next: string[]) => {
+    setSavedList(next);
+    try {
+      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    } catch {
+      /* private mode keeps the list for this session only */
     }
   };
 
-  const filled = names.filter((n) => n.trim().length > 0);
-  const ready = filled.length >= 2;
+  const live = names.filter((n) => normalizeName(n).length > 0);
+  const ready = live.length >= 2;
+  const bad: Bad = (() => {
+    for (const raw of live) {
+      if (/[0-9]/.test(raw) || /[^A-Za-z' -]/.test(raw)) return "letters";
+      if (normalizeName(raw).length < 3) return "short";
+    }
+    const seen = new Set(live.map((n) => normalizeName(n).toLowerCase()));
+    if (seen.size !== live.length) return "same";
+    return "";
+  })();
+  const hintLine = !ready
+    ? t.namesNote
+    : bad === ""
+      ? t.presetsHint
+      : bad === "letters"
+        ? t.fieldErrorLetters
+        : bad === "short"
+          ? t.fieldErrorShort
+          : t.fieldErrorSame;
 
-  const verdict = useMemo(() => {
-    if (!ready) return null;
-    return checkNames(filled[0], filled[1], filled.slice(2));
-  }, [filled, ready]);
-
-  const setResult = (list: Blend[]) => {
-    setBlends(list);
-    setState("result");
+  const applyBlend = (source: string[], nextPreset: Preset, nextLimit: number) => {
+    const out = blendNames(source, nextPreset, nextLimit);
+    setBlends(out);
+    setPair(formatMessage(t.shareCardPair, { a: source[0], b: source[1] }));
+    return out;
   };
 
-  // The result step: fired when a result set is actually rendered, not when it
-  // is computed. Each rendering of a result set is its own event (a counter in
-  // the attempt id keeps the analytics client's 1s repeat window from
-  // swallowing a re-render or a second run).
-  useEffect(() => {
-    if (blends.length === 0) return;
-    resultCount.current += 1;
-    track("tool_result", {
-      tool: "blend_names",
-      attempt_id: `${attemptId()}-${pressCount.current}-${resultCount.current}`,
-      count: blends.length,
-      preset: preset ?? "couple",
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [blends]);
-
-  const run = () => {
-    // Every press of the main button is a tool use, retries included. The
-    // event goes through the site's analytics client, so it lands in the same
-    // provider as the pageview tracking.
-    pressCount.current += 1;
-    // Read the inputs at click time: a click can arrive in the same task as
-    // the input events, before React commits the new state (stale closure).
-    const vals = names.map(
-      (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? names[i],
-    );
-    const liveFilled = vals.filter((v) => v.trim().length > 0);
-    track("tool_use", {
-      tool: "blend_names",
-      attempt_id: `${attemptId()}-${pressCount.current}`,
-      names: liveFilled.length,
-      preset: preset ?? "couple",
-    });
-    const liveReady = liveFilled.length >= 2;
-    const liveVerdict = liveReady ? checkNames(liveFilled[0], liveFilled[1], liveFilled.slice(2)) : null;
-    if (!liveReady) {
-      const first = vals.findIndex((v) => v.trim().length === 0);
-      document.getElementById(`blend-name-${first < 0 ? 0 : first}`)?.focus();
+  const run = (source?: string[]) => {
+    const values = (source ?? names).map(normalizeName).filter(Boolean);
+    if (values.length < 2) {
+      const index = names.findIndex((n) => normalizeName(n).length === 0);
+      const target = index <= 0 ? first.current : (document.getElementById(`blend-name-${index}`) as HTMLInputElement | null);
+      target?.focus();
       return;
     }
-    if (!liveVerdict || liveVerdict.ok === false) {
-      setError(
-        !liveVerdict
-          ? t.namesNote
-          : liveVerdict.error === "letters"
-            ? t.fieldErrorLetters
-            : liveVerdict.error === "short"
-              ? t.fieldErrorShort
-              : t.fieldErrorSame,
-      );
+    const gate = checkNames(values[0], values[1], values.slice(2));
+    if (!gate.ok) {
       setBlends([]);
       setState("result");
       return;
     }
-    setError("");
-    setSaved([]);
-    setCopied("");
+    const retry = job.current !== "";
+    job.current = job.current || newJobId();
+    track("task_start", { capability: "blend-names", retry, attempt_id: attemptId() });
     setState("working");
-    const job = newJobId();
-    postEvent("tool_start", { lane: "browser", job });
-    setProgress(8);
-    if (timer.current) clearInterval(timer.current);
-    const a = normalizeName(liveFilled[0]);
-    const b = normalizeName(liveFilled[1]);
-    timer.current = setInterval(() => {
-      setProgress((p) => {
-        if (p >= 92) return p;
-        return p + Math.max(3, Math.round((100 - p) * 0.18));
-      });
-    }, 90);
-    setTimeout(() => {
-      if (timer.current) clearInterval(timer.current);
+    setProgress(0);
+    const started = Date.now();
+    if (ticker.current) clearInterval(ticker.current);
+    ticker.current = setInterval(() => {
+      setProgress(Math.min(88, (Date.now() - started) / 11));
+    }, 60);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      if (ticker.current) clearInterval(ticker.current);
       setProgress(100);
-      const list = blendNames([a, b, ...liveFilled.slice(2)], preset ?? "couple");
-      if (list.length === 0) {
-        setError(t.emptyResult);
-        setResult([]);
-        setState("ready");
-        postEvent("tool_error", { job, reason: "empty_result" });
-        return;
-      }
-      setResult(list);
+      lastRun.current = { names: values, preset };
+      applyBlend(values, preset, limit);
       setState("result");
-      postEvent("result", { count: list.length, job });
-    }, 1000);
+      postEvent("result", { job_id: job.current, count: 0 });
+      track("task_complete", { capability: "blend-names", attempt_id: attemptId() });
+    }, 950);
   };
 
-  const setOne = (i: number, value: string) => {
-    setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
-    setState((s) => (s === "arrival" || s === "result" ? "ready" : s));
+  const setName = (index: number, value: string) => {
+    setNames((prev) => {
+      const next = [...prev];
+      next[index] = value;
+      return next;
+    });
   };
 
-  const addName = () => setNames((prev) => (prev.length >= MAX_NAMES ? prev : [...prev, ""]));
-  const removeName = (i: number) =>
-    setNames((prev) => (prev.length <= 2 ? prev : prev.filter((_, k) => k !== i)));
+  const changePreset = (next: Preset) => {
+    setPreset(next);
+    // The preset tilts the ranking; if there is a result on screen, it follows.
+    if (lastRun.current) {
+      applyBlend(lastRun.current.names, next, limit);
+      lastRun.current = { ...lastRun.current, preset: next };
+    }
+  };
+
+  const changeLimit = (next: number) => {
+    setLimit(next);
+    if (lastRun.current) applyBlend(lastRun.current.names, preset, next);
+  };
 
   const useExample = () => {
-    applyNames(["Ben", "Jennifer"]);
-    // The example pair is the real "Bennifer" ship name, so load it in ship mode.
-    setPreset("fandom");
-    setState("ready");
-    setError("");
+    const example = ["Ben", "Jennifer"];
+    setNames(example);
+    run(example);
   };
 
-  const copyOne = async (word: string) => {
+  const copyOne = (word: string) => {
     try {
-      await navigator.clipboard.writeText(word);
-      setCopied(word);
+      void navigator.clipboard.writeText(word);
     } catch {
-      setCopied("");
+      /* clipboard blocked: the word is right there to select */
     }
+    setCopied(word);
+    setTimeout(() => setCopied((c) => (c === word ? "" : c)), 1600);
   };
 
-  const copyAll = async () => {
+  const copyAll = () => {
+    const text = blends
+      .map((b) => `${tagged(b)} — ${b.reading} (${techString(t, b.technique)}, ${layerString(t, b.layer)})`)
+      .join("\n");
     try {
-      await navigator.clipboard.writeText(blends.map((b) => b.word).join("\n"));
-      setCopied("__all__");
+      void navigator.clipboard.writeText(text);
     } catch {
-      setCopied("");
+      /* clipboard blocked */
     }
+    setCopied("__all__");
+    setTimeout(() => setCopied((c) => (c === "__all__" ? "" : c)), 1600);
   };
 
   const downloadList = () => {
-    const ship = preset === "fandom";
-    const lines = [
-      `${ship ? t.shipDownloadPrefix : t.coupleDownloadPrefix} ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
-      ...blends.map((b) => b.word),
-    ];
-    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    const source = lastRun.current?.names ?? ["couple", "names"];
+    const text = blends.map((b) => tagged(b)).join("\n");
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = ship ? "ship-names.txt" : "couple-names.txt";
-    a.click();
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${source[0].toLowerCase()}-${source[1].toLowerCase()}-names.txt`;
+    link.click();
     URL.revokeObjectURL(url);
     reportExport("txt");
   };
 
-  const startOver = () => {
-    applyNames(["", ""]);
-    setBlends([]);
-    setState("arrival");
-    setProgress(0);
-    setError("");
+  const toggleSaved = (word: string) => {
+    if (savedSet.has(word.toLowerCase())) {
+      persistSaved(savedList.filter((w) => w.toLowerCase() !== word.toLowerCase()));
+    } else {
+      persistSaved([...savedList, word]);
+    }
   };
 
-  const suggested = suggestedBlend(blends);
-  const rest = blends.filter((b) => b !== suggested);
-  const primaryLabel =
-    state === "working"
-      ? t.primaryWorking
-      : !ready
-        ? t.primaryNotReady
-        : preset === "fandom"
-          ? state === "result" ? t.primaryShipAgain : t.primaryShipReady
-          : state === "result" ? t.primaryAgain : t.primaryReady;
+  const startOver = () => {
+    if (timer.current) clearTimeout(timer.current);
+    if (ticker.current) clearInterval(ticker.current);
+    setNames(["", ""]);
+    setBlends([]);
+    setPair("");
+    setProgress(0);
+    setState("arrival");
+    job.current = "";
+    lastRun.current = null;
+    first.current?.focus();
+  };
+
+  const lead = blends[0];
+  const rest = blends.slice(1);
 
   return (
     <div className="sheet" id="blend" data-capability="blend-names" data-operation="blend" data-state={state}>
@@ -246,73 +331,78 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
         <h2>{t.blendTitle}</h2>
         <p>{t.blendSubtitle}</p>
       </div>
-      <div className="name-inputs">
-        {names.map((value, i) => (
-          <div className="name-field" key={i}>
-            <label htmlFor={`blend-name-${i}`}>{i === 0 ? t.fieldALabel : i === 1 ? t.fieldBLabel : t.fieldMoreLabel}</label>
+
+      {names.map((name, index) => (
+        <div className="field" key={index}>
+          <label htmlFor={`blend-name-${index}`}>
+            {index === 0 ? t.fieldALabel : index === 1 ? t.fieldBLabel : t.fieldMoreLabel}
+          </label>
+          <div className="field-row">
             <input
-              id={`blend-name-${i}`}
-              name={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
-              data-tool-input={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
-              type="text"
-              placeholder={i < 2 ? (i === 0 ? t.fieldAPlaceholder : t.fieldBPlaceholder) : t.fieldMorePlaceholder}
+              id={`blend-name-${index}`}
+              data-tool-input="true"
+              ref={index === 0 ? first : undefined}
+              value={name}
+              placeholder={index === 0 ? t.fieldAPlaceholder : index === 1 ? t.fieldBPlaceholder : t.fieldMorePlaceholder}
               autoComplete="off"
-              spellCheck={false}
-              maxLength={24}
-              defaultValue={value}
-              onChange={(e) => setOne(i, e.target.value)}
+              onChange={(e) => setName(index, e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") run();
+                if (e.key === "Enter" && ready && state !== "working") run();
               }}
             />
-            {names.length > 2 && i >= 2 && (
-              <button type="button" className="quiet-link" onClick={() => removeName(i)}>
-                {t.removeName}
+            {index >= 2 && (
+              <button
+                type="button"
+                className="field-remove"
+                aria-label={formatMessage(t.removeName, { name })}
+                onClick={() => setNames((prev) => prev.filter((_, i) => i !== index))}
+              >
+                ×
               </button>
             )}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
       {names.length < MAX_NAMES && (
-        <button type="button" className="quiet-link add-name" onClick={addName}>
+        <button type="button" className="quiet-link add-name" onClick={() => setNames((prev) => [...prev, ""])}>
           + {t.addName}
         </button>
       )}
-      <p className="field-hint" role={verdict && !verdict.ok ? "alert" : undefined}>
-        {!ready || !verdict ? t.namesNote : verdict.ok ? t.presetsHint : verdict.error === "letters" ? t.fieldErrorLetters : verdict.error === "short" ? t.fieldErrorShort : t.fieldErrorSame}
+
+      <p className="field-hint" role={bad ? "alert" : undefined}>
+        {hintLine}
       </p>
+
       <div className="preset-row" role="group" aria-label={t.presetsLabel}>
         <span>{t.presetsLabel}</span>
         {PRESETS.map((p) => (
-          <button
-            key={p}
-            type="button"
-            className="preset-chip"
-            aria-pressed={preset === p}
-            onClick={() => setPreset((cur) => (cur === p ? null : p))}
-          >
-            {p === "couple" ? t.presetCouple : p === "fandom" ? t.presetFandom : p === "friends" ? t.presetFriends : t.presetWedding}
+          <button key={p} type="button" className="preset-chip" aria-pressed={preset === p} onClick={() => changePreset(p)}>
+            {presetString(t, p)}
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        className="go-button"
-        data-operation="blend"
-        data-tool-primary="true"
-        data-jtbd-action="run"
-        aria-disabled={!ready || state === "working"}
-        aria-busy={state === "working"}
-        onClick={run}
-      >
-        {primaryLabel}
-      </button>
+
       <div className="example-row">
         <button type="button" className="example-button" data-shipsite-example="true" onClick={useExample}>
           {t.exampleTry}
         </button>
-        <span className="example-credit" data-shipsite-example-credit="true">{t.exampleCredit}</span>
+        <span className="example-credit" data-shipsite-example-credit="true">
+          {t.exampleCredit}
+        </span>
       </div>
+
+      <button
+        type="button"
+        className={`go-button${ready ? "" : " go-button--waiting"}`}
+        data-tool-primary="true"
+        aria-disabled={!ready}
+        onClick={() => {
+          if (state === "working") return;
+          run();
+        }}
+      >
+        {state === "working" ? t.primaryWorking : !ready ? t.primaryNotReady : blends.length > 0 ? t.primaryAgain : t.primaryReady}
+      </button>
       <p className="tool-privacy">{t.privacyLine}</p>
 
       {state === "working" && (
@@ -323,92 +413,159 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
             aria-label={t.progressLabel}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={progress}
+            aria-valuenow={Math.round(progress)}
           >
             <div className="progress-fill" style={{ width: `${progress}%` }} />
           </div>
-          <p className="working-line">
-            {formatMessage(t.workingLine, { a: normalizeName(filled[0]) || "…", b: normalizeName(filled[1]) || "…" })}
-          </p>
+          <p className="working-line">{formatMessage(t.workingLine, { a: live[0] ?? "", b: live[1] ?? "" })}</p>
         </>
       )}
 
-      {error && <p className="status-line" role="alert" data-tool-error="true">{error}</p>}
-
-      {error && blends.length === 0 && (
+      {state === "result" && blends.length === 0 && (
         <div className="result-arrival" data-tool-output="true">
-          <p className="status-line" role="alert">{error}</p>
+          <p className="status-line" role="alert">
+            {t.invalidResult}
+          </p>
         </div>
       )}
 
       {blends.length > 0 && (
         <div className="result-arrival" data-tool-output="true">
-          {preset === "fandom" && (
-            <>
-              <h3 className="result-title">{t.shipResultsTitle}</h3>
-              <p className="result-pair">
-                {formatMessage(t.shipResultsFor, {
-                  a: normalizeName(filled[0]) || "",
-                  b: normalizeName(filled[1]) || "",
-                })}
-              </p>
-            </>
-          )}
-          {suggested && (
-            <div className="suggested-card">
-              <div>
-                <span className="suggested-tag">{t.suggestedTag}</span>
-                <div className="suggested-word"><SeamedWord blend={suggested} /></div>
-                <p className="suggested-why">{pronunciation(suggested.word)} · {suggested.why}</p>
-              </div>
-              <div className="row-tools">
-                <button
-                  type="button"
-                  className="star"
-                  aria-pressed={saved.includes(suggested.word)}
-                  aria-label={saved.includes(suggested.word) ? formatMessage(t.saved, { name: suggested.word }) : formatMessage(t.save, { name: suggested.word })}
-                  onClick={() => setSaved((s) => (s.includes(suggested.word) ? s.filter((w) => w !== suggested.word) : [...s, suggested.word]))}
-                >
-                  ★
-                </button>
-                <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: suggested.word })} onClick={() => copyOne(suggested.word)}>
-                  {copied === suggested.word ? "✓" : "⧉"}
-                </button>
-              </div>
+          <div className="blends-head">
+            <h3 className="result-title">{t.blendsTitle}</h3>
+            <p className="result-pair">{formatMessage(t.blendsFor, { a: lastRun.current?.names[0] ?? "", b: lastRun.current?.names[1] ?? "" })}</p>
+            <div className="blends-tools">
+              <label className="count-select">
+                <span>{t.countLabel}</span>
+                <select value={limit} onChange={(e) => changeLimit(Number(e.target.value))} aria-label={t.countLabel}>
+                  {LIMITS.map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" className="ghost-button" onClick={copyAll}>
+                {copied === "__all__" ? t.copiedDone : t.copyAll}
+              </button>
+              <button type="button" className="ghost-button" onClick={downloadList}>
+                {t.downloadList}
+              </button>
+              <button type="button" className="quiet-link" onClick={startOver}>
+                {t.startOver}
+              </button>
+            </div>
+          </div>
+
+          {savedList.length > 0 && (
+            <div className="saved-panel">
+              <h4>{t.savedTitle}</h4>
+              <ul className="saved-list">
+                {savedList.map((w) => (
+                  <li className="saved-item" key={w.toLowerCase()}>
+                    <span className="saved-word">{w}</span>
+                    <button type="button" className="chip-button" onClick={() => copyOne(w)}>
+                      {copied === w ? t.copiedDone : t.copyAction}
+                    </button>
+                    <button
+                      type="button"
+                      className="fav-button"
+                      aria-pressed="true"
+                      aria-label={formatMessage(t.favRemove, { name: w })}
+                      onClick={() => toggleSaved(w)}
+                    >
+                      ♥
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-          <div className="name-list">
-            {rest.map((b) => (
-              <div className="name-row" key={b.word}>
-                <SeamedWord blend={b} />
-                <div className="row-tools">
-                  <button
-                    type="button"
-                    className="star"
-                    aria-pressed={saved.includes(b.word)}
-                    aria-label={saved.includes(b.word) ? formatMessage(t.saved, { name: b.word }) : formatMessage(t.save, { name: b.word })}
-                    onClick={() => setSaved((s) => (s.includes(b.word) ? s.filter((w) => w !== b.word) : [...s, b.word]))}
-                  >
-                    ★
-                  </button>
-                  <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: b.word })} onClick={() => copyOne(b.word)}>
-                    {copied === b.word ? "✓" : "⧉"}
-                  </button>
-                </div>
+
+          {lead && (
+            <article className="lead-card">
+              <div className="lead-tags">
+                <span className="lead-tag">{t.leadTag}</span>
+                <span className="layer-tag">{layerString(t, lead.layer)}</span>
+                <span className="tech-tag">{techString(t, lead.technique)}</span>
               </div>
-            ))}
+              <p className="lead-word">
+                <SeamedWord blend={lead} prefix={tagPrefix} />
+              </p>
+              <p className="lead-reading">{lead.reading}</p>
+              <p className="lead-why">{lead.why}</p>
+              <div className="lead-actions">
+                <button type="button" className="ghost-button" onClick={() => copyOne(tagged(lead))}>
+                  {copied === tagged(lead) ? t.copiedDone : t.copyAction}
+                </button>
+                <button
+                  type="button"
+                  className="ghost-button"
+                  aria-pressed={savedSet.has(tagged(lead).toLowerCase())}
+                  onClick={() => toggleSaved(tagged(lead))}
+                >
+                  {savedSet.has(tagged(lead).toLowerCase()) ? t.savedDone : t.saveAction}
+                </button>
+                <button
+                  type="button"
+                  className="ghost-button"
+                  onClick={() => downloadShareCard(lead, pair || formatMessage(t.shareCardPair, { a: "", b: "" }), t.shareCardCredit, formatMessage(t.shareCardOf, { name: tagged(lead) }), tagged(lead))}
+                >
+                  {t.shareCard}
+                </button>
+                <a className="avail-link" href={availabilityUrl(lead.word)} target="_blank" rel="noopener noreferrer">
+                  {formatMessage(t.availabilityCheck, { name: lead.word })}
+                </a>
+              </div>
+            </article>
+          )}
+
+          <div className="layer-grid">
+            {LAYERS.map((layer) => {
+              const items = rest.filter((b) => b.layer === layer);
+              if (!items.length) return null;
+              return (
+                <section className="layer-panel" key={layer}>
+                  <h4 className="layer-head">{layerString(t, layer)}</h4>
+                  <ul className="layer-list">
+                    {items.map((b) => (
+                      <li className="blend-card" key={b.word}>
+                        <div className="card-top">
+                          <span className="card-word">
+                            <SeamedWord blend={b} prefix={tagPrefix} />
+                          </span>
+                          <span className="tech-tag">{techString(t, b.technique)}</span>
+                        </div>
+                        <p className="card-reading">{b.reading}</p>
+                        <div className="card-actions">
+                          <button type="button" className="chip-button" onClick={() => copyOne(tagged(b))}>
+                            {copied === tagged(b) ? t.copiedDone : t.copyAction}
+                          </button>
+                          <button
+                            type="button"
+                            className="fav-button"
+                            aria-pressed={savedSet.has(tagged(b).toLowerCase())}
+                            aria-label={savedSet.has(tagged(b).toLowerCase()) ? formatMessage(t.favRemove, { name: b.word }) : formatMessage(t.favAdd, { name: b.word })}
+                            onClick={() => toggleSaved(tagged(b))}
+                          >
+                            {savedSet.has(tagged(b).toLowerCase()) ? "♥" : "♡"}
+                          </button>
+                        </div>
+                        <details className="why-details">
+                          <summary>{t.howMade}</summary>
+                          <p>{b.why}</p>
+                          <a className="avail-link" href={availabilityUrl(b.word)} target="_blank" rel="noopener noreferrer">
+                            {formatMessage(t.availabilityCheck, { name: b.word })}
+                          </a>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
           </div>
-          <div className="result-actions">
-            <button type="button" className="tool-secondary" onClick={copyAll}>
-              {copied === "__all__" ? t.copiedAll : t.copyAll}
-            </button>
-            <button type="button" className="tool-secondary" onClick={downloadList} data-shipsite-export="txt">
-              {t.downloadList}
-            </button>
-            <button type="button" className="tool-secondary" onClick={startOver}>
-              {t.startOver}
-            </button>
-          </div>
+
           <ResultOfferCard t={t} />
         </div>
       )}

@@ -1,5 +1,5 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import HashtagTool from "./HashtagTool";
+import BlendTool from "./BlendTool";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -43,7 +43,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-inner">
-            <HashtagTool strings={t} />
+            <BlendTool strings={t} defaultPreset="wedding" />
             <aside className="stage-aside">
               <h2>{t.hashtagAsideTitle}</h2>
               <p>{t.hashtagTipLine}</p>
@@ -211,7 +211,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
         <section className="tool-section">
           <div className="section-inner">
             <p className="closing-line">
-              <a href="#hashtag-tool">{t.hashtagPrimaryReady}</a>
+              <a href="#tool">{content.ctas[0].label}</a>
             </p>
           </div>
         </section>

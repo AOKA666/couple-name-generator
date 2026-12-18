@@ -104,19 +104,11 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
-// - An old address of the site's own that is not a page any more answers 301
-//   to the page that replaced it, so a bookmarked or linked URL does not end
-//   on a 404. "/refund" was the name the copy used before the refund policy
-//   page settled on "/refunds/"; it is a redirect, never a page of its own,
-//   and it is not in the navigation or the sitemap.
-export function legacyRedirectFor(requestUrl) {
-  let url;
-  try { url = new URL(requestUrl); } catch { return null; }
-  const path = url.pathname.replace(/\/+$/, "");
-  if (path !== "/refund") return null;
-  const target = new URL("/refunds/", url);
-  target.search = url.search;
-  return target.toString();
+// - "/refund" is a page of its own now (the refund request guide, linked from
+//   the navigation and the sitemap), so no legacy page redirect is left: the
+//   asset layer's slash redirect alone handles /refund -> /refund/.
+export function legacyRedirectFor() {
+  return null;
 }
 
 // - Next's hashed build output (/_next/static/), and the platform files
@@ -238,8 +230,9 @@ export default {
       const answer = await handleApi(request, env, apiUrl);
       if (answer) return answer;
     }
-    // An old address of the site's own page answers 301 to the page that
-    // replaced it, before the asset layer is asked (which would 404 it).
+    // A retired page address would answer 301 to its replacement before the
+    // asset layer is asked (which would 404 it); the table is empty since
+    // "/refund/" became a real page of its own.
     const legacyUrl = legacyRedirectFor(request.url);
     if (legacyUrl) {
       return new Response(null, {

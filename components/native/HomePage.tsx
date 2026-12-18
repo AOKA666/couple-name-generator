@@ -2,9 +2,6 @@ import { Section as LayoutSection } from "@/components/Layout";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import BlendTool from "@/components/native/BlendTool";
-import HashtagTool from "@/components/native/HashtagTool";
-import NicknameTool from "@/components/native/NicknameTool";
-import ContactForm from "@/components/native/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Inline, Paragraphs } from "./Inline";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -34,8 +31,8 @@ function KeyNumbers() {
 
 /** The aside a long reading section takes beside it, so no screen of prose is
  * an empty half. Every fact shown here is already stated on the page. */
-function asideFor(title: string): ReactNode {
-  if (title === "How it works") {
+function asideFor(id: string): ReactNode {
+  if (id === "how-it-works") {
     return (
       <aside className="section-aside">
         <figure className="aside-figure">
@@ -49,7 +46,7 @@ function asideFor(title: string): ReactNode {
       </aside>
     );
   }
-  if (title === "Ship names, explained") {
+  if (id === "ship-names-explained") {
     return (
       <aside className="section-aside">
         <h3 className="aside-title">What the tool returns</h3>
@@ -62,7 +59,7 @@ function asideFor(title: string): ReactNode {
       </aside>
     );
   }
-  if (title === "Tips for a better blend") {
+  if (id === "tips") {
     return <KeyNumbers />;
   }
   return null;
@@ -159,7 +156,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         {sections.map((section) => {
-          const aside = asideFor(section.title);
+          const aside = asideFor(section.id);
           return (
             <section className="tool-section" key={section.id} id={section.id}>
               <div className={aside ? "section-inner section-split" : "section-inner"}>
@@ -173,36 +170,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </section>
           );
         })}
-        <section className="tool-section" id="wedding-hashtag-generator" data-capability="wedding-hashtag-generator">
-          <div className="section-inner">
-            <h2>Wedding hashtag generator</h2>
-            <p className="section-lede">
-              Turn the same two names into wedding hashtags — the announcement tag, the photo tag, the
-              thank-you tag — in one step.
-            </p>
-            <HashtagTool strings={t} showPrivacy={false} />
-          </div>
-        </section>
-        <section className="tool-section" id="couple-nickname-generator" data-capability="couple-nickname-generator">
-          <div className="section-inner">
-            <h2>Couple nickname generator</h2>
-            <p className="section-lede">
-              The same two names, one nickname each of you can actually say out loud — five styles to
-              pick from.
-            </p>
-            <NicknameTool strings={t} showPrivacy={false} />
-          </div>
-        </section>
-        <section className="tool-section" id="contact" data-capability="contact-message">
-          <div className="section-inner">
-            <h2>Contact us</h2>
-            <p className="section-lede">
-              A blend that reads badly, a hashtag that won't say, a name we mangle — tell us and we fix
-              the rule.
-            </p>
-            <ContactForm strings={t} />
-          </div>
-        </section>
         {faqSection && (
           <LayoutSection id="faq" title={faqSection.title} aside={<KeyNumbers />}>
             {faqSection.body ? <div className="prose"><Paragraphs text={faqSection.body} /></div> : null}
@@ -221,7 +188,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <section className="tool-section" id="start-blending">
           <div className="section-inner">
             <p className="closing-line">
-              <a href="#blend">Add both names — blend yours free</a>
+              <a href="#blend">{content.ctas[0].label}</a>
             </p>
           </div>
         </section>
