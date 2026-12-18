@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import BlendTool from "./BlendTool";
 import { Inline, Paragraphs } from "./Inline";
-import siteConfig from "@/lib/site-config.json";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/name-combiner.json";
 
