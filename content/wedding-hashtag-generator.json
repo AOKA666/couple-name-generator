@@ -1,211 +1,160 @@
 {
-  "title": "Wedding Hashtag Generator – Hashtags from Your Two Names",
-  "description": "Generate wedding hashtags from the two names getting married — blends, phrase tags and full-name versions to copy and post. Runs in your browser, nothing uploaded.",
-  "h1": "Wedding Hashtag Generator",
-  "heroText": "Enter the two names getting married and this wedding hashtag generator returns a list of ready-to-post tags built from them: short blends, full phrases and playful variations guests can actually spell. It is free and instant, works in your browser with no signup, and your names are never uploaded. Copy your favourite and put it on the invitation.",
+  "title": "Wedding Hashtag Generator — Hashtags From Two Names",
+  "description": "Turn two names into wedding hashtags guests will actually use. Get plain blends, phrase tags, forever tags and knot tags. Free, runs in your browser.",
+  "h1": "Wedding Hashtag Generator: Hashtags From Two Names",
+  "heroText": "Enter both names and the tool builds a set of wedding hashtags from the two of them: plain blends, phrase tags, forever tags, full-name tags and knot tags. A shared surname can be added when you want it in the tag. The page runs in your browser, so nothing is uploaded and no account is needed. To blend the same two names into a nickname instead, use the [couple nickname generator](/couple-nickname-generator/).",
   "ctas": [
     {
       "label": "Generate wedding hashtags",
-      "href": "/wedding-hashtag-generator/",
+      "href": "/wedding-hashtag-generator/#tool",
       "primary": true
-    },
-    {
-      "label": "Blend a couple name first",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the hashtag tool builds your tags",
-      "body": "The tool reads the two names and builds hashtags around them — no forms, no sign-up, no waiting.",
-      "steps": [
+      "id": "tool",
+      "title": "Hashtag tool",
+      "body": "Three fields, and the tags come out already shaped for the way people post on a wedding day.",
+      "items": [
         {
-          "title": "Type the two names getting married",
-          "body": "First names are the usual choice, but surnames work well for classic phrases like Mr and Mrs."
+          "title": "Partner one",
+          "body": "One first name, written the way it should appear in the tag. The order of the two names decides the front of every blend, so put the name you want heard first here."
         },
         {
-          "title": "Each tag is built from those names",
-          "body": "It splices the two names the way a couple name is made, then wraps each blend in wedding phrases guests already use: forever, says I do, ties the knot, and the shared surname for classic tags."
+          "title": "Partner two",
+          "body": "The other first name. The tool tries the splices at both ends of each name, so the letters can meet anywhere."
         },
         {
-          "title": "Copy the tag and post it",
-          "body": "Pick the tag that is easiest to spell and say aloud, then add it to invitations, signs and social posts."
+          "title": "Shared surname (optional)",
+          "body": "Leave it empty for tags built from the two first names only. Fill it in and the tool can close a phrase tag with it, which helps a tag stand apart from other couples'."
+        },
+        {
+          "title": "What comes back",
+          "body": "Each tag is listed with the type it belongs to and the letters that built it, so you can see why a tag looks the way it does before you use it."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-choosing.png",
+        "alt": "A couple holding a phone together",
+        "caption": "Both names in, a tag the guests can type.",
+        "credit": "Liliana Drew via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     },
     {
       "id": "examples",
-      "title": "Example wedding hashtags for Olivia and Liam",
-      "body": "The same two names return several styles, from plain to playful.",
+      "title": "Hashtags from one couple",
+      "body": "Olivia and Liam, entered in that order, give this set. Each type answers a different moment on the wedding day, so most couples end up picking two and leaving the rest.",
       "table": {
-        "caption": "Sample wedding hashtags for one couple",
+        "caption": "Tags built from Olivia and Liam",
         "columns": [
-          "Style",
-          "Hashtag",
-          "Best for"
+          "Tag",
+          "Type",
+          "Where it fits"
         ],
         "rows": [
           {
             "cells": [
-              "Plain blend",
               "#Liviam",
-              "Short, easy to type, easy to remember"
-            ],
-            "status": "working",
-            "recordKey": "ht-liviam"
+              "Plain blend",
+              "The simplest tag, and the one that stays easy to type on a phone while guests are busy."
+            ]
           },
           {
             "cells": [
-              "Phrase blend",
               "#LiviamSaysIDo",
-              "Photos of the ceremony itself"
-            ],
-            "status": "working",
-            "recordKey": "ht-liviam-saysido"
+              "Phrase blend",
+              "A tag that says the moment out loud, good for the ceremony and the first dance photos."
+            ]
           },
           {
             "cells": [
-              "Forever tag",
               "#LiviamForever",
-              "Anniversary posts years later"
-            ],
-            "status": "working",
-            "recordKey": "ht-liviam-forever"
+              "Forever tag",
+              "A tag that carries on after the wedding, so it still works for anniversaries and thank-you posts."
+            ]
           },
           {
             "cells": [
-              "Full names",
               "#OliviaAndLiamSayIDo",
-              "Guests who do not know the blend yet"
-            ],
-            "status": "working",
-            "recordKey": "ht-olivia-liam"
+              "Full names",
+              "A tag with both first names spelled out, so nobody has to guess who it belongs to."
+            ]
           },
           {
             "cells": [
-              "Knot tag",
               "#LiviamTiesTheKnot",
-              "Rehearsal dinner and wedding-week posts"
-            ],
-            "status": "working",
-            "recordKey": "ht-liviam-knot"
+              "Knot tag",
+              "A playful tag with the wedding itself in the wording, good for a hashtag wall or a guest book."
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-19"
+      },
+      "image": {
+        "src": "/images/pricing-stationery.png",
+        "alt": "A stack of invitation cards with ribbons",
+        "caption": "Pick the tag that fits the paper you are sending.",
+        "credit": "Eugenia Remark via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/20235414/pexels-photo-20235414.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
       }
     },
     {
-      "id": "other-tools-comparison",
-      "title": "What other wedding hashtag tools are, and who they suit",
-      "body": "Search for a wedding hashtag generator — the knot and the other big wedding portals all run one, and so do dozens of small mash-up sites — and you are really choosing between three kinds of tool. They differ in what they ask of you and what they give back, and the right one depends on where you are in your planning.",
+      "id": "hashtag-types",
+      "title": "The five tag types",
+      "body": "A tag does more than label a photo. The five types below each carry a different meaning, and choosing between them is how a couple avoids a hashtag that reads like somebody else's.",
       "items": [
         {
-          "title": "Big wedding-portal generators",
-          "body": "The large wedding-planning portals ask for your full names and your wedding date — and often an email address or an account sign-in — before they show any tags. They suit couples who are already planning the whole wedding inside that portal, where the hashtag is one more detail kept in the same place."
+          "title": "Plain blend",
+          "body": "The two names spliced into one word, like Liviam. It is short, it type fast, and it is the tag most couples put on the invitation."
         },
         {
-          "title": "Random word-mash tools",
-          "body": "Some generators mash words together and pay no attention to the real names you typed. They suit quick fun — a five-second game in a group chat — but the tags they return often have nothing to do with the two of you."
+          "title": "Phrase blend",
+          "body": "The blend with a short phrase attached, like LiviamSaysIDo. It names the moment rather than the couple, which suits ceremony photos."
         },
         {
-          "title": "In-browser generators like this page",
-          "body": "This wedding hashtag generator is free and builds its tags from exactly the two names you enter, with no form and no sign-up: the tool runs in your browser, so your names never leave the page and nothing is uploaded. It suits couples who want hashtags from their actual names immediately."
+          "title": "Forever tag",
+          "body": "A blend with a lasting word attached, like LiviamForever. It stays relevant long after the day is over, so it is the one to keep using."
+        },
+        {
+          "title": "Full names",
+          "body": "Both first names written out and joined, like OliviaAndLiamSayIDo. It is longer to type and impossible to confuse with another couple's tag."
+        },
+        {
+          "title": "Knot tag",
+          "body": "A blend with wedding wording attached, like LiviamTiesTheKnot. It is the playful one, and it works well on a hashtag wall or a printed sign."
         }
-      ]
-    },
-    {
-      "id": "side-by-side",
-      "title": "Side by side: sign-up, privacy and output style",
-      "table": {
-        "caption": "Wedding hashtag tools compared",
-        "columns": ["Aspect", "Wedding-portal generators", "Random mash tools", "This page"],
-        "rows": [
-          { "cells": ["Sign-up", "Often required before results", "None", "None — no signup, no account"] },
-          { "cells": ["Privacy", "Names and details submitted to a server", "Nothing personal needed", "Names never leave your browser — nothing uploaded"] },
-          { "cells": ["Output style", "Polished tag sets, sometimes gated", "Random, often unrelated to your names", "Blends, phrase tags and full-name tags built from your two names, ranked and copyable"] },
-          { "cells": ["Price", "Free with account, upsells on the portal", "Free", "Free"] }
-        ]
+      ],
+      "image": {
+        "src": "/images/couple-names-hero.png",
+        "alt": "A couple sitting together looking at a phone",
+        "caption": "A tag only your guests can guess the answer to.",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/7236956/pexels-photo-7236956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
       }
     },
     {
-      "id": "same-names-example",
-      "title": "The same couple, both ways: Olivia + Liam",
-      "body": "Run one couple, Olivia and Liam, through each kind of tool and the difference shows.",
-      "items": [
-        {
-          "title": "A portal-style generator",
-          "body": "Once it has your surname and date, it tends toward long full-name tags like #OliviaAndLiam and #OliverWaitNo — #OliviaAndLiamGetHitched-style date and phrase tags built around the wedding day."
-        },
-        {
-          "title": "A name-blind mash tool",
-          "body": "Can return strings that have nothing to do with either name."
-        },
-        {
-          "title": "This page, from the same pair",
-          "body": "Returns the blends and phrase tags shown in the example hashtags table above: #Liviam, #LiviamSaysIDo, #LiviamForever, #OliviaAndLiamSayIDo and #LiviamTiesTheKnot — every one built from the actual names, ranked, and ready to copy."
-        }
-      ]
-    },
-    {
-      "id": "when-which",
-      "title": "When to pick which",
-      "items": [
-        {
-          "title": "Pick a portal generator if…",
-          "body": "You already plan the whole wedding inside that portal and are happy to hand over your names, date and email there too."
-        },
-        {
-          "title": "Pick a mash tool if…",
-          "body": "You just want quick random fun and do not care whether the tags tie back to your names."
-        },
-        {
-          "title": "Pick this page if…",
-          "body": "You want tags built from your real two names right now — free, with no sign-up and nothing uploaded."
-        }
-      ]
-    },
-    {
-      "id": "choosing",
-      "title": "Choosing a tag guests will use",
-      "body": "A wedding hashtag only works if guests can spell it without asking.",
-      "items": [
-        {
-          "title": "Check it is not taken",
-          "body": "Search the tag on Instagram first; if another couple used it, add your wedding year or your initials."
-        },
-        {
-          "title": "Put it everywhere guests look",
-          "body": "Print it on the invitation, the seating cards and a sign near the photo spot."
-        },
-        {
-          "title": "Give the couple a name too",
-          "body": "Guests love a matching nickname for the two of you — blend your names into one word to use all year, not just on the big day. [Make a couple nickname](/couple-nickname-generator/)."
-        }
-      ]
-    },
-    {
-      "id": "related-tools",
-      "title": "Other tools for your names",
-      "body": "A hashtag is a phrase guests type, not a name. If you are after one shared name built from both names instead, the [name combiner](/name-combiner/) blends two names into a single readable portmanteau, and the [couple nickname generator](/couple-nickname-generator/) creates nickname-style alternatives from the same pair. And when the pairing to name is a fandom one, the [ship name generator](/ship-name-generator/) makes the one-word ship name its fans use as the tag. If you would rather [mix names together for couples](/name-combiner/) than write a tag at all, that page is the place to start."
+      "id": "next-step",
+      "title": "Try the same names as a nickname",
+      "body": "A wedding hashtag is for the guests. The nickname made from the same two names is for you two, and it is built the same way. The [couple nickname generator](/couple-nickname-generator/) makes that version."
     }
   ],
   "faq": [
     {
-      "question": "Is the wedding hashtag generator free?",
-      "answer": "Yes — free and instant, no signup and no account. The tags are built in your browser, so nothing you type is uploaded and there is no daily count."
+      "question": "Will my guests actually use the tag?",
+      "answer": "They use it if it is short and if it is on the paper in front of them. A plain blend like #Liviam is easier to type than a full-name tag, and a phrase or knot tag is easier to guess from a hashtag wall. Put the chosen tag on the invitation, the table card and the sign-in."
     },
     {
-      "question": "What if our hashtag is already taken?",
-      "answer": "Add your wedding year to the tag, swap the ampersand for 'and', or blend your names instead of using them in full. Each variation usually finds a tag nobody else has posted under."
+      "question": "How do I keep my tag from being used by another couple?",
+      "answer": "Add a shared surname, or choose a longer type such as a full-names tag. Short blends are easy to collide with, because other couples work from the same first names. Check the tag in the search bar of the app you plan to use before you print it."
     },
     {
-      "question": "How many hashtags will we get?",
-      "answer": "A list built from your two names in several styles — plain blends, phrase tags and full-name versions — so you can pick one to promote and keep the rest as backups."
+      "question": "Should the tag go on the invitation?",
+      "answer": "Yes, that is where it does its work. A tag on the invitation tells guests what to type before they arrive, and the [read-aloud test](/read-aloud-test/) is a quick way to check a tag is not hard to say out loud to a guest."
     },
     {
-      "question": "Something looks wrong — where do we report it?",
-      "answer": "If a tag is misspelled or a blend reads badly, tell us what you entered and what you expected through the form on the contact page and we will fix the tool. [Contact us](/contact/)."
+      "question": "Is a wedding hashtag the same as a ship name?",
+      "answer": "No. A wedding hashtag is for your own day, and guests are meant to use it. A ship name is a fandom label for a pairing, and it is meant to be shared by other fans. The [ship name generator](/ship-name-generator/) makes that version."
     }
   ],
   "schema": {
@@ -213,17 +162,107 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "@id": "https://couplenamegenerator.online/wedding-hashtag-generator/#app",
         "name": "Wedding Hashtag Generator",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any modern web browser",
+        "operatingSystem": "Any",
         "url": "https://couplenamegenerator.online/wedding-hashtag-generator/",
-        "description": "Free wedding hashtag generator that blends the couple's two names into ready-to-post hashtags in the browser.",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
         }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://couplenamegenerator.online/wedding-hashtag-generator/#article",
+        "headline": "Wedding Hashtag Generator: Hashtags From Two Names",
+        "about": "Wedding hashtags built from two first names",
+        "author": {
+          "@id": "https://couplenamegenerator.online/#organization"
+        },
+        "publisher": {
+          "@id": "https://couplenamegenerator.online/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://couplenamegenerator.online/wedding-hashtag-generator/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/wedding-hashtag-generator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will my guests actually use the tag?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They use it if it is short and if it is on the paper in front of them. A plain blend like #Liviam is easier to type than a full-name tag, and a phrase or knot tag is easier to guess from a hashtag wall. Put the chosen tag on the invitation, the table card and the sign-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep my tag from being used by another couple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add a shared surname, or choose a longer type such as a full-names tag. Short blends are easy to collide with, because other couples work from the same first names. Check the tag in the search bar of the app you plan to use before you print it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should the tag go on the invitation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, that is where it does its work. A tag on the invitation tells guests what to type before they arrive, and the read-aloud test is a quick way to check a tag is not hard to say out loud to a guest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a wedding hashtag the same as a ship name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A wedding hashtag is for your own day, and guests are meant to use it. A ship name is a fandom label for a pairing, and it is meant to be shared by other fans. The ship name generator makes that version."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://couplenamegenerator.online/wedding-hashtag-generator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Couple Name Generator",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Wedding Hashtag Generator",
+            "item": "https://couplenamegenerator.online/wedding-hashtag-generator/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://couplenamegenerator.online/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/"
       }
     ]
+  },
+  "hero": {
+    "src": "/images/couple-names-stationery.png",
+    "alt": "An elegant wedding invitation with a floral design",
+    "caption": "One tag your guests can use all day.",
+    "credit": "Alexander Mass via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

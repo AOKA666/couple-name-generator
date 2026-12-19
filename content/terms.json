@@ -1,34 +1,87 @@
 {
-  "title": "Terms of Use – Couple Name Generator",
-  "description": "The ground rules for using Couple Name Generator: free device-side tools, acceptable use and the site's independent status.",
+  "title": "Couple Name Generator Terms of Use",
+  "description": "The terms for using Couple Name Generator: free tools that run on your device, acceptable use, independence from every brand mentioned, and where cancellation and refunds sit.",
   "h1": "Terms of Use",
-  "heroText": "By using this site you accept these terms. In short: the tools are free and run on your device and come without warranty; and the site is independent of every brand or person its pages mention.",
-  "ctas": [],
+  "heroText": "By using this site you accept these terms. The tools are free, run on your own device, and come without warranty, and the site is independent of every brand or person its pages mention.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
+      "id": "service",
       "title": "The service",
-      "body": "Couple Name Generator blends names and generates related names and hashtags. Every tool on the site is free and runs entirely in your browser on your own device: nothing you type is sent to a server. Results are suggestions: you are responsible for checking a name or handle before you use it."
+      "body": "Couple Name Generator blends names and generates related names and hashtags. Every tool on the site is free and runs entirely in your browser on your own device, so nothing you type reaches a server.",
+      "items": [
+        {
+          "title": "Results are suggestions",
+          "body": "You are responsible for checking a name or handle before you use it. We make no guarantee that a name or handle is available."
+        },
+        {
+          "title": "Free and unmetered",
+          "body": "You may use every tool as often as you like. Nothing is metered, and no account is needed."
+        }
+      ]
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the site to harass or impersonate real people, to generate names intended to deceive, or to abuse the free tools. You may use every tool as often as you like; nothing is metered and no account is needed."
+      "body": "Use the site for names and handles of your own choosing. Certain uses break the site for everyone else, so we do not allow them.",
+      "items": [
+        {
+          "title": "No harassment or impersonation",
+          "body": "Do not use the site to harass real people or to impersonate them."
+        },
+        {
+          "title": "No deception",
+          "body": "Do not generate names intended to deceive anyone about who you are."
+        },
+        {
+          "title": "No abuse of the free tools",
+          "body": "Do not misuse the free tools or put avoidable strain on them."
+        }
+      ]
     },
     {
       "id": "independence",
       "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any brand, celebrity, fandom or platform named in its examples or guides; those names appear only as factual references, such as widely known blended pair names."
+      "body": "This is an independent site run by its owner. We are not affiliated with, endorsed by or connected to any brand, celebrity, fandom or platform named in our examples or guides. Those names appear only as factual references, such as widely known blended pair names."
     },
     {
-      "id": "liability",
+      "id": "liability-and-changes",
       "title": "Liability and changes",
-      "body": "The service is provided as is. The site is not liable for decisions made on the basis of a generated name, or for losses arising from handles or hashtags you publish. These terms and the [privacy policy](/privacy/) may change; the version on this page is the one that applies. A paid plan can be managed or cancelled at any time from the billing portal, reached through the Manage or cancel your plan link on the [pricing page](/pricing/); cancelling stops the next renewal and the plan stays active until the end of the period already paid for. Refunds follow the [refund policy](/refunds/) and the terms above."
+      "body": "We provide the service as is. We are not liable for decisions you make on the basis of a generated name, or for losses arising from handles or hashtags you publish. We may change these terms and the version on this page is the one that applies.",
+      "items": [
+        {
+          "title": "Cancelling a plan",
+          "body": "You can manage or cancel a paid plan at any time from the billing portal, reached through the Manage or cancel your plan link on the pricing page. Cancelling stops the next renewal, and the plan stays active until the end of the period you already paid for."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refunds follow the refund policy and the terms above."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use"
+    "name": "Terms of Use",
+    "url": "https://couplenamegenerator.online/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    }
+  },
+  "hero": {
+    "src": "/images/pricing-stationery.png",
+    "alt": "A stack of invitation cards tied with ribbons",
+    "caption": "Free tools, run on your own device.",
+    "credit": "Eugenia Remark via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/20235414/pexels-photo-20235414.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

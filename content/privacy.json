@@ -1,39 +1,92 @@
 {
-  "title": "Privacy Policy – Couple Name Generator",
-  "description": "How Couple Name Generator handles what you type: free blending never leaves your device, paid AI runs send only your input to the server, and you can ask for deletion.",
+  "title": "Couple Name Generator Privacy Policy",
+  "description": "What stays on your device, what a paid AI run sends, how payments are handled, and how to ask for access, correction or deletion through the contact form.",
   "h1": "Privacy Policy",
-  "heroText": "This site is built to need as little of your data as possible. The free tools run entirely on your own device; the paid AI runs are the only place anything is sent, and then only what you typed.",
-  "ctas": [],
+  "heroText": "This site needs as little of your data as possible. The free tools run entirely on your own device, and a paid AI run sends only what you typed.",
+  "ctas": [
+    {
+      "label": "Ask us through the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-stays-local",
+      "id": "on-device",
       "title": "What never leaves your device",
-      "body": "Name blending, nicknames and wedding hashtags are computed in your browser. The names you type are not uploaded, not logged and not stored anywhere; closing the page erases them. No account is needed for any of it."
+      "body": "Name blending, nicknames and wedding hashtags all run in your browser. We never upload, log or store the names you type, and closing the page erases them. You do not need an account for any of it.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "We do not send the names you type to a server. The blending happens on your own device."
+        },
+        {
+          "title": "No account required",
+          "body": "Every free tool works before you sign in, so we never ask for an identity to run one."
+        },
+        {
+          "title": "Nothing stored",
+          "body": "We keep no log of the names you enter, and we cannot show it to you later because we never hold it."
+        }
+      ]
     },
     {
-      "id": "what-is-sent",
+      "id": "paid-runs",
       "title": "What a paid AI run sends",
-      "body": "When you buy and use an AI naming run, the input you give that run is sent to this site's server to produce the result. It is used to fulfil that run and is not sold or shared. Your payment is processed by Waffo under its own privacy terms; this site receives the billing status, not your card details."
+      "body": "When you buy and use an AI naming run, we send the input you give that run to this site's server so it can produce the result. We use it only to fulfil that run, and we neither sell it nor share it.",
+      "items": [
+        {
+          "title": "Payment details",
+          "body": "Waffo processes your payment under its own privacy terms. We receive the billing status, not your card details."
+        },
+        {
+          "title": "Cloud file processing",
+          "body": "Files processed in the cloud go to the operator's own storage. The switch beside the upload control is on by default: while it is on, we keep a file for at most seven days, use it only to test and improve this tool's quality, share it with no one else, and delete it automatically with the deletion checked. Turn it off and we delete the file as soon as the job finishes. Processing that runs on your device uploads no file."
+        },
+        {
+          "title": "Job records",
+          "body": "We record only an anonymous summary of each job, such as its length, format and whether it succeeded. We never record a file's content or its name."
+        }
+      ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies and local storage",
-      "body": "The site keeps your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. Details are in the [cookie policy](/cookies/)."
-    },
-    {
-      "id": "your-requests",
-      "title": "Your requests",
-      "body": "You can ask what data is held about you, ask for it to be corrected or deleted, or withdraw consent, through the form on the [contact page](/contact/). Include the email address on the account so the request can be matched to it."
+      "id": "storage-and-requests",
+      "title": "Settings and your requests",
+      "body": "We keep your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. You can ask what data we hold about you, ask us to correct or delete it, or withdraw consent.",
+      "steps": [
+        {
+          "title": "Send the request",
+          "body": "Write through the form on the contact page. Include the email address on the account so we can match the request to it."
+        },
+        {
+          "title": "We action it",
+          "body": "We answer requests for access, correction, deletion and consent withdrawal through that form."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-writing.png",
+        "alt": "A person writing notes in a notebook",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy"
+    "name": "Privacy Policy",
+    "url": "https://couplenamegenerator.online/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    }
+  },
+  "hero": {
+    "src": "/images/couple-names-writing.png",
+    "alt": "A person writing in a notebook at a desk",
+    "caption": "The free tools never send what you type.",
+    "credit": "Thirdman via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

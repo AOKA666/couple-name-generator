@@ -1,39 +1,91 @@
 {
-  "title": "Refund Policy – Couple Name Generator",
-  "description": "How refunds work on Couple Name Generator: 14 days from your first charge for a full refund, credit packs refundable while runs are unused.",
-  "h1": "Refund Policy",
-  "heroText": "The paid plans here buy AI naming runs and nothing else, so the refund terms are short: ask within 14 days of your first charge and a monthly plan is refunded in full; credit packs are refundable while their runs are still unused. The free tools on this site never cost anything and cancelling never touches them.",
-  "ctas": [],
+  "title": "Refunds — Couple Name Generator",
+  "description": "No tool on Couple Name Generator charges anything, so there is no payment to refund. Here is what that means for every tool on the site.",
+  "h1": "Couple Name Generator refunds",
+  "heroText": "No tool on Couple Name Generator charges anything, so there is no payment to refund. This page explains what that means and what happens if you have a billing question about something else.",
+  "ctas": [
+    {
+      "label": "See what each tool costs",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "monthly-plans",
-      "title": "Monthly plans",
-      "body": "Ask for a refund within 14 days of your first charge for a plan and it is refunded in full. After 14 days a monthly plan is not refunded, but you can cancel it at any time from the billing portal: cancelling stops the next renewal and the plan stays active until the end of the period you have already paid for. The link to the billing portal is on the [pricing page](/pricing/)."
+      "id": "no-payments",
+      "title": "No payments, so no refunds",
+      "body": "Couple Name Generator has one plan and it costs $0. We never take a card number, so no charge appears on your statement and no refund is ever due from us."
     },
     {
-      "id": "credit-packs",
-      "title": "Credit packs",
-      "body": "A one-time credit pack is refundable while its AI naming runs are still unused. Once any run from the pack has been spent the pack is used and cannot be refunded, and the credits never expire while they remain."
+      "id": "what-covers",
+      "title": "What this covers",
+      "body": "Every tool on the site sits under this promise, not only the ones a visitor finds first.",
+      "items": [
+        {
+          "title": "Couple names and ship names",
+          "body": "Both blend two names into candidates on your own device, and both cost $0."
+        },
+        {
+          "title": "Couple nicknames and wedding hashtags",
+          "body": "Both draw on two names, and both cost $0. A wedding hashtag you find here can go straight onto your wedding announcement."
+        },
+        {
+          "title": "Name combiner and group names",
+          "body": "Both blend names without payment, and the group version handles three, four or five names at once."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-stationery.png",
+        "alt": "An elegant wedding invitation with a floral design",
+        "credit": "Alexander Mass via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-wedding-invitation-with-floral-design-39903985/"
+      }
     },
     {
-      "id": "free-tools",
-      "title": "The free tools",
-      "body": "Every free tool on this site — blending names, nicknames and wedding hashtags — is free, runs on your own device and is never billed. Cancelling a plan changes nothing about them: they keep working with or without a plan, and there is nothing to refund because nothing was charged."
+      "id": "billing-question",
+      "title": "If you see a charge",
+      "body": "We take no money, so a charge on your statement cannot come from this site. Check with your bank first, then tell us what you saw through the contact form so we can look into it."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Send the request through the form on the [contact page](/contact/), with the email address you bought with and the plan or pack you paid for. The plan details are also in your billing portal, where you can cancel directly."
+      "id": "other-requests",
+      "title": "Other requests",
+      "body": "Two requests sometimes arrive here, and both belong on the contact page instead. A privacy request to delete your data, and a question about the terms of use."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get a refund for something I paid for?",
+      "answer": "You have not paid for anything on this site, because every tool costs $0 and the site takes no payment details. There is no purchase to refund."
     },
     {
-      "id": "other-terms",
-      "title": "Other terms",
-      "body": "Payment is handled by Waffo under its own terms; this site receives the billing status, not your card details. This policy sits alongside the [terms of use](/terms/) and the [privacy policy](/privacy/), and it may change: the version on this page is the one that applies."
+      "question": "Can you refund a plan I bought somewhere else?",
+      "answer": "No. We only run Couple Name Generator, and we sell no plans here. If you paid for a name tool on another site, that site's own policy applies, not this one."
+    },
+    {
+      "question": "How do I cancel an account?",
+      "answer": "There is no account and no subscription, so there is nothing to cancel. The tools work without signing up, and we keep no profile of yours to close."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy"
+    "name": "Refunds — Couple Name Generator",
+    "url": "https://couplenamegenerator.online/refunds/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    }
+  },
+  "hero": {
+    "src": "/images/couple-names-choosing.png",
+    "alt": "A man and woman holding a mobile phone together",
+    "credit": "Liliana Drew via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-man-and-woman-holding-a-mobile-phone-8554932/"
   }
 }

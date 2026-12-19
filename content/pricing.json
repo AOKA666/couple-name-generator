@@ -1,58 +1,212 @@
 {
-  "title": "Pricing – Free Tools + Optional Pro Plan",
-  "description": "Name blending on your device is free. Pro and Studio add monthly AI naming runs; one-time credit packs never expire. Cancel anytime, sign-in only at checkout.",
-  "h1": "Pricing",
-  "heroText": "Everything you came here to do, blending two names into one, is free and runs on your own device with no sign-up. The paid plans below exist for one thing only: AI naming runs, which send your input to our server and return written-out name ideas in bulk. Buy them as a monthly plan or as packs that never expire.",
+  "title": "Couple Name Generator Pricing — Every Tool Is Free",
+  "description": "Every tool on Couple Name Generator is free, runs in your browser and needs no account. Here is what each tool gives you, with no paid tier and no checkout.",
+  "h1": "Couple Name Generator pricing",
+  "heroText": "Couple Name Generator costs nothing. Every tool here blends names on your own device, needs no account, and asks for no payment details. There is no paid tier, no credit pack and no checkout on this page, because nothing here is for sale.",
   "ctas": [
     {
-      "label": "Start blending free",
+      "label": "Blend two names free",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Try the name combiner",
+      "href": "/name-combiner/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
-      "body": "Pick the shape that matches how often you will need AI naming runs. The free device tool needs none of them. Which shape fits: a single event with one fixed batch of name ideas fits a one-time pack, a few months of steady use fits a monthly plan, and year-round use is what the yearly shape prices for. Every paid plan and pack below carries its own checkout link."
+      "id": "free-plan",
+      "title": "One plan: free",
+      "body": "Couple Name Generator has a single plan and it costs $0. Nothing needs buying, cancelling or entering a card for.",
+      "items": [
+        {
+          "title": "Every tool is included",
+          "body": "The couple name blend, ship names, couple nicknames, wedding hashtags, name combiner and group name combiner all cost $0, with no usage cap and no feature gate."
+        },
+        {
+          "title": "No account needed",
+          "body": "Type two names, read the results and copy one. The tool never asks you to sign up, so your names stay out of any account."
+        },
+        {
+          "title": "Your device does the work",
+          "body": "The blending runs inside your browser on your own computer or phone. Names you type never reach a server for processing."
+        },
+        {
+          "title": "Results you can keep",
+          "body": "Copy a name to your clipboard or save it as a PNG share card. Saving calls your browser's own download function."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-hero.png",
+        "alt": "Two people holding a phone together while sitting on a bed",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/"
+      }
     },
     {
-      "id": "buying",
-      "title": "How buying works",
-      "body": "Payment is handled through Waffo. You can browse this page and use every free tool without an account; starting a payment asks you to sign in first, and the checkout completes the plan you picked. Monthly plans renew until you cancel, packs charge once."
+      "id": "what-free-includes",
+      "title": "What free includes",
+      "body": "Each row below lists one tool and what its blended result gives you. This table is the whole offer: one plan, one price, no extras for sale.",
+      "table": {
+        "caption": "What each free tool gives you",
+        "columns": [
+          "Tool",
+          "What you get",
+          "Cost"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Couple name blend",
+              "40 to 60 candidates, each labelled with its use category and the splice that built it",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-couple-names",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Ship names",
+              "Ship-name candidates built from the same two-name blend",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-ship-names",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Couple nicknames",
+              "Nickname candidates for two people",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-couple-nicknames",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Wedding hashtags",
+              "Hashtags drawn from two names for your wedding announcement",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-wedding-hashtags",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Name combiner",
+              "Four ways to blend two names on one page",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-name-combiner",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Group name combiner",
+              "One blend across three, four or five names",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-group-name-combiner",
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use the free tools",
+      "body": "Every tool works the same way: two names go in, a list of blended names comes out.",
+      "steps": [
+        {
+          "title": "Choose the tool",
+          "body": "Each page carries the tool tuned to its own job, so you can start from the home page or from a specialised page."
+        },
+        {
+          "title": "Type two names",
+          "body": "Fill the first and second name field. The group tool also takes a third name, a fourth and a fifth."
+        },
+        {
+          "title": "Read the results",
+          "body": "You get 40 to 60 candidates, and each one shows its use category and the splice that built it."
+        },
+        {
+          "title": "Keep the one you like",
+          "body": "Copy it to your clipboard or save it as a PNG share card, then use it on a wedding announcement or anywhere else."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-writing.png",
+        "alt": "A person writing on a white notebook",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/"
+      }
+    },
+    {
+      "id": "why-free",
+      "title": "Why the tools are free",
+      "body": "Most sites in this category sell credits or a membership, and the blend names they run in the browser cost the visitor money either way. We charge nothing and keep the whole blend names toolset open.",
+      "items": [
+        {
+          "title": "No checkout to find",
+          "body": "This page carries no buy button and no payment form, so there is nothing to buy and nothing to cancel."
+        },
+        {
+          "title": "No payment details stored",
+          "body": "Because the site never takes money, it never needs your card number or billing address."
+        },
+        {
+          "title": "No account to lose",
+          "body": "Without an account there is no password to reset and no profile to delete after a session."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What happens when I use up my monthly AI naming runs?",
-      "answer": "The tool tells you plainly that this month's allowance is used, and you choose: upgrade to Studio for a larger monthly allowance, buy a one-time pack, or go back to the free device tool, which never runs out. Nothing produces a fake or partial result once the allowance is spent."
+      "question": "Is Couple Name Generator really free?",
+      "answer": "Yes. Every tool on the site costs $0 and has no usage cap. The site takes no payment details, so there is no trial that turns into a charge."
     },
     {
-      "question": "Do AI naming runs from a pack expire?",
-      "answer": "No. Pack credits never expire; they stay in your account until you spend them. Monthly plans give a fresh allowance of 240 or 640 runs each month."
+      "question": "Do I need an account to use the tools?",
+      "answer": "No. You type two names and read the results straight away. Nothing asks you to sign up first, and no name you type belongs to a user profile."
     },
     {
-      "question": "Can I cancel a monthly plan?",
-      "answer": "Yes, anytime. Cancelling stops the next renewal while your plan stays active until the end of the period you already paid for, and the free device tool keeps working with or without any plan."
+      "question": "Can I use the results commercially?",
+      "answer": "Yes. The names are yours to use however you like, on a wedding announcement, on social media or anywhere else, with no licence to buy."
     },
     {
-      "question": "Do you refund a plan or pack?",
-      "answer": "Refunds follow the [refund policy](/refunds/). Ask through the contact page before checkout, and read the terms first."
+      "question": "Do you offer a paid tier or credits?",
+      "answer": "No. There is no paid tier, no credit pack and no subscription. The page lists every tool and its cost so you know what each one gives before you start."
     },
     {
-      "question": "Why does checkout ask me to sign in?",
-      "answer": "So the runs you buy land in an account you control and survive a cleared browser. Browsing prices and using the free tools never requires an account; only the payment step does."
+      "question": "How do I get a refund?",
+      "answer": "There is no payment to refund, because no tool on the site charges anything. If you have a payment question that is not about these tools, write through the contact form and we will read it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Pricing",
-    "description": "Free device-side name blending; Pro and Studio plans and one-time packs for AI naming runs.",
+    "name": "Couple Name Generator Pricing",
     "url": "https://couplenamegenerator.online/pricing/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Couple Name Generator"
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
     }
+  },
+  "hero": {
+    "src": "/images/pricing-stationery.png",
+    "alt": "A stack of invitation cards tied with ribbons",
+    "credit": "Eugenia Remark via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/stack-of-invitation-cards-with-ribbons-20235414/"
   }
 }

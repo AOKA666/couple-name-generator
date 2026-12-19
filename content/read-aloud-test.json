@@ -1,43 +1,39 @@
 {
-  "title": "Blended Name Read-Aloud Test: A Practical Guide",
-  "description": "Learn a three-step read-aloud test for blended names, fix awkward sounds, check spelling, and compare your shortlist quickly.",
+  "title": "Couple Name Generator: Read-Aloud Test for a Blended Name",
+  "description": "Test a blended name in three steps — across the room, in a message, and whispered — then repair it by moving the cut, writing the shared sound once, or reversing the lead.",
   "h1": "How to Read-Aloud Test a Blended Name",
-  "heroText": "A blended name can look perfect and still feel awkward when you say it out loud. Use this practical read-aloud test to check the sound, reveal spelling problems, compare your shortlist, and repair a blend before you settle on it.",
+  "heroText": "A blended name can look perfect and still feel awkward when you say it. Three checks reveal the sound, the spelling problem, and whether your shortlist actually holds up.",
   "ctas": [
     {
       "label": "Open the Name Combiner",
       "href": "/name-combiner/",
       "primary": true
-    },
-    {
-      "label": "Try another nickname tool",
-      "href": "/couple-nickname-generator/"
     }
   ],
   "sections": [
     {
-      "id": "three-step-test",
-      "title": "Run the three-step read-aloud test",
-      "body": "Test each candidate the same way so you compare the sound fairly rather than reacting to the spelling on the screen.",
-      "items": [
+      "id": "test",
+      "title": "The three-step test",
+      "body": "Test each candidate the same way, so you compare the sound fairly instead of reacting to the spelling on the screen.",
+      "steps": [
         {
           "title": "Call it across the room",
-          "body": "Say the name loudly to someone across the room. This reveals whether the ending can be heard clearly and whether the blend has an awkward bump, swallowed sound, or unexpected stress."
+          "body": "Say the name loudly to someone across the room. This reveals whether the ending can be heard clearly and whether the blend has an awkward bump or swallowed sound."
         },
         {
           "title": "Text it to one friend",
-          "body": "Send the name without explaining how it is built. This reveals whether someone else can infer the intended spelling and recognize the two names in it."
+          "body": "Send the name without explaining how it is built. This reveals whether someone else can infer the intended spelling and recognise the two names in it."
         },
         {
           "title": "Whisper it",
-          "body": "Say the blend quietly. This reveals whether quiet sounds stay distinct or whether the name becomes difficult to understand when it is not spoken at full volume."
+          "body": "Say the blend quietly. This reveals whether quiet sounds stay distinct or whether the name becomes hard to follow when it is not spoken at full volume."
         }
       ]
     },
     {
-      "id": "repair-a-failed-blend",
-      "title": "Repair a blend that fails the test",
-      "body": "When a candidate sounds wrong, change one thing rather than abandoning the whole idea. These are the three most useful repairs to try first.",
+      "id": "repairs",
+      "title": "Repair a blend that fails",
+      "body": "When a candidate sounds wrong, change one thing rather than abandoning the whole idea. These three repairs fix most failures.",
       "items": [
         {
           "title": "Move the cut",
@@ -45,7 +41,7 @@
         },
         {
           "title": "Write the shared sound once",
-          "body": "If both names meet on the same letter or sound, remove the duplicate in the written form. Keep the spoken rhythm clear while making the spelling look intentional."
+          "body": "If both names meet on the same letter or sound, remove the duplicate in the written form. Keep the spoken rhythm clear while the spelling looks intentional."
         },
         {
           "title": "Reverse which name leads",
@@ -54,82 +50,184 @@
       ]
     },
     {
-      "id": "before-and-after-examples",
-      "title": "Before and after: repairing two blends",
+      "id": "examples",
+      "title": "Two blends, repaired",
       "body": "These worked examples show how to apply the test and make a focused repair. They are illustrative combinations, not claimed generator results.",
+      "table": {
+        "caption": "Before and after repairs",
+        "columns": [
+          "Pair",
+          "Before",
+          "Repair",
+          "What the test showed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Olivia + Liam",
+              "Livliam",
+              "Liviam",
+              "The ending is clearer across the room, and the spelling is easier to infer from a message"
+            ],
+            "status": "working",
+            "recordKey": "olivia-liam-repair",
+            "evidenceRefs": [
+              "ev_094"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/read-aloud-test/"
+          },
+          {
+            "cells": [
+              "Emma + Noah",
+              "Emnoa",
+              "Noemma",
+              "The No opening gives a clearer start, and the doubled m stands out when the name is written down"
+            ],
+            "status": "working",
+            "recordKey": "emma-noah-repair",
+            "evidenceRefs": [
+              "ev_094"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/read-aloud-test/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "spelling",
+      "title": "Why a good sound is hard to spell",
+      "body": "A blend may hide its source sounds instead of showing them clearly, so two people can hear the same name and write it differently.",
       "items": [
         {
-          "title": "Example one: Olivia + Liam",
-          "body": "Before: Livliam sounds crowded when called across the room. Repair: move the cut to Olivia + Liam and write the shared “li” once, producing Liviam. Called across the room, it now has a clearer ending; sent as text, Liviam offers a more obvious spelling than Livliam. The whisper check confirms that the middle sound remains distinct."
+          "title": "The doubled letter is the usual culprit",
+          "body": "When two names meet on the same consonant, listeners often write it once when the writer wrote it twice. That is why Benifer and Bennifer both come up."
         },
         {
-          "title": "Example two: Emma + Noah",
-          "body": "Before: Emnoa can be misheard because the “m” and “n” meet in a tight sequence. Repair: reverse the order and try Noemma. Across the room, the “No” opening gives the name a clearer start; in a message, Noemma makes the doubled “m” easier to notice; whispered, the opening remains easier to catch."
+          "title": "The cut decides the guess",
+          "body": "Move the cut and the set of likely spellings changes with it. Test the spelling guess in a message before you settle."
+        },
+        {
+          "title": "A handle removes the guess",
+          "body": "If you publish under a handle, the spelling is fixed for you. Check the exact spelling is available, because the most readable splice is usually taken first."
         }
       ]
     },
     {
-      "id": "spelling-check",
-      "title": "Why a good-sounding blend can be hard to spell",
-      "body": "A blend may hide its source sounds instead of showing them clearly. When two names overlap, a reader must guess whether they should keep one shared letter, repeat a consonant, or insert an extra vowel.",
+      "id": "start-here",
+      "title": "Test your own shortlist",
+      "body": "Blend your two names, then run the three checks on the candidates you liked. Most of the work is choosing between two readable options, not finding a new one.",
       "items": [
         {
-          "title": "Test the spelling without context",
-          "body": "Send the name to one friend with no explanation and ask them to type what they think it says. If they ask where the cut falls, write the shared sound once or move it."
+          "title": "Pick three, not twenty",
+          "body": "Take the top three candidates and test only those. Three candidates compared properly beats twenty judged from the screen."
         },
         {
-          "title": "Look for more than one natural guess",
-          "body": "Read the name silently, then write down the first spelling that comes to mind. Repeat from a fresh message view. If your guesses vary, the candidate may need a clearer cut or a spelling that makes the shared sound visible."
+          "title": "Say them in order",
+          "body": "Test every candidate in the same order and the same way, so you compare the sound rather than your memory of it."
         }
-      ]
-    },
-    {
-      "id": "pronunciation-checklist",
-      "title": "Run this checklist on your shortlist",
-      "body": "Use this concise pass on your own shortlist. Read each name aloud once, write it once, and say it once quietly; the full check can take under two minutes.",
-      "items": [
-        {
-          "title": "Sound",
-          "body": "Can you say it clearly without slowing down for an awkward cluster?"
-        },
-        {
-          "title": "Spelling",
-          "body": "Can another person type a likely version without an explanation?"
-        },
-        {
-          "title": "Quiet use",
-          "body": "Does it stay understandable when whispered?"
-        },
-        {
-          "title": "Repair",
-          "body": "If one check fails, try one cut change, one shared-sound cleanup, or one name-order swap before rejecting the idea."
-        }
-      ]
-    },
-    {
-      "id": "more-candidates",
-      "title": "Generate more candidates to test",
-      "body": "If your shortlist is thin, use the Name Combiner for new name blends, the Couple Nickname Generator for nickname-style candidates, or the Ship Name Generator for playful pairing ideas. If you are combining three, four or five names at once, the [group name combiner guide](/group-name-combiner/) shows how to build and test that longer list. Test each result with the same three-step method before choosing.",
-      "items": [
-        {
-          "title": "Name Combiner",
-          "body": "Use the [Name Combiner](/name-combiner/) to build candidates from two names, then bring the promising blends to the read-aloud test."
-        },
-        {
-          "title": "Couple Nickname Generator",
-          "body": "Try the [Couple Nickname Generator](/couple-nickname-generator/) when you want nickname ideas to check alongside direct name blends."
-        },
-        {
-          "title": "Ship Name Generator",
-          "body": "Use the [Ship Name Generator](/ship-name-generator/) to explore playful pair names, then test the strongest option aloud and in text."
-        }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-stationery.png",
+        "alt": "A stack of elegant invitation cards with ribbons",
+        "caption": "A name that survives the room test survives the group chat.",
+        "credit": "Alexander Mass via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is the quickest way to test a blended name?",
-      "answer": "Say it across the room, text it to one friend without context, and whisper it. Those three checks reveal clarity, likely spelling, and how well the sound holds up when spoken quietly."
+      "question": "What if my partner hears the blend differently from me?",
+      "answer": "That is the point of the text step. If one of you hears it one way and the other writes it another, the text test finds the mismatch before anyone else does. Agree on one spelling, then test that spelling aloud again."
+    },
+    {
+      "question": "How many candidates should I test out loud?",
+      "answer": "Three is enough. Say each one slowly, at normal speed, and across the room, and pick by ear. Testing more than that rarely changes the answer and slows you down."
+    },
+    {
+      "question": "Is a nickname-style name easier to say than a blend?",
+      "answer": "Often, yes, because a nickname keeps familiar sounds rather than inventing a new junction. The couple nickname generator coins those from the same two names, and the read-aloud test applies to them the same way."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Read-Aloud Test a Blended Name",
+        "description": "A practical three-step read-aloud test for blended names, with three repairs and two worked examples.",
+        "dateModified": "2026-12-19",
+        "author": {
+          "@type": "Organization",
+          "name": "Couple Name Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://couplenamegenerator.online/read-aloud-test/"
+        },
+        "image": "https://couplenamegenerator.online/images/couple-names-choosing.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Read-Aloud Test",
+            "item": "https://couplenamegenerator.online/read-aloud-test/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if my partner hears the blend differently from me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is the point of the text step. If one of you hears it one way and the other writes it another, the text test finds the mismatch before anyone else does. Agree on one spelling, then test that spelling aloud again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many candidates should I test out loud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three is enough. Say each one slowly, at normal speed, and across the room, and pick by ear. Testing more than that rarely changes the answer and slows you down."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a nickname-style name easier to say than a blend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often, yes, because a nickname keeps familiar sounds rather than inventing a new junction. The couple nickname generator coins those from the same two names, and the read-aloud test applies to them the same way."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/couple-names-choosing.png",
+    "alt": "A couple holding a mobile phone while choosing a name",
+    "caption": "Three checks, one shortlist, two names that needed repair.",
+    "credit": "Liliana Drew via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  }
 }

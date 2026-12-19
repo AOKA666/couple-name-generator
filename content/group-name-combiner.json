@@ -1,123 +1,171 @@
 {
-  "title": "Group Name Combiner for Three, Four or Five People",
-  "description": "Learn three practical ways to combine three, four or five names into a memorable group name, with clear examples and practical tests.",
-  "h1": "How to Combine Three, Four or Five Names Into a Group Name",
-  "heroText": "Blending several names at once can quickly become crowded or awkward. Learn three clearer approaches, follow worked examples for trios and quartets, then test the shortlist before your group settles on a name.",
+  "title": "Couple Name Generator Group Name Combiner for 3 to 5 Names",
+  "description": "Combine three, four or five names into one group name using sequential blending, initials or a shared sound, with worked examples and a shortlist test.",
+  "h1": "Group Name Combiner: Blend Three, Four or Five Names",
+  "heroText": "Blending three or more names into one word crowds quickly. Three clearer methods — sequential blending, an initials tag, or a shared sound — keep the result sayable, with worked examples for trios and quartets.",
   "ctas": [
     {
       "label": "Open the Name Combiner",
       "href": "/name-combiner/",
       "primary": true
-    },
-    {
-      "label": "Try the Read-Aloud Test",
-      "href": "/read-aloud-test/"
     }
   ],
   "sections": [
     {
-      "id": "why-group-blends-get-awkward",
-      "title": "Why direct group blends can get awkward",
-      "body": "Trying to place every name into one word creates too many cuts, crowded sounds, or an unclear spelling. Working in stages gives you more control: blend names one at a time, use initials for a compact label, or build around a sound shared across the group.",
+      "id": "tool",
+      "title": "The group combiner",
+      "body": "The tool on the homepage takes up to five names with the + button, and the same splice engine runs on every combination you add. This page shows how to feed it so the result stays readable.",
+      "steps": [
+        {
+          "title": "Enter the first two names",
+          "body": "Start with two names and let the engine produce its first blend. The four splices it uses are explained on the Name Combiner page."
+        },
+        {
+          "title": "Add the third name",
+          "body": "Use the + button to add a third name, and check the rhythm before you add another. Splices crowd fast as the list grows."
+        },
+        {
+          "title": "Add a fourth or fifth name",
+          "body": "Keep adding while the result stays clear and comfortable to say. Once it stops being one word, switch to the initials method."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-writing.png",
+        "alt": "A hand writing a list of names in a notebook",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": "methods",
+      "title": "Three methods that stay readable",
+      "body": "Putting every name into one word creates too many cuts, crowded sounds, and an unclear spelling. Working in stages gives you control over each step.",
       "items": [
         {
           "title": "Sequential blending",
-          "body": "Combine the first two names, then combine that result with the third. Repeat the process for each additional name."
+          "body": "Blend the first two names, treat that result as the first part of the next blend, and repeat for each name. Check the rhythm after each addition."
         },
         {
-          "title": "Initials",
-          "body": "Turn the group’s initials into a readable tag that names the group without forcing every full name into a single word."
+          "title": "An initials tag",
+          "body": "Turn the group's initials into a short readable label. Add a team word when a bare tag feels too plain for the group."
         },
         {
-          "title": "Shared sounds",
-          "body": "Look for a recurring sound or syllable, then make it the clearest part of the group name."
+          "title": "A shared sound",
+          "body": "Say the names slowly and notice a recurring opening, ending, or syllable. Build the group name around that piece."
         }
       ]
     },
     {
-      "id": "method-one-sequential-blending",
-      "title": "Method one: blend the names in sequence",
-      "body": "Start with the first two names and create a workable blend. Treat that result as the first part of the next blend, then continue with the remaining names one at a time. This keeps each step small enough to hear and adjust.",
-      "items": [
-        {
-          "title": "Add the third name",
-          "body": "Blend the first two names, say the result aloud, then combine that result with the third name."
-        },
-        {
-          "title": "Add a fourth name",
-          "body": "Use the completed trio blend as the starting point for the fourth name. Check the rhythm after each addition instead of repairing every cut at the end."
-        },
-        {
-          "title": "Add a fifth name",
-          "body": "Continue the same process with the fifth name. Keep only blends that remain clear, comfortable to say, and possible for a listener to recognize."
-        }
-      ]
+      "id": "examples",
+      "title": "Worked examples",
+      "body": "These examples show how each method applies to a trio or a quartet. They are illustrative combinations rather than claimed generator results.",
+      "table": {
+        "caption": "Trio and quartet examples for each method",
+        "columns": [
+          "Names",
+          "Method",
+          "Result",
+          "What it sounds like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Olivia, Liam, Mia",
+              "Sequential blending",
+              "Liviamia",
+              "Olivia and Liam blend into Liviam, then Mia joins it"
+            ],
+            "status": "working",
+            "recordKey": "olivia-liam-mia-sequential",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          },
+          {
+            "cells": [
+              "Emma, Noah, Zoe",
+              "Initials tag",
+              "ENZ",
+              "A compact label that can stand alone or take a group word"
+            ],
+            "status": "working",
+            "recordKey": "emma-noah-zoe-initials",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          },
+          {
+            "cells": [
+              "Sophia, Theo, Nathan",
+              "Shared sound",
+              "Built on the repeated th",
+              "The recurring sound becomes the anchor of the name"
+            ],
+            "status": "working",
+            "recordKey": "sophia-theo-nathan-shared",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          },
+          {
+            "cells": [
+              "Ava, Ben, Cora, Dan",
+              "Sequential blending",
+              "Avencoradan",
+              "Ava and Ben give Aven, then Cora, then Dan"
+            ],
+            "status": "working",
+            "recordKey": "ava-ben-cora-dan-sequential",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          },
+          {
+            "cells": [
+              "Mia, Leo, Ivy, Sam",
+              "Initials tag",
+              "MLIS Squad",
+              "The initials plus a team word for a fuller name"
+            ],
+            "status": "working",
+            "recordKey": "mia-leo-ivy-sam-initials",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          },
+          {
+            "cells": [
+              "Ruby, Julian, Nia",
+              "Shared sound",
+              "Built on the shared ending",
+              "Add a name with the same ending where you can"
+            ],
+            "status": "working",
+            "recordKey": "ruby-julian-nia-shared",
+            "evidenceRefs": [
+              "ev_093"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/group-name-combiner/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
     },
     {
-      "id": "method-two-initials-tag",
-      "title": "Method two: make an initials tag",
-      "body": "Use each person’s initial to create a short, readable group label. Add a shared word when you want the tag to feel more like a team name rather than only an abbreviation.",
-      "items": [
-        {
-          "title": "Keep it readable",
-          "body": "Choose an arrangement that is easy to read aloud and unlikely to be confused with an unrelated word."
-        },
-        {
-          "title": "Give it a group identity",
-          "body": "Pair the initials with a fitting team word when a bare tag feels too plain for your group."
-        }
-      ]
-    },
-    {
-      "id": "method-three-shared-sound",
-      "title": "Method three: build around a shared sound",
-      "body": "Listen for a sound or syllable that appears across several names. Use that recurring piece as the anchor, then build a group name around it without forcing the complete names to overlap.",
-      "items": [
-        {
-          "title": "Find the common thread",
-          "body": "Say the names slowly and notice whether they share an opening, ending, or repeated syllable."
-        },
-        {
-          "title": "Make the shared piece central",
-          "body": "Use the recurring sound in a compact name, adding a fitting word or ending only when it keeps the result easy to say."
-        }
-      ]
-    },
-    {
-      "id": "worked-group-examples",
-      "title": "Worked examples for trios and quartets",
-      "body": "These examples show how each method can be applied. They are illustrative combinations rather than claimed generator results.",
-      "items": [
-        {
-          "title": "Trio example: sequential blending",
-          "body": "For Olivia, Liam and Mia, first blend Olivia + Liam into Liviam. Then blend Liviam + Mia into Liviamia. The first stage gives the trio a clear base before the final name is added."
-        },
-        {
-          "title": "Trio example: initials tag",
-          "body": "For Emma, Noah and Zoe, use E, N and Z to make ENZ. The initials form a compact label that can stand alone or be presented as a group tag."
-        },
-        {
-          "title": "Trio example: shared sound",
-          "body": "For Sophia, Theo and Nathan, listen for the repeated “th” sound. Use it as the anchor for a short group name built around that shared feature."
-        },
-        {
-          "title": "Quartet example: sequential blending",
-          "body": "For Ava, Ben, Cora and Dan, first blend Ava + Ben into Aven, then combine Aven + Cora into Avencora. Finish by blending that result with Dan to form Avencoradan."
-        },
-        {
-          "title": "Quartet example: initials tag",
-          "body": "For Mia, Leo, Ivy and Sam, arrange the initials as MLIS. Add a team word when you want the initials to work as a fuller name, such as MLIS Squad."
-        },
-        {
-          "title": "Quartet example: shared sound",
-          "body": "For Ruby, Julian and Nia, notice the shared ending sound. Add a fourth name that carries the same sound when possible, then build a group name around the repeated ending rather than every complete name."
-        }
-      ]
-    },
-    {
-      "id": "test-your-group-name",
-      "title": "Test the group name before choosing it",
-      "body": "A group name works only if everyone can use it comfortably. Test the sound, the memory load, and each member’s ability to say and recall it before making it final.",
+      "id": "tests",
+      "title": "Test the shortlist",
+      "body": "A group name works only if everyone can use it comfortably. Test the sound, the memory load, and each member's ability to say and recall it before you settle.",
       "items": [
         {
           "title": "Pronunciation",
@@ -125,42 +173,98 @@
         },
         {
           "title": "Memorability",
-          "body": "Show the name briefly, then let everyone recall it later. If it is forgotten or spelled in several different ways, simplify it before settling."
+          "body": "Say it once more an hour later. If nobody can recall it after hearing it once, the name is too long or too dense."
         },
         {
           "title": "Group comfort",
-          "body": "Ask every member to say the name and remember it without explanation. Keep only options that sound natural to the whole group."
+          "body": "Ask every member to say it and to write it down. A name one person dislikes will not survive the group chat."
         }
       ]
     },
     {
-      "id": "next-tools",
-      "title": "Use the related tools at the right stage",
-      "body": "Build a two-name blend first, check it carefully, and then adapt the strongest ideas for the full group.",
+      "id": "start-here",
+      "title": "Start with your pair",
+      "body": "Most groups begin as a duo, so the two-name version comes first. Blend two names, then extend the result or switch to initials when the word gets crowded.",
       "items": [
         {
-          "title": "Name Combiner",
-          "body": "Use the [Name Combiner](/name-combiner/) when you need candidates from two names before combining them with more members."
+          "title": "Blend two names first",
+          "body": "The Name Combiner page lists the four splices and the worked examples that show which one reads best."
         },
         {
-          "title": "Read-Aloud Test",
-          "body": "Use the [Read-Aloud Test](/read-aloud-test/) to check whether a candidate sounds clear and can be recognized or spelled correctly."
-        },
-        {
-          "title": "Ship Name Generator",
-          "body": "Use the [Ship Name Generator](/ship-name-generator/) when you want playful pairing ideas that can spark a group name."
+          "title": "Then choose a method",
+          "body": "Sequential blending gives you the most control. Initials are the quickest compact option. A shared sound gives the lightest result."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-stationery.png",
+        "alt": "An elegant wedding invitation with a floral design",
+        "caption": "A group name works when everyone can say it without thinking.",
+        "credit": "Alexander Mass via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     }
   ],
   "faq": [
     {
       "question": "Which method is best when combining more than three names?",
-      "answer": "Sequential blending gives you the most control because you can test each new addition before moving on. Initials are the quickest compact option, while a shared sound can produce the lightest result when the names have a clear common feature."
+      "answer": "Sequential blending gives you the most control, because you can test each new addition before moving on. Initials are the quickest compact option, and a shared sound produces the lightest result when the names have a clear common feature."
     },
     {
-      "question": "How should we choose between the worked examples?",
+      "question": "How do we choose between the worked examples?",
       "answer": "Choose the example that reflects the structure of your own group: sequential blending for controlled combinations, initials for a short label, or shared sounds when the names naturally rhyme or echo."
+    },
+    {
+      "question": "Should a group name be one word or a phrase?",
+      "answer": "One word reads fastest and remembers best for a small group. A phrase suits a group that also needs a team word, such as the initials tag extended into a group label. Test both aloud before you decide."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Group Name Combiner: Blend Three, Four or Five Names",
+        "description": "Three methods for combining three, four or five names into one readable group name, with worked examples and a shortlist test.",
+        "dateModified": "2026-12-19",
+        "author": {
+          "@type": "Organization",
+          "name": "Couple Name Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://couplenamegenerator.online/group-name-combiner/"
+        },
+        "image": "https://couplenamegenerator.online/images/couple-names-writing.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Group Name Combiner",
+            "item": "https://couplenamegenerator.online/group-name-combiner/"
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/couple-names-writing.png",
+    "alt": "A person writing in a notebook on a desk",
+    "caption": "Three ways to combine several names without crowding the result.",
+    "credit": "Thirdman via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  }
 }

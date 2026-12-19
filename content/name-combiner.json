@@ -1,198 +1,403 @@
 {
-  "title": "Name Combiner: Blend Two Names Into One",
-  "description": "Combine two names into readable, pronounceable portmanteaus in your browser and compare different blending styles for couples and ship names.",
-  "h1": "Combine Two Names Into One",
-  "updated": "2026-12-17",
-  "heroText": "How two names become one readable blend: the four splices, real examples each marked with the splice that built it and a read-aloud test, and how couple names, baby names and group names differ. Run your own pair on the homepage combiner when you are ready.",
+  "title": "Couple Name Generator Name Combiner: Four Ways to Blend",
+  "description": "Blend two names with four name splices, read the worked examples, and run the free name combiner in your browser to get 40-60 candidates you can copy or save.",
+  "h1": "Name Combiner: Four Ways to Blend Two Names",
+  "heroText": "Type two names and the free name combiner runs every splice in your browser: 40-60 candidates, each labelled with the splice that built it, ready to copy or save as a PNG card. Nothing you type leaves your device, and no account is needed.",
   "ctas": [
     {
-      "label": "Blend two names on the homepage",
-      "href": "/#blend"
+      "label": "Blend these names",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "mix-two-names-direct-answer",
-      "title": "How to mix two names into one: the direct answer",
-      "body": "To mix names for a couple, keep the start of the first name, add the end of the second, and check the result says in one breath: Ben + Jennifer becomes Bennifer. Whether a search says mix name for couple or names it another way, that one move is the whole method. The [homepage tool](/#blend) is the couple mix name generator that automates it — type both names and it runs every splice in your browser, nothing uploaded, and the ranked candidates appear in seconds."
-    },
-    {
-      "id": "where-to-use-mixed-name",
-      "title": "Where the mixed name goes: everyday address, social bios, wedding tags",
-      "body": "Why mix names together for couples at all? Because a blend is short, private and instantly recognised as yours, and a couple name combiner result lives in the same three places for almost every pair.",
+      "id": "tool",
+      "title": "The name combiner",
+      "body": "The tool reads two names and returns 40-60 candidates, ranked, with each result tagged by the splice that produced it. Every blend uses letters only, so it types cleanly into a handle.",
       "items": [
         {
-          "title": "Everyday address",
-          "body": "Couples use the blend as the name they actually call each other in texts and group chats — a shared word nobody outside the pair would think to use."
+          "title": "Runs on your own device",
+          "body": "The blending happens in your browser. The names you type are not uploaded, and closing the tab erases them."
         },
         {
-          "title": "Social bios and handles",
-          "body": "Blends are letters only, so they type cleanly into a handle or the first line of a bio. Check the exact spelling is free on the platform before you commit — the most readable blend is usually taken first."
+          "title": "Ranked by how it reads",
+          "body": "The engine scores each splice on length, the junction where the pieces meet, and how balanced the syllables are. The best-reading candidate leads the list."
         },
         {
-          "title": "Wedding tags",
-          "body": "One step from a name to a tag guests can post: the [wedding hashtag generator](/wedding-hashtag-generator/) wraps the same two names in wedding phrases like forever and says I do."
+          "title": "Copy or save it",
+          "body": "Copy any result straight out of the list, or save one as a PNG share card you can post."
+        },
+        {
+          "title": "Two names to five",
+          "body": "Start with two names, then add a third, fourth or fifth with the + button when a duo becomes a group."
         }
-      ]
-    },
-    {
-      "id": "more-real-examples",
-      "title": "Two more real runs: very long names and the same first letter",
-      "body": "Both pairs below came out of the engine the homepage tool runs, the same one that built the table above. They stress the two cases a short example hides: a pair of very long names, where the cut has to keep only a short carry from each, and a pair whose first letters match, where a doubled sound is easy to miss until you say the blend aloud.",
-      "table": {
-        "caption": "Long-name and same-initial pairs, run through the engine",
-        "columns": ["Pair", "Blend", "Splice used", "Read-aloud check"],
-        "rows": [
-          {
-            "cells": ["Alexandra + Maximilian", "Alilian", "Head-to-tail — “Al” + “ilian”", "Say “AL-ih-lee-an”: long on paper, but it flows in one breath"]
-          },
-          {
-            "cells": ["Alexandra + Maximilian", "Alexian", "Head-to-tail — “Alex” + “ian”", "Say “ah-LEK-see-an”: Maximilian survives only as its ending — audible enough for a couple name, thin for a baby name"]
-          },
-          {
-            "cells": ["Marco + Miranda", "Marcanda", "Head-to-tail — “Marc” + “anda”", "Say “mar-CAN-da”: no pause at the join and both names still audible"]
-          },
-          {
-            "cells": ["Marco + Miranda", "Marranda", "Dedup at the doubled r — “Mar” + “randa”", "Say it aloud next to Miranda: it sits one r from sounding like one name, so test it on someone who does not know the pair"]
-          }
-        ]
-      }
-    },
-    {
-      "id": "pick-the-main-name",
-      "title": "How to pick the main name: say it three times, send it to a friend, check it isn't taken",
-      "body": "Three steps turn a shortlist of blends into the one mixed name you actually use. Run all three on the top two or three candidates; the one that survives them is the main name, and the runner-up is your backup. For a fuller version of these speaking and spelling checks, see the [read-aloud test](/read-aloud-test/).",
+      ],
       "steps": [
         {
-          "title": "Say it three times",
-          "body": "Once slowly, once at talking speed, once calling across a room. If the third call collapses into shouting letters, the blend loses."
+          "title": "Type the first name",
+          "body": "Enter one name into the first field. Any name works, including short ones and names that share a first letter."
         },
         {
-          "title": "Send it to a friend",
-          "body": "Send the blend with no explanation and ask them to read it back. A friend who spells it right on the first try has confirmed it; one who guesses twice has found the spelling to drop."
+          "title": "Type the second name",
+          "body": "Enter the other name into the second field. The order you type them in decides which name leads in the blend."
         },
         {
-          "title": "Check it isn't taken",
-          "body": "Search the blend as a handle and as a hashtag before you commit. If a name collision turns up, take the blend back into the tool and cut one letter differently — a fresh spelling usually clears the collision without losing the sound."
+          "title": "Read the ranked list",
+          "body": "The candidates appear in seconds. Say the top three aloud before you pick, because ranking is a starting point rather than a verdict."
         }
-      ]
-    },
-    {
-      "id": "what-is-name-blending",
-      "title": "What name combining is, in one sentence",
-      "body": "Name combining splices two names into one new word that keeps a recognizable piece of each — the way Ben and Jennifer became Bennifer — so the result can be said in one breath, spelled after hearing it once, and handed to other people to use. The [homepage tool](/#blend) runs every splice on the pair you type and ranks the results by how easily they are read."
-    },
-    {
-      "id": "how-to-combine-names",
-      "title": "Four ways to splice: head-to-tail, dedup, syllable cut, initials",
-      "body": "The homepage tool runs the first three splices on the pair you type and shows every readable result at once. Knowing which splice produced a result makes it easier to judge it — and to fix it when a result lands badly.",
-      "items": [
-        {
-          "title": "Head-to-tail",
-          "body": "Keep the start of the first name and the end of the second: “ben” + “nifer” gives Bennifer. This is the shape most famous blends follow."
-        },
-        {
-          "title": "Dedup the shared sound",
-          "body": "When both pieces meet on the same letter or sound, write it once instead of doubling it: “ben” + “ifer” gives Benifer, the single-n spelling of the same blend."
-        },
-        {
-          "title": "Syllable cut",
-          "body": "Cut each name at a syllable and join whole syllables: “mia” + “than” gives Miathan, with Ethan's second syllable kept whole."
-        },
-        {
-          "title": "Initials",
-          "body": "Keep just the first letters: Ben and Jennifer become B and J. Splices rank higher because they carry more of each name, but initials are the shape that survives when no splice reads well."
-        }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-hero.png",
+        "alt": "A couple holding a phone while sitting on a bed",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/7236956/pexels-photo-7236956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     },
     {
       "id": "examples",
-      "title": "Real examples, each marked with its splice and a read-aloud test",
-      "body": "Every example below came out of the engine the homepage tool runs — type the same pair there and these are the candidates you get. Say each one aloud before judging it: a blend earns its place when both names are still audible and nobody stumbles.",
+      "title": "Worked examples",
+      "body": "These pairs came out of the engine the tool runs. Say each one aloud before you judge it: a blend earns its place when both names are still audible and nobody stumbles.",
       "table": {
         "caption": "Real blends from the engine, with the splice that built each one",
-        "columns": ["Pair", "Blend", "Splice used", "Read-aloud test"],
+        "columns": [
+          "Pair",
+          "Blend",
+          "Splice used",
+          "Read-aloud check"
+        ],
         "rows": [
           {
-            "cells": ["Ben + Jennifer", "Bennifer", "Head-to-tail at the doubled n", "Say “BEN-nih-fer”: both names are still there"]
+            "cells": [
+              "Ben + Jennifer",
+              "Bennifer",
+              "Head-to-tail at the doubled n",
+              "Say it and both names are still there"
+            ],
+            "status": "working",
+            "recordKey": "ben-jennifer-bennifer",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
           },
           {
-            "cells": ["Ben + Jennifer", "Benifer", "Dedup — the shared n written once", "Says the same sounds with one n; check the shorter spelling reads clean"]
+            "cells": [
+              "Ben + Jennifer",
+              "Benifer",
+              "Dedup: the shared n written once",
+              "The same sounds with one n, and the shorter spelling reads clean"
+            ],
+            "status": "working",
+            "recordKey": "ben-jennifer-benifer",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
           },
           {
-            "cells": ["Mia + Ethan", "Miathan", "Syllable cut — “Mia” + “than”", "Say “mee-AH-than”: no pause at the join"]
+            "cells": [
+              "Mia + Ethan",
+              "Miathan",
+              "Syllable cut: Mia + than",
+              "No pause at the join"
+            ],
+            "status": "working",
+            "recordKey": "mia-ethan-miathan",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
           },
           {
-            "cells": ["Sophia + Daniel", "Sophiel", "Head-to-tail — “soph” + “iel”", "Say “soh-FEEL”: Daniel is reduced to its ending"]
+            "cells": [
+              "Sophia + Daniel",
+              "Sophiel",
+              "Head-to-tail: soph + iel",
+              "Daniel is reduced to its ending"
+            ],
+            "status": "working",
+            "recordKey": "sophia-daniel-sophiel",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
+          },
+          {
+            "cells": [
+              "Alexandra + Maximilian",
+              "Alilian",
+              "Head-to-tail: Al + ilian",
+              "Long on paper, but it flows in one breath"
+            ],
+            "status": "working",
+            "recordKey": "alexandra-maximilian-alilian",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
+          },
+          {
+            "cells": [
+              "Marco + Miranda",
+              "Marcanda",
+              "Head-to-tail at the join",
+              "No pause lands at the join"
+            ],
+            "status": "working",
+            "recordKey": "marco-miranda-marcanda",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
+          },
+          {
+            "cells": [
+              "Marco + Miranda",
+              "Marranda",
+              "Dedup at the doubled r",
+              "Sits one r away from sounding like Miranda"
+            ],
+            "status": "working",
+            "recordKey": "marco-miranda-marranda",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
+          },
+          {
+            "cells": [
+              "Olivia + Liam",
+              "Liviam",
+              "Dedup at the shared li",
+              "The ending stays clear when called across a room"
+            ],
+            "status": "working",
+            "recordKey": "olivia-liam-liviam",
+            "evidenceRefs": [
+              "ev_092"
+            ],
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://couplenamegenerator.online/name-combiner/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-18"
       }
     },
     {
-      "id": "couple-baby-group",
-      "anchor": "more-name-tools",
-      "title": "Couple names, baby names and group names",
-      "body": "The same splices serve three different jobs. What changes is who has to accept the result and how long it has to live.",
+      "id": "how-it-works",
+      "title": "The four splices",
+      "body": "A name splice cuts two names and joins the pieces. A portmanteau name does the same thing in one word, keeping a recognisable piece of each. These four splices cover the shapes that come out of the engine.",
       "items": [
         {
-          "title": "Couple names",
-          "body": "Blend the two partners' names and use the result wherever a shared label helps — profiles, group chats, a wedding sign. If it should be a phrase guests post rather than one word, the [wedding hashtag generator](/wedding-hashtag-generator/) builds those from the same two names."
+          "title": "Head-to-tail",
+          "body": "Keep the start of the first name and the end of the second. Ben plus Jennifer gives Benifer, the shape most famous blends follow."
         },
         {
-          "title": "Baby names",
-          "body": "Blending the parents' names gives ideas rather than a decision: a baby name has to stand alone. Keep only results that work as a first name, say each one with the surname, and drop any that collapses into an awkward real word."
+          "title": "Dedup at the doubled letter",
+          "body": "When both pieces meet on the same sound, write it once. Ben plus Jennifer gives Benifer, the single-n spelling of the same blend."
         },
         {
-          "title": "Group names",
-          "body": "A duo can blend its two members' names the way a couple can. The homepage tool takes up to five names, but splices crowd fast as the list grows — for three people or more, initials stay readable where long blends stop being one word. The [group name combiner guide](/group-name-combiner/) shows how to combine three, four or five names into one group name."
+          "title": "Syllable cut",
+          "body": "Cut each name at a syllable and join whole syllables. Mia plus Ethan gives Miathan, with Ethan's second syllable kept whole."
+        },
+        {
+          "title": "Initials",
+          "body": "Keep just the first letters, so Ben and Jennifer become B and J. This shape survives when no splice reads well, though splices carry more of each name."
         }
       ]
     },
     {
-      "id": "fix-a-blend",
-      "title": "Three fixes when a blend is hard to say",
-      "body": "A blend fails when the join forces a sound nobody says — a tripled letter, a swallowed syllable, a stressed beat in the wrong place. Each fix below is something the engine has already tried for you, so the repair is usually reading further down the list, not inventing a spelling.",
-      "steps": [
+      "id": "repairs",
+      "title": "Three fixes for a hard blend",
+      "body": "A blend fails when the join forces a sound nobody says: a tripled letter, a swallowed syllable, or a stress beat in the wrong place. Each repair below is something the engine has already tried for you.",
+      "items": [
         {
           "title": "Move the cut",
-          "body": "Mia + Ethan reads as Miathan; cut at “mi” instead and the engine offers Mithan, which puts the harder “th” later where it lands easier. The tool has tried every cut — scroll the ranked list before editing anything."
+          "body": "Mia plus Ethan reads as Miathan. Cut at mi instead and the engine offers Mithan, which puts the harder th later where it lands easier."
         },
         {
           "title": "Write the shared sound once",
-          "body": "Ben + Jennifer gives Bennifer with the doubled n; Benifer, the dedup spelling just below it, says the same sounds with one n and often reads cleaner in print."
+          "body": "Ben plus Jennifer gives Benifer, the doubled n written once. The variant below it, Bennifer, says the same sounds with the extra n and often reads cleaner in print."
         },
         {
           "title": "Swap which name leads",
-          "body": "Ethan + Mia gives Ethana, a different rhythm from Miathan. Flip the two inputs and let the engine re-rank — the order you say the names in conversation is usually the order that reads better."
+          "body": "Ethan plus Mia gives Ethana, a different rhythm from Miathan. Flip the two inputs and the engine re-ranks the pair."
         }
       ]
+    },
+    {
+      "id": "uses",
+      "title": "Where a blended name goes",
+      "body": "A blend is short, private, and instantly recognisable as yours. That is why the same result ends up in the same few places for almost every pair.",
+      "items": [
+        {
+          "title": "Everyday address",
+          "body": "One word for one chat, one shared account, one group. Blends are easy to type and easy to say."
+        },
+        {
+          "title": "Social bios and handles",
+          "body": "The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available, because the most readable splice is usually taken first."
+        },
+        {
+          "title": "Wedding tags",
+          "body": "One step from a name to a tag guests can post. The wedding hashtag generator wraps the same two names in wedding phrases."
+        }
+      ]
+    },
+    {
+      "id": "start-here",
+      "title": "Try your own pair",
+      "body": "Enter two names in the blend tool and the ranked candidates appear in your browser. Nothing you type is sent anywhere.",
+      "items": [
+        {
+          "title": "Read the top three aloud",
+          "body": "Say each candidate slowly, then at normal speed, then across the room. That is the read-aloud test the guide explains in full."
+        },
+        {
+          "title": "Send one to a friend",
+          "body": "Text a candidate without explaining how it is built. If your friend cannot infer the spelling, you have your answer."
+        },
+        {
+          "title": "Check the handle first",
+          "body": "Search the exact spelling on the platform before you commit. The readable version is usually taken."
+        }
+      ],
+      "image": {
+        "src": "/images/couple-names-choosing.png",
+        "alt": "A man and a woman holding a mobile phone together",
+        "caption": "Say the top three aloud before you pick one.",
+        "credit": "Liliana Drew via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     }
   ],
   "faq": [
     {
       "question": "Is a combined name the same as a ship name?",
-      "answer": "The splices are the same, but a ship name belongs to a pairing fans follow rather than to the two people themselves. If a fandom pairing is what you are naming, the [ship name generator](/ship-name-generator/) coins the one-word name its fans go by."
-    },
-    {
-      "question": "How many names can I combine?",
-      "answer": "Two to start. The homepage tool takes a third, fourth and fifth name with the + button, which is how a duo blend becomes a group blend."
+      "answer": "The splices are the same, but a ship name belongs to a pairing fans follow rather than to the two people themselves. If a fandom pairing is what you are naming, the ship name generator coins the one-word name its fans go by."
     },
     {
       "question": "Why does one result come first?",
-      "answer": "The engine scores each splice on length, the junction where the pieces meet and how balanced the syllables are, and shows the best-reading candidate as the lead result. Ranking is a starting point, not a verdict — say the top three aloud and pick by ear."
+      "answer": "The engine scores each splice on length, the junction where the pieces meet, and how balanced the syllables are, then shows the best-reading candidate as the lead result. Ranking is a starting point, not a verdict. Say the top three aloud and pick by ear."
     },
     {
       "question": "Can I use a combined name as a username?",
-      "answer": "Yes: the blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available — the most readable splice is usually taken first."
+      "answer": "Yes. The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available before you commit, because the most readable splice is usually taken first."
     },
     {
       "question": "What if no result sounds right?",
-      "answer": "Run the three fixes above: move the cut, dedup the shared sound, swap the leading name. If the pair still resists, fall back to the initials style from the four splices, or to a nickname-style alternative — the [couple nickname generator](/couple-nickname-generator/) coins those from the same two names."
+      "answer": "Run the three repairs: move the cut, write the shared sound once, swap which name leads. If the pair still resists, fall back to the initials shape, or to a nickname-style alternative from the couple nickname generator."
+    },
+    {
+      "question": "How do I blend two names for a baby rather than a couple?",
+      "answer": "Blending the parents' names gives ideas rather than a decision, because a baby name has to stand alone. Keep only results that work as a first name, say each one with the surname, and drop any that collapses into an awkward real word."
+    },
+    {
+      "question": "How many names can I combine at once?",
+      "answer": "Two to start. The tool takes a third, fourth and fifth name with the + button, which is how a duo blend becomes a group blend. Splices crowd fast as the list grows, so the group name combiner guide covers the clearer ways to combine three or more."
     }
   ],
-  "handoff": {
-    "id": "combine-now",
-    "title": "Combine your names with the homepage tool",
-    "body": "Everything on this page comes out of the [homepage blend tool](/#blend): enter two names, and the ranked candidates appear in your browser instantly — the names you type never leave your device, and every result is ready to copy. Open the tool, type both names, and read the top candidates aloud."
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Name Combiner",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://couplenamegenerator.online/name-combiner/",
+        "description": "A free browser tool that blends two names into ranked couple-name candidates, each labelled with the splice that built it.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Name Combiner",
+            "item": "https://couplenamegenerator.online/name-combiner/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is a combined name the same as a ship name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The splices are the same, but a ship name belongs to a pairing fans follow rather than to the two people themselves. If a fandom pairing is what you are naming, the ship name generator coins the one-word name its fans go by."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does one result come first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The engine scores each splice on length, the junction where the pieces meet, and how balanced the syllables are, then shows the best-reading candidate as the lead result. Ranking is a starting point, not a verdict. Say the top three aloud and pick by ear."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a combined name as a username?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available before you commit, because the most readable splice is usually taken first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if no result sounds right?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the three repairs: move the cut, write the shared sound once, swap which name leads. If the pair still resists, fall back to the initials shape, or to a nickname-style alternative from the couple nickname generator."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I blend two names for a baby rather than a couple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Blending the parents' names gives ideas rather than a decision, because a baby name has to stand alone. Keep only results that work as a first name, say each one with the surname, and drop any that collapses into an awkward real word."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many names can I combine at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two to start. The tool takes a third, fourth and fifth name with the + button, which is how a duo blend becomes a group blend. Splices crowd fast as the list grows, so the group name combiner guide covers the clearer ways to combine three or more."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/couple-names-hero.png",
+    "alt": "A couple sitting together looking at a phone screen",
+    "caption": "Two names in, a ranked shortlist of blends out.",
+    "credit": "Thirdman via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/7236956/pexels-photo-7236956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

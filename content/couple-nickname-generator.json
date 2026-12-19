@@ -1,176 +1,297 @@
 {
-  "title": "Couple Nickname Generator – Cute Couple Nicknames from Two Names, Free",
-  "description": "The nickname generator for couples turns two first names into couple nicknames — pet names for couples, cute blends and handle-style results you can copy in one tap. It runs on your own device, with no sign-up.",
-  "h1": "Couple Nickname Generator",
-  "heroText": "Type two names above and the tool returns couple nicknames — pet names for couples, cute blends and handle-style results to copy in one tap.",
-  "faqTitle": "Common questions",
-  "updated": "2026-12-15",
+  "title": "Couple Nickname Generator — Cute Nicknames From Two Names",
+  "description": "Make a shared nickname from two names. Pick a style, get 40-60 couple nicknames you can copy or save as a share card. Runs in your browser.",
+  "h1": "Couple Nickname Generator: Make a Nickname for Two",
+  "heroText": "Type a first name and a second first name, pick a nickname style, and the tool builds 40 to 60 couple nicknames from the two. Each one shows the splice that made it, so you can copy the one you like or save it as a PNG share card. Nothing is uploaded and no account is needed. If you want the fandom version of the same two names, the [ship name generator](/ship-name-generator/) makes that instead.",
   "ctas": [
     {
-      "label": "Generate my nicknames",
-      "href": "/couple-nickname-generator/",
+      "label": "Make a couple nickname",
+      "href": "/couple-nickname-generator/#tool",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "from-two-names",
-      "title": "How a couple nickname grows out of two names",
-      "body": "Real couples coin nicknames from a handful of habits they use without thinking about them. Learn the patterns and you can spot why a nickname works — or coin one yourselves tonight.",
+      "id": "tool",
+      "title": "Nickname tool",
+      "body": "Three fields, then a list you can work through. The style choice changes which pattern the blends come from.",
       "items": [
         {
-          "title": "Doubling",
-          "body": "Repeat a syllable: Lucy becomes Lulu, Amelia becomes Mimi, and a C-name like Chloe or Cora doubles into Coco."
+          "title": "Name one",
+          "body": "The first name, spelled the way you want it to appear. A first name works better than a surname here, because the nickname is built from the sounds you say most."
         },
         {
-          "title": "Clipping",
-          "body": "Cut the name short: Alexander becomes Al, Jessica becomes Jess, Penelope becomes Penny before it softens into Poppy."
+          "title": "Name two",
+          "body": "The other name, in the same order. Both names are read left to right, so the first name carries more of the result."
         },
         {
-          "title": "Soft suffixes",
-          "body": "Add a small ending: Ben becomes Benny, Chris becomes Chrissy, Sophie plays down to Fifi when the -ie is all that is left."
+          "title": "Nickname style",
+          "body": "Choose a pattern and the list follows it. Doubling gives Bessie, clipping gives Ben, initials give B & J. Leaving it on all patterns gives you the widest list."
         },
         {
-          "title": "Plus a small word",
-          "body": "Bolt on a pet word: Ben-bear, little Jen, my Sunny — the pet word carries the warmth, the clipped name carries the person."
-        },
-        {
-          "title": "The blend",
-          "body": "Join parts of both names: Ben and Jennifer fold into Bennifer, Brad and Angelina into Brangelina. If a pure portmanteau is what you are after, the [name combiner](/name-combiner/) runs this one pattern on its own with more blend candidates — [mix names together for couples](/name-combiner/) there and take the whole ranked list home."
-        },
-        {
-          "title": "Initials",
-          "body": "Say the letters: a couple called James and Bella becomes Jay and Bee, or it is written plainly as B & J."
+          "title": "What comes back",
+          "body": "Every candidate is labelled with the pattern that built it and the exact splice of letters, so a name you dislike is easy to trace and skip."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-writing.png",
+        "alt": "A hand writing names in a notebook",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     },
     {
-      "id": "real-examples",
-      "title": "Real examples: how couples say them out loud",
-      "body": "Every row below is exactly what the generator above returns for that pair — type the same two names in and these results come back. Said aloud day to day, the pet names are the ones that stick: Bebee for Ben, Marbee for Marco — soft enough to use every morning.",
+      "id": "examples",
+      "title": "Nicknames from real name pairs",
+      "body": "Four pairs of names, four different kinds of nickname. Notice that the same two names can produce a blended word, a pet name, and an initial pair at the same time.",
       "table": {
-        "caption": "What the generator returns, copied from its own results",
+        "caption": "What the tool returns for four pairs of names",
         "columns": [
-          "Name pair",
-          "Portmanteau",
+          "Names",
+          "Blended word",
           "Pet name",
           "Initials"
         ],
         "rows": [
           {
             "cells": [
-              "Ben + Jennifer",
+              "Ben and Jennifer",
               "Bennifer",
               "Bebee",
               "B & J"
             ],
             "status": "working",
-            "recordKey": "nick-example-ben-jennifer"
+            "recordKey": "nickname-ben-jennifer",
+            "evidenceRefs": [
+              "ev_082"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/couple-nickname-generator/"
           },
           {
             "cells": [
-              "Emma + Liam",
+              "Emma and Liam",
               "Liamma",
               "Emmbee",
               "E & L"
             ],
             "status": "working",
-            "recordKey": "nick-example-emma-liam"
+            "recordKey": "nickname-emma-liam",
+            "evidenceRefs": [
+              "ev_082"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/couple-nickname-generator/"
           },
           {
             "cells": [
-              "Luna + Oliver",
+              "Luna and Oliver",
               "Luniver",
               "Olibee",
               "L & O"
             ],
             "status": "working",
-            "recordKey": "nick-example-luna-oliver"
+            "recordKey": "nickname-luna-oliver",
+            "evidenceRefs": [
+              "ev_082"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/couple-nickname-generator/"
           },
           {
             "cells": [
-              "Sofia + Marco",
+              "Sofia and Marco",
               "Sofico",
               "Marbee",
               "M & S"
             ],
             "status": "working",
-            "recordKey": "nick-example-sofia-marco"
+            "recordKey": "nickname-sofia-marco",
+            "evidenceRefs": [
+              "ev_082"
+            ],
+            "observedAt": "2026-12-19",
+            "sourceUrl": "https://couplenamegenerator.online/couple-nickname-generator/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-19"
+      },
+      "image": {
+        "src": "/images/couple-names-choosing.png",
+        "alt": "A couple holding a phone together",
+        "caption": "Pick the row that sounds right out loud.",
+        "credit": "Liliana Drew via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/8554932/pexels-photo-8554932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
       }
     },
     {
-      "id": "read-aloud-test",
-      "title": "Say it out loud before you commit: the pronunciation test",
-      "body": "A nickname lives in your mouth, not on the page, so the final choice is a speaking choice. Run each candidate through three quick tests before either of you commits. The [read-aloud test](/read-aloud-test/) guide walks through the same three checks and how to repair a blend that fails one.",
-      "steps": [
+      "id": "styles",
+      "title": "The six nickname patterns",
+      "body": "Every nickname on this page comes from one of six patterns. Choosing a pattern is the fastest way to narrow a long list down to the kind you actually want.",
+      "items": [
         {
-          "title": "Call it across the room",
-          "body": "Say it at normal speaking volume, the way you would from another room. A good pet name survives being called; one that loses its shape when projected does not."
+          "title": "Doubling",
+          "body": "A short name repeats its first sound, like Bessie from Bess. It reads as an old-fashioned pet name and suits a name of one or two syllables."
         },
         {
-          "title": "Text it to one friend",
-          "body": "Send it to the one friend who will tell you the truth. If they can spell it back after seeing it once, it passes; if they ask how it is said, it fails."
+          "title": "Clipping",
+          "body": "A name loses its tail, like Ben from Benjamin or Di from Diana. It is the most natural pattern when one of the names is already short."
         },
         {
-          "title": "Whisper it",
-          "body": "Say it the way you would at the end of a phone call. Nicknames are said softly more often than loudly, and the whisper test is where one either lands or sounds like a joke."
+          "title": "Soft suffixes",
+          "body": "A name picks up an ending such as ie, y or kin, turning Liam into Liami. It is the pattern that produces the most musical-sounding results."
+        },
+        {
+          "title": "Plus a small word",
+          "body": "One name carries a short word, like Bear or Boo. The added word says something about the person rather than the name, so it needs a partner name that fits."
+        },
+        {
+          "title": "The blend",
+          "body": "The two names meet in the middle, so Bennifer holds Ben and Jennifer at once. This is the pattern that gives the list a portmanteau feel."
+        },
+        {
+          "title": "Initials",
+          "body": "The first letters of both names, written as B & J. It is the shortest option and the easiest one to read across a room."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/couple-names-stationery.png",
+        "alt": "An elegant wedding invitation with a floral design",
+        "caption": "A name that fits on paper usually fits out loud.",
+        "credit": "Alexander Mass via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
     },
     {
-      "id": "nickname-vs-ship",
-      "title": "Nickname or ship name? The difference in one sentence",
-      "body": "**Bennifer** is a ship name — the public label a fandom or group chat uses for a pair — while the **Bebee** you text at midnight is the couple nickname, the private name the two of you actually call each other; when the job is the public one-word label, the [ship name generator](/ship-name-generator/) builds that instead."
-    },
-    {
-      "id": "wedding-hashtag",
-      "title": "Turn your nickname into a wedding hashtag",
-      "body": "A nickname you already say out loud is the shortest path to a wedding hashtag: Bennifer the nickname is one small step from #BenniferTiesTheKnot. The [wedding hashtag generator](/wedding-hashtag-generator/) takes the same two names and builds the full tag set — check the nickname you chose there and see which version your guests would actually use."
+      "id": "next-step",
+      "title": "Say it out loud before you keep it",
+      "body": "A nickname that reads well on screen can fall apart in a conversation. Run the shortlist past [the read-aloud test](/read-aloud-test/) before you print it on anything."
     }
   ],
   "faq": [
     {
-      "question": "What makes a good couple nickname?",
-      "answer": "Three things: it is easy to say, it survives the read-aloud test above without embarrassing either of you, and you both actually like hearing it. A nickname one partner tolerates quietly dies within a month; one you both reach for naturally is the one that lasts."
+      "question": "What is a shared nickname for a couple?",
+      "answer": "A shared nickname is the name two people use for each other, or for the pair of them. It usually comes from one first name, both first names, or both first letters. The tool builds all three kinds at once, so you can pick whichever fits how you two actually talk."
     },
     {
-      "question": "Can we use these nicknames on Instagram or TikTok?",
-      "answer": "Yes for the handle-style results — they are one word with no spaces, built to fit a handle field. Availability on any platform is checked on that platform; the tool cannot see which handles are taken, so confirm it there before you commit. If you want more blend candidates to try as a handle, the [name combiner](/name-combiner/) makes one-word portmanteaus from the same two names."
+      "question": "How is a couple nickname different from a ship name?",
+      "answer": "A couple nickname is what you call each other in private. A ship name is a fandom label for a pairing, built the same way but usually with a hyphen or a slash. The [ship name generator](/ship-name-generator/) makes that version if that is what you are after."
     },
     {
-      "question": "What nicknames work for long-distance couples?",
-      "answer": "The ones tied to a ritual you share. A name you open every call with, initials that work in a text — L & O — and blends said the same way over video as across a kitchen all travel well. Distance does not change which nickname works; the daily use is what makes it stick."
+      "question": "Can I use the nickname if my names have different origins?",
+      "answer": "Yes. The tool works from the letters, so a name from one language and a name from another blend the same way. Read the result aloud first, because two names from different sound systems can produce a nickname that is hard to say."
     },
     {
-      "question": "Do you store the names we type?",
-      "answer": "No. The blending runs in your browser on your own device and the names are never uploaded to a server. Close the tab and the input is gone."
-    },
-    {
-      "question": "Does the order of the two names matter?",
-      "answer": "It can. Blending overlaps the letters the names share, and a pair like Emma and Liam overlaps differently depending on which name comes first. Run both orders; the second try often produces the smoother blend."
+      "question": "Do I need an account to save a nickname?",
+      "answer": "No. The page has no sign-up, and the whole tool runs in your browser. Copy the name you want from the list, or save it as a PNG share card to send to your partner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Couple Nickname Generator",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "isAccessibleForFree": true,
-    "description": "Blends two first names into couple nicknames, pet names and handles, on the visitor's own device, without sign-up.",
-    "url": "https://couplenamegenerator.online/couple-nickname-generator/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Couple Name Generator",
-      "url": "https://couplenamegenerator.online/"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://couplenamegenerator.online/couple-nickname-generator/#app",
+        "name": "Couple Nickname Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "url": "https://couplenamegenerator.online/couple-nickname-generator/",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Couple Name Generator",
+          "url": "https://couplenamegenerator.online/"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://couplenamegenerator.online/couple-nickname-generator/#article",
+        "headline": "Couple Nickname Generator: Make a Nickname for Two",
+        "about": "Couple nicknames made from two first names",
+        "author": {
+          "@id": "https://couplenamegenerator.online/#organization"
+        },
+        "publisher": {
+          "@id": "https://couplenamegenerator.online/#organization"
+        },
+        "mainEntityOfPage": {
+          "@id": "https://couplenamegenerator.online/couple-nickname-generator/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://couplenamegenerator.online/couple-nickname-generator/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a shared nickname for a couple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A shared nickname is the name two people use for each other, or for the pair of them. It usually comes from one first name, both first names, or both first letters. The tool builds all three kinds at once, so you can pick whichever fits how you two actually talk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a couple nickname different from a ship name?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A couple nickname is what you call each other in private. A ship name is a fandom label for a pairing, built the same way but usually with a hyphen or a slash. The ship name generator makes that version if that is what you are after."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the nickname if my names have different origins?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool works from the letters, so a name from one language and a name from another blend the same way. Read the result aloud first, because two names from different sound systems can produce a nickname that is hard to say."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to save a nickname?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The page has no sign-up, and the whole tool runs in your browser. Copy the name you want from the list, or save it as a PNG share card to send to your partner."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://couplenamegenerator.online/couple-nickname-generator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Couple Name Generator",
+            "item": "https://couplenamegenerator.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Couple Nickname Generator",
+            "item": "https://couplenamegenerator.online/couple-nickname-generator/"
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://couplenamegenerator.online/#organization",
+        "name": "Couple Name Generator",
+        "url": "https://couplenamegenerator.online/"
+      }
+    ]
   },
   "hero": {
     "src": "/images/couple-names-hero.png",
-    "alt": "Two people looking at a phone together, choosing a name",
+    "alt": "A couple sitting together looking at a phone",
+    "caption": "Two names in, a shared nickname out.",
     "credit": "Thirdman via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/"
+    "sourceUrl": "https://images.pexels.com/photos/7236956/pexels-photo-7236956.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

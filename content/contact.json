@@ -1,50 +1,91 @@
 {
-  "title": "Contact Couple Name Generator",
-  "description": "Write to the owner of Couple Name Generator through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "title": "Contact Couple Name Generator — Send a Message",
+  "description": "Contact Couple Name Generator through the message form on this page. Report a result that looks wrong, ask for a missing tool, or ask a privacy or deletion question.",
   "h1": "Contact Couple Name Generator",
-  "heroText": "The message form below reaches the site's owner directly. Whatever you write stays on this site and is read by the person who runs it.",
+  "heroText": "The form on this page sends a message straight to the person who runs Couple Name Generator. Tell us what went wrong or what you need, and include enough detail that we can reproduce it and answer properly.",
   "ctas": [
     {
-      "label": "Write a message",
+      "label": "Send a message",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "The form is for anything about this site: a blend result that looks wrong, a name pattern you wish it handled, or a privacy request.",
+      "id": "what-to-write-about",
+      "title": "What people write about",
+      "body": "Most messages fall into one of four kinds. Pick the one that fits and include the details listed below, so the first reply can be useful.",
       "items": [
         {
-          "title": "A wrong or odd result",
-          "body": "Include the two names you entered and the result you expected instead. That is what makes the case reproducible."
+          "title": "A result that looks wrong",
+          "body": "Include the two names you entered and the candidate you expected, and we will work out which blend rule produced it."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you were trying to do and what you typed. Feature requests shape the next version of the blending."
+          "body": "Tell us the job you were trying to finish and what you did instead, so we can see whether the tool should cover it."
         },
         {
-          "title": "A privacy request",
-          "body": "Say which tool you used and include the email address you want the reply at, and what you want done: a correction to a page, or deletion of your data."
+          "title": "Privacy or deletion",
+          "body": "The tool keeps no server record, so there is usually nothing to delete. If a message you sent should be removed, ask and we will confirm."
+        },
+        {
+          "title": "How the tool behaves",
+          "body": "Describe what you typed and what came back, including whether you were on a phone or a desktop."
         }
-      ],
-      "image": {
-        "src": "/images/couple-names-writing.png",
-        "alt": "A person writing notes in a notebook",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/"
-      }
+      ]
     },
     {
-      "id": "not-handled",
+      "id": "what-to-include",
+      "title": "What to include in your message",
+      "body": "Three details cover most messages, and they save a round of questions.",
+      "items": [
+        {
+          "title": "The names you typed",
+          "body": "The exact two names, including spelling and capitalisation."
+        },
+        {
+          "title": "The page you were on",
+          "body": "The address bar of the tool you used, so we open the same screen."
+        },
+        {
+          "title": "What you expected",
+          "body": "A sentence on what you were trying to do and how the result differed."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
       "title": "What this site cannot help with",
-      "body": "Couple Name Generator is an independent site with no connection to any brand, couple or fandom you may read about here. It cannot help with another site's tools or results, with disputes that belong to a payment provider's own process, or with requests sent without enough detail to act on. For the legal ground rules, see the [terms of use](/terms/) and the [privacy policy](/privacy/)."
+      "body": "Some requests sit outside what Couple Name Generator does, and it is better to say so than to leave you waiting.",
+      "items": [
+        {
+          "title": "Naming a baby",
+          "body": "This site blends two names. It does not recommend baby names or explain what a name means."
+        },
+        {
+          "title": "Official fandom labels",
+          "body": "We cannot confirm or register a label in a fan community."
+        },
+        {
+          "title": "Legal or trademark advice",
+          "body": "We cannot tell you whether a name is safe to register or use in a business. The [terms of use](/terms/) set out what this site does and does not promise."
+        },
+        {
+          "title": "Files and account data",
+          "body": "There are no accounts here, so we hold no profile data to export or correct. What the browser handles is described on the [privacy page](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "title": "Opening",
+      "body": "Questions about a blend, a missing feature or a privacy request all land in the same inbox. The [couple name generator](/) on this site runs in your browser, so most answers need no account and no server record. Use the form on this page and say what you were trying to do."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Couple Name Generator"
+    "@type": "ContactPage",
+    "name": "Contact Couple Name Generator",
+    "url": "https://couplenamegenerator.online/contact/"
   }
 }

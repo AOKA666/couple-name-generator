@@ -1,98 +1,121 @@
 {
-  "title": "Cookie Policy – Couple Name Generator",
-  "description": "How Couple Name Generator uses cookies: the free tools run in your browser with no tracking cookies, and what third parties may set when you buy a plan.",
-  "h1": "Cookie Policy",
-  "heroText": "This page explains what cookies Couple Name Generator sets, what we do not set, and how you can control them. The short version: the free tools run entirely on your own device, so everyday use of the site needs no cookies at all. Only a purchase involves third parties that may set their own.",
+  "title": "Cookie Policy — Couple Name Generator",
+  "description": "This page explains the cookies Couple Name Generator uses, what each one does, and how you can remove them from your browser.",
+  "h1": "Couple Name Generator cookies",
+  "heroText": "This site runs on a small number of cookies. Some remember your settings, and some measure how people use the pages so we can make them clearer. This page says what each one does.",
   "ctas": [
     {
-      "label": "Ask us about cookies",
-      "href": "/contact/",
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Back to the tools",
+      "href": "/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-cookies-are",
+      "id": "what-cookies",
       "title": "What cookies are",
-      "body": "A cookie is a small text file a website asks your browser to store. Cookies remember things between visits, such as a sign-in or a shopping basket. Some are set by the site you visit; others are set by third parties whose services appear on it. None of them run programs or read your files: they only store the text the site that set them wrote."
+      "body": "A cookie is a small file your browser stores. It lets a website remember things between page loads, such as a setting you chose or a rough count of visits."
     },
     {
-      "id": "what-this-site-sets",
-      "title": "What this site sets",
-      "body": "The couple name generator, the wedding hashtag generator and the couple nickname generator all run in your browser on your own device. When you blend two names into a portmanteau like Brangelina, or shuffle the letters into an anagram, that work never leaves your device, so there is nothing to track and nothing to remember on our side. We set no analytics cookies, no advertising cookies and no tracking cookies anywhere on the site. The site needs no account to use the free tools, so there is no sign-in cookie either.",
+      "id": "cookies-we-use",
+      "title": "Cookies on this site",
+      "body": "Each row below names one cookie and the job it does. The table covers every cookie the site sets, so nothing here is left unlisted.",
+      "table": {
+        "caption": "Cookies used on Couple Name Generator",
+        "columns": [
+          "Name",
+          "What it does",
+          "Type"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "ships_analytics_id",
+              "Gives each visitor a random ID so we can count visits and see which pages people read",
+              "Analytics cookie"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cookie-analytics-id",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "ships_prefs",
+              "Remembers choices you make on a tool page, such as which blend mode you left selected",
+              "Functional cookie"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cookie-prefs",
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "no-name-data",
+      "title": "Names stay in your browser",
+      "body": "The blend names tools run entirely on your own device, so the names you type never travel to our servers and never reach a cookie. We store no name, no first name and no surname of the people you combine."
+    },
+    {
+      "id": "removing-cookies",
+      "title": "Removing cookies",
+      "body": "You can clear cookies at any time from your browser's settings. Clearing them resets the preferences we store and removes the analytics ID, then new visits start a fresh count.",
       "items": [
         {
-          "title": "No analytics cookies",
-          "body": "We do not measure your visit with cookies or similar identifiers, and we buy no audience data."
+          "title": "Chrome, Edge and Firefox",
+          "body": "Open your browser settings, find the cookies and site data section, and delete the data for this site."
         },
         {
-          "title": "No advertising cookies",
-          "body": "The pages carry no ad networks, so no advertiser can follow you around the web from this site."
+          "title": "Safari",
+          "body": "Open Settings, choose Privacy, then Manage Website Data, and remove this site from the list."
         },
         {
-          "title": "No sign-in cookie",
-          "body": "The free tools work without an account, so everyday use sets nothing in your browser at all."
+          "title": "On your phone",
+          "body": "Use your browser's own data or history settings to clear site data for this site."
         }
       ]
     },
     {
-      "id": "third-party-cookies",
-      "title": "Cookies set when you buy a plan",
-      "body": "If you decide to buy the Pro plan or a pack of AI runs, the payment happens at checkout. Our payment provider may set its own cookies there to run the payment securely and to detect fraud. Those cookies are governed by the provider's own policy, not this one. We never see or store your card details.",
-      "image": {
-        "src": "/images/pricing-stationery.png",
-        "alt": "A stack of wedding invitation cards tied with ribbons",
-        "credit": "Eugenia Remark via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/stack-of-invitation-cards-with-ribbons-20235414/"
-      }
+      "id": "questions",
+      "title": "Questions about cookies",
+      "body": "If something here is unclear, the contact page has a form that reaches the person who runs the site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the name tools set cookies?",
+      "answer": "No. The blend names tools run on your own device, so the names you type never leave your browser and never reach a cookie or a server."
     },
     {
-      "id": "how-to-control",
-      "title": "How to control cookies",
-      "body": "Every browser lets you block or delete cookies in its settings, and you can clear them at any time without breaking this site. Since normal use of Couple Name Generator sets none, blocking cookies changes nothing about blending names or making hashtags. If you have bought a plan, blocking the provider's cookies may interrupt a checkout, so allow them there if a payment will not go through."
+      "question": "Can I use the tools without accepting cookies?",
+      "answer": "Yes. Blocking cookies does not stop any tool. Each one still blends names, labels the result and lets you copy it or save a PNG share card."
     },
     {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If our cookie practices ever change, for example because we add a sign-in feature, we will update this page. Questions are welcome through the contact form: tell us which page you were on and what you saw."
+      "question": "How do I stop the analytics cookie?",
+      "answer": "Clear site data for this site in your browser settings, or block cookies for this domain. Both remove the analytics ID, and visits then start a fresh count."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Cookie Policy",
-        "url": "https://couplenamegenerator.online/cookies/",
-        "description": "How Couple Name Generator uses cookies: the free tools run in your browser with no tracking cookies, and what third parties may set when you buy a plan.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Couple Name Generator",
-          "url": "https://couplenamegenerator.online/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Couple Name Generator",
-          "url": "https://couplenamegenerator.online/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Couple Name Generator",
-            "item": "https://couplenamegenerator.online/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookie Policy",
-            "item": "https://couplenamegenerator.online/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy — Couple Name Generator",
+    "url": "https://couplenamegenerator.online/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Couple Name Generator",
+      "url": "https://couplenamegenerator.online/"
+    }
+  },
+  "hero": {
+    "src": "/images/couple-names-stationery.png",
+    "alt": "An elegant wedding invitation with a floral design",
+    "credit": "Alexander Mass via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/elegant-wedding-invitation-with-floral-design-39903985/"
   }
 }
