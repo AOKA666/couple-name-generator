@@ -2,6 +2,7 @@
   "title": "Wedding Hashtag Generator — Hashtags From Two Names",
   "description": "Turn two names into wedding hashtags guests will actually use. Get plain blends, phrase tags, forever tags and knot tags. Free, runs in your browser.",
   "h1": "Wedding Hashtag Generator: Hashtags From Two Names",
+  "heroHint": "This page generates tags from two names: five hashtag types, optional surname, in-browser results.",
   "heroText": "Enter both names and the tool builds a set of wedding hashtags from the two of them: plain blends, phrase tags, forever tags, full-name tags and knot tags. A shared surname can be added when you want it in the tag. The page runs in your browser, so nothing is uploaded and no account is needed. To blend the same two names into a nickname instead, use the [couple nickname generator](/couple-nickname-generator/).",
   "ctas": [
     {
@@ -137,6 +138,144 @@
       "id": "next-step",
       "title": "Try the same names as a nickname",
       "body": "A wedding hashtag is for the guests. The nickname made from the same two names is for you two, and it is built the same way. The [couple nickname generator](/couple-nickname-generator/) makes that version."
+    },
+    {
+      "id": "direct-answer",
+      "title": "Direct answer: what someone searching “the knot” is looking for",
+      "body": "That search is usually a couple who wants one thing: type two names, get wedding hashtags back, and get on with planning. The Knot — the wedding planning brand at theknot.com — is the name that comes up most around this task, because wedding hashtags are one of the planning topics it publishes about and its community discusses constantly.\n\nThe honest answer to the search is what this page already does. The generator above takes two first names, adds an optional shared surname, and returns the five standard tag types — plain blends, phrase tags, forever tags, full-name tags and knot tags — with nothing uploaded and no account. Use the tool first; the sections below then show how each type maps onto the day itself."
+    },
+    {
+      "id": "brand-services",
+      "title": "Wedding brand sites' hashtag services: only verifiable category facts",
+      "body": "For comparison, here is what the big wedding brand sites offer around hashtags, stated as facts about the category rather than claims about any particular tool's results.",
+      "items": [
+        {
+          "title": "The Knot is a wedding planning brand",
+          "body": "The Knot (theknot.com) is a wedding planning website and media brand, and wedding hashtags are one of the planning topics it covers in its guides."
+        },
+        {
+          "title": "It rounds up the generator options",
+          "body": "Its guide to wedding hashtag generators explains how to make a wedding hashtag and covers generator options, including AI generators."
+        },
+        {
+          "title": "It names two routes",
+          "body": "Its pages tell couples they can use a custom wedding hashtag generator themselves, or hire a professional hashtag service such as Wedding Hashers to write the tags."
+        },
+        {
+          "title": "The two categories differ in kind",
+          "body": "A generator is a tool: names in, suggested tags out. A professional service is people writing a set for your wedding. This page sits in the first category and shows its working — every tag lists the letters that built it."
+        }
+      ]
+    },
+    {
+      "id": "tag-moments",
+      "title": "Choosing among the five tag types for each moment of the wedding day",
+      "body": "The five types this page's tool returns are not interchangeable. Match each one to the moment and a different tag carries each part of the day.",
+      "table": {
+        "caption": "A moment of the day for each of the five types",
+        "columns": [
+          "Moment of the day",
+          "Pick this type",
+          "Olivia and Liam example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The invitation, printed well before the day",
+              "Plain blend",
+              "#Liviam"
+            ]
+          },
+          {
+            "cells": [
+              "The ceremony and the first dance",
+              "Phrase blend",
+              "#LiviamSaysIDo"
+            ]
+          },
+          {
+            "cells": [
+              "Anniversaries and thank-you posts",
+              "Forever tag",
+              "#LiviamForever"
+            ]
+          },
+          {
+            "cells": [
+              "A sign guests read from across the room",
+              "Full names",
+              "#OliviaAndLiamSayIDo"
+            ]
+          },
+          {
+            "cells": [
+              "The hashtag wall, guest book or printed sign",
+              "Knot tag",
+              "#LiviamTiesTheKnot"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "olivia-liam-compared",
+      "title": "The same Olivia and Liam examples, compared",
+      "body": "The same set of tags from the examples above, set against each other. Reading them side by side is usually what makes the pick obvious.",
+      "table": {
+        "caption": "The five Olivia and Liam tags, compared",
+        "columns": [
+          "Tag",
+          "Strongest as",
+          "What it gives up"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "#Liviam",
+              "The shortest tag to type, on an invitation or a caption",
+              "A guest who has not seen it cannot guess it"
+            ]
+          },
+          {
+            "cells": [
+              "#LiviamSaysIDo",
+              "Naming the moment, so the ceremony photos group together",
+              "Too tied to the day to keep using afterwards"
+            ]
+          },
+          {
+            "cells": [
+              "#LiviamForever",
+              "Still making sense on an anniversary post",
+              "Says nothing about the wedding itself"
+            ]
+          },
+          {
+            "cells": [
+              "#OliviaAndLiamSayIDo",
+              "Impossible to confuse with another couple's tag",
+              "The longest to type on a phone keyboard"
+            ]
+          },
+          {
+            "cells": [
+              "#LiviamTiesTheKnot",
+              "Reading well on a wall or a printed sign",
+              "Wording fixed to the wedding day"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-this-tool",
+      "title": "When to use this page's tool",
+      "body": "Use the generator above when you have the two first names and want all five standard types at once, when you want to see why each tag is spelled the way it is, or when you want the result without creating an account, because the page runs entirely in your browser. If what you want is a nickname for the two of you rather than a tag for your guests, the [couple nickname generator](/couple-nickname-generator/) makes that version from the same names."
+    },
+    {
+      "id": "back-to-generator",
+      "title": "Back to the generator above",
+      "body": "Everything on this page feeds one action: enter both names and read the five types off the result. [Go back to the generator](#tool)."
     }
   ],
   "faq": [

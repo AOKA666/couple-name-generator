@@ -33,6 +33,7 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
         <section className="tool-head">
           <div className="section-inner">
             <h1>{content.h1 ?? content.title}</h1>
+            {content.heroHint ? <p className="tool-hint">{content.heroHint}</p> : null}
             {route.lastModified && (
               <p className="last-checked">
                 {t.lastUpdated}{" "}

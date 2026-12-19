@@ -1115,6 +1115,13 @@ a:hover {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+/* One short hint under a tool page's h1, pointing at the tool itself. */
+.tool-hint {
+  max-width: var(--measure);
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
 
 /* ---------- Inner pages (wedding, nickname, pricing, contact, legal) ---------- */
 /* Inner pages share the platform section's content box: 1200px of content

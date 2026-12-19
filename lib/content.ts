@@ -70,6 +70,7 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  heroHint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
@@ -109,7 +110,7 @@ export function youtubeEmbedSrc(raw: string | undefined | null): string | null {
 // A missing or malformed content file must never take the whole build down.
 // The route contract always carries a title and description, so a route can
 // still render an honest, indexable page from its own metadata.
-const VISITOR_HEADING_PREFIX = /^(direct answer:\s*|ui proof:\s*|what the page can prove(?: today)?:?\s*|mission for about\s*|(?:bounded\s+)?validation[- ]preview[:\s]*)/i;
+const VISITOR_HEADING_PREFIX = /^(ui proof:\s*|what the page can prove(?: today)?:?\s*|mission for about\s*|(?:bounded\s+)?validation[- ]preview[:\s]*)/i;
 const VISITOR_PIPELINE_TOKEN = /\b(?:(?:bounded\s+)?validation[- ]preview|validation plan|checkout disabled|during validation)\b/gi;
 const VISITOR_PIPELINE_SENTENCE = /\b(?:validation[- ]preview|bounded(?: validation)? preview|validation plan|checkout is disabled during validation|disabled during validation|checkout disabled|during validation|concurrency_slot(?:_opened)?|concurrency slot|closed-slot|before the slot opens|after the slot opens)\b/i;
 
