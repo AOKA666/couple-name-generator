@@ -103,7 +103,7 @@
     {
       "id": "read-aloud-test",
       "title": "Say it out loud before you commit: the pronunciation test",
-      "body": "A nickname lives in your mouth, not on the page, so the final choice is a speaking choice. Run each candidate through three quick tests before either of you commits.",
+      "body": "A nickname lives in your mouth, not on the page, so the final choice is a speaking choice. Run each candidate through three quick tests before either of you commits. The [read-aloud test](/read-aloud-test/) guide walks through the same three checks and how to repair a blend that fails one.",
       "steps": [
         {
           "title": "Call it across the room",

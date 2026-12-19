@@ -14,6 +14,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
 import PricingPage from "./PricingPage";
+import ReadAloudTestPage from "./ReadAloudTestPage";
 import WeddingHashtagGeneratorPage from "./WeddingHashtagGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/refunds/": RefundsPage,
   "/pricing/": PricingPage,
+  "/read-aloud-test/": ReadAloudTestPage,
   "/wedding-hashtag-generator/": WeddingHashtagGeneratorPage,
 };
 
