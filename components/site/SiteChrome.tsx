@@ -29,43 +29,60 @@ function isActive(href: string, pathname: string): boolean {
  * sign-in control is rendered.
  *
  * The `config` prop is optional: pages that already hold the site config pass
- * it, and the rest fall back to the site's own config file.
+ * it, and the rest fall back to the site's own config file. `currentPath` is
+ * optional too and only marks the active link when a page knows its own path.
  */
-export function SiteHeader({ config }: { config?: SiteConfig } = {}) {
-  const cfg = config ?? siteConfig;
-  const nav = cfg.nav ?? [];
+export function SiteHeader({
+  config: propConfig,
+  currentPath,
+}: {
+  config?: SiteConfig;
+  currentPath?: string;
+} = {}) {
+  const config = propConfig ?? siteConfig;
   const pathname = usePathname() ?? "/";
+  const routePath = currentPath ?? pathname;
 
   return (
     <header className="chrome-bar">
       <div className="chrome-inner">
-        <Link href="/" className="brand" aria-label={cfg.brandName}>
-          <span className="brand-mark" aria-hidden="true">
-            <span className="brand-seam" />
-          </span>
-          <span className="brand-logo">{cfg.brandName}</span>
+        <Link href="/" className="brand" aria-label={config.brandName}>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />
+          ) : (
+            <span className="brand-mark" aria-hidden="true">
+              <span className="brand-seam" />
+            </span>
+          )}
+          <span className="brand-name">{config.brandName}</span>
         </Link>
         <nav className="chrome-nav" aria-label={NAV_LABEL}>
-          {nav.map((item) => (
+          {config.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className="chrome-link"
-              aria-current={isActive(item.href, pathname) ? "page" : undefined}
+              aria-current={isActive(item.href, routePath) ? "page" : undefined}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-        <PhoneMenu nav={nav} brandName={cfg.brandName} pathname={pathname} />
+        <PhoneMenu nav={config.nav} brandName={config.brandName} pathname={routePath} />
       </div>
     </header>
   );
 }
 
-type NavItem = { label: string; href: string };
-
-function PhoneMenu({ nav, brandName, pathname }: { nav: NavItem[]; brandName: string; pathname: string }) {
+function PhoneMenu({
+  nav,
+  brandName,
+  pathname,
+}: {
+  nav: { label: string; href: string }[];
+  brandName: string;
+  pathname: string;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -118,9 +135,8 @@ function PhoneMenu({ nav, brandName, pathname }: { nav: NavItem[]; brandName: st
  * The site's own footer. Every published page is reachable from here, so the
  * groups map the whole site rather than a selection of it.
  */
-export function SiteFooter({ config }: { config?: SiteConfig } = {}) {
-  const cfg = config ?? siteConfig;
-  const groups = cfg.footerGroups ?? [];
+export function SiteFooter({ config: propConfig }: { config?: SiteConfig } = {}) {
+  const config = propConfig ?? siteConfig;
   const year = 2026;
 
   return (
@@ -130,10 +146,10 @@ export function SiteFooter({ config }: { config?: SiteConfig } = {}) {
           <span className="brand-mark" aria-hidden="true">
             <span className="brand-seam" />
           </span>
-          <span className="brand-logo">{cfg.brandName}</span>
+          <span className="brand-name">{config.brandName}</span>
         </div>
         <div className="foot-groups">
-          {groups.map((group) => (
+          {config.footerGroups?.map((group) => (
             <div className="foot-group" key={group.title}>
               <h2 className="foot-group-title">{group.title}</h2>
               <ul className="foot-links">
@@ -150,8 +166,8 @@ export function SiteFooter({ config }: { config?: SiteConfig } = {}) {
         </div>
       </div>
       <div className="chrome-foot-small">
-        <p className="foot-copy">&copy; {year} {cfg.brandName}. All rights reserved.</p>
-        {cfg.footerNote ? <p className="footer-note">{cfg.footerNote}</p> : null}
+        <p className="foot-copy">&copy; {year} {config.brandName}. All rights reserved.</p>
+        {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>
   );

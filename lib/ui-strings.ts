@@ -28,7 +28,7 @@ const primary = {
   fieldAPlaceholder: "Sam",
   fieldBPlaceholder: "Alex",
   fieldMorePlaceholder: "Optional",
-  fieldErrorLetters: "Please use letters only.",
+  fieldErrorLetters: "Use letters only. Try the spelling without numbers or symbols.",
   fieldErrorShort: "A little longer, please — two letters or more.",
   fieldErrorSame: "Two different names blend best.",
   faqTitle: "Questions",

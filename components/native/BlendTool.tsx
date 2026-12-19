@@ -22,7 +22,7 @@ const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
  *  samples, and the one the page's own worked-example aside shows. */
 const DEFAULT_NAMES = ["Ben", "Jennifer"];
 
-type ToolState = "arrival" | "ready" | "working" | "result";
+type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
 
 /** The signature mark: three madder dashes where two names were stitched. */
 function SeamMark() {
@@ -166,7 +166,10 @@ export default function BlendTool({
       );
       setTotal(0);
       setLayers({ "name-like": [], "couple-like": [], funny: [] });
-      setState("ready");
+      // The panel says it is in a validation error, not merely idle: the
+      // message sits in the field's own area and the tool stays ready to be
+      // pressed again once the name is fixed.
+      setState("validation_error");
       return;
     }
     setError("");
@@ -203,7 +206,18 @@ export default function BlendTool({
 
   const setOne = (i: number, value: string) => {
     setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
-    setState((s) => (s === "arrival" || s === "result" ? "ready" : s));
+    // A name that carries numbers or symbols can never be blended, so the
+    // panel says so while the visitor is still in the field. The message
+    // goes away with the edit that caused it, so a visitor who fixes the
+    // name sees the error clear rather than a stale complaint.
+    const typed = value.trim();
+    if (typed && /[^\p{L}\p{M}]/u.test(typed)) {
+      setError(t.fieldErrorLetters);
+      setState("validation_error");
+      return;
+    }
+    setError("");
+    setState((s) => (s === "arrival" || s === "result" || s === "validation_error" ? "ready" : s));
   };
 
   const useExample = () => {

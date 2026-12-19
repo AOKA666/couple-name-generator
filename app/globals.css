@@ -329,9 +329,9 @@ a:hover {
 .footer-note {
   margin-top: 36px;
   padding-top: 20px;
-  border-top: 1px solid #4a5459;
+  border-top: 1px solid var(--line);
   font-size: 0.9rem;
-  color: #c3c8c1;
+  color: var(--text-muted);
 }
 
 /* ---------- Page sections ---------- */
@@ -1370,13 +1370,20 @@ a:hover {
 .style-select:hover { border-color: var(--accent, #A6253F); }
 .style-select:focus-visible { outline: 2px solid var(--accent, #A6253F); outline-offset: 2px; }
 
-/* The wordmark is text, not a picture: it must never be sized like a logo
-   box, or the name is clipped to a single glyph. The seam tile beside it
-   carries the mark; the name itself is set by the type. */
+/* The brand logo is the configured picture (config.brandLogo), painted at a
+   fixed square so the mark keeps its proportions; the name beside it is
+   text and is set by the type. */
 .brand .brand-logo {
-  display: inline;
-  width: auto;
-  height: auto;
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  object-fit: contain;
+}
+.brand .brand-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 600;
@@ -1384,8 +1391,11 @@ a:hover {
   color: var(--text);
   white-space: nowrap;
 }
-.foot-brand .brand-logo {
-  color: #f2f4f1;
+.foot-brand .brand-name {
+  /* The footer sits on the light ground, so the wordmark carries the site's
+     dark ink. A light ink here paints text on its own background and the
+     words vanish. */
+  color: var(--text);
   font-size: 1.05rem;
 }
 .plan-trust {
@@ -1579,9 +1589,8 @@ section[id] { scroll-margin-top: 84px; }
 }
 .brand-seam::before { top: 8px; width: 14px; }
 .brand-seam::after { top: 15px; width: 10px; }
-/* The wordmark stays text: the seam tile beside it is the mark. Sizing the
-   wordmark like a logo box clipped the name to one glyph. */
-.brand .brand-logo { display: inline; width: auto; height: auto; }
+/* The logo picture keeps its own square box; the name beside it is text. */
+.brand .brand-logo { display: block; width: 32px; height: 32px; flex: none; }
 
 /* ---------- The header bar ---------- */
 .chrome-head {
