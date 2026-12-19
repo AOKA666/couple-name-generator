@@ -1355,6 +1355,12 @@ a:hover {
      line (the "Last updated" note). Deepen the padding so the overlap only
      eats padding, never text. */
   .tool-head { padding-bottom: 168px; }
+  /* On narrow phones the head's own lines already fill most of the first
+     screen; the same overlap only needs to eat padding, so a shallower pad
+     keeps the first input inside a 568px-high viewport. */
+  @media (max-width: 480px) {
+    .tool-head { padding-bottom: 76px; }
+  }
 }
 
 /* Style select (nickname tool) */

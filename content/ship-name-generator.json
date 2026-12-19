@@ -2,7 +2,7 @@
   "title": "Ship Name Generator — Free Blends for Couples and Fandoms",
   "description": "Free ship name generator: enter two names and get pair labels, pairing formats and social tags, with the splice shown for each one. Runs in your browser.",
   "h1": "Ship Names: Blend Two Names Into One Label",
-  "heroText": "This preset builds fandom-style pair labels from two names. You get name blends, pairing formats and copy-ready tags, each labelled with the splice behind it. Free, in your browser, no account needed.",
+  "heroHint": "This site blends two names in your browser: pair names with the splice marked, slash formats and hashtags, instantly — no upload, no account.",
   "ctas": [
     {
       "label": "Generate a ship name",
@@ -12,158 +12,86 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The ship name generator",
-      "body": "This is the same blender as the home page, set up for pair labels. Type two names, generate, and read the results by format. If you want plain couple names rather than fandom labels, the [main couple name generator](/) is set up for that instead.",
+      "id": "how-it-blends",
+      "title": "How this tool blends: the four splices",
+      "body": "Every ship name here is cut from the two names you type. The engine tries four splices each time, then ranks the results by how easily they are said out loud.",
       "items": [
         {
-          "title": "Pair labels",
-          "body": "Blended names where both of your names still feel familiar to anyone who hears them."
+          "title": "Head-to-tail",
+          "body": "The start of the first name, the end of the second: Ben and Jennifer give Benifer."
         },
         {
-          "title": "Pairing formats",
-          "body": "Your names joined by a slash or an ampersand, for archives and places that write both names out."
+          "title": "Shared letters written once",
+          "body": "Where the two cuts meet on the same letter, it is written once, so the same pair also gives Bennifer."
         },
         {
-          "title": "Copy-ready tags",
-          "body": "A joined form that reads well in a caption, a shared handle or a wedding post."
+          "title": "Syllable cut",
+          "body": "Each name is cut at a syllable and whole syllables are joined: Mia and Ethan give Miathan."
+        },
+        {
+          "title": "Initials only",
+          "body": "Just the first letters, as B & J. When no letter blend reads well, the initials still name the pair."
         }
-      ],
-      "image": {
-        "src": "/images/couple-names-stationery.png",
-        "alt": "An elegant wedding invitation with a floral design",
-        "credit": "Alexander Mass via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/elegant-wedding-invitation-with-floral-design-39903985/"
-      }
-    },
-    {
-      "id": "ship-names-table",
-      "title": "Five kinds of ship name",
-      "body": "A ship name can be more than a mashup of letters. These five kinds cover most of what people mean when they ask for one.",
-      "table": {
-        "caption": "Ship name formats",
-        "columns": [
-          "Format",
-          "Example",
-          "Built from",
-          "Best for"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Name blend",
-              "Traylor",
-              "Parts of Taylor and Travis",
-              "A short label where both names stay recognisable"
-            ],
-            "status": "working",
-            "recordKey": "ship-format-blend",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://shipname.net/"
-          },
-          {
-            "cells": [
-              "Group or poly name",
-              "NarSasSak",
-              "Material from three to five names",
-              "A draft label for a group that still needs work"
-            ],
-            "status": "working",
-            "recordKey": "ship-format-group",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://shipname.net/"
-          },
-          {
-            "cells": [
-              "Concept name",
-              "MoonFox",
-              "Two symbols with shared meaning",
-              "A label built from symbols rather than names"
-            ],
-            "status": "working",
-            "recordKey": "ship-format-concept",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://shipname.net/"
-          },
-          {
-            "cells": [
-              "Pairing format",
-              "Taylor/Travis",
-              "Both names kept whole",
-              "Archive entries where both names stay visible"
-            ],
-            "status": "working",
-            "recordKey": "ship-format-pairing",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://shipname.net/"
-          },
-          {
-            "cells": [
-              "Social tag",
-              "#TaylorAndTravis",
-              "Both names kept, joined",
-              "Captions, shared accounts and wedding posts"
-            ],
-            "status": "working",
-            "recordKey": "ship-format-tag",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-18",
-            "sourceUrl": "https://shipname.net/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
+      ]
     },
     {
       "id": "examples",
-      "title": "Worked ship name examples",
-      "body": "These examples come from the tool's own output rules, so the splice label beside each one is the reason that name appeared.",
+      "title": "Five real pairs, each blend labelled with its splice",
+      "body": "These came out of the engine, and the splice column says which cut produced each name. Most ship name ideas start as one of these shapes and are then trimmed by ear.",
+      "table": {
+        "caption": "Five pairs from the engine, each blend labelled with its splice",
+        "columns": ["Pair", "Ship name", "Splice used"],
+        "rows": [
+          { "cells": ["Ben + Jennifer", "Bennifer", "Shared n written once"] },
+          { "cells": ["Taylor + Travis", "Traylor", "Head-to-tail"] },
+          { "cells": ["Mia + Ethan", "Miathan", "Syllable cut"] },
+          { "cells": ["Sophie + Daniel", "Sophiel", "Head-to-tail"] },
+          { "cells": ["Olivia + Liam", "Liviam", "Shared li written once"] }
+        ]
+      }
+    },
+    {
+      "id": "couples-vs-fandom",
+      "title": "Ship names for couples and for fandom pairings",
+      "body": "The same engine serves two different jobs. Ship names for couples name the two of you — one shared word for a bio, a chat or a wedding tag that friends and family use for the pair. A fandom ship name labels characters or public figures and follows the conventions of the community that uses it.",
       "items": [
         {
-          "title": "Mira and Rowan",
-          "body": "Mira is one side of the pairing and Rowan the other. The blend Mirowan keeps visible material from both names, and Mira/Rowan stays the safer choice when recognition matters more than compactness."
+          "title": "For couples",
+          "body": "Say it to a friend once: if it reads as a real name and keeps both of you in it, it works as a couple's shared label."
         },
         {
-          "title": "Taylor and Travis",
-          "body": "The blend Traylor is best when both names still feel recognisable and the result is easy to say out loud."
+          "title": "For fandom pairings",
+          "body": "Fan fiction archives write both names out as well: a slash marks a romantic pairing and an ampersand a non-romantic one, so the format carries meaning the blend does not."
         },
         {
-          "title": "Two symbols instead",
-          "body": "When two symbols, traits or inside jokes say more than the names do, a concept name built from both sides carries the pairing better than a mashup."
-        },
-        {
-          "title": "What this tool does not do",
-          "body": "It does not pick a community standard for you. Search the fandom you are posting in before you publish a label of your own."
+          "title": "Before you publish",
+          "body": "Check the community you are posting in first: a fandom that already has an established label treats a new blend as a rival, not an addition."
         }
       ]
+    },
+    {
+      "id": "say-aloud",
+      "title": "Say it aloud before you settle on it",
+      "body": "Ranking is a starting point, not a verdict. Read the top few candidates slowly, then at normal speaking speed: if a join forces a sound nobody says naturally, drop it and take the next. The [read-aloud test](/read-aloud-test/) walks through the full check, including whether the name survives a noisy room and an unexplained text message."
+    },
+    {
+      "id": "same-engine",
+      "title": "The same engine as the name combiner page, a different focus",
+      "body": "This page and the [name combiner generator](/name-combiner/) run the same blending engine on the same four splices. The combiner page is built around naming the two of you as one given name, for handles and everyday use; this page stays on pair labels, the slash and ampersand formats, and hashtag tags."
     }
   ],
   "faq": [
     {
-      "question": "What does a slash mean compared with an ampersand?",
-      "answer": "On fan fiction archives, a slash between two names marks a romantic or sexual pairing, while an ampersand marks a non-romantic one. Pick the format that matches what you are posting."
+      "question": "What is a ship name?",
+      "answer": "The label a pairing goes by: one word cut from both names, or both names in a slash or ampersand format. Couples use ship names as shared shorthand, and fandoms use them for the pairings they follow."
     },
     {
       "question": "Where do celebrity couple names come from?",
       "answer": "They come from blending both names into one word, a method that reached wide fame through pairs such as TomKat and Brangelina. The [name combiner](/name-combiner/) explains the other ways to join two names."
     },
     {
-      "question": "Does the ship name generator need an account?",
-      "answer": "No. You type two names and the results appear straight away. There is no sign-up and nothing to buy."
+      "question": "How many names can it blend?",
+      "answer": "Two, which is what a ship name needs. The plus button adds a third or fourth if you want a label for a group."
     }
   ],
   "schema": {
