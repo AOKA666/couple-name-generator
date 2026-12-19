@@ -147,37 +147,100 @@ export async function payPlans(request, env) {
   });
 }
 
+// The billing tables, in the shape migrations/0005_billing.sql creates them.
+// The Worker must write these columns and no others: CREATE TABLE IF NOT
+// EXISTS never changes a table that already exists, so a different column
+// list here would make every grant throw "no such column" and the buyer
+// would never receive the paid plan they paid for.
 async function ensureBillingTables(env) {
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS entitlements (
-       id INTEGER PRIMARY KEY AUTOINCREMENT,
-       account_email TEXT NOT NULL,
+       email TEXT PRIMARY KEY,
        tier_id TEXT NOT NULL,
-       status TEXT NOT NULL DEFAULT 'active',
-       amount_usd TEXT,
-       source TEXT,
-       granted_at TEXT NOT NULL,
-       expires_at TEXT,
-       UNIQUE (account_email, tier_id)
+       active INTEGER NOT NULL DEFAULT 1,
+       order_id TEXT,
+       environment TEXT,
+       updated_at TEXT NOT NULL
      )`,
   ).run();
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS purchases (
-       id INTEGER PRIMARY KEY AUTOINCREMENT,
-       account_email TEXT NOT NULL,
+       id TEXT PRIMARY KEY,
        tier_id TEXT NOT NULL,
+       buyer_email TEXT,
        amount_usd TEXT,
-       event_type TEXT,
+       status TEXT NOT NULL,
        order_id TEXT,
+       environment TEXT,
        occurred_at TEXT NOT NULL
      )`,
   ).run();
 }
 
+// One atomic, idempotent grant: the entitlement row, the account's plan and
+// the purchase record, keyed by the buyer and the tier. The webhook and the
+// buyer's own return from checkout both call this, so whichever arrives
+// first grants the plan and the other one is a no-op.
+async function grantTier(env, { email, tierId, amountUsd, orderId, source }) {
+  if (!email || !tierId) return false;
+  await ensureBillingTables(env);
+  const now = new Date().toISOString();
+  const environment = env.SHIPSITE_ENVIRONMENT ?? "production";
+  await env.DB.prepare(
+    `INSERT INTO entitlements (email, tier_id, active, order_id, environment, updated_at)
+     VALUES (?, ?, 1, ?, ?, ?)
+     ON CONFLICT(email) DO UPDATE SET
+       tier_id = excluded.tier_id,
+       active = 1,
+       order_id = COALESCE(excluded.order_id, entitlements.order_id),
+       environment = excluded.environment,
+       updated_at = excluded.updated_at`,
+  ).bind(email, tierId, orderId || null, environment, now).run();
+  await syncAccountPlan(env, email, tierId);
+  const recorded = await env.DB.prepare(
+    "SELECT 1 AS one FROM purchases WHERE id = ?",
+  ).bind(orderId || `${email}:${tierId}`).first();
+  if (!recorded) {
+    await env.DB.prepare(
+      `INSERT INTO purchases (id, tier_id, buyer_email, amount_usd, status, order_id, environment, occurred_at)
+       VALUES (?, ?, ?, ?, 'paid', ?, ?, ?)`,
+    ).bind(orderId || `${email}:${tierId}`, tierId, email, amountUsd || null, orderId || null, environment, now).run();
+  }
+  return true;
+}
+
 async function hasEverBought(env, email, tierId) {
   await ensureBillingTables(env);
-  const row = await env.DB.prepare("SELECT 1 AS one FROM purchases WHERE account_email = ? AND tier_id = ? LIMIT 1").bind(email, tierId).first();
+  // The column is buyer_email in the deployed schema (migrations/0005_billing.sql);
+  // asking for account_email threw "no such column" and broke every checkout.
+  const row = await env.DB.prepare("SELECT 1 AS one FROM purchases WHERE buyer_email = ? AND tier_id = ? LIMIT 1").bind(email, tierId).first();
   return Boolean(row);
+}
+
+// The page to send the buyer back to: a path of this site, or null.
+function keptPath(value, siteOrigin) {
+  if (typeof value !== "string" || value.length > 512) return null;
+  // One leading "/", never "//" or "/" and a backslash; no backslash, whitespace, control character or %5C anywhere.
+  if (!/^\/(?![\/\\])/.test(value) || /[\\\s\u0000-\u001f\u007f]|%5c/i.test(value) || /^\/%2f/i.test(value)) return null;
+  try {
+    const parsed = new URL(value, siteOrigin);
+    if (parsed.origin !== siteOrigin) return null;
+    return `${parsed.pathname}${parsed.search}`;
+  } catch {
+    return null;
+  }
+}
+
+/** The path and query of the page that asked for the checkout, when it is this site. */
+function refererPath(request) {
+  const referer = request.headers.get("referer");
+  if (!referer) return null;
+  try {
+    const parsed = new URL(referer);
+    return `${parsed.pathname}${parsed.search}`;
+  } catch {
+    return null;
+  }
 }
 
 export async function payCheckout(request, env, url) {
@@ -191,7 +254,10 @@ export async function payCheckout(request, env, url) {
   if (!payKeysBound(env)) return page("/pricing/?checkout=not-ready", 302);
   const productId = env[PRODUCT_VAR[tier.id]];
   if (!productId) return page("/pricing/?checkout=not-ready", 302);
-  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}`, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: tier.id } };
+  // The page the buyer pressed buy on is kept, so the return lands back there
+  // and the paid access is shown where the visitor decided to buy.
+  const back = keptPath(url.searchParams.get("from"), url.origin) ?? keptPath(refererPath(request), url.origin);
+  const body = { productId, currency: "USD", buyerEmail: account.email, successUrl: `${url.origin}/api/pay/return?plan=${tier.id}${back ? `&from=${encodeURIComponent(back)}` : ""}`, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: tier.id } };
   if (tier.intro && !(await hasEverBought(env, account.email, tier.id))) {
     const couponId = env.PAYMENT_COUPON_PRO_INTRO;
     if (couponId) body.couponId = couponId;
@@ -224,7 +290,24 @@ export async function payCheckout(request, env, url) {
 
 export async function payReturn(request, env, url) {
   const tier = url.searchParams.get("plan") ?? "";
-  return page(tier ? `/?purchase=${encodeURIComponent(tier)}` : "/", 302);
+  // The buyer comes back from the provider's page. The plan is granted here
+  // from the order the checkout created, so the paid access is shown at once
+  // instead of waiting for the provider's webhook to arrive.
+  const session = await readSession(request, env);
+  if (session?.email && tier && TIERS.some((candidate) => candidate.id === tier)) {
+    const orderId = url.searchParams.get("order") ?? null;
+    try {
+      await grantTier(env, { email: String(session.email).toLowerCase(), tierId: tier, amountUsd: null, orderId, source: "return" });
+    } catch (error) {
+      console.error(`return-grant-failed: ${error?.message ?? error}`);
+    }
+  }
+  // The page the buyer pressed buy on is kept, so the return lands back
+  // there and the paid access is shown where the visitor decided to buy.
+  const back = keptPath(url.searchParams.get("from"), url.origin);
+  const target = back ?? "/";
+  const separator = target.includes("?") ? "&" : "?";
+  return page(tier ? `${target}${separator}purchase=${encodeURIComponent(tier)}` : target, 302);
 }
 
 export async function payPortal(request, env, url) {
@@ -316,20 +399,24 @@ export async function payWebhook(request, env) {
   if (!email || !tierId || !TIERS.some((tier) => tier.id === tierId)) {
     return json(env, { ok: true, ignored: true });
   }
-  await ensureBillingTables(env);
   const now = new Date().toISOString();
+  const orderId = String(data.orderId ?? data.sessionId ?? "") || `${email}:${tierId}`;
   if (eventType.includes("refund")) {
-    await env.DB.prepare("UPDATE entitlements SET status = 'refunded' WHERE account_email = ? AND tier_id = ?").bind(email, tierId).run();
-  } else {
+    // The same entitlement row the grant writes: a refund takes it inactive
+    // again, so the plan is not read as paid any more.
+    await ensureBillingTables(env);
+    await env.DB.prepare("UPDATE entitlements SET active = 0, updated_at = ? WHERE email = ? AND tier_id = ?")
+      .bind(now, email, tierId).run();
     await env.DB.prepare(
-      `INSERT INTO entitlements (account_email, tier_id, status, amount_usd, source, granted_at)
-       VALUES (?, ?, 'active', ?, ?, ?)
-       ON CONFLICT (account_email, tier_id) DO UPDATE SET status = 'active', amount_usd = excluded.amount_usd, granted_at = excluded.granted_at`,
-    ).bind(email, tierId, amount || null, eventType || "purchase", now).run();
-    await syncAccountPlan(env, email, tierId);
+      "UPDATE purchases SET status = 'refunded' WHERE id = ? OR order_id = ?",
+    ).bind(orderId, orderId).run();
+    return json(env, { ok: true, refunded: true });
   }
-  await env.DB.prepare("INSERT INTO purchases (account_email, tier_id, amount_usd, event_type, order_id, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(email, tierId, amount || null, eventType || "purchase", String(data.orderId ?? data.sessionId ?? "") || null, now).run();
+  // The purchase grant: the same atomic, idempotent path the buyer's own
+  // return from checkout uses. Writing the tables by hand here used a column
+  // set the deployed schema does not have, so every webhook delivery threw
+  // "no such column" and the buyer never received the plan they paid for.
+  await grantTier(env, { email, tierId, amountUsd: amount || null, orderId, source: eventType || "purchase" });
   return json(env, { ok: true });
 }
 

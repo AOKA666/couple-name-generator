@@ -297,6 +297,17 @@
       "navLabel": "Read-Aloud Test",
       "lastModified": "2026-12-19",
       "canonical": "/read-aloud-test/"
+    },
+    {
+      "path": "/group-name-combiner/",
+      "contentKey": "group-name-combiner",
+      "role": "guide",
+      "title": "Group Name Combiner for Three, Four or Five People",
+      "description": "Learn three practical ways to combine three, four or five names into a memorable group name, with clear examples and practical tests.",
+      "index": true,
+      "navLabel": "Group Name Combiner",
+      "lastModified": "2026-12-19",
+      "canonical": "/group-name-combiner/"
     }
   ],
   "nav": [
@@ -332,6 +343,10 @@
         {
           "label": "Read-Aloud Test",
           "href": "/read-aloud-test/"
+        },
+        {
+          "label": "Group Name Combiner",
+          "href": "/group-name-combiner/"
         }
       ]
     }
@@ -1690,6 +1705,10 @@
         {
           "label": "Read-Aloud Test",
           "href": "/read-aloud-test/"
+        },
+        {
+          "label": "Group Name Combiner",
+          "href": "/group-name-combiner/"
         }
       ]
     },
