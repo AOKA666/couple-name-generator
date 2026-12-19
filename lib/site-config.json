@@ -286,6 +286,17 @@
       "navLabel": "Ship Name Generator",
       "lastModified": "2026-12-13",
       "canonical": "/ship-name-generator/"
+    },
+    {
+      "path": "/read-aloud-test/",
+      "contentKey": "read-aloud-test",
+      "role": "guide",
+      "title": "Blended Name Read-Aloud Test: A Practical Guide",
+      "description": "Learn a three-step read-aloud test for blended names, fix awkward sounds, check spelling, and compare your shortlist quickly.",
+      "index": true,
+      "navLabel": "Read-Aloud Test",
+      "lastModified": "2026-12-19",
+      "canonical": "/read-aloud-test/"
     }
   ],
   "nav": [
@@ -317,6 +328,10 @@
         {
           "label": "Ship Name Generator",
           "href": "/ship-name-generator/"
+        },
+        {
+          "label": "Read-Aloud Test",
+          "href": "/read-aloud-test/"
         }
       ]
     }
@@ -1671,6 +1686,10 @@
         {
           "label": "Name Combiner",
           "href": "/name-combiner/"
+        },
+        {
+          "label": "Read-Aloud Test",
+          "href": "/read-aloud-test/"
         }
       ]
     },
