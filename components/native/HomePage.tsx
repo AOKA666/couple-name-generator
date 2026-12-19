@@ -136,7 +136,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <BlendTool strings={t} />
             </div>
             <div className="band-follow">
-              <div>
+              <div className="follow-text">
                 <p className="lede">{content.description}</p>
                 {route.lastModified && (
                   <p className="updated-note">
@@ -145,16 +145,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </p>
                 )}
               </div>
-              {hero && (
-                <figure className="plate">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={hero.src} alt={hero.alt} width={960} height={1200} loading="lazy" />
-                  <figcaption>
-                    {hero.caption}
-                    {hero.credit ? ` ${hero.credit}` : ""}
-                  </figcaption>
-                </figure>
-              )}
             </div>
           </div>
         </section>

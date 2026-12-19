@@ -1,38 +1,40 @@
 @import "tailwindcss";
 
-/* This site's stylesheet — design "The Seam": rose field #B01E5B on porcelain
-   white, Fraunces for display, Hanken Grotesk for text. The signature element
-   is the rose seam mark inside every result word. Edge colour for outlined
-   controls is #7A635B (>=3:1 on white) — never lighter. */
+/* This site's stylesheet — design "Ink & Thread": cool grey ground #ECEDE9,
+   surface #F7F8F5, ink #1E2A2E, madder accent #A6253F (primary button + the
+   three-dash seam mark inside every result word), slate secondary #3A5A72
+   for technique labels. Fraunces for display, Hanken Grotesk for text.
+   Edge colour for outlined controls is #8E948D (>=3:1 on the surface). */
 
 :root {
-  --background: #faf7f2;
-  --surface: #ffffff;
-  --surface-alt: #f3ede4;
-  --text: #201a17;
-  --text-muted: #5c514b;
-  --line: #e5dcd2;
-  --accent: #b01e5b;
-  --on-accent: #ffffff;
-  --accent-soft: #fbe9f1;
-  --accent-line: #b01e5b;
-  --secondary: #20434f;
-  --secondary-ink: #20434f;
-  --secondary-soft: #e4eef1;
-  --secondary-line: #20434f;
-  --edge: #7a635b;
-  --ok: #2e6b3f;
-  --warn: #8a5a12;
-  --bad: #9c2216;
-  --ok-ink: #2e6b3f;
-  --warn-ink: #8a5a12;
-  --bad-ink: #9c2216;
-  --ok-soft: #e6f1e9;
-  --warn-soft: #f7ecd9;
-  --bad-soft: #f8e7e4;
-  --ok-line: #2e6b3f;
-  --warn-line: #8a5a12;
-  --bad-line: #9c2216;
+  --background: #ecede9;
+  --surface: #f7f8f5;
+  --surface-alt: #e2e4df;
+  --text: #1e2a2e;
+  --text-muted: #4e5a5e;
+  --line: #c3c8c1;
+  --accent: #a6253f;
+  --accent-deep: #7e1a30;
+  --on-accent: #fff6f7;
+  --accent-soft: #f6e3e7;
+  --accent-line: #a6253f;
+  --secondary: #3a5a72;
+  --secondary-ink: #2c4759;
+  --secondary-soft: #e2eaf0;
+  --secondary-line: #3a5a72;
+  --edge: #8e948d;
+  --ok: #2f6b45;
+  --warn: #7d5410;
+  --bad: #97231a;
+  --ok-ink: #2c6040;
+  --warn-ink: #6d480d;
+  --bad-ink: #8a1f17;
+  --ok-soft: #e2ede5;
+  --warn-soft: #f2e9d7;
+  --bad-soft: #f6e3e0;
+  --ok-line: #2f6b45;
+  --warn-line: #7d5410;
+  --bad-line: #97231a;
 
   --space-related: 8px;
   --space-group: 20px;
@@ -46,8 +48,8 @@
   --type-heading: clamp(1.25rem, 2.4vw, 1.6rem);
   --type-lead: clamp(1.05rem, 1.6vw, 1.2rem);
 
-  --radius: 20px;
-  --radius-control: 12px;
+  --radius: 16px;
+  --radius-control: 10px;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-text: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
@@ -212,7 +214,7 @@ a:hover {
   transition: background 0.15s ease;
 }
 .chrome-cta:hover {
-  background: #8f1649;
+  background: #7e1a30;
 }
 .menu-button {
   display: none;
@@ -286,7 +288,7 @@ a:hover {
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--text);
-  color: #efe8e2;
+  color: #e2e4df;
   margin-top: var(--space-section);
 }
 .footer-inner {
@@ -315,8 +317,8 @@ a:hover {
   gap: 8px;
 }
 .footer-group a {
-  color: #e4d9d1;
-  text-decoration-color: #6f615a;
+  color: #cfd4cd;
+  text-decoration-color: #8e948d;
   min-height: 24px;
   display: inline-flex;
   align-items: center;
@@ -327,9 +329,9 @@ a:hover {
 .footer-note {
   margin-top: 36px;
   padding-top: 20px;
-  border-top: 1px solid #4a403b;
+  border-top: 1px solid #4a5459;
   font-size: 0.9rem;
-  color: #cbbfb7;
+  color: #c3c8c1;
 }
 
 /* ---------- Page sections ---------- */
@@ -354,12 +356,15 @@ a:hover {
 }
 
 /* ---------- Blend tool (home first screen) ---------- */
+/* Ink & Thread: the first screen is the cool grey field with one compact
+   headline line directly on it, then the tool card. Madder is the thread — the
+   primary button and the seam mark — not a band of colour behind the page. */
 .field-band {
-  background: var(--accent);
-  padding: 28px 24px 48px;
+  background: var(--background);
+  padding: 40px 24px 56px;
 }
 @media (max-width: 760px) {
-  .field-band { padding: 14px 20px 18px; }
+  .field-band { padding: 20px 16px 28px; }
   .field-band h1 { font-size: 1.9rem; line-height: 1.12; }
   .field-band .lede { font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px; }
   .sheet { padding: 14px; }
@@ -377,34 +382,37 @@ a:hover {
   margin: 0 auto;
   padding: 0 24px;
 }
-/* The lead, photo and badges sit below the sheet so the tool gets the first
+/* The lead and the photo sit below the sheet so the tool gets the first
    screen: the band opens on the h1 and the tool alone. */
 .band-follow {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
-  margin-top: 36px;
+  margin-top: 40px;
 }
 .band-follow .lede { margin-bottom: 0; max-width: var(--measure); }
+.follow-text { min-width: 0; }
+.follow-text .lede { color: var(--text-muted); font-size: var(--type-lead); line-height: 1.5; }
+.follow-text .updated-note { margin-top: 12px; }
 .updated-note {
   margin: 8px 0 0;
   max-width: var(--measure);
   font-size: 0.85rem;
-  color: #fbe9f1;
+  color: var(--text-muted);
 }
 .field-band h1 {
-  color: var(--on-accent);
+  color: var(--text);
   /* One line on desktop: the tool opens the first screen directly under it. */
   font-size: clamp(2.1rem, 3.4vw, 3.3rem);
   line-height: 1.08;
   font-weight: 600;
   max-width: none;
-  margin: 0 0 12px;
+  margin: 0 0 20px;
   text-wrap: balance;
 }
 .field-band .lede {
-  color: #fbe9f1;
+  color: var(--text-muted);
   font-size: var(--type-lead);
   max-width: var(--measure);
   margin-bottom: 20px;
@@ -415,7 +423,8 @@ a:hover {
   border-radius: var(--radius);
   padding: 24px;
   max-width: 640px;
-  box-shadow: 0 12px 32px rgba(32, 26, 23, 0.18);
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 28px rgba(30, 42, 46, 0.07);
 }
 /* The home tool opens the first screen: its sheet spans more of the content
    line directly under the one-line h1. */
@@ -504,10 +513,10 @@ a:hover {
   transition: background 0.12s ease;
 }
 .go-button:hover {
-  background: #8f1649;
+  background: #7e1a30;
 }
 .go-button:active {
-  background: #75123b;
+  background: #6a1526;
 }
 .go-button:focus-visible {
   outline: 3px solid var(--text);
@@ -587,7 +596,7 @@ a:hover {
 }
 .result-pair {
   margin: 0 0 12px;
-  color: var(--ink-soft, #4a3f3a);
+  color: var(--ink-soft, #4e5a5e);
   font-size: 0.95rem;
 }
 .result-title + .result-pair + .suggested-card {
@@ -699,6 +708,172 @@ a:hover {
   border-color: var(--ok-line);
   color: var(--ok-ink);
 }
+/* ---------- The seam result: three ranked layers ---------- */
+.result-arrival {
+  margin-top: 22px;
+  animation: seam-in 0.28s ease-out both;
+}
+@keyframes seam-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.result-count {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.layer {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.layer-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.layer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.layer-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 4px;
+  border-radius: var(--radius-control);
+}
+.layer-row:hover {
+  background: var(--surface-alt);
+}
+/* The blended word, drawn with the seam where the two names meet. */
+.layer-row .word {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+/* The signature mark: three madder dashes at the join. */
+.word .seam {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  margin: 0 0.14em;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  vertical-align: baseline;
+  transform: none;
+}
+.word .seam > span {
+  display: block;
+  width: 2px;
+  height: 0.86em;
+  background: var(--accent);
+  border-radius: 1px;
+  transform: rotate(14deg);
+}
+.layer-splice {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary-ink);
+  background: var(--secondary-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.layer-said {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.layer-row .copy-button {
+  margin-left: auto;
+  min-width: 44px;
+  min-height: 44px;
+  align-self: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-arrival { animation: none; }
+}
+
+/* ---------- "More options" disclosure ---------- */
+.options {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.options-summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+  list-style: none;
+}
+.options-summary::-webkit-details-marker { display: none; }
+.options-summary::after {
+  content: "›";
+  margin-left: 8px;
+  font-size: 1.1rem;
+  transition: transform 0.15s ease;
+}
+.options[open] .options-summary::after { transform: rotate(90deg); }
+.options-summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.options-body {
+  padding: 6px 0 4px;
+  max-width: 420px;
+}
+.options-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 40px 10px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius-control);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231e2a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+.select:hover { border-color: var(--accent); }
+.select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .result-actions {
   margin-top: 16px;
   display: flex;
@@ -737,7 +912,7 @@ a:hover {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 28px;
-  box-shadow: 0 12px 32px rgba(32, 26, 23, 0.12);
+  box-shadow: 0 12px 32px rgba(30, 42, 46, 0.12);
 }
 .tool-shell h2 {
   font-size: var(--type-title);
@@ -839,14 +1014,14 @@ a:hover {
   cursor: pointer;
 }
 .send-button:hover {
-  background: #8f1649;
+  background: #7e1a30;
 }
 .send-button:active {
-  background: #75123b;
+  background: #6a1526;
 }
 .send-button[aria-disabled="true"] {
-  background: #d99bb5;
-  color: #5e2139;
+  background: #d4a0ab;
+  color: #5c1a2a;
   cursor: not-allowed;
 }
 .status-line {
@@ -978,7 +1153,7 @@ a:hover {
 }
 .plate { margin: 0; }
 .plate img { display: block; width: 100%; height: auto; border-radius: 22px; }
-.plate figcaption { font-size: 0.85rem; color: #5e4f55; margin-top: 8px; }
+.plate figcaption { font-size: 0.85rem; color: #4e5a5e; margin-top: 8px; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -987,7 +1162,7 @@ a:hover {
   flex-shrink: 1;
   min-width: 0;
   text-decoration: none;
-  color: #2b2126;
+  color: #1e2a2e;
   font-family: var(--font-display);
   font-weight: 600;
 }
@@ -1002,7 +1177,7 @@ a:hover {
   appearance: none;
   border: 1.5px solid var(--edge);
   background: var(--surface, #ffffff);
-  color: #2b2126;
+  color: #1e2a2e;
   border-radius: 12px;
   padding: 10px 18px;
   min-height: 44px;
@@ -1011,33 +1186,41 @@ a:hover {
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.tool-secondary:hover { background: var(--accent-soft, #fbe9f1); border-color: var(--accent, #b01e5b); }
-.tool-secondary:focus-visible { outline: 3px solid var(--accent, #b01e5b); outline-offset: 2px; }
+.tool-secondary:hover { background: var(--accent-soft, #f6e3e7); border-color: var(--accent, #a6253f); }
+.tool-secondary:focus-visible { outline: 3px solid var(--accent, #a6253f); outline-offset: 2px; }
 .tool-secondary[aria-disabled="true"] { cursor: default; opacity: 0.55; }
-.field-hint { margin: 10px 0 0; font-size: 0.92rem; color: #5e4f55; min-height: 1.25em; }
+.field-hint { margin: 10px 0 0; font-size: 0.92rem; color: #4e5a5e; min-height: 1.25em; }
 .add-name { margin-top: 10px; }
 
+/* The head is one compact headline line on the porcelain ground. Madder is
+   reserved for the primary action and the seam mark, so the band behind the
+   h1 is a tone step, not a colour field. */
 .tool-head {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 52px 0 104px;
+  background: var(--surface, #F7F8F5);
+  color: var(--text);
+  padding: 44px 0 30px;
+  border-bottom: 1px solid var(--line);
 }
 .tool-head h1 {
-  color: var(--on-accent);
+  color: var(--text);
   font-family: var(--font-display);
-  font-size: var(--type-display);
+  /* The same compact headline line the home page opens on: the inner pages
+     give their first screen to the tool, not to a display-sized title. */
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.12;
   font-weight: 600;
-  margin: 0 0 12px;
-  max-width: 24ch;
+  margin: 0;
+  max-width: 26ch;
   text-wrap: balance;
+  letter-spacing: -0.015em;
 }
 .tool-head .lede {
-  color: #fbe9f1;
-  font-size: 1.15rem;
+  color: var(--text);
+  font-size: 1.05rem;
   max-width: var(--measure);
-  margin: 0;
+  margin: 14px 0 0;
 }
-.tool-stage { margin-top: -72px; padding-bottom: 56px; }
+.tool-stage { margin-top: 0; padding-bottom: 56px; }
 /* The tool card's text shares the page's left edge with the sections above:
    the sheet bleeds out to the container's padding edge, so its own padding
    puts its first text on the same x the rest of the page reads at. */
@@ -1048,18 +1231,19 @@ a:hover {
   gap: 32px;
   align-items: start;
 }
-.tool-stage-solo { max-width: 860px; margin: 0 auto; }
-/* The nickname page's one-line headline gives the tool the first screen:
-   its sheet spans the same width as the stage below it. */
-.tool-stage-solo .sheet { max-width: 860px; }
+/* The tool is the protagonist of the inner pages' first screen too: it
+   spans the page's own content column, so the sheet reads as one large
+   instrument rather than a card floating in empty space. */
+.tool-stage-solo { max-width: 1160px; margin: 0 auto; }
+.tool-stage-solo .sheet { max-width: 1160px; }
 .stage-aside {
-  background: var(--surface-alt, #f3ede4);
+  background: var(--surface-alt, #e2e4df);
   border-radius: 14px;
   padding: 20px;
   font-size: 0.95rem;
-  color: #5e4f55;
+  color: #4e5a5e;
 }
-.stage-aside h2 { font-size: 1rem; color: #2b2126; margin: 0 0 10px; font-family: var(--font-display); }
+.stage-aside h2 { font-size: 1rem; color: #1e2a2e; margin: 0 0 10px; font-family: var(--font-display); }
 .stage-aside p { margin: 0 0 10px; }
 /* The page's lede sits below the tool: the first screen opens on the h1 and
    the tool alone. It renders on the porcelain ground, so plain text ink —
@@ -1072,7 +1256,7 @@ a:hover {
 }
 
 .closing-line { max-width: var(--measure); font-size: 1.05rem; font-weight: 600; }
-.closing-line a { color: var(--accent, #b01e5b); text-underline-offset: 3px; }
+.closing-line a { color: var(--accent, #a6253f); text-underline-offset: 3px; }
 
 .data-table-wrap { overflow-x: auto; }
 .data-table {
@@ -1085,16 +1269,16 @@ a:hover {
   text-align: left;
   font-weight: 600;
   padding: 0 0 10px;
-  color: #2b2126;
+  color: #1e2a2e;
   font-family: var(--font-display);
 }
 .data-table th,
 .data-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; }
-.data-table th { background: var(--surface-alt, #f3ede4); font-family: var(--font-display); }
+.data-table th { background: var(--surface-alt, #e2e4df); font-family: var(--font-display); }
 /* A short column heading such as "Name pair" must not break onto two lines on
    a phone: the table scrolls sideways inside .data-table-wrap instead. */
 .data-table th { white-space: nowrap; }
-.table-note { font-size: 0.85rem; color: #5e4f55; margin-top: 8px; }
+.table-note { font-size: 0.85rem; color: #4e5a5e; margin-top: 8px; }
 
 .plan-cards {
   display: grid;
@@ -1167,13 +1351,13 @@ a:hover {
 }
 
 /* Style select (nickname tool) */
-.select-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink-soft, #4a3f3a); margin-bottom: 0.35rem; }
+.select-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink-soft, #4e5a5e); margin-bottom: 0.35rem; }
 .style-select {
   appearance: none;
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 2.4rem 0.55rem 0.8rem;
-  border: 1px solid var(--edge, #7A635B);
+  border: 1px solid var(--edge, #8E948D);
   border-radius: 10px;
   background-color: var(--surface, #fff);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%237A635B' stroke-width='2' stroke-linecap='round'/></svg>");
@@ -1183,13 +1367,27 @@ a:hover {
   color: inherit;
   cursor: pointer;
 }
-.style-select:hover { border-color: var(--accent, #B01E5B); }
-.style-select:focus-visible { outline: 2px solid var(--accent, #B01E5B); outline-offset: 2px; }
+.style-select:hover { border-color: var(--accent, #A6253F); }
+.style-select:focus-visible { outline: 2px solid var(--accent, #A6253F); outline-offset: 2px; }
 
-.brand .brand-logo { width: 32px; height: 32px; display: block; }
-
-/* The offer's trust lines: what really happened in the last week, and the
-   refund and cancel terms, beside the price. */
+/* The wordmark is text, not a picture: it must never be sized like a logo
+   box, or the name is clipped to a single glyph. The seam tile beside it
+   carries the mark; the name itself is set by the type. */
+.brand .brand-logo {
+  display: inline;
+  width: auto;
+  height: auto;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.foot-brand .brand-logo {
+  color: #f2f4f1;
+  font-size: 1.05rem;
+}
 .plan-trust {
   margin-block-start: var(--space-2xs, 8px);
   display: flex;
@@ -1262,33 +1460,33 @@ a:hover {
   flex: 1 1 160px;
 }
 .section-split--lead .key-numbers li + li {
-  border-left: 1px solid var(--line, #e5dcd2);
+  border-left: 1px solid var(--line, #c3c8c1);
   padding-left: 32px;
 }
 .section-aside {
   background: var(--surface, #ffffff);
-  border: 1px solid var(--line, #e5dcd2);
+  border: 1px solid var(--line, #c3c8c1);
   border-radius: 14px;
   padding: 20px;
   font-size: 0.95rem;
-  color: #5e4f55;
+  color: #4e5a5e;
 }
 .aside-title {
   margin: 0 0 10px;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  color: #2b2126;
+  color: #1e2a2e;
 }
 .aside-figure { margin: 0; }
-.aside-figure figcaption { font-size: 0.8rem; color: #5e4f55; margin-top: 8px; }
-.aside-splice { margin: 0 0 6px; color: #2b2126; font-weight: 600; }
+.aside-figure figcaption { font-size: 0.8rem; color: #4e5a5e; margin-top: 8px; }
+.aside-splice { margin: 0 0 6px; color: #1e2a2e; font-weight: 600; }
 .aside-result {
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 600;
-  color: var(--accent, #b01e5b);
+  color: var(--accent, #a6253f);
   overflow-wrap: anywhere;
 }
 .aside-note { margin: 10px 0 0; font-size: 0.85rem; }
@@ -1300,14 +1498,14 @@ a:hover {
   flex-direction: column;
   gap: 12px;
 }
-.key-numbers li { border-top: 1px solid var(--line, #e5dcd2); padding: 10px 0 0; }
+.key-numbers li { border-top: 1px solid var(--line, #c3c8c1); padding: 10px 0 0; }
 .key-numbers li:first-child { border-top: none; padding-top: 0; }
 .key-numbers .num {
   display: block;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--accent, #b01e5b);
+  color: var(--accent, #a6253f);
 }
 .key-numbers .label { display: block; }
 .aside-tags {
@@ -1323,8 +1521,8 @@ a:hover {
   font-family: var(--font-display);
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--accent, #b01e5b);
-  background: var(--accent-soft, #fbe9f1);
+  color: var(--accent, #a6253f);
+  background: var(--accent-soft, #f6e3e7);
   padding: 7px 12px;
   border-radius: 10px;
 }
@@ -1332,7 +1530,7 @@ a:hover {
    its own line and a hairline separates the items, so the list scans. */
 .fact-list { display: flex; flex-direction: column; }
 .info-card ul.fact-list { gap: 0; }
-.fact-list li { padding: 14px 0; border-top: 1px solid var(--line, #e5dcd2); }
+.fact-list li { padding: 14px 0; border-top: 1px solid var(--line, #c3c8c1); }
 .fact-list li:first-child { border-top: none; padding-top: 0; }
 .fact-list h3 { margin: 0 0 4px; font-size: 1.05rem; }
 .fact-list p { margin: 0; max-width: var(--measure); }
@@ -1340,11 +1538,463 @@ a:hover {
    layout: the term on its own line above the instruction, hairlines between
    items. A term column beside the text squeezed the instruction to ~36
    characters a line — under the 45–90-character reading measure. */
-.tool-head .last-checked { margin: 0; color: #fbe9f1; }
+.tool-head .last-checked { margin: 0; color: var(--text-muted); }
 /* Invisible anchor target a section carries when a strategy-committed id
    differs from the section's own id; keeps the landing clear of the header. */
 .anchor-target { display: block; height: 0; scroll-margin-top: 84px; }
 section[id] { scroll-margin-top: 84px; }
 @media (max-width: 900px) {
   .section-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* ============================================================
+   Ink & Thread — the chrome's own vocabulary (2026-12 restyle)
+   The shared header and footer were redrawn with their own class
+   names. Each one below is styled here; the older .site-footer and
+   .footer-group rules above stay for the pages still using them.
+   ============================================================ */
+
+/* ---------- The brand mark ---------- */
+/* The seam is the site's one signature: three madder stitches at the
+   join of two names. It sits inside the wordmark's first letter, drawn
+   in code so it never needs an asset. */
+.brand-seam {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent);
+}
+.brand-seam::before,
+.brand-seam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--on-accent);
+  transform: translateX(-50%);
+}
+.brand-seam::before { top: 8px; width: 14px; }
+.brand-seam::after { top: 15px; width: 10px; }
+/* The wordmark stays text: the seam tile beside it is the mark. Sizing the
+   wordmark like a logo box clipped the name to one glyph. */
+.brand .brand-logo { display: inline; width: auto; height: auto; }
+
+/* ---------- The header bar ---------- */
+.chrome-head {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+}
+.chrome-inner {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+/* The nav is one short group, close together, with the account or action
+   at the far right. The group never stretches to fill the bar. */
+.chrome-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-right: auto;
+}
+.chrome-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.chrome-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.chrome-nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.chrome-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- The phone menu button ---------- */
+.menu-button {
+  appearance: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--edge);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menu-button:hover { border-color: var(--accent); color: var(--accent); }
+.menu-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.menu-button-lines {
+  display: block;
+  position: relative;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.menu-button-lines::before,
+.menu-button-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.menu-button-lines::before { top: -5px; }
+.menu-button-lines::after { top: 5px; }
+.menu-button-label { font-size: 0.9rem; }
+
+/* ---------- The phone menu panel ---------- */
+.phone-menu {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 24px 20px;
+}
+.phone-menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.phone-menu-link {
+  display: block;
+  padding: 12px 0;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+.phone-menu-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.phone-menu-link:hover { color: var(--accent); }
+
+/* ---------- The footer ---------- */
+.chrome-foot {
+  margin-top: 72px;
+  background: var(--ground);
+  border-top: 1px solid var(--line);
+  padding: 48px 0 32px;
+}
+.chrome-foot-inner {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+.foot-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+.foot-group-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.foot-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.foot-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.foot-link:hover { color: var(--accent); text-decoration: underline; }
+.foot-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot-copy {
+  margin: 28px 0 0;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.chrome-foot-small {
+  margin: 18px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.chrome-foot-small a { color: inherit; text-decoration: underline; }
+
+/* ---------- Field errors ---------- */
+/* An error sits in the field's own area, not in a banner the visitor may
+   have scrolled past: strong ink, a madder edge on the field, and the
+   message named in the field's hint line. */
+.field-hint--error {
+  color: var(--accent-deep, #7d1b30);
+  font-weight: 600;
+}
+
+/* ---------- The generic button family ---------- */
+/* One flat fill, no gradient, no shadow: the site's only button shape. */
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.button:active { transform: translateY(1px); }
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.button--primary:hover {
+  background: var(--accent-deep, #7d1b30);
+  border-color: var(--accent-deep, #7d1b30);
+  color: var(--on-accent);
+}
+
+/* ---------- The pricing page's free-only card ---------- */
+/* The site sells nothing: one $0 card, its terms, and the fact that no
+   card is needed. Every price the page shows is $0, and the card paints
+   its own ground so its ink is set on that ground. */
+.pricing-head { max-width: var(--measure); margin-bottom: 32px; }
+.pricing-cta { margin-top: 24px; }
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.plan-price .plan-price-unit {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.plan-intro { margin: 0 0 10px; color: var(--text-muted); }
+.plan-allowance {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-allowance li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.plan-allowance li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.plan-buy--free {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.plan-buy--free:hover { background: var(--accent-deep, #7d1b30); color: var(--on-accent); }
+.plan-buy--free:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.plan-free-note { margin: 10px 0 0; font-size: 0.875rem; color: var(--text-muted); }
+.billing-portal-line { margin: 0 0 14px; font-size: 0.95rem; }
+
+/* ---------- Ordered steps ---------- */
+.step-list {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.step-list > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.step-list > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- The phone ---------- */
+@media (max-width: 999px) {
+  .chrome-nav { display: none; }
+  .menu-button { display: inline-flex; margin-left: auto; }
+  .foot-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 560px) {
+  .chrome-inner { padding: 10px 16px; gap: 12px; }
+  .chrome-foot-inner { padding: 0 16px; }
+  .foot-groups { grid-template-columns: minmax(0, 1fr); }
+  .phone-menu { padding: 6px 16px 18px; }
+}
+
+/* ---------- The free-plan card on /pricing/ ---------- */
+/* One $0 card, set on the surface tone, with the accent reserved for the
+   terms line and the join to the tool. No comparison table: the owner asked
+   for the card alone. */
+.pricing-head {
+  max-width: 68ch;
+  margin-bottom: 40px;
+}
+.pricing-head h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--text);
+}
+.pricing-head .lede {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--type-lead);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.pricing-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 28px;
+}
+.pricing-cta .button--primary {
+  min-height: 48px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.pricing-cta .quiet-link {
+  font-size: 1rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pricing-cta .quiet-link:hover { color: var(--accent); }
+
+.free-plan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0 0 8px;
+}
+.free-plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 26px 28px;
+  box-shadow: none;
+}
+.free-plan-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+.free-plan-card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.free-plan-card + .free-plan-card { border-top: 1px solid var(--border); }
+
+@media (max-width: 640px) {
+  .free-plan-card { padding: 22px 20px 24px; }
+  .pricing-cta { gap: 10px 18px; }
+  .pricing-cta .button--primary { width: 100%; }
 }

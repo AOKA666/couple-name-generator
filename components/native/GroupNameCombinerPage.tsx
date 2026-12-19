@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
+import GroupBlendTool from "@/components/native/GroupBlendTool";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type Section = {
@@ -12,14 +13,16 @@ type Section = {
   table?: { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[] };
 };
 
-/** Group name combiner guide: the same family as the read-aloud test guide —
- * the rose band with its h1 and lede, then one narrow reading column of
- * sections, the FAQ and a closing hand-off. It is a guide page: no tool of
- * its own, only links to the generators that make the candidates the reader
- * combines and tests. */
+/** Group name combiner: the tool comes first, exactly as the approved
+ * composition draws it — a compact headline line, the working blend sheet
+ * with its add-a-name control, and only then the written methods, examples
+ * and tests that answer the questions below the fold. The page closes back
+ * at the tool, with the tool's own verb. */
 export default function GroupNameCombinerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
+  const faqSection = sections.find((section) => section.id === "faq");
+  const bodySections = sections.filter((section) => section.id !== "faq");
   const ctas = content.ctas ?? [];
   const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
   const otherCtas = ctas.filter((cta) => cta !== primaryCta);
@@ -27,18 +30,24 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="tool-head">
+        <section className="tool-head tool-head--tight">
           <div className="section-inner">
             <h1>{content.h1 ?? content.title}</h1>
-            <p className="lede">{content.heroText ?? content.description}</p>
-            {route.lastModified && (
+          </div>
+        </section>
+        <section className="tool-section tool-section--flush" id="group-blend">
+          <div className="section-inner">
+            <div className="first-screen">
+              <GroupBlendTool strings={t} />
+            </div>
+            {route.lastModified ? (
               <p className="last-checked">
                 {t.lastUpdated} <time dateTime={route.lastModified}>{route.lastModified}</time>
               </p>
-            )}
+            ) : null}
           </div>
         </section>
-        {sections.map((section) => (
+        {bodySections.map((section) => (
           <section className="tool-section" key={section.id} id={section.id}>
             <div className="section-inner reading-col">
               <h2>{section.title}</h2>
@@ -87,10 +96,10 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
             </div>
           </section>
         ))}
-        {content.faq && content.faq.length > 0 && (
+        {faqSection && content.faq && content.faq.length > 0 && (
           <section className="tool-section" id="faq">
             <div className="section-inner reading-col">
-              <h2>{t.faqTitle}</h2>
+              <h2>{faqSection.title ?? t.faqTitle}</h2>
               <dl className="faq-list">
                 {content.faq.map((qa) => (
                   <div key={qa.question}>
@@ -102,23 +111,24 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
             </div>
           </section>
         )}
-        {primaryCta && (
-          <section className="tool-section" id="where-to-start">
-            <div className="section-inner reading-col">
-              <p className="closing-line">
-                <a href={primaryCta.href}>{primaryCta.label}</a>
-                {otherCtas.length > 0 ? (
-                  <>
-                    {" · "}
-                    {otherCtas.map((cta) => (
-                      <a key={cta.href + cta.label} href={cta.href}>{cta.label}</a>
-                    ))}
-                  </>
-                ) : null}
-              </p>
-            </div>
-          </section>
-        )}
+        <section className="tool-section" id="where-to-start">
+          <div className="section-inner reading-col">
+            <p className="closing-line">
+              <a href="#group-blend">{t.groupClosingVerb}</a>
+              {otherCtas.length > 0 ? (
+                <>
+                  {" · "}
+                  {otherCtas.map((cta) => (
+                    <a key={cta.href + cta.label} href={cta.href}>{cta.label}</a>
+                  ))}
+                </>
+              ) : null}
+              {primaryCta && otherCtas.length === 0 ? (
+                <>{" · "}<a href={primaryCta.href}>{primaryCta.label}</a></>
+              ) : null}
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

@@ -92,6 +92,131 @@ function splits(name: string): Array<{ head: string; tail: string; at: number }>
   return out;
 }
 
+/** The same cuts as `splits`, but from the other end: the tail is a suffix of
+ * the name, so the head may keep more of the first name than the syllable
+ * split allows. This is where "Liv" + "iam" (Olivia + Liam) comes from — the
+ * form people actually use and the one a syllable-only cut cannot reach. */
+function suffixSplits(name: string): Array<{ head: string; tail: string; at: number }> {
+  const out: Array<{ head: string; tail: string; at: number }> = [];
+  const n = [...name];
+  for (let i = 1; i <= n.length - 1; i++) {
+    const head = n.slice(0, i).join("");
+    const tail = n.slice(i).join("");
+    if (!head || !tail) continue;
+    // The head needs a vowel of its own, unless the tail carries one and is
+    // long enough to stand alone: "Liam" cut before its own vowel leaves the
+    // tail "iam", which is the piece people actually use ("Liv" + "iam").
+    const headHasVowel = [...head].some(isVowel);
+    const tailHasVowel = [...tail].some(isVowel);
+    if (!headHasVowel && !(tailHasVowel && [...tail].length >= 3)) continue;
+    // A tail of one or two letters needs no vowel of its own ("Ben" + "n").
+    if (!tailHasVowel && [...tail].length > 2) continue;
+    out.push({ head, tail, at: i });
+  }
+  return out;
+}
+
+/** A piece cut out of a name, with the place it came from: `from` and `to`
+ * are indexes inside the name it was taken from, so a piece that starts at 0
+ * is the name's opening and one that starts later is cut out of its middle. */
+type Piece = { text: string; from: number; to: number };
+
+/** The pieces a portmanteau keeps from the inside of a name: "Liv" out of
+ * "Olivia" is the name with its opening letter dropped, which is how the
+ * two names overlap in a word like "Liviam". A piece only counts when it
+ * begins where a consonant follows a vowel (so it starts on a sound) and
+ * ends on a syllable boundary (so it ends on one too). */
+function interiorHeads(name: string): Piece[] {
+  const out: Piece[] = [];
+  const n = [...name];
+  const starts = syllableStarts(name);
+  for (let p = 1; p < n.length; p++) {
+    if (isVowel(n[p])) continue;
+    if (!isVowel(n[p - 1])) continue;
+    for (const e of starts) {
+      if (e <= p) continue;
+      const text = n.slice(p, e).join("");
+      if ([...text].length < 2 || [...text].length > 5) continue;
+      if (![...text].some(isVowel)) continue;
+      out.push({ text, from: p, to: e });
+    }
+  }
+  return out;
+}
+
+/** Every readable tail a name can offer, best first: the cut on a syllable
+ * boundary, the cut where the sound runs over, and the name's own first
+ * letters. A name's tail is the piece that follows the seam, so it only has
+ * to be sayable on its own. */
+function tailCuts(name: string): Piece[] {
+  const out: Piece[] = [];
+  const n = [...name];
+  const seen = new Set<string>();
+  const push = (text: string, from: number, to: number) => {
+    const key = text.toLowerCase();
+    if (!text || seen.has(key)) return;
+    if (![...text].some(isVowel) && [...text].length > 2) return;
+    seen.add(key);
+    out.push({ text, from, to });
+  };
+  for (const cut of splits(name)) {
+    if (cut.tail) push(cut.tail, cut.at, n.length);
+  }
+  for (const cut of suffixSplits(name)) {
+    push(cut.tail, cut.at, n.length);
+  }
+  // The name's own opening letters, kept whole: "Jen" out of "Jennifer".
+  for (let len = Math.min(4, n.length); len >= 2; len--) {
+    push(n.slice(0, len).join(""), 0, len);
+  }
+  // The name's own closing letters, so a name that cannot be cut from the
+  // front still offers a tail: "Ben" gives "n", "Jennifer" gives "er".
+  for (let len = Math.min(4, n.length); len >= 2; len--) {
+    push(n.slice(n.length - len).join(""), n.length - len, n.length);
+  }
+  return out;
+}
+
+/** Every readable head a name can offer: the first syllable, the whole name,
+ *  the shorter openings people keep in a ship name, and the piece a
+ * portmanteau keeps from the middle of the name. */
+function headCuts(name: string): Piece[] {
+  const out: Piece[] = [];
+  const n = [...name];
+  const seen = new Set<string>();
+  const push = (text: string, from: number, to: number) => {
+    const key = text.toLowerCase();
+    if (!text || seen.has(key)) return;
+    if (![...text].some(isVowel)) return;
+    seen.add(key);
+    out.push({ text, from, to });
+  };
+  for (const cut of splits(name)) {
+    push(cut.head, 0, cut.at);
+  }
+  for (const piece of interiorHeads(name)) {
+    push(piece.text, piece.from, piece.to);
+  }
+  for (let len = Math.min(5, n.length); len >= 2; len--) {
+    push(n.slice(0, len).join(""), 0, len);
+  }
+  // A name of two or three letters ("Jo", "Bo", "Al") has no interior cut at
+  // all: the only piece it can offer is itself, sometimes shortened by one
+  // letter. Without this, a short name yields almost no blends.
+  if (n.length <= 3) {
+    for (let len = n.length - 1; len >= 2; len--) {
+      push(n.slice(0, len).join(""), 0, len);
+    }
+  }
+  // A single letter off the front ("J" out of "Jo") is a real splice when the
+  // other name's tail carries a vowel: "Jo" + "Anna" reads as "Joanna" and
+  // "J" + "enna" as "Jenna". Short names need this or they yield no blends.
+  for (let len = 1; len >= 1; len--) {
+    push(n.slice(0, len).join(""), 0, len);
+  }
+  return out;
+}
+
 function junctionBonus(end: string, start: string): { score: number; why: string } {
   const lastCh = end.slice(-1).toLowerCase();
   const firstCh = start[0].toLowerCase();
@@ -144,30 +269,39 @@ function hasRunOfThree(word: string): boolean {
 
 function spliceScore(
   first: string,
-  head: string,
+  head: Piece,
   second: string,
-  tail: string,
-  at: number,
+  tail: Piece,
   preset: Preset,
 ): { word: string; score: number; why: string } {
-  const word = head + tail;
-  const j = junctionBonus(head, tail);
-  let score = j.score + lengthScore(word) + headScore(head) + tailScore(second, at);
+  const word = head.text + tail.text;
+  const j = junctionBonus(head.text, tail.text);
+  let score = j.score + lengthScore(word) + headScore(head.text) + tailScore(second, tail.from);
+  // A head taken from the middle of the first name is the portmanteau overlap:
+  // the two names meet in the middle, which is what makes "Liviam" out of
+  // Olivia and Liam rather than a name with a name stuck on its end.
+  if (head.from > 0) score += 1.5;
   if (preset === "fandom") {
     score += 1; // ship names favour tight splices
     // The form real ship names take: the first name's first syllable, then the
     // second name whole from its own second syllable on (Ben + nifer, Tay + vis).
-    if ([...head].length === firstSyllableEnd(first) && at === firstSyllableEnd(second)) score += 1.5;
+    if (
+      [...head.text].length === firstSyllableEnd(first) &&
+      tail.from === firstSyllableEnd(second)
+    ) {
+      score += 1.5;
+    }
   } else if (preset === "couple") {
     // Couple names keep more of both people: a longer word reads as two of them.
-    if ([...tail].length >= 3 && [...word].length >= 6) score += 1;
+    if ([...tail.text].length >= 3 && [...word].length >= 6) score += 1;
   } else if (preset === "friends") {
     // Friend names stay short enough to shout across a room.
     if ([...word].length <= 6) score += 1;
   } else if ([...word].length >= 6 && [...word].length <= 9) {
     score += 1; // a wedding name should read like a name on a place card
   }
-  const why = `takes “${head.toLowerCase()}” from the first name and “${tail.toLowerCase()}” from the second, at ${j.why}`;
+  const where = head.from > 0 ? "the middle of the first name" : "the first name";
+  const why = `takes “${head.text.toLowerCase()}” from ${where} and “${tail.text.toLowerCase()}” from the second, at ${j.why}`;
   return { word, score, why };
 }
 
@@ -185,20 +319,208 @@ export function blendNames(rawNames: string[], preset: Preset, limit = 18): Blen
       if (i === k) continue;
       const a = names[i];
       const b = names[k];
-      for (const { head } of splits(a)) {
-        for (const { tail, at } of splits(b)) {
-          if (!head || !tail) continue;
-          const { word, score, why } = spliceScore(a, head, b, tail, at, preset);
+      // Two families of cut, so short names still yield a full sheet:
+      // the head can come off the front or the back of the first name, and
+      // the tail off the back or the front of the second.
+      for (const head of [...headCuts(a), ...tailCuts(a)]) {
+        for (const tail of [...tailCuts(b), ...headCuts(b)]) {
+          if (!head.text || !tail.text) continue;
+          // Two names set side by side ("Ben" + "en") is a hyphen, not a
+          // blend: a real splice overlaps the two names at the seam.
+          if (head.from === 0 && tail.from === 0) continue;
+          // The same name twice in a row ("BenBen") is not a blend either.
+          if (head.text.toLowerCase() === tail.text.toLowerCase()) continue;
+          const { word, score, why } = spliceScore(a, head, b, tail, preset);
           const lower = word.toLowerCase();
           if (seen.has(lower) || hasRunOfThree(word)) continue;
           seen.add(lower);
-          out.push({ word: capitalise(word), parts: [capitalise(head), tail.toLowerCase()], score, why });
+          out.push({
+            word: capitalise(word),
+            parts: [capitalise(head.text), tail.text.toLowerCase()],
+            score,
+            why,
+          });
         }
       }
     }
   }
   out.sort((x, y) => y.score - x.score);
   return out.slice(0, limit);
+}
+
+/** How a candidate reads, which is the label the tool puts on every row.
+ * The three layers are the home page's answer order: the name most people
+ * would actually use, the one that reads most like a couple, and the one
+ * that makes people laugh. */
+export type BlendCategory = "name-like" | "couple-like" | "funny";
+
+export const BLEND_CATEGORY_LABELS: Record<BlendCategory, string> = {
+  "name-like": "Most name-like",
+  "couple-like": "Most couple-like",
+  funny: "Funniest",
+};
+
+/** A candidate with the label it is shown under and the splice that built it. */
+export type Candidate = {
+  word: string;
+  parts: string[];
+  category: BlendCategory;
+  /** The seam, written the way the row shows it: "Ben + nifer". */
+  splice: string;
+  why: string;
+  score: number;
+};
+
+/** The result style the tool filters by. "all" keeps every pattern; the other
+ * three narrow the list to one family of use. */
+export type ResultStyle = "all" | "nickname" | "hashtag" | "ship";
+
+export const RESULT_STYLE_OPTIONS: Array<{ value: ResultStyle; label: string }> = [
+  { value: "all", label: "All patterns" },
+  { value: "nickname", label: "Nickname patterns" },
+  { value: "hashtag", label: "Hashtag phrases" },
+  { value: "ship", label: "Ship and pairing formats" },
+];
+
+/** The splice written as the two halves the visitor typed, so the row shows
+ * where the word came from. */
+function spliceOf(parts: string[]): string {
+  return parts.join(" + ");
+}
+
+/** Rank a blend into one of the three layers the answer is shown in.
+ *
+ * A name-like candidate is a word that would pass for a real given name:
+ * short enough to be said, made of two name halves, with no laugh in it. A
+ * couple-like candidate keeps more of both people, so it reads as a pair. A
+ * funny one is short, blunt or rhymes — the word a friend would say out loud
+ * to make the other person laugh. */
+function categorise(blend: Blend, first: string, second: string): BlendCategory {
+  const word = blend.word;
+  const len = [...word].length;
+  const head = blend.parts[0] ?? "";
+  const tail = blend.parts[1] ?? "";
+  const headLen = [...head].length;
+  const tailLen = [...tail].length;
+  // A name that keeps only a scrap of one person is a joke, not a name.
+  const scraps = Math.min(headLen, tailLen) <= 2;
+  // Two names of nearly the same length, fused, is a pair word ("Bennifer").
+  const balanced = Math.abs(headLen - tailLen) <= 2;
+  if (scraps || len <= 5) return "funny";
+  if (balanced && len >= 7) return "couple-like";
+  if (headLen <= 4 && len >= 6) return "name-like";
+  return "name-like";
+}
+
+/** Every candidate the tool shows, split into the three labelled layers and
+ * ranked inside each. `style` narrows the list to one family of use; "all"
+ * keeps everything the engine found. */
+/** The pet-name endings people really put after a name once they are a couple.
+ * They are the reason a list of strict splices alone is never enough: a
+ * visitor typing "Ben" and "Jennifer" wants "Ben-bear" next to "Bennifer". */
+const NICK_ENDINGS = ["bear", "boo", "bun", "bug", "love", "star", "pip", "bee"] as const;
+
+/** A shorter, kinder form of a name: "Amelia" becomes "Mimi", "Alexander"
+ * becomes "Al". The cut is on a syllable and the doubling is what makes the
+ * pet name rhyme with the original. */
+function petForms(name: string): string[] {
+  const n = [...name];
+  const out: string[] = [];
+  const ends = syllableStarts(name);
+  for (const e of ends) {
+    if (e < 2 || e >= n.length) continue;
+    const head = n.slice(0, e).join("");
+    const tail = n.slice(e, e + 1).join("");
+    if (!head || !tail) continue;
+    const doubled = head + tail + tail;
+    if ([...doubled].length >= 2 && ![...doubled].some(isVowel)) continue;
+    out.push(doubled);
+  }
+  // The whole name with its first letter dropped and its last letter doubled
+  // ("Lucy" -> "Luccy") only reads when the name is long enough to carry it.
+  if (n.length >= 4) {
+    const trimmed = n.slice(1);
+    const last = trimmed[trimmed.length - 1];
+    if (last && [...trimmed].some(isVowel)) out.push(trimmed.join("") + last.toLowerCase());
+  }
+  return out;
+}
+
+/** The blends the strict splice rules cannot reach: the pet-name family, the
+ * short forms, and the "first name + first letter of the second" pair. They
+ * are what a real list of couple-name candidates contains, so the tool shows
+ * them too — each with the splice that built it. */
+function extraBlends(a: string, b: string): Blend[] {
+  const out: Blend[] = [];
+  const push = (word: string, parts: string[], why: string, score: number) => {
+    if (!word) return;
+    out.push({ word: capitalise(word), parts, why, score });
+  };
+  for (const name of [a, b]) {
+    for (const form of petForms(name)) {
+      push(form, [form], `a pet-name form of “${name.toLowerCase()}”`, 2);
+      for (const ending of NICK_ENDINGS) {
+        push(`${name}${ending}`, [name, ending], `“${name.toLowerCase()}” with the ending “${ending}”`, 1.5);
+      }
+    }
+  }
+  // "Ben & Jen", "Ben-Jen": the pair written side by side, which is how a
+  // couple signs its own email and its guest list.
+  push(`${a}&${b}`, [a, b], "both names, side by side", 1);
+  push(`${a}-${b}`, [a, b], "both names, side by side", 0.5);
+  return out;
+}
+
+export function blendCandidates(
+  rawNames: string[],
+  style: ResultStyle = "all",
+  limit = 54,
+): { candidates: Candidate[]; layers: Record<BlendCategory, Candidate[]> } {
+  const names = rawNames.map(normalizeName).filter((n) => [...n].length >= 2);
+  const first = names[0] ?? "";
+  const second = names[1] ?? "";
+  const blends = blendNames(names, style === "nickname" ? "couple" : style === "ship" ? "fandom" : "couple", 90);
+  if (names.length >= 2) blends.push(...extraBlends(names[0], names[1]));
+
+  const candidates: Candidate[] = [];
+  const seen = new Set<string>();
+  for (const blend of blends) {
+    const key = blend.word.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    candidates.push({
+      word: blend.word,
+      parts: blend.parts,
+      category: categorise(blend, first, second),
+      splice: spliceOf(blend.parts),
+      why: blend.why,
+      score: blend.score,
+    });
+  }
+
+  // The style narrows what the visitor asked for: hashtags are phrases, the
+  // nickname family keeps the short pet-name forms, the ship family keeps
+  // the tight fandom splices.
+  let kept = candidates;
+  if (style === "hashtag") {
+    kept = candidates.filter((c) => c.category !== "funny");
+  } else if (style === "nickname") {
+    kept = candidates.filter((c) => c.category === "funny" || c.category === "name-like");
+  } else if (style === "ship") {
+    kept = candidates.filter((c) => c.category !== "couple-like" || c.parts[0].length <= 4);
+  }
+
+  const layers: Record<BlendCategory, Candidate[]> = {
+    "name-like": [],
+    "couple-like": [],
+    funny: [],
+  };
+  for (const candidate of kept) layers[candidate.category].push(candidate);
+  const rank = (list: Candidate[]) => [...list].sort((a, b) => b.score - a.score);
+  layers["name-like"] = rank(layers["name-like"]);
+  layers["couple-like"] = rank(layers["couple-like"]);
+  layers.funny = rank(layers.funny);
+  return { candidates: kept.slice(0, limit), layers };
 }
 
 /** The one blend the tool proposes first: readable, five to eight letters. */

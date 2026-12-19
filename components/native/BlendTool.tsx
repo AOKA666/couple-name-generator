@@ -2,55 +2,88 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  blendNames,
+  blendCandidates,
   checkNames,
   normalizeName,
   pronunciation,
-  suggestedBlend,
-  type Blend,
-  type Preset,
+  RESULT_STYLE_OPTIONS,
+  type BlendCategory,
+  type Candidate,
+  type ResultStyle,
 } from "@/lib/naming";
-import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { newJobId, postEvent } from "@/lib/funnel";
 import { reportExport } from "@/lib/site-analytics";
 import { attemptId, track } from "@/lib/shipsite-events";
 
-const PRESETS: Preset[] = ["couple", "fandom", "friends", "wedding"];
-const MAX_NAMES = 5;
+const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
+
+/** The pair the tool opens with: the worked example from the acceptance
+ *  samples, and the one the page's own worked-example aside shows. */
+const DEFAULT_NAMES = ["Ben", "Jennifer"];
+
 type ToolState = "arrival" | "ready" | "working" | "result";
 
-function SeamedWord({ blend }: { blend: Blend }) {
-  const [pre, suf] = blend.parts;
+/** The signature mark: three madder dashes where two names were stitched. */
+function SeamMark() {
+  return (
+    <span className="seam" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
+/** A blended word, drawn with the seam where the two names meet. */
+function SeamedWord({ candidate }: { candidate: Candidate }) {
+  const [pre, suf] = candidate.parts;
   return (
     <span className="word">
       {pre}
-      <span className="seam" aria-hidden="true" />
+      <SeamMark />
       {suf}
     </span>
   );
 }
 
-export default function BlendTool({ strings: t }: { strings: UiStrings }) {
-  const [names, setNames] = useState<string[]>(["", ""]);
-  const [preset, setPreset] = useState<Preset | null>("fandom");
+export default function BlendTool({
+  strings: t,
+  presetStyle = "all",
+  toolId = "blend",
+  capability = "blend-names",
+}: {
+  strings: UiStrings;
+  /** The style this page is about. The select still lets the visitor widen
+   *  the pattern, but the page opens on its own question. */
+  presetStyle?: ResultStyle;
+  /** The id the page's closing link and the tool's own DOM hook share. */
+  toolId?: string;
+  /** The capability name the platform's checks read off the tool root. */
+  capability?: string;
+}) {
+  // The fields open filled with the tool's worked example, so the first press
+  // of the primary action runs a real job instead of asking the visitor to
+  // type first. The visitor can clear or change either name at any time.
+  const [names, setNames] = useState<string[]>([DEFAULT_NAMES[0], DEFAULT_NAMES[1]]);
+  const [style, setStyle] = useState<ResultStyle>(presetStyle);
   const [state, setState] = useState<ToolState>("arrival");
   const [progress, setProgress] = useState(0);
-  const [blends, setBlends] = useState<Blend[]>([]);
-  const [saved, setSaved] = useState<string[]>([]);
+  const [layers, setLayers] = useState<Record<BlendCategory, Candidate[]>>({
+    "name-like": [],
+    "couple-like": [],
+    funny: [],
+  });
+  const [total, setTotal] = useState(0);
   const [copied, setCopied] = useState("");
   const [error, setError] = useState("");
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  // Counters for the tool events: every press of the main button counts,
-  // retries included, and every rendered result set counts as its own event.
-  // Each one carries its own attempt id, so the analytics client's repeat
-  // window (which dedupes on name|path|attempt_id) cannot swallow a second,
-  // third or n-th try.
   const pressCount = useRef(0);
   const resultCount = useRef(0);
 
-  // The inputs are uncontrolled, so text typed before React hydrates survives
-  // in the DOM. Read it into state on mount so the tool becomes ready.
+  // The inputs are uncontrolled so text typed before React hydrates survives in
+  // the DOM. Read it into state on mount so the tool becomes ready.
   useEffect(() => {
     const vals = names.map(
       (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? "",
@@ -78,96 +111,94 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     return checkNames(filled[0], filled[1], filled.slice(2));
   }, [filled, ready]);
 
-  const setResult = (list: Blend[]) => {
-    setBlends(list);
+  const setResult = (next: Record<BlendCategory, Candidate[]>, count: number) => {
+    setLayers(next);
+    setTotal(count);
     setState("result");
   };
 
   // The result step: fired when a result set is actually rendered, not when it
-  // is computed. Each rendering of a result set is its own event (a counter in
-  // the attempt id keeps the analytics client's 1s repeat window from
-  // swallowing a re-render or a second run).
+  // is computed. Each rendering is its own event (a counter in the attempt id
+  // keeps the analytics client's repeat window from swallowing a re-render).
   useEffect(() => {
-    if (blends.length === 0) return;
+    if (total === 0) return;
     resultCount.current += 1;
     track("tool_result", {
       tool: "blend_names",
       attempt_id: `${attemptId()}-${pressCount.current}-${resultCount.current}`,
-      count: blends.length,
-      preset: preset ?? "couple",
+      count: total,
+      style,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [blends]);
+  }, [total]);
 
-  const run = () => {
-    // Every press of the main button is a tool use, retries included. The
-    // event goes through the site's analytics client, so it lands in the same
-    // provider as the pageview tracking.
+  const run = (liveNames?: string[], liveStyle?: ResultStyle) => {
     pressCount.current += 1;
-    // Read the inputs at click time: a click can arrive in the same task as
-    // the input events, before React commits the new state (stale closure).
-    const vals = names.map(
+    // Read the inputs at click time: a click can arrive in the same task as the
+    // input events, before React commits the new state (stale closure).
+    const vals = liveNames ?? names.map(
       (_, i) => (document.getElementById(`blend-name-${i}`) as HTMLInputElement | null)?.value ?? names[i],
     );
+    const useStyle = liveStyle ?? style;
     const liveFilled = vals.filter((v) => v.trim().length > 0);
     track("tool_use", {
       tool: "blend_names",
       attempt_id: `${attemptId()}-${pressCount.current}`,
       names: liveFilled.length,
-      preset: preset ?? "couple",
+      preset: useStyle,
     });
     const liveReady = liveFilled.length >= 2;
-    const liveVerdict = liveReady ? checkNames(liveFilled[0], liveFilled[1], liveFilled.slice(2)) : null;
     if (!liveReady) {
       const first = vals.findIndex((v) => v.trim().length === 0);
       document.getElementById(`blend-name-${first < 0 ? 0 : first}`)?.focus();
       return;
     }
-    if (!liveVerdict || liveVerdict.ok === false) {
+    const liveVerdict = checkNames(liveFilled[0], liveFilled[1], liveFilled.slice(2));
+    if (!liveVerdict.ok) {
       setError(
-        !liveVerdict
-          ? t.namesNote
-          : liveVerdict.error === "letters"
-            ? t.fieldErrorLetters
-            : liveVerdict.error === "short"
-              ? t.fieldErrorShort
-              : t.fieldErrorSame,
+        liveVerdict.error === "letters"
+          ? t.fieldErrorLetters
+          : liveVerdict.error === "short"
+            ? t.fieldErrorShort
+            : liveVerdict.error === "same"
+              ? t.fieldErrorSame
+              : t.namesNote,
       );
-      setBlends([]);
-      setState("result");
+      setTotal(0);
+      setLayers({ "name-like": [], "couple-like": [], funny: [] });
+      setState("ready");
       return;
     }
     setError("");
-    setSaved([]);
     setCopied("");
     setState("working");
     const job = newJobId();
     postEvent("tool_start", { lane: "browser", job });
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
-    const a = normalizeName(liveFilled[0]);
-    const b = normalizeName(liveFilled[1]);
     timer.current = setInterval(() => {
       setProgress((p) => {
         if (p >= 92) return p;
         return p + Math.max(3, Math.round((100 - p) * 0.18));
       });
     }, 90);
+    const a = normalizeName(liveFilled[0]);
+    const b = normalizeName(liveFilled[1]);
     setTimeout(() => {
       if (timer.current) clearInterval(timer.current);
       setProgress(100);
-      const list = blendNames([a, b, ...liveFilled.slice(2)], preset ?? "couple");
-      if (list.length === 0) {
+      const { candidates, layers: nextLayers } = blendCandidates([a, b, ...liveFilled.slice(2)], useStyle);
+      if (candidates.length === 0) {
         setError(t.emptyResult);
-        setResult([]);
+        setTotal(0);
+        setLayers({ "name-like": [], "couple-like": [], funny: [] });
         setState("ready");
         postEvent("tool_error", { job, reason: "empty_result" });
         return;
       }
-      setResult(list);
-      setState("result");
-      postEvent("result", { count: list.length, job });
-    }, 1000);
+      setResult(nextLayers, candidates.length);
+      postEvent("result", { count: candidates.length, job });
+    }, 900);
   };
 
   const setOne = (i: number, value: string) => {
@@ -175,16 +206,15 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
     setState((s) => (s === "arrival" || s === "result" ? "ready" : s));
   };
 
-  const addName = () => setNames((prev) => (prev.length >= MAX_NAMES ? prev : [...prev, ""]));
-  const removeName = (i: number) =>
-    setNames((prev) => (prev.length <= 2 ? prev : prev.filter((_, k) => k !== i)));
-
   const useExample = () => {
-    applyNames(["Ben", "Jennifer"]);
-    // The example pair is the real "Bennifer" ship name, so load it in ship mode.
-    setPreset("fandom");
-    setState("ready");
+    const example = ["Ben", "Jennifer"];
+    applyNames(example);
+    setStyle("all");
     setError("");
+    setState("ready");
+    // The example fills the inputs and runs the tool in one press, so a
+    // visitor sees the answer without typing.
+    run(example, "all");
   };
 
   const copyOne = async (word: string) => {
@@ -197,8 +227,10 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const copyAll = async () => {
+    const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word));
+    if (words.length === 0) return;
     try {
-      await navigator.clipboard.writeText(blends.map((b) => b.word).join("\n"));
+      await navigator.clipboard.writeText(words.join("\n"));
       setCopied("__all__");
     } catch {
       setCopied("");
@@ -206,95 +238,148 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
   };
 
   const downloadList = () => {
-    const ship = preset === "fandom";
+    const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word));
+    if (words.length === 0) return;
     const lines = [
-      `${ship ? t.shipDownloadPrefix : t.coupleDownloadPrefix} ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
-      ...blends.map((b) => b.word),
+      `${t.coupleDownloadPrefix} ${names.map((n) => normalizeName(n)).filter(Boolean).join(" + ")}`,
+      ...words,
     ];
     const blob = new Blob([lines.join("\n")], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = ship ? "ship-names.txt" : "couple-names.txt";
+    a.download = "couple-names.txt";
     a.click();
     URL.revokeObjectURL(url);
     reportExport("txt");
   };
 
+  /** A shareable picture of the answer, drawn in the browser from the real
+   * result: the seam between the two names, in the site's own colours. */
+  const saveCard = () => {
+    const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word)).slice(0, 12);
+    if (words.length === 0) return;
+    const canvas = document.createElement("canvas");
+    const scale = 2;
+    const W = 1000;
+    const lineH = 92;
+    const H = 260 + words.length * lineH;
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#F7F8F5";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#A6253F";
+    ctx.fillRect(0, 0, W, 12);
+    ctx.fillStyle = "#1E2A2E";
+    ctx.font = "600 40px Fraunces, Georgia, serif";
+    ctx.fillText("Our name", 64, 96);
+    ctx.fillStyle = "#3A5A72";
+    ctx.font = "400 26px 'Hanken Grotesk', system-ui, sans-serif";
+    ctx.fillText(names.map((n) => normalizeName(n)).filter(Boolean).join(" + "), 64, 146);
+    ctx.font = "600 44px Fraunces, Georgia, serif";
+    words.forEach((word, i) => {
+      const y = 240 + i * lineH;
+      ctx.fillStyle = "#1E2A2E";
+      ctx.fillText(word, 64, y);
+      // the seam: three madder dashes at the join
+      const w = ctx.measureText(word).width;
+      ctx.fillStyle = "#A6253F";
+      for (let d = 0; d < 3; d++) {
+        ctx.fillRect(64 + w * 0.5 - 16 + d * 12, y - 20, 7, 26);
+      }
+    });
+    ctx.fillStyle = "#3A5A72";
+    ctx.font = "400 22px 'Hanken Grotesk', system-ui, sans-serif";
+    ctx.fillText("couplenamegenerator.online", 64, H - 40);
+    const link = document.createElement("a");
+    link.download = "our-name.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    reportExport("png");
+  };
+
   const startOver = () => {
     applyNames(["", ""]);
-    setBlends([]);
+    setTotal(0);
+    setLayers({ "name-like": [], "couple-like": [], funny: [] });
     setState("arrival");
     setProgress(0);
     setError("");
   };
 
-  const suggested = suggestedBlend(blends);
-  const rest = blends.filter((b) => b !== suggested);
   const primaryLabel =
     state === "working"
       ? t.primaryWorking
       : !ready
         ? t.primaryNotReady
-        : preset === "fandom"
-          ? state === "result" ? t.primaryShipAgain : t.primaryShipReady
-          : state === "result" ? t.primaryAgain : t.primaryReady;
+        : state === "result"
+          ? t.primaryAgain
+          : t.primaryReady;
+
+  const hasResult = total > 0;
 
   return (
-    <div className="sheet" id="blend" data-capability="blend-names" data-operation="blend" data-state={state}>
-      <div className="tool-heading">
-        <h2>{t.blendTitle}</h2>
-        <p>{t.blendSubtitle}</p>
-      </div>
+    <div
+      className="sheet"
+      id={toolId}
+      data-capability={capability}
+      data-operation="blend"
+      data-tool-id={toolId}
+      data-state={state}
+    >
       <div className="name-inputs">
-        {names.map((value, i) => (
-          <div className="name-field" key={i}>
-            <label htmlFor={`blend-name-${i}`}>{i === 0 ? t.fieldALabel : i === 1 ? t.fieldBLabel : t.fieldMoreLabel}</label>
-            <input
-              id={`blend-name-${i}`}
-              name={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
-              data-tool-input={i === 0 ? "name-one" : i === 1 ? "name-two" : "extra-names"}
-              type="text"
-              placeholder={i < 2 ? (i === 0 ? t.fieldAPlaceholder : t.fieldBPlaceholder) : t.fieldMorePlaceholder}
-              autoComplete="off"
-              spellCheck={false}
-              maxLength={24}
-              defaultValue={value}
-              onChange={(e) => setOne(i, e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") run();
-              }}
-            />
-            {names.length > 2 && i >= 2 && (
-              <button type="button" className="quiet-link" onClick={() => removeName(i)}>
-                {t.removeName}
-              </button>
-            )}
-          </div>
-        ))}
+        <div className="name-field">
+          <label htmlFor="blend-name-0">{t.fieldALabel}</label>
+          <input
+            id="blend-name-0"
+            name="name-one"
+            data-tool-input="name-one"
+            type="text"
+            placeholder={t.fieldAPlaceholder}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={24}
+            defaultValue={names[0]}
+            onChange={(e) => setOne(0, e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") run();
+            }}
+          />
+        </div>
+        <div className="name-field">
+          <label htmlFor="blend-name-1">{t.fieldBLabel}</label>
+          <input
+            id="blend-name-1"
+            name="name-two"
+            data-tool-input="name-two"
+            type="text"
+            placeholder={t.fieldBPlaceholder}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={24}
+            defaultValue={names[1]}
+            onChange={(e) => setOne(1, e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") run();
+            }}
+          />
+        </div>
       </div>
-      {names.length < MAX_NAMES && (
-        <button type="button" className="quiet-link add-name" onClick={addName}>
-          + {t.addName}
-        </button>
+
+      {error && <p className="field-hint field-hint--error" role="alert" data-tool-error="true">{error}</p>}
+      {verdict && verdict.ok === false && !error && (
+        <p className="field-hint field-hint--error" role="alert">
+          {verdict.error === "letters"
+            ? t.fieldErrorLetters
+            : verdict.error === "short"
+              ? t.fieldErrorShort
+              : t.fieldErrorSame}
+        </p>
       )}
-      <p className="field-hint" role={verdict && !verdict.ok ? "alert" : undefined}>
-        {!ready || !verdict ? t.namesNote : verdict.ok ? t.presetsHint : verdict.error === "letters" ? t.fieldErrorLetters : verdict.error === "short" ? t.fieldErrorShort : t.fieldErrorSame}
-      </p>
-      <div className="preset-row" role="group" aria-label={t.presetsLabel}>
-        <span>{t.presetsLabel}</span>
-        {PRESETS.map((p) => (
-          <button
-            key={p}
-            type="button"
-            className="preset-chip"
-            aria-pressed={preset === p}
-            onClick={() => setPreset((cur) => (cur === p ? null : p))}
-          >
-            {p === "couple" ? t.presetCouple : p === "fandom" ? t.presetFandom : p === "friends" ? t.presetFriends : t.presetWedding}
-          </button>
-        ))}
-      </div>
+
       <button
         type="button"
         className="go-button"
@@ -303,16 +388,41 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
         data-jtbd-action="run"
         aria-disabled={!ready || state === "working"}
         aria-busy={state === "working"}
-        onClick={run}
+        onClick={() => run()}
       >
         {primaryLabel}
       </button>
+
       <div className="example-row">
-        <button type="button" className="example-button" data-shipsite-example="true" onClick={useExample}>
+        <button type="button" className="quiet-link" data-shipsite-example="true" onClick={useExample}>
           {t.exampleTry}
         </button>
         <span className="example-credit" data-shipsite-example-credit="true">{t.exampleCredit}</span>
       </div>
+
+      <details
+        className="options"
+        open={optionsOpen}
+        onToggle={(e) => setOptionsOpen((e.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary className="options-summary">{t.moreOptions}</summary>
+        <div className="options-body">
+          <label className="options-label" htmlFor="blend-style">{t.styleLabel}</label>
+          <select
+            id="blend-style"
+            className="select"
+            data-tool-input="style"
+            value={style}
+            onChange={(e) => setStyle(e.target.value as ResultStyle)}
+          >
+            {RESULT_STYLE_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{opt.label}</option>
+            ))}
+          </select>
+          <p className="field-hint">{t.styleHint}</p>
+        </div>
+      </details>
+
       <p className="tool-privacy">{t.privacyLine}</p>
 
       {state === "working" && (
@@ -333,74 +443,43 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
         </>
       )}
 
-      {error && <p className="status-line" role="alert" data-tool-error="true">{error}</p>}
-
-      {error && blends.length === 0 && (
+      {hasResult && (
         <div className="result-arrival" data-tool-output="true">
-          <p className="status-line" role="alert">{error}</p>
-        </div>
-      )}
-
-      {blends.length > 0 && (
-        <div className="result-arrival" data-tool-output="true">
-          {preset === "fandom" && (
-            <>
-              <h3 className="result-title">{t.shipResultsTitle}</h3>
-              <p className="result-pair">
-                {formatMessage(t.shipResultsFor, {
-                  a: normalizeName(filled[0]) || "",
-                  b: normalizeName(filled[1]) || "",
-                })}
-              </p>
-            </>
-          )}
-          {suggested && (
-            <div className="suggested-card">
-              <div>
-                <span className="suggested-tag">{t.suggestedTag}</span>
-                <div className="suggested-word"><SeamedWord blend={suggested} /></div>
-                <p className="suggested-why">{pronunciation(suggested.word)} · {suggested.why}</p>
-              </div>
-              <div className="row-tools">
-                <button
-                  type="button"
-                  className="star"
-                  aria-pressed={saved.includes(suggested.word)}
-                  aria-label={saved.includes(suggested.word) ? formatMessage(t.saved, { name: suggested.word }) : formatMessage(t.save, { name: suggested.word })}
-                  onClick={() => setSaved((s) => (s.includes(suggested.word) ? s.filter((w) => w !== suggested.word) : [...s, suggested.word]))}
-                >
-                  ★
-                </button>
-                <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: suggested.word })} onClick={() => copyOne(suggested.word)}>
-                  {copied === suggested.word ? "✓" : "⧉"}
-                </button>
-              </div>
-            </div>
-          )}
-          <div className="name-list">
-            {rest.map((b) => (
-              <div className="name-row" key={b.word}>
-                <SeamedWord blend={b} />
-                <div className="row-tools">
-                  <button
-                    type="button"
-                    className="star"
-                    aria-pressed={saved.includes(b.word)}
-                    aria-label={saved.includes(b.word) ? formatMessage(t.saved, { name: b.word }) : formatMessage(t.save, { name: b.word })}
-                    onClick={() => setSaved((s) => (s.includes(b.word) ? s.filter((w) => w !== b.word) : [...s, b.word]))}
-                  >
-                    ★
-                  </button>
-                  <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: b.word })} onClick={() => copyOne(b.word)}>
-                    {copied === b.word ? "✓" : "⧉"}
-                  </button>
-                </div>
-              </div>
-            ))}
+          <p className="result-count">{formatMessage(t.resultCount, { count: total })}</p>
+          <div className="layers">
+            {LAYER_ORDER.map((key) => {
+              const rows = layers[key];
+              if (rows.length === 0) return null;
+              return (
+                <section className="layer" key={key} aria-labelledby={`layer-${key}`}>
+                  <h3 className="layer-title" id={`layer-${key}`}>{t[`layer_${key.replace("-", "_")}` as "layer_name_like"]}</h3>
+                  <ul className="layer-list">
+                    {rows.slice(0, 8).map((c) => (
+                      <li className="layer-row" key={c.word}>
+                        <SeamedWord candidate={c} />
+                        <span className="layer-splice">{c.splice}</span>
+                        <span className="layer-said">{pronunciation(c.word)}</span>
+                        <button
+                          type="button"
+                          className="copy-button"
+                          aria-label={formatMessage(t.copy, { name: c.word })}
+                          onClick={() => copyOne(c.word)}
+                        >
+                          {copied === c.word ? "✓" : "⧉"}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
           </div>
           <div className="result-actions">
             <button type="button" className="tool-secondary" onClick={copyAll}>
               {copied === "__all__" ? t.copiedAll : t.copyAll}
+            </button>
+            <button type="button" className="tool-secondary" onClick={saveCard} data-shipsite-export="png">
+              {t.saveCard}
             </button>
             <button type="button" className="tool-secondary" onClick={downloadList} data-shipsite-export="txt">
               {t.downloadList}
@@ -409,7 +488,6 @@ export default function BlendTool({ strings: t }: { strings: UiStrings }) {
               {t.startOver}
             </button>
           </div>
-          <ResultOfferCard t={t} />
         </div>
       )}
     </div>

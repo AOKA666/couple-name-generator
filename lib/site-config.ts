@@ -210,6 +210,16 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The capability ids this site's own code implements (its tools). */
+  capabilities?: string[];
+  /** The plan's free-first-launch promise, when the site offers one. */
+  freeFirstLaunch?: unknown | null;
+  /** How the site's own runtime treats analytics and consent. */
+  runtimePrivacy?: { analytics?: string; requiresConsent?: boolean } | null;
+  /** A hash of the demand selection this site was built for. */
+  demandSelectionHash?: string | null;
+  /** The design recipe's own CSS, written into the page by the platform. */
+  recipeCss?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
