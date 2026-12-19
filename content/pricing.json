@@ -2,7 +2,7 @@
   "title": "Couple Name Generator Pricing — Every Tool Is Free",
   "description": "Every tool on Couple Name Generator is free, runs in your browser and needs no account. Here is what each tool gives you, with no paid tier and no checkout.",
   "h1": "Couple Name Generator pricing",
-  "heroText": "Couple Name Generator costs nothing. Every tool here blends names on your own device, needs no account, and asks for no payment details. There is no paid tier, no credit pack and no checkout on this page, because nothing here is for sale.",
+  "heroText": "Couple Name Generator has one plan and it is free. There is nothing to compare, nothing to upgrade and nothing to buy: every tool blends names on your own device, needs no account, and never asks for payment details.",
   "ctas": [
     {
       "label": "Blend two names free",
@@ -18,102 +18,128 @@
   "sections": [
     {
       "id": "free-plan",
-      "title": "One plan: free",
-      "body": "Couple Name Generator has a single plan and it costs $0. Nothing needs buying, cancelling or entering a card for.",
-      "items": [
-        {
-          "title": "Every tool is included",
-          "body": "The couple name blend, ship names, couple nicknames, wedding hashtags, name combiner and group name combiner all cost $0, with no usage cap and no feature gate."
-        },
-        {
-          "title": "No account needed",
-          "body": "Type two names, read the results and copy one. The tool never asks you to sign up, so your names stay out of any account."
-        },
-        {
-          "title": "Your device does the work",
-          "body": "The blending runs inside your browser on your own computer or phone. Names you type never reach a server for processing."
-        },
-        {
-          "title": "Results you can keep",
-          "body": "Copy a name to your clipboard or save it as a PNG share card. Saving calls your browser's own download function."
-        }
-      ],
       "image": {
-        "src": "/images/couple-names-hero.png",
         "alt": "Two people holding a phone together while sitting on a bed",
         "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/"
-      }
-    },
-    {
-      "id": "how-to-use",
-      "title": "How to use the free tools",
-      "body": "Every tool works the same way: two names go in, a list of blended names comes out.",
-      "steps": [
-        {
-          "title": "Choose the tool",
-          "body": "Each page carries the tool tuned to its own job, so you can start from the home page or from a specialised page."
-        },
-        {
-          "title": "Type two names",
-          "body": "Fill the first and second name field. The group tool also takes a third name, a fourth and a fifth."
-        },
-        {
-          "title": "Read the results",
-          "body": "You get 40 to 60 candidates, and each one shows its use category and the splice that built it."
-        },
-        {
-          "title": "Keep the one you like",
-          "body": "Copy it to your clipboard or save it as a PNG share card, then use it on a wedding announcement or anywhere else."
-        }
-      ],
-      "image": {
-        "src": "/images/couple-names-writing.png",
-        "alt": "A person writing on a white notebook",
-        "credit": "Thirdman via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/"
-      }
-    },
-    {
-      "id": "why-free",
-      "title": "Why the tools are free",
-      "body": "Most sites in this category sell credits or a membership, and the blend names they run in the browser cost the visitor money either way. We charge nothing and keep the whole blend names toolset open.",
+        "sourceUrl": "https://www.pexels.com/photo/man-and-woman-holding-cellphone-while-sitting-on-bed-7236956/",
+        "src": "/images/couple-names-hero.png"
+      },
       "items": [
         {
-          "title": "No checkout to find",
-          "body": "This page carries no buy button and no payment form, so there is nothing to buy and nothing to cancel."
+          "body": "The couple name blend, ship names, couple nicknames, wedding hashtags, name combiner and group name combiner all cost $0, with no usage cap and no feature gate.",
+          "title": "Every tool is included"
         },
         {
-          "title": "No payment details stored",
-          "body": "Because the site never takes money, it never needs your card number or billing address."
+          "body": "Type two names, read the results and copy one. The tool never asks you to sign up, so your names stay out of any account.",
+          "title": "No account needed"
         },
         {
-          "title": "No account to lose",
-          "body": "Without an account there is no password to reset and no profile to delete after a session."
+          "body": "The blending runs inside your browser on your own computer or phone. Names you type never reach a server for processing.",
+          "title": "Your device does the work"
+        },
+        {
+          "body": "Copy a name to your clipboard or save it as a PNG share card. Saving calls your browser's own download function.",
+          "title": "Results you can keep"
         }
-      ]
+      ],
+      "title": "One plan: free"
+    },
+    {
+      "body": "If you came here wondering whether you need a paid tier, the answer is no. There is only one plan, it is the free one, and every tool works the same today as on day one thousand.",
+      "id": "should-you-upgrade",
+      "items": [
+        {
+          "body": "There is no Pro or Studio tier on this site. The page you are reading is the whole pricing story: one plan, $0, nothing else.",
+          "title": "No higher tier exists"
+        },
+        {
+          "body": "There is no cap of blends per day, per week or per month. Blend a hundred names in a row and the tool keeps going, free.",
+          "title": "No hidden usage limit"
+        },
+        {
+          "body": "Some sites let you blend free and charge before you copy or download. Here, copying a name and saving a share card are free like everything else.",
+          "title": "No paywall before you keep a result"
+        },
+        {
+          "body": "You never reach a step that asks for a card, a sign-in or an upgrade. If a page ever does, it is not this site.",
+          "title": "Nothing changes after you start"
+        }
+      ],
+      "title": "Do you need to upgrade? No"
+    },
+    {
+      "body": "Every tool works the same way: two names go in, a list of blended names comes out.",
+      "id": "how-to-use",
+      "image": {
+        "alt": "A person writing on a white notebook",
+        "credit": "Thirdman via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/",
+        "src": "/images/couple-names-writing.png"
+      },
+      "steps": [
+        {
+          "body": "Each page carries the tool tuned to its own job, so you can start from the home page or from a specialised page.",
+          "title": "Choose the tool"
+        },
+        {
+          "body": "Fill the first and second name field. The group tool also takes a third name, a fourth and a fifth.",
+          "title": "Type two names"
+        },
+        {
+          "body": "You get 40 to 60 candidates, and each one shows its use category and the splice that built it.",
+          "title": "Read the results"
+        },
+        {
+          "body": "Copy it to your clipboard or save it as a PNG share card, then use it on a wedding announcement or anywhere else.",
+          "title": "Keep the one you like"
+        }
+      ],
+      "title": "How to use the free tools"
+    },
+    {
+      "body": "Most sites in this category sell credits or a membership, and the blend names they run in the browser cost the visitor money either way. We charge nothing and keep the whole blend names toolset open.",
+      "id": "why-free",
+      "items": [
+        {
+          "body": "This page carries no buy button and no payment form, so there is nothing to buy and nothing to cancel.",
+          "title": "No checkout to find"
+        },
+        {
+          "body": "Because the site never takes money, it never needs your card number or billing address.",
+          "title": "No payment details stored"
+        },
+        {
+          "body": "Without an account there is no password to reset and no profile to delete after a session.",
+          "title": "No account to lose"
+        }
+      ],
+      "title": "Why the tools are free"
     }
   ],
   "faq": [
     {
-      "question": "Is Couple Name Generator really free?",
-      "answer": "Yes. Every tool on the site costs $0 and has no usage cap. The site takes no payment details, so there is no trial that turns into a charge."
+      "answer": "Yes. Every tool on the site costs $0 and has no usage cap. The site takes no payment details, so there is no trial that turns into a charge.",
+      "question": "Is Couple Name Generator really free?"
     },
     {
-      "question": "Do I need an account to use the tools?",
-      "answer": "No. You type two names and read the results straight away. Nothing asks you to sign up first, and no name you type belongs to a user profile."
+      "answer": "No. You type two names and read the results straight away. Nothing asks you to sign up first, and no name you type belongs to a user profile.",
+      "question": "Do I need an account to use the tools?"
     },
     {
-      "question": "Can I use the results commercially?",
-      "answer": "Yes. The names are yours to use however you like, on a wedding announcement, on social media or anywhere else, with no licence to buy."
+      "answer": "Yes. The names are yours to use however you like, on a wedding announcement, on social media or anywhere else, with no licence to buy.",
+      "question": "Can I use the results commercially?"
     },
     {
-      "question": "Do you offer a paid tier or credits?",
-      "answer": "No. There is no paid tier, no credit pack and no subscription. The page lists every tool and its cost so you know what each one gives before you start."
+      "answer": "No. There is no paid tier, no credit pack and no subscription. The page lists every tool and its cost so you know what each one gives before you start.",
+      "question": "Do you offer a paid tier or credits?"
     },
     {
-      "question": "How do I get a refund?",
-      "answer": "There is no payment to refund, because no tool on the site charges anything. If you have a payment question that is not about these tools, write through the contact form and we will read it."
+      "answer": "No. There is no bigger plan to move up to, no hidden limit that triggers an upgrade prompt, and no fee waiting later. You never reach a moment where the site asks for money.",
+      "question": "Will I ever be asked to upgrade?"
+    },
+    {
+      "answer": "There is no payment to refund, because no tool on the site charges anything. If you have a payment question that is not about these tools, write through the contact form and we will read it.",
+      "question": "How do I get a refund?"
     }
   ],
   "schema": {
