@@ -37,7 +37,7 @@ export default function GroupBlendTool({
 }) {
   const [names, setNames] = useState<string[]>(["Ben", "Jennifer", ""]);
   const [style, setStyle] = useState<ResultStyle>("all");
-  const [state, setState] = useState<"arrival" | "ready" | "working" | "result">("arrival");
+  const [state, setState] = useState<"arrival" | "ready" | "working" | "result" | "error">("arrival");
   const [progress, setProgress] = useState(0);
   const [layers, setLayers] = useState<Record<BlendCategory, Candidate[]>>({
     "name-like": [],
@@ -107,7 +107,7 @@ export default function GroupBlendTool({
       );
       setTotal(0);
       setLayers({ "name-like": [], "couple-like": [], funny: [] });
-      setState("ready");
+      setState("error");
       return;
     }
     setError("");
@@ -132,7 +132,7 @@ export default function GroupBlendTool({
         setError(t.emptyResult);
         setTotal(0);
         setLayers({ "name-like": [], "couple-like": [], funny: [] });
-        setState("ready");
+        setState("error");
         postEvent("tool_error", { job, reason: "empty_result" });
         return;
       }
@@ -157,7 +157,7 @@ export default function GroupBlendTool({
 
   const setOne = (i: number, value: string) => {
     setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
-    setState((s) => (s === "arrival" || s === "result" ? "ready" : s));
+    setState((s) => (s === "arrival" || s === "result" || s === "error" ? "ready" : s));
   };
 
   const addName = () => {
