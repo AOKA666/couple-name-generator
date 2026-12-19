@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import CoupleNicknameGeneratorPage from "./CoupleNicknameGeneratorPage";
+import GroupNameCombinerPage from "./GroupNameCombinerPage";
 import NameCombinerPage from "./NameCombinerPage";
 import ShipNameGeneratorPage from "./ShipNameGeneratorPage";
 import PrivacyPage from "./PrivacyPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/couple-nickname-generator/": CoupleNicknameGeneratorPage,
+  "/group-name-combiner/": GroupNameCombinerPage,
   "/name-combiner/": NameCombinerPage,
   "/ship-name-generator/": ShipNameGeneratorPage,
   "/privacy/": PrivacyPage,
