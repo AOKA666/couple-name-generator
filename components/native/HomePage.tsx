@@ -91,7 +91,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           ))}
         </ol>
       ) : null}
-      {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
+      {section.body ? (
+        <div className="prose">
+          {section.id === "examples" ? (
+            <p><Inline text={section.body} /> <a href="/contact/">Report an unexpected blend</a>.</p>
+          ) : (
+            <Paragraphs text={section.body} />
+          )}
+        </div>
+      ) : null}
       {section.items ? (
         <div className="info-card">
           <ul className="fact-list">

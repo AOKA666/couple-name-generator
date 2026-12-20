@@ -42,7 +42,12 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
                     {section.items.map((item) => (
                       <li key={item.title}>
                         <h3>{item.title}</h3>
-                        <p><Inline text={item.body} /></p>
+                        <p>
+                          <Inline text={item.body} />
+                          {item.title === "A result that looks wrong" && (
+                            <> <a href="/">Try another blend</a>.</>
+                          )}
+                        </p>
                       </li>
                     ))}
                   </ul>
