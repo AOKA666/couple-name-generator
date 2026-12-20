@@ -129,7 +129,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="field-band" data-route={route.path}>
+        <section className="field-band" id="tool" data-route={route.path}>
           <div className="band-inner">
             <h1>{h1}</h1>
             <div className="first-screen">

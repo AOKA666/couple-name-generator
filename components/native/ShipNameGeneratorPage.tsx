@@ -28,7 +28,6 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
         <section className="tool-head">
           <div className="section-inner">
             <h1>{content.h1 ?? content.title}</h1>
-            {content.heroHint ? <p className="tool-hint">{content.heroHint}</p> : null}
             {route.lastModified && (
               <p className="last-checked">
                 Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>
@@ -44,6 +43,9 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
               <p>{t.blendSubtitle}</p>
               <p>{t.privacyLine}</p>
             </aside>
+          </div>
+          <div className="section-inner tool-stage-solo">
+            <p className="tool-lede">{content.heroHint}</p>
           </div>
         </section>
         {sections.map((section) => (
