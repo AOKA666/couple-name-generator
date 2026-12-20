@@ -44,7 +44,9 @@ export function SiteHeader({
   const routePath = currentPath ?? pathname;
 
   return (
-    <header className="chrome-bar">
+    <>
+      <a href="#main" className="skip-link">Skip to main content</a>
+      <header className="chrome-bar">
       <div className="chrome-inner">
         <Link href="/" className="brand" aria-label={config.brandName}>
           {config.brandLogo ? (
@@ -70,7 +72,8 @@ export function SiteHeader({
         </nav>
         <PhoneMenu nav={config.nav} brandName={config.brandName} pathname={routePath} />
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 

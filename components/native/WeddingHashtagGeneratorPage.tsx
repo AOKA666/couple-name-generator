@@ -1,5 +1,4 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import HashtagTool from "./HashtagTool";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -43,15 +42,14 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
           </div>
         </section>
         <section className="tool-stage" id="tool">
-          <div className="section-inner tool-stage-inner">
-            <HashtagTool strings={t} />
-            <aside className="stage-aside">
-              <h2>{t.hashtagAsideTitle}</h2>
-              <p>{t.hashtagTipLine}</p>
-            </aside>
-          </div>
           <div className="section-inner tool-stage-solo">
-            <p className="tool-lede">{content.heroText ?? content.description}</p>
+            <p className="closing-line">
+              {/* The guide hands the reader to the blender's hashtag phrases;
+                  the tool itself lives once, on the tool's page. */}
+              <a href="/#tool">{t.hashtagPrimaryReady}</a>
+            </p>
+            <p className="tool-lede"><Inline text={content.heroText ?? content.description} /></p>
+            <p className="tool-lede">{t.hashtagAsideTitle}: {t.hashtagTipLine}</p>
           </div>
         </section>
         {sections.map((section) => {
@@ -209,13 +207,6 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
             </div>
           </section>
         )}
-        <section className="tool-section">
-          <div className="section-inner">
-            <p className="closing-line">
-              <a href="#hashtag-tool">{t.hashtagPrimaryReady}</a>
-            </p>
-          </div>
-        </section>
       </main>
       <SiteFooter config={config} />
     </>

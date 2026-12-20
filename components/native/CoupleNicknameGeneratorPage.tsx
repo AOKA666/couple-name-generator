@@ -1,5 +1,4 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import NicknameTool from "./NicknameTool";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -31,8 +30,15 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-solo">
-            <NicknameTool strings={t} showOffer={false} />
-            <p className="tool-lede">{content.heroText ?? content.description}</p>
+            <p className="closing-line">
+              {/* The guide hands the reader to the blender's nickname
+                  patterns; the tool itself lives once, on the tool's page. */}
+              <a href="/#tool">
+                {t.nicknamePrimaryNotReady} and {t.nicknamePrimaryReady.charAt(0).toLowerCase()}
+                {t.nicknamePrimaryReady.slice(1)}
+              </a>
+            </p>
+            <p className="tool-lede"><Inline text={content.heroText ?? content.description} /></p>
             {updated ? (
               <p className="last-checked">
                 {t.lastUpdated} <time dateTime={updated}>{updated}</time>
@@ -112,18 +118,6 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
             </div>
           </section>
         )}
-        <section className="tool-section" id="try-more">
-          <div className="section-inner reading-col">
-            <p className="closing-line">
-              {/* The closing action repeats the tool's own words, so it reads
-                  as the same action the visitor just learned, not a new offer. */}
-              <a href="#nickname-tool">
-                {t.nicknamePrimaryNotReady} and {t.nicknamePrimaryReady.charAt(0).toLowerCase()}
-                {t.nicknamePrimaryReady.slice(1)}
-              </a>
-            </p>
-          </div>
-        </section>
       </main>
       <SiteFooter config={config} />
     </>
