@@ -35,7 +35,7 @@ export default function GroupBlendTool({
   capability?: string;
   maxNames?: number;
 }) {
-  const [names, setNames] = useState<string[]>(["Ben", "Jennifer", ""]);
+  const [names, setNames] = useState<string[]>(["Ben", "Jennifer"]);
   const [style, setStyle] = useState<ResultStyle>("all");
   const [state, setState] = useState<"arrival" | "ready" | "working" | "result" | "error">("arrival");
   const [progress, setProgress] = useState(0);
