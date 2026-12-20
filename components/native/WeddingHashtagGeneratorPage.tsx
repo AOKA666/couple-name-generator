@@ -198,10 +198,6 @@ export default function WeddingHashtagGeneratorPage({ route, content, config }: 
                     <span className="num">In-browser</span>
                     <span className="label">nothing you type is uploaded</span>
                   </li>
-                  <li>
-                    <span className="num">Several</span>
-                    <span className="label">styles: plain blends, phrase tags, full names</span>
-                  </li>
                 </ul>
               </aside>
             </div>
