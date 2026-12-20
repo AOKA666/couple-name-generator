@@ -22,7 +22,7 @@
   --secondary-ink: #2c4759;
   --secondary-soft: #e2eaf0;
   --secondary-line: #3a5a72;
-  --edge: #8e948d;
+  --edge: #868c85;
   --ok: #2f6b45;
   --warn: #7d5410;
   --bad: #97231a;
@@ -378,7 +378,7 @@ a:hover {
   .chrome-inner { padding: 4px 16px; }
 }
 .band-inner {
-  max-width: 1160px;
+  max-width: 1248px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -1241,8 +1241,8 @@ a:hover {
 /* The tool is the protagonist of the inner pages' first screen too: it
    spans the page's own content column, so the sheet reads as one large
    instrument rather than a card floating in empty space. */
-.tool-stage-solo { max-width: 1160px; margin: 0 auto; }
-.tool-stage-solo .sheet { max-width: 1160px; }
+.tool-stage-solo { max-width: 1248px; margin: 0 auto; }
+.tool-stage-solo .sheet { max-width: 1248px; }
 .stage-aside {
   margin-top: 20px;
   background: var(--surface-alt, #e2e4df);

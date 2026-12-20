@@ -6,6 +6,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 
 type Section = {
   id: string;
+  anchor?: string;
   title?: string;
   body?: string;
   items?: { title: string; body: string }[];
@@ -73,7 +74,7 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
                 </div>
               ) : null}
               {section.table ? (
-                <div className="data-table-wrap">
+                <div className="data-table-wrap" id={section.anchor}>
                   <table className="data-table">
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>

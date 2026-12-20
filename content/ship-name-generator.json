@@ -36,6 +36,7 @@
     },
     {
       "id": "examples",
+      "anchor": "ship-names-table",
       "title": "Five real pairs, each blend labelled with its splice",
       "body": "These came out of the engine, and the splice column says which cut produced each name. Most ship name ideas start as one of these shapes and are then trimmed by ear.",
       "table": {

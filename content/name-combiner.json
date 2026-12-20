@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "The name combiner",
-      "body": "The tool reads two names and returns 40-60 candidates, ranked, with each result tagged by the splice that produced it. Every blend uses letters only, so it types cleanly into a handle.",
+      "body": "The tool reads two names and returns 40-60 candidates, ranked, with each result tagged by the splice that produced it.",
       "items": [
         {
           "title": "Runs on your own device",
@@ -235,7 +235,7 @@
         },
         {
           "title": "Social bios and handles",
-          "body": "The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available, because the most readable splice is usually taken first."
+          "body": "Check the exact spelling is still available, because the most readable splice is usually taken first."
         },
         {
           "title": "Wedding tags",
@@ -281,7 +281,7 @@
     },
     {
       "question": "Can I use a combined name as a username?",
-      "answer": "Yes. The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available before you commit, because the most readable splice is usually taken first."
+      "answer": "Yes. The blends are letters only, so they type cleanly into a handle."
     },
     {
       "question": "What if no result sounds right?",
@@ -353,7 +353,7 @@
             "name": "Can I use a combined name as a username?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The blends are letters only, so they type cleanly into a handle. Check the exact spelling is still available before you commit, because the most readable splice is usually taken first."
+              "text": "Yes. The blends are letters only, so they type cleanly into a handle."
             }
           },
           {
