@@ -1244,6 +1244,7 @@ a:hover {
 .tool-stage-solo { max-width: 1160px; margin: 0 auto; }
 .tool-stage-solo .sheet { max-width: 1160px; }
 .stage-aside {
+  margin-top: 20px;
   background: var(--surface-alt, #e2e4df);
   border-radius: 14px;
   padding: 20px;
