@@ -18,7 +18,7 @@ type Section = {
 export default function CoupleNicknameGeneratorPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
-  const updated = (content as { updated?: string }).updated;
+  const updated = (content as { updated?: string }).updated ?? route.lastModified;
   return (
     <>
       <SiteHeader config={config} />
@@ -29,7 +29,7 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
           </div>
         </section>
         <section className="tool-stage" id="tool">
-          <div className="section-inner tool-stage-solo">
+          <div className="tool-stage-solo">
             <p className="closing-line">
               {/* The guide hands the reader to the blender's nickname
                   patterns; the tool itself lives once, on the tool's page. */}

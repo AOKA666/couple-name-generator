@@ -1,3 +1,4 @@
+import { Points } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -61,7 +62,13 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
                   ))}
                 </ol>
               ) : null}
-              {section.items && !section.steps ? (
+              {section.items && !section.steps && section.id === "how-it-works" ? (
+                <Points items={section.items.map((item) => ({
+                  key: item.title,
+                  title: item.title,
+                  text: <Inline text={item.body} />,
+                }))} />
+              ) : section.items && !section.steps ? (
                 <div className="info-card">
                   <ul>
                     {section.items.map((item) => (
