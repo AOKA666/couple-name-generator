@@ -1,3 +1,4 @@
+import { Points } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import BlendTool from "./BlendTool";
 import { Inline, Paragraphs } from "./Inline";
@@ -62,7 +63,13 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
                   ))}
                 </ol>
               ) : null}
-              {section.items && !section.steps ? (
+              {section.items && !section.steps && section.id === "couples-vs-fandom" ? (
+                <Points items={section.items.map((item) => ({
+                  key: item.title,
+                  title: item.title,
+                  text: <Inline text={item.body} />,
+                }))} />
+              ) : section.items && !section.steps ? (
                 <div className="info-card">
                   <ul>
                     {section.items.map((item) => (
