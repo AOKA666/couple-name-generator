@@ -41,6 +41,73 @@
       }
     },
     {
+      "id": "direct-answer",
+      "title": "What is a couple name generator?",
+      "body": "A couple name generator turns two names into one shared name — the word a couple, a fandom pair or two best friends go by. You type the two names, and the tool answers right in your browser: 40 to 60 candidate names in about 30 seconds, each one labelled with the splice that built it, ready to copy or save as a PNG card.\n\nIf you searched for a couple names generator, this is that tool — and nothing you type ever leaves your device, because the blending runs entirely in your own browser."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: Sofia + Mateo",
+      "body": "Here is one run through the tool, with three of the candidates it returned and the splice each one used. All three land in the “Most couple-like” layer, because they keep a balanced piece of each name.",
+      "table": {
+        "caption": "Sofia + Mateo: three candidates from a single run",
+        "columns": ["Candidate", "Splice", "How it reads"],
+        "rows": [
+          {
+            "cells": ["Fiamate", "Fia + mate", "A pet-form of Sofia in front, most of Mateo behind — it reads like “fiery mate”, so it is easy to say and both names stay audible."]
+          },
+          {
+            "cells": ["Teosofia", "Teo + sofia", "The swapped order: Mateo first, Sofia landing the word. It reads like one given name, which makes it the calmest of the three."]
+          },
+          {
+            "cells": ["Matefia", "Mate + fia", "Mateo whole, then just the bright ending of Sofia. Short and punchy — the one friends shorten to when the full blend is a mouthful."]
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to pick from the results",
+      "body": "Treat the list as a couple name matcher rather than a lottery: every candidate carries its splice, so you can judge each one instead of guessing. Three checks turn a list of fifty into the one name you keep:",
+      "steps": [
+        {
+          "title": "Read it out loud",
+          "body": "Say your top five in one breath and stop at the first that trips your tongue. A name you stumble over on day one will not survive being said every day."
+        },
+        {
+          "title": "Check it in lowercase",
+          "body": "Type the winner without capitals, the way it lands in a username or a hashtag. “Fiamate” still reads in lowercase; a blend that dissolves into letter soup was never as clean as it looked."
+        },
+        {
+          "title": "Try both orders",
+          "body": "Run the tool once more with the names swapped. Sofia + Mateo gives Fiamate; the swapped run gives Teosofia — a different temperament from the same letters. Keep the order that ends on the name you both like to hear."
+        }
+      ]
+    },
+    {
+      "id": "related-tools",
+      "title": "Related tools for the same two names",
+      "body": "Each of these takes the pair you just blended and answers a different question with it:",
+      "items": [
+        {
+          "title": "Ship name generator",
+          "body": "For fandom pairs: the tight one-word ship name built for [shipping tags and fan accounts](/ship-name-generator/)."
+        },
+        {
+          "title": "Wedding hashtag generator",
+          "body": "Turns the same two names into announcement, photo and thank-you [wedding hashtags](/wedding-hashtag-generator/)."
+        },
+        {
+          "title": "Couple nickname generator",
+          "body": "One nickname each of you can actually say out loud, in five styles — the [couple nickname tool](/couple-nickname-generator/)."
+        },
+        {
+          "title": "Name combiner",
+          "body": "More than two people? The [name combiner](/name-combiner/) blends up to five names with the same splice labelling."
+        }
+      ]
+    },
+    {
       "id": "examples",
       "title": "What a blend looks like",
       "body": "These are real results from the tool, shown with the pair of names that produced them and the splice that built each one. Read them to find the shape you like before you type your own.",

@@ -361,7 +361,10 @@ a:hover {
    primary button and the seam mark — not a band of colour behind the page. */
 .field-band {
   background: var(--background);
-  padding: 40px 24px 56px;
+  /* The same 20px inline padding as .tool-section, so the h1's text edge
+     lands on the page's one column line (x=164 at 1440) instead of drifting
+     right on top of .band-inner's own 24px. */
+  padding: 40px 20px 56px;
 }
 @media (max-width: 760px) {
   .field-band { padding: 20px 16px 28px; }
