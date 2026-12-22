@@ -12,9 +12,23 @@
   ],
   "sections": [
     {
+      "id": "what-people-mean",
+      "title": "Ship name generator: what people mean when they search this",
+      "body": "People who search this usually want one of three things: a shared label for their own relationship, a tag for a fictional pairing, or a name a fandom will actually adopt. A ship name is the one word a pair goes by — a blend cut from both names, or the two names written in a slash or ampersand format.\n\nThe generator makes one mechanically: it cuts each name at a splice, joins the halves, and scores every result for how much it reads like a real name. A good ship name sounds like a name someone could plausibly have, keeps a piece of both people in it, and stays easy to say out loud. The three blends below all came out of this engine, and the splice column shows the exact cut that produced each one.\n\nNaming a group of friends or a fandom crew rather than a pair is a different job, and the [group name combiner](/group-name-combiner/) is built for it.",
+      "table": {
+        "caption": "Three blends straight from the engine, each with its splice",
+        "columns": ["Pair", "Ship name", "Splice used"],
+        "rows": [
+          { "cells": ["Alex + Sam", "Lexsam", "Lex + sam"] },
+          { "cells": ["Jake + Nina", "Jakina", "Jak + ina"] },
+          { "cells": ["Priya + Tom", "Riyatom", "Riya + tom"] }
+        ]
+      }
+    },
+    {
       "id": "how-it-blends",
       "title": "How this tool blends: the four splices",
-      "body": "Every ship name here is cut from the two names you type. The engine tries four splices each time, then ranks the results by how easily they are said out loud.",
+      "body": "Every ship name here is cut from the two names you type. The engine tries four splices each time, then ranks the results by how easily they are said out loud, so you can [test how a ship name sounds when read aloud](/read-aloud-test/) before you commit to one.",
       "items": [
         {
           "title": "Head-to-tail",
