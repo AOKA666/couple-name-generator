@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -15,6 +16,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Analytics />
+      {/* The kit's own measurement: page_view (with the visit's entrance),
+          task_start / task_complete / task_error from the tools' data-state,
+          and export from the marked controls and a[download] presses. */}
+      <SiteEvents />
       {children}
     </>
   );

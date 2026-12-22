@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { checkNames, coupleNicknames, normalizeName, type Nickname } from "@/lib/naming";
-import { newJobId, postEvent } from "@/lib/funnel";
+import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 
@@ -78,7 +78,10 @@ export default function NicknameTool({
     setState("working");
     setProgress(8);
     setCopied("");
-    const job = newJobId();
+    // The job id the measurement contract wants: the input, kept in memory
+    // only, so the same pair pressed again reports "retry" and a new pair
+    // reports "another". Never sent to the server.
+    jobBegin(`${liveA.trim().toLowerCase()}|${liveB.trim().toLowerCase()}|${style}`);
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
@@ -90,16 +93,15 @@ export default function NicknameTool({
       setNames(made);
       setState("result");
       if (made.length === 0) {
-        postEvent("tool_error", { job, tool: "couple-nickname-generator", reason: "empty_result" });
+        jobFail("empty_result");
         return;
       }
-      // The site's own real count of results (shown beside the offer) counts
-      // this event, so the nickname tool's results are counted too.
-      postEvent("result", { count: made.length, tool: "couple-nickname-generator", job });
+      jobEnd(made.length);
     }, 1000);
   };
 
   const copyOne = async (word: string) => {
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(word);
       setCopied(word);
@@ -125,12 +127,12 @@ export default function NicknameTool({
         <div className="name-field">
           <label htmlFor="nick-a">{t.nicknameALabel}</label>
           <input id="nick-a" name="name-one" data-tool-input="name-one" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
-            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
         <div className="name-field">
           <label htmlFor="nick-b">{t.nicknameBLabel}</label>
           <input id="nick-b" name="name-two" data-tool-input="name-two" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
-            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
       </div>
       {!ready ? (
@@ -141,7 +143,7 @@ export default function NicknameTool({
       <div className="style-picker">
         <label className="select-label" htmlFor="nick-style">{t.nicknameStylesLabel}</label>
         <select id="nick-style" name="style" data-tool-input="style" className="style-select"
-          value={style} onChange={(e) => setStyle(e.target.value as Style)}>
+          value={style} onChange={(e) => { setStyle(e.target.value as Style); jobAction("adjust"); }}>
           {STYLES.map((s) => (
             <option key={s} value={s}>{t[STYLE_LABEL[s]]}</option>
           ))}

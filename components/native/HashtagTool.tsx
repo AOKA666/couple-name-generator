@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { checkNames, normalizeName, weddingHashtags, type Hashtag } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
-import { newJobId, postEvent } from "@/lib/funnel";
+import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
 
@@ -65,8 +65,10 @@ export default function HashtagTool({
     setState("working");
     setProgress(8);
     setCopied("");
-    const job = newJobId();
-    postEvent("tool_start", { lane: "browser" });
+    // The job key the measurement contract wants: the input, kept in memory
+    // only, so the same pair pressed again reports "retry" and a new pair
+    // reports "another". Never sent to the server.
+    jobBegin(`${liveA.trim().toLowerCase()}|${liveB.trim().toLowerCase()}|${liveSurname.trim().toLowerCase()}`);
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
@@ -78,14 +80,15 @@ export default function HashtagTool({
       setTags(made);
       setState("result");
       if (made.length === 0) {
-        postEvent("tool_error", { job, reason: "empty_result" });
+        jobFail("empty_result");
         return;
       }
-      postEvent("result", { count: made.length, job });
+      jobEnd(made.length);
     }, 1050);
   };
 
   const copyOne = async (tag: string) => {
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(tag);
       setCopied(tag);
@@ -95,6 +98,7 @@ export default function HashtagTool({
   };
 
   const copyAll = async () => {
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(tags.map((x) => x.tag).join("\n"));
       setCopied("__all__");
@@ -121,18 +125,18 @@ export default function HashtagTool({
         <div className="name-field">
           <label htmlFor="tag-a">{t.hashtagALabel}</label>
           <input id="tag-a" name="name-one" data-tool-input="name-one" type="text" placeholder={t.hashtagALabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
-            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
         <div className="name-field">
           <label htmlFor="tag-b">{t.hashtagBLabel}</label>
           <input id="tag-b" name="name-two" data-tool-input="name-two" type="text" placeholder={t.hashtagBLabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
-            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); }} />
+            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
       </div>
       <div className="name-field">
         <label htmlFor="tag-surname">{t.hashtagSurnameLabel}</label>
         <input id="tag-surname" name="surname" data-tool-input="surname" type="text" placeholder={t.hashtagSurnamePh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={surname}
-          onChange={(e) => setSurname(e.target.value)} />
+          onChange={(e) => { setSurname(e.target.value); jobAction("adjust"); }} />
       </div>
       {!ready ? (
         <p className="field-hint">{t.hashtagPrimaryNotReady}</p>
