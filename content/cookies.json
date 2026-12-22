@@ -2,7 +2,7 @@
   "title": "Cookie Policy — Couple Name Generator",
   "description": "This page explains the cookies Couple Name Generator uses, what each one does, and how you can remove them from your browser.",
   "h1": "Couple Name Generator cookies",
-  "heroText": "This site runs on a small number of cookies. Some remember your settings, and some measure how people use the pages so we can make them clearer. This page says what each one does.",
+  "heroText": "This site runs a small set of analytics and measurement scripts on production to understand how pages are used. The naming tools themselves never set cookies. This page lists what runs and how to clear cookies in your browser.",
   "ctas": [
     {
       "label": "Read the privacy policy",
@@ -24,9 +24,9 @@
     {
       "id": "cookies-we-use",
       "title": "Cookies on this site",
-      "body": "Each row below names one cookie and the job it does. The table covers every cookie the site sets, so nothing here is left unlisted.",
+      "body": "The table below lists every analytics and measurement script configured on production, what cookies (if any) it sets, and what it does.",
       "table": {
-        "caption": "Cookies used on Couple Name Generator",
+        "caption": "Analytics and cookies configured on Couple Name Generator",
         "columns": [
           "Name",
           "What it does",
@@ -35,26 +35,46 @@
         "rows": [
           {
             "cells": [
-              "ships_analytics_id",
-              "Gives each visitor a random ID so we can count visits and see which pages people read",
-              "Analytics cookie"
+              "Google Analytics 4 (_ga / _ga_*)",
+              "Measures aggregate page visits, sessions and traffic sources so we can see which guides and tools are helpful",
+              "Analytics cookies"
             ],
-            "status": "unconfirmed",
-            "recordKey": "cookie-analytics-id",
-            "observedAt": "2026-12-18"
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
-              "ships_prefs",
-              "Remembers choices you make on a tool page, such as which blend mode you left selected",
-              "Functional cookie"
+              "Microsoft Clarity (_clck / _clsk)",
+              "Helps understand aggregate page interaction and layout usability during visits",
+              "Session analytics cookies"
             ],
-            "status": "unconfirmed",
-            "recordKey": "cookie-prefs",
-            "observedAt": "2026-12-18"
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Google Tag Manager",
+              "Tag loader that manages measurement scripts; respects the tags configured in the container",
+              "Tag manager"
+            ],
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Cloudflare Web Analytics",
+              "Measures aggregate pageviews and basic performance metrics without storing visitor cookies",
+              "Cookieless web analytics"
+            ],
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Plausible Analytics",
+              "Measures aggregate pageviews and referral sources without storing cookies or cross-site identifiers",
+              "Cookieless pageview analytics"
+            ],
+            "observedAt": "2026-12-23"
           }
         ],
-        "lastCheckedAt": "2026-12-18"
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
@@ -65,7 +85,7 @@
     {
       "id": "removing-cookies",
       "title": "Removing cookies",
-      "body": "You can clear cookies at any time from your browser's settings. Clearing them resets the preferences we store and removes the analytics ID, then new visits start a fresh count.",
+      "body": "You can clear cookies at any time from your browser's settings. Clearing them removes analytics cookies such as _ga, _ga_*, _clck and _clsk, so later visits are counted without the previous browser identifier.",
       "items": [
         {
           "title": "Chrome, Edge and Firefox",
@@ -98,7 +118,7 @@
     },
     {
       "question": "How do I stop the analytics cookie?",
-      "answer": "Clear site data for this site in your browser settings, or block cookies for this domain. Both remove the analytics ID, and visits then start a fresh count."
+      "answer": "Clear site data for this site in your browser settings, or block cookies for this domain. That removes analytics cookies (_ga, _ga_*, _clck and _clsk) while leaving every naming tool fully usable."
     }
   ],
   "schema": {

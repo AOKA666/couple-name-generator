@@ -39,7 +39,7 @@ export default function ShipNameGeneratorPage({ route, content, config }: Native
         </section>
         <section className="tool-stage" id="tool">
           <div className="section-inner tool-stage-solo">
-            <BlendTool strings={t} />
+            <BlendTool strings={t} presetStyle="ship" />
             <aside className="stage-aside">
               <h2>{t.blendTitle}</h2>
               <p>{t.blendSubtitle}</p>

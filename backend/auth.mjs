@@ -36,14 +36,27 @@ async function signSession(env, accountId) {
   return `${accountId}.${exp}.${mac}`;
 }
 
+function timingSafeEqualStr(a, b) {
+  const encoder = new TextEncoder();
+  const bytesA = encoder.encode(a);
+  const bytesB = encoder.encode(b);
+  if (bytesA.length !== bytesB.length) return false;
+  let diff = 0;
+  for (let i = 0; i < bytesA.length; i += 1) {
+    diff |= bytesA[i] ^ bytesB[i];
+  }
+  return diff === 0;
+}
+
 export async function readSession(request, env) {
+  if (!env.GOOGLE_CLIENT_SECRET) return null;
   const header = request.headers.get("Cookie") ?? "";
   const raw = header.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${SESSION_COOKIE}=`));
   if (!raw) return null;
   const [accountId, exp, mac] = raw.slice(SESSION_COOKIE.length + 1).split(".");
   if (!accountId || !exp || !mac || Number(exp) < Date.now()) return null;
   const expected = b64url(await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(`${accountId}.${exp}`)));
-  if (mac !== expected) return null;
+  if (!timingSafeEqualStr(mac, expected)) return null;
   try {
     const row = await env.DB.prepare("SELECT id, email, name, picture, plan, subscription FROM accounts WHERE id = ?").bind(accountId).first();
     return row ?? null;
@@ -57,18 +70,38 @@ function wantsPage(request) {
   return accept.includes("text/html") && (request.headers.get("x-requested-with") ?? "").toLowerCase() !== "fetch";
 }
 
-function json(env, body, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders } });
+function buildHeaders(base, cookies = []) {
+  const headers = new Headers(base);
+  for (const cookie of cookies) {
+    headers.append("set-cookie", cookie);
+  }
+  return headers;
 }
 
-function page(env, location, status = 302, extraHeaders = {}) {
-  return new Response(null, { status, headers: { location, ...extraHeaders } });
+function json(env, body, status = 200, extraHeaders = {}, cookies = []) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: buildHeaders({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders }, cookies),
+  });
+}
+
+function page(env, location, status = 302, extraHeaders = {}, cookies = []) {
+  return new Response(null, {
+    status,
+    headers: buildHeaders({ location, ...extraHeaders }, cookies),
+  });
+}
+
+function safeReturnPath(value) {
+  if (typeof value !== "string" || value.length > 512) return "/";
+  if (!/^\/(?![\/\\])/.test(value) || /[\\\s\u0000-\u001f\u007f]|%5c/i.test(value) || /^\/%2f/i.test(value)) {
+    return "/";
+  }
+  return value;
 }
 
 function safeReturnTo(url) {
-  const target = url.searchParams.get("returnTo") ?? "/";
-  if (!target.startsWith("/") || target.startsWith("//")) return "/";
-  return target;
+  return safeReturnPath(url.searchParams.get("returnTo") ?? "/");
 }
 
 function sessionCookies(value) {
@@ -96,7 +129,7 @@ async function ensureTable(env) {
 
 export async function authStart(request, env, url) {
   if (!googleConfigured(env)) {
-    if (wantsPage(request)) return page(env, "/sign-in-not-set-up/", 302);
+    if (wantsPage(request)) return page(env, "/?sign-in=unavailable", 302);
     return json(env, { error: "google_auth_not_configured" }, 409);
   }
   const returnTo = safeReturnTo(url);
@@ -119,11 +152,13 @@ export async function authCallback(request, env, url) {
   if (error) return page(env, `/?sign-in=cancelled`, 302);
   const code = url.searchParams.get("code");
   const stateParam = url.searchParams.get("state") ?? "";
-  const [state, returnToRaw] = stateParam.split("|");
+  const sep = stateParam.indexOf("|");
+  const state = sep === -1 ? stateParam : stateParam.slice(0, sep);
+  const returnToRaw = sep === -1 ? "" : stateParam.slice(sep + 1);
   const cookie = request.headers.get("Cookie") ?? "";
   const stateCookie = cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith("shipsite_oauth_state="));
-  const returnTo = returnToRaw && returnToRaw.startsWith("/") && !returnToRaw.startsWith("//") ? returnToRaw : "/";
-  if (!code || !state || !stateCookie || stateCookie.slice("shipsite_oauth_state=".length) !== state) {
+  const returnTo = safeReturnPath(returnToRaw);
+  if (!code || !state || !stateCookie || !timingSafeEqualStr(stateCookie.slice("shipsite_oauth_state=".length), state)) {
     return page(env, "/?sign-in=failed", 302);
   }
   const tokenResponse = await fetch(GOOGLE_TOKEN, {
@@ -138,23 +173,48 @@ export async function authCallback(request, env, url) {
     }),
   });
   if (!tokenResponse.ok) return page(env, "/?sign-in=failed", 302);
-  const token = await tokenResponse.json().catch(() => null);
-  const claims = token?.id_token ? JSON.parse(fromB64url(String(token.id_token).split(".")[1])) : null;
+  let claims = null;
+  try {
+    const token = await tokenResponse.json();
+    const parts = String(token?.id_token ?? "").split(".");
+    if (parts.length < 2 || !parts[1]) return page(env, "/?sign-in=failed", 302);
+    claims = JSON.parse(fromB64url(parts[1]));
+  } catch {
+    return page(env, "/?sign-in=failed", 302);
+  }
   const email = String(claims?.email ?? "").toLowerCase();
   if (!email || claims?.email_verified === false) return page(env, "/?sign-in=failed", 302);
-  await ensureTable(env);
-  const now = new Date().toISOString();
-  const accountId = `acct_${b64url(crypto.getRandomValues(new Uint8Array(12)))}`;
-  const existing = await env.DB.prepare("SELECT id FROM accounts WHERE email = ?").bind(email).first();
-  const accountIdFinal = existing?.id ?? accountId;
-  if (existing?.id) {
-    await env.DB.prepare("UPDATE accounts SET name = ?, picture = ?, updated_at = ? WHERE id = ?")
-      .bind(claims.name ?? null, typeof claims.picture === "string" ? claims.picture : null, now, accountIdFinal).run();
-  } else {
-    await env.DB.prepare("INSERT INTO accounts (id, email, name, picture, plan, subscription, created_at, updated_at) VALUES (?, ?, ?, ?, 'free', 0, ?, ?)")
-      .bind(accountIdFinal, email, claims.name ?? null, typeof claims.picture === "string" ? claims.picture : null, now, now).run();
+  let accountIdFinal;
+  try {
+    await ensureTable(env);
+    const now = new Date().toISOString();
+    const accountId = `acct_${b64url(crypto.getRandomValues(new Uint8Array(12)))}`;
+    const existing = await env.DB.prepare("SELECT id FROM accounts WHERE email = ?").bind(email).first();
+    accountIdFinal = existing?.id ?? accountId;
+    if (existing?.id) {
+      await env.DB.prepare("UPDATE accounts SET name = ?, picture = ?, updated_at = ? WHERE id = ?")
+        .bind(claims.name ?? null, typeof claims.picture === "string" ? claims.picture : null, now, accountIdFinal).run();
+    } else {
+      await env.DB.prepare("INSERT INTO accounts (id, email, name, picture, plan, subscription, created_at, updated_at) VALUES (?, ?, ?, ?, 'free', 0, ?, ?)")
+        .bind(accountIdFinal, email, claims.name ?? null, typeof claims.picture === "string" ? claims.picture : null, now, now).run();
+    }
+    try {
+      const entitlement = await env.DB.prepare(
+        "SELECT tier_id FROM entitlements WHERE email = ? AND active = 1",
+      ).bind(email).first();
+      if (entitlement?.tier_id) {
+        const tierId = String(entitlement.tier_id);
+        const recurring = !tierId.startsWith("pack-");
+        await env.DB.prepare("UPDATE accounts SET plan = ?, subscription = ?, updated_at = ? WHERE id = ?")
+          .bind(tierId, recurring ? 1 : 0, now, accountIdFinal).run();
+      }
+    } catch {
+      // Billing table may not exist yet; ignore.
+    }
+  } catch {
+    return page(env, "/?sign-in=failed", 302);
   }
-  return page(env, returnTo, 303, { "set-cookie": sessionCookies(await signSession(env, accountIdFinal)).join(", ") });
+  return page(env, returnTo, 303, {}, sessionCookies(await signSession(env, accountIdFinal)));
 }
 
 export async function authMe(request, env) {
@@ -177,6 +237,6 @@ export async function authLogout(request, env) {
     `${HINT_COOKIE}=; Path=/; Max-Age=0; Secure; SameSite=Lax`,
     `shipsite_oauth_state=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax`,
   ];
-  if (wantsPage(request)) return page(env, "/", 303, { "set-cookie": clear.join(", ") });
-  return json(env, { ok: true }, 200, { "set-cookie": clear.join(", ") });
+  if (wantsPage(request)) return page(env, "/", 303, {}, clear);
+  return json(env, { ok: true }, 200, {}, clear);
 }

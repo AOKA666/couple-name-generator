@@ -763,7 +763,8 @@ a:hover {
   background: var(--surface-alt);
 }
 /* The blended word, drawn with the seam where the two names meet. */
-.layer-row .word {
+.layer-row .word,
+.layer-row .seam-word {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 600;
@@ -772,7 +773,8 @@ a:hover {
   overflow-wrap: anywhere;
 }
 /* The signature mark: three madder dashes at the join. */
-.word .seam {
+.word .seam,
+.seam-word .seam {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -785,13 +787,37 @@ a:hover {
   vertical-align: baseline;
   transform: none;
 }
-.word .seam > span {
+.word .seam > span,
+.seam-word .seam > span {
   display: block;
   width: 2px;
   height: 0.86em;
   background: var(--accent);
   border-radius: 1px;
   transform: rotate(14deg);
+}
+.layer-more {
+  appearance: none;
+  margin-top: 8px;
+  padding: 8px 4px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.layer-more:hover {
+  text-decoration-thickness: 2px;
+}
+.layer-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 .layer-splice {
   font-size: 0.85rem;
@@ -1649,6 +1675,84 @@ section[id] { scroll-margin-top: 84px; }
   font-weight: 600;
 }
 .chrome-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chrome-nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.chrome-nav-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 2px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.chrome-nav-trigger:hover,
+.chrome-nav-trigger[aria-expanded="true"],
+.chrome-nav-trigger[data-active="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.chrome-nav-trigger[data-active="true"] { font-weight: 600; }
+.chrome-nav-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.chrome-nav-caret {
+  font-size: 0.75em;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.chrome-nav-trigger[aria-expanded="true"] .chrome-nav-caret {
+  transform: rotate(180deg);
+}
+.chrome-nav-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  min-width: 196px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  box-shadow: 0 10px 28px rgba(30, 42, 46, 0.12);
+}
+.chrome-nav-menu[hidden] { display: none; }
+.chrome-nav .chrome-nav-menu a.chrome-nav-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: none;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chrome-nav .chrome-nav-menu a.chrome-nav-menu-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: none;
+}
+.chrome-nav .chrome-nav-menu a.chrome-nav-menu-link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: none;
+}
 
 /* ---------- The phone menu button ---------- */
 .menu-button {
@@ -1720,6 +1824,22 @@ section[id] { scroll-margin-top: 84px; }
 }
 .phone-menu-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .phone-menu-link:hover { color: var(--accent); }
+.phone-menu-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.phone-menu-group-title {
+  margin: 0 0 4px;
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.phone-menu-group .phone-menu-link:first-of-type {
+  border-top: none;
+}
 
 /* ---------- The footer ---------- */
 .chrome-foot {

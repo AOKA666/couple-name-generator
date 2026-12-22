@@ -1972,8 +1972,8 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap"
   ],
   "ogImage": "/images/couple-names-hero.png",
   "brandLogo": "/brand/logo.svg",

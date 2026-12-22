@@ -1,6 +1,6 @@
 {
   "title": "Couple Name Generator Terms of Use",
-  "description": "The terms for using Couple Name Generator: free tools that run on your device, acceptable use, independence from every brand mentioned, and where cancellation and refunds sit.",
+  "description": "The terms for using Couple Name Generator: free tools that run on your device, acceptable use, independence from every brand mentioned, and our refund policy.",
   "h1": "Terms of Use",
   "heroText": "By using this site you accept these terms. The tools are free, run on your own device, and come without warranty, and the site is independent of every brand or person its pages mention.",
   "ctas": [
@@ -56,12 +56,8 @@
       "body": "We provide the service as is. We are not liable for decisions you make on the basis of a generated name, or for losses arising from handles or hashtags you publish. We may change these terms and the version on this page is the one that applies.",
       "items": [
         {
-          "title": "Cancelling a plan",
-          "body": "You can manage or cancel a paid plan at any time from the billing portal, reached through the Manage or cancel your plan link on the pricing page. Cancelling stops the next renewal, and the plan stays active until the end of the period you already paid for."
-        },
-        {
           "title": "Refunds",
-          "body": "Refunds follow the refund policy and the terms above."
+          "body": "Every tool on Couple Name Generator is free and takes no payment details, so there is nothing to cancel or refund. See the [refund policy](/refunds/) for details."
         }
       ]
     }

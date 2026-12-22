@@ -133,6 +133,7 @@ function interiorHeads(name: string): Piece[] {
   for (let p = 1; p < n.length; p++) {
     if (isVowel(n[p])) continue;
     if (!isVowel(n[p - 1])) continue;
+    if (n[p + 1] && n[p].toLowerCase() === n[p + 1].toLowerCase()) continue;
     for (const e of starts) {
       if (e <= p) continue;
       const text = n.slice(p, e).join("");
@@ -277,23 +278,36 @@ function spliceScore(
   const word = head.text + tail.text;
   const j = junctionBonus(head.text, tail.text);
   let score = j.score + lengthScore(word) + headScore(head.text) + tailScore(second, tail.from);
+  const headLen = [...head.text].length;
+  const tailLen = [...tail.text].length;
+  // Penalise 1-character fragments so "B" + "ennifer" or "Ben" + "r" never
+  // crowd out real splices.
+  if (headLen < 2) score -= 4;
+  if (tailLen < 2) score -= 4;
+  // A tail taken from the front of the second name is only a fallback.
+  if (tail.from === 0) score -= 2;
   // A head taken from the middle of the first name is the portmanteau overlap:
   // the two names meet in the middle, which is what makes "Liviam" out of
-  // Olivia and Liam rather than a name with a name stuck on its end.
-  if (head.from > 0) score += 1.5;
+  // Olivia and Liam. Only reward interior heads of 3+ characters so tiny
+  // fragments never dominate.
+  if (head.from > 0) {
+    score += headLen >= 3 ? 1.5 : -2;
+  }
+  // Reward the classic first-syllable + second-syllable splice (Ben + nifer,
+  // Tay + vis) across all presets, with an extra boost for fandom ship names.
+  const isClassicSplice =
+    head.from === 0 &&
+    headLen === firstSyllableEnd(first) &&
+    tail.from === firstSyllableEnd(second) &&
+    tailLen >= 2;
+  if (isClassicSplice) {
+    score += preset === "fandom" ? 1.5 : 1;
+  }
   if (preset === "fandom") {
     score += 1; // ship names favour tight splices
-    // The form real ship names take: the first name's first syllable, then the
-    // second name whole from its own second syllable on (Ben + nifer, Tay + vis).
-    if (
-      [...head.text].length === firstSyllableEnd(first) &&
-      tail.from === firstSyllableEnd(second)
-    ) {
-      score += 1.5;
-    }
   } else if (preset === "couple") {
     // Couple names keep more of both people: a longer word reads as two of them.
-    if ([...tail.text].length >= 3 && [...word].length >= 6) score += 1;
+    if (tailLen >= 3 && [...word].length >= 6) score += 1;
   } else if (preset === "friends") {
     // Friend names stay short enough to shout across a room.
     if ([...word].length <= 6) score += 1;
@@ -306,24 +320,26 @@ function spliceScore(
 }
 
 function capitalise(word: string): string {
-  return word[0].toLocaleUpperCase("en") + word.slice(1).toLocaleLowerCase("en");
+  const chars = [...word];
+  if (chars.length === 0) return "";
+  return chars[0].toLocaleUpperCase("en") + chars.slice(1).join("").toLocaleLowerCase("en");
 }
 
 /** Blend every pair of the given names, best first, each once. */
 export function blendNames(rawNames: string[], preset: Preset, limit = 18): Blend[] {
   const names = rawNames.map(normalizeName).filter((n) => [...n].length >= 2);
-  const seen = new Set(names.map((n) => n.toLowerCase()));
-  const out: Blend[] = [];
+  const blocked = new Set(names.map((n) => n.toLowerCase()));
+  const bestByWord = new Map<string, Blend>();
   for (let i = 0; i < names.length; i++) {
     for (let k = 0; k < names.length; k++) {
       if (i === k) continue;
       const a = names[i];
       const b = names[k];
-      // Two families of cut, so short names still yield a full sheet:
-      // the head can come off the front or the back of the first name, and
-      // the tail off the back or the front of the second.
-      for (const head of [...headCuts(a), ...tailCuts(a)]) {
-        for (const tail of [...tailCuts(b), ...headCuts(b)]) {
+      // Heads come from headCuts(a) (which includes interiorHeads(a) such as
+      // "Liv" in "Olivia") and tails come from tailCuts(b) so real ship names
+      // like "Bennifer" and "Liviam" always outrank suffix fragments.
+      for (const head of headCuts(a)) {
+        for (const tail of tailCuts(b)) {
           if (!head.text || !tail.text) continue;
           // Two names set side by side ("Ben" + "en") is a hyphen, not a
           // blend: a real splice overlaps the two names at the seam.
@@ -332,18 +348,21 @@ export function blendNames(rawNames: string[], preset: Preset, limit = 18): Blen
           if (head.text.toLowerCase() === tail.text.toLowerCase()) continue;
           const { word, score, why } = spliceScore(a, head, b, tail, preset);
           const lower = word.toLowerCase();
-          if (seen.has(lower) || hasRunOfThree(word)) continue;
-          seen.add(lower);
-          out.push({
-            word: capitalise(word),
-            parts: [capitalise(head.text), tail.text.toLowerCase()],
-            score,
-            why,
-          });
+          if (blocked.has(lower) || hasRunOfThree(word)) continue;
+          const existing = bestByWord.get(lower);
+          if (!existing || score > existing.score) {
+            bestByWord.set(lower, {
+              word: capitalise(word),
+              parts: [capitalise(head.text), tail.text.toLowerCase()],
+              score,
+              why,
+            });
+          }
         }
       }
     }
   }
+  const out = [...bestByWord.values()];
   out.sort((x, y) => y.score - x.score);
   return out.slice(0, limit);
 }
@@ -420,28 +439,35 @@ function categorise(blend: Blend, first: string, second: string): BlendCategory 
  * visitor typing "Ben" and "Jennifer" wants "Ben-bear" next to "Bennifer". */
 const NICK_ENDINGS = ["bear", "boo", "bun", "bug", "love", "star", "pip", "bee"] as const;
 
-/** A shorter, kinder form of a name: "Amelia" becomes "Mimi", "Alexander"
- * becomes "Al". The cut is on a syllable and the doubling is what makes the
- * pet name rhyme with the original. */
+/** A shorter, kinder form of a name: "Jennifer" becomes "Jenny"/"Jennie",
+ * "Olivia" becomes "Olly"/"Ollie", "Sofia" becomes "Sofi". Skips awkward
+ * doubled-vowel endings and triple-letter runs. */
 function petForms(name: string): string[] {
   const n = [...name];
+  if (n.length < 4 || !n.some(isVowel)) return [];
   const out: string[] = [];
-  const ends = syllableStarts(name);
-  for (const e of ends) {
-    if (e < 2 || e >= n.length) continue;
-    const head = n.slice(0, e).join("");
-    const tail = n.slice(e, e + 1).join("");
-    if (!head || !tail) continue;
-    const doubled = head + tail + tail;
-    if ([...doubled].length >= 2 && ![...doubled].some(isVowel)) continue;
-    out.push(doubled);
-  }
-  // The whole name with its first letter dropped and its last letter doubled
-  // ("Lucy" -> "Luccy") only reads when the name is long enough to carry it.
-  if (n.length >= 4) {
-    const trimmed = n.slice(1);
-    const last = trimmed[trimmed.length - 1];
-    if (last && [...trimmed].some(isVowel)) out.push(trimmed.join("") + last.toLowerCase());
+  const seen = new Set<string>([name.toLowerCase()]);
+  const add = (w: string) => {
+    const key = w.toLowerCase();
+    if (!w || seen.has(key) || hasRunOfThree(w) || ![...w].some(isVowel)) return;
+    seen.add(key);
+    out.push(capitalise(w));
+  };
+  const e = firstSyllableEnd(name);
+  if (e >= 2 && e < n.length) {
+    const stem = n.slice(0, e).join("");
+    const stemChars = [...stem];
+    const last = stemChars[stemChars.length - 1].toLowerCase();
+    const prev = stemChars[stemChars.length - 2].toLowerCase();
+    if (!isVowel(last) && isVowel(prev)) {
+      add(stem + last + "y");
+      add(stem + last + "ie");
+    } else if (isVowel(last) && !isVowel(n[e].toLowerCase())) {
+      const nextCons = n[e].toLowerCase();
+      if (e + 1 < n.length && isVowel(n[e + 1])) {
+        add(stem + nextCons + "i");
+      }
+    }
   }
   return out;
 }
@@ -453,15 +479,15 @@ function petForms(name: string): string[] {
 function extraBlends(a: string, b: string): Blend[] {
   const out: Blend[] = [];
   const push = (word: string, parts: string[], why: string, score: number) => {
-    if (!word) return;
+    if (!word || hasRunOfThree(word)) return;
     out.push({ word: capitalise(word), parts, why, score });
   };
   for (const name of [a, b]) {
     for (const form of petForms(name)) {
       push(form, [form], `a pet-name form of “${name.toLowerCase()}”`, 2);
-      for (const ending of NICK_ENDINGS) {
-        push(`${name}${ending}`, [name, ending], `“${name.toLowerCase()}” with the ending “${ending}”`, 1.5);
-      }
+    }
+    for (const ending of NICK_ENDINGS) {
+      push(`${name}${ending}`, [name, ending], `“${name.toLowerCase()}” with the ending “${ending}”`, 1.5);
     }
   }
   // "Ben & Jen", "Ben-Jen": the pair written side by side, which is how a
@@ -510,17 +536,14 @@ export function blendCandidates(
     kept = candidates.filter((c) => c.category !== "couple-like" || c.parts[0].length <= 4);
   }
 
+  const finalCandidates = [...kept].sort((a, b) => b.score - a.score).slice(0, limit);
   const layers: Record<BlendCategory, Candidate[]> = {
     "name-like": [],
     "couple-like": [],
     funny: [],
   };
-  for (const candidate of kept) layers[candidate.category].push(candidate);
-  const rank = (list: Candidate[]) => [...list].sort((a, b) => b.score - a.score);
-  layers["name-like"] = rank(layers["name-like"]);
-  layers["couple-like"] = rank(layers["couple-like"]);
-  layers.funny = rank(layers.funny);
-  return { candidates: kept.slice(0, limit), layers };
+  for (const candidate of finalCandidates) layers[candidate.category].push(candidate);
+  return { candidates: finalCandidates, layers };
 }
 
 /** The one blend the tool proposes first: readable, five to eight letters. */
@@ -533,40 +556,47 @@ export function suggestedBlend(blends: Blend[]): Blend | undefined {
   );
 }
 
-/** A rough spoken-out form: "Benjifer" → "ben-JIF-er". Naive but honest —
+/** A rough spoken-out form: "Benjifer" → "ben-JI-fer". Naive but honest —
  * the UI calls it a guide, not a pronunciation. */
 export function pronunciation(word: string): string {
-  const lower = word.toLowerCase();
-  const syllables: string[] = [];
-  let current = "";
-  let seenVowelInSyllable = false;
-  for (let i = 0; i < lower.length; i++) {
-    const ch = lower[i];
-    const next = lower[i + 1] ?? "";
-    current += ch;
-    if (isVowel(ch)) {
-      seenVowelInSyllable = true;
-      if (!isVowel(next) && next && isVowel(lower[i + 2] ?? "")) {
-        // single consonant between vowels starts the next syllable
-      } else if (!isVowel(next) && next !== "" ) {
-        // keep trailing consonant with this syllable
-      }
-    } else if (seenVowelInSyllable && !isVowel(next)) {
-      syllables.push(current);
-      current = "";
-      seenVowelInSyllable = false;
-    } else if (seenVowelInSyllable && isVowel(next)) {
-      syllables.push(current);
-      current = "";
-      seenVowelInSyllable = false;
+  const trimmed = (word || "").trim();
+  if (!trimmed) return "";
+  // Non-Latin scripts (without Latin vowels) or words with punctuation/spaces: return unchanged.
+  if (!/^[\p{L}\p{M}]+$/u.test(trimmed)) return trimmed;
+  const chars = [...trimmed];
+  if (!chars.some(isVowel)) return trimmed;
+  const lower = chars.map((c) => c.toLocaleLowerCase("en"));
+  const groups: Array<[number, number]> = [];
+  let i = 0;
+  while (i < lower.length) {
+    if (isVowel(lower[i])) {
+      const start = i;
+      while (i < lower.length && isVowel(lower[i])) i++;
+      groups.push([start, i - 1]);
+    } else {
+      i++;
     }
   }
-  if (current) syllables.push(current);
-  const parts = syllables.filter(Boolean);
-  if (parts.length <= 1) return lower;
-  const stress = parts.length === 2 ? 1 : 1;
+  const starts = [0];
+  for (let g = 1; g < groups.length; g++) {
+    const gap = groups[g][0] - groups[g - 1][1] - 1;
+    // A single consonant opens the next syllable ("tra-vis"); a cluster splits
+    // before its last consonant ("ben-ni-fer").
+    starts.push(gap === 0 ? groups[g][0] : groups[g][0] - 1);
+  }
+  const parts: string[] = [];
+  for (let s = 0; s < starts.length; s++) {
+    const from = starts[s];
+    const to = s + 1 < starts.length ? starts[s + 1] : lower.length;
+    const part = lower.slice(from, to).join("");
+    if (part) parts.push(part);
+  }
+  if (parts.length <= 1) return lower.join("");
+  // English two-syllable names usually stress the first syllable; longer
+  // blends typically stress the penultimate syllable.
+  const stress = parts.length === 2 ? 0 : parts.length - 2;
   return parts
-    .map((p, i) => (i === stress ? p.toLocaleUpperCase("en") : p))
+    .map((p, idx) => (idx === stress ? p.toLocaleUpperCase("en") : p))
     .join("-");
 }
 
@@ -592,18 +622,22 @@ export function coupleNicknames(rawA: string, rawB: string, style: Nickname["sty
     for (const blend of blendNames([a, b], "couple", 6)) push(blend.word, "portmanteau");
   }
   if (style === "all" || style === "pet-name") {
-    const shortA = a.slice(0, Math.min(3, [...a].length - 1));
-    const shortB = b.slice(0, Math.min(3, [...b].length - 1));
+    const aChars = [...a];
+    const bChars = [...b];
+    const shortA = aChars.length <= 3 ? a : aChars.slice(0, 3).join("");
+    const shortB = bChars.length <= 3 ? b : bChars.slice(0, 3).join("");
     for (const suffix of PET_SUFFIXES.slice(0, 6)) {
       push(capitalise(shortA + suffix), "pet-name");
       push(capitalise(shortB + suffix), "pet-name");
     }
   }
   if (style === "all" || style === "initials") {
-    push(`${a[0]} & ${b[0]}`, "initials");
-    push(`${b[0]} + ${a[0]}`, "initials");
-    push(`${a[0]}${b[0]}`, "initials");
-    push(`${a[0]}&${b[0]}`, "initials");
+    const aInit = [...a][0] ?? "";
+    const bInit = [...b][0] ?? "";
+    push(`${aInit} & ${bInit}`, "initials");
+    push(`${bInit} + ${aInit}`, "initials");
+    push(`${aInit}${bInit}`, "initials");
+    push(`${aInit}&${bInit}`, "initials");
   }
   if (style === "all" || style === "social-handle") {
     const la = a.toLowerCase();
@@ -612,14 +646,14 @@ export function coupleNicknames(rawA: string, rawB: string, style: Nickname["sty
     push(`${la}.${lb}`, "social-handle");
     push(`${la}_${lb}`, "social-handle");
     push(`${la}and${lb}xo`, "social-handle");
-    push(`${la.slice(0, 4)}${lb.slice(0, 4)}hq`, "social-handle");
+    push(`${[...la].slice(0, 4).join("")}${[...lb].slice(0, 4).join("")}hq`, "social-handle");
   }
   if (style === "all" || style === "ship-name") {
     push(`${a} & ${b}`, "ship-name");
     push(`${b} & ${a}`, "ship-name");
     push(`${a}and${b}`, "ship-name");
-    push(`The ${a.slice(0, Math.min(4, [...a].length))}s`, "ship-name");
-    push(`Team ${a.slice(0, 2)}${b.slice(0, 2)}`, "ship-name");
+    push(`The ${[...a].slice(0, Math.min(4, [...a].length)).join("")}s`, "ship-name");
+    push(`Team ${[...a].slice(0, 2).join("")}${[...b].slice(0, 2).join("")}`, "ship-name");
   }
   if (style === "all") {
     // Take an even share per style so no style is crowded out of the list.
@@ -655,11 +689,12 @@ export function weddingHashtags(rawA: string, rawB: string, rawSurname: string, 
   const seen = new Set<string>();
   const out: Hashtag[] = [];
   const push = (tag: string, pattern: string) => {
-    const clean = tag.replace(/[^A-Za-z0-9]/g, "");
+    const clean = tag.replace(/[^\p{L}\p{M}0-9]/gu, "");
     const key = clean.toLowerCase();
     if (!clean || seen.has(key)) return;
     seen.add(key);
-    out.push({ tag: `#${clean[0].toLocaleUpperCase("en")}${clean.slice(1)}`, pattern });
+    const chars = [...clean];
+    out.push({ tag: `#${chars[0].toLocaleUpperCase("en")}${chars.slice(1).join("")}`, pattern });
   };
   const blends = blendNames([a, b], "wedding", 6);
   for (const blend of blends.slice(0, 4)) push(blend.word, "splice");

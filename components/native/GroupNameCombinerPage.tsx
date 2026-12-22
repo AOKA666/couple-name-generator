@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline, Paragraphs } from "./Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -38,7 +39,7 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
         <section className="tool-section tool-section--flush" id="group-blend">
           <div className="section-inner">
             <div className="first-screen">
-              <GroupBlendTool strings={t} />
+              <GroupBlendTool strings={t} toolId="group-blend-tool" />
             </div>
             {route.lastModified ? (
               <p className="last-checked">
@@ -118,8 +119,11 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
               {otherCtas.length > 0 ? (
                 <>
                   {" · "}
-                  {otherCtas.map((cta) => (
-                    <a key={cta.href + cta.label} href={cta.href}>{cta.label}</a>
+                  {otherCtas.map((cta, i) => (
+                    <Fragment key={cta.href + cta.label}>
+                      {i > 0 ? " · " : null}
+                      <a href={cta.href}>{cta.label}</a>
+                    </Fragment>
                   ))}
                 </>
               ) : null}

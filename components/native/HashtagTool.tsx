@@ -6,7 +6,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 
-type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
+type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error" | "error";
 
 /**
  * The tool's own privacy note. It is shown when the page has not already
@@ -28,6 +28,14 @@ export default function HashtagTool({
   const [tags, setTags] = useState<Hashtag[]>([]);
   const [copied, setCopied] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   // The inputs are uncontrolled, so text typed before React hydrates survives
   // in the DOM. Read it into state on mount so the tool becomes ready.
@@ -47,6 +55,7 @@ export default function HashtagTool({
   const ok = verdict?.ok === true;
 
   const run = () => {
+    if (state === "working") return;
     // Read the inputs at click time: a click can arrive in the same task as
     // the input events, before React commits the new state (stale closure).
     const liveA = (document.getElementById("tag-a") as HTMLInputElement | null)?.value ?? a;
@@ -70,19 +79,25 @@ export default function HashtagTool({
     // reports "another". Never sent to the server.
     jobBegin(`${liveA.trim().toLowerCase()}|${liveB.trim().toLowerCase()}|${liveSurname.trim().toLowerCase()}`);
     if (timer.current) clearInterval(timer.current);
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
     }, 80);
-    setTimeout(() => {
-      if (timer.current) clearInterval(timer.current);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      if (timer.current) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
       setProgress(100);
       const made = weddingHashtags(liveA, liveB, liveSurname);
       setTags(made);
-      setState("result");
       if (made.length === 0) {
+        setState("error");
         jobFail("empty_result");
         return;
       }
+      setState("result");
       jobEnd(made.length);
     }, 1050);
   };
@@ -108,12 +123,20 @@ export default function HashtagTool({
   };
 
   const startOver = () => {
+    if (timer.current) {
+      clearInterval(timer.current);
+      timer.current = null;
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     for (const id of ["tag-a", "tag-b", "tag-surname"]) {
       const el = document.getElementById(id) as HTMLInputElement | null;
       if (el) el.value = "";
     }
     setA(""); setB(""); setSurname("");
-    setTags([]); setState("arrival"); setProgress(0);
+    setTags([]); setCopied(""); setState("arrival"); setProgress(0);
   };
 
   const primaryLabel =
@@ -125,18 +148,18 @@ export default function HashtagTool({
         <div className="name-field">
           <label htmlFor="tag-a">{t.hashtagALabel}</label>
           <input id="tag-a" name="name-one" data-tool-input="name-one" type="text" placeholder={t.hashtagALabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
-            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
+            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" || s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
         <div className="name-field">
           <label htmlFor="tag-b">{t.hashtagBLabel}</label>
           <input id="tag-b" name="name-two" data-tool-input="name-two" type="text" placeholder={t.hashtagBLabelPh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
-            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
+            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" || s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
       </div>
       <div className="name-field">
         <label htmlFor="tag-surname">{t.hashtagSurnameLabel}</label>
         <input id="tag-surname" name="surname" data-tool-input="surname" type="text" placeholder={t.hashtagSurnamePh} autoComplete="off" spellCheck={false} maxLength={24} defaultValue={surname}
-          onChange={(e) => { setSurname(e.target.value); jobAction("adjust"); }} />
+          onChange={(e) => { setSurname(e.target.value); setState((s) => (s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }} />
       </div>
       {!ready ? (
         <p className="field-hint">{t.hashtagPrimaryNotReady}</p>
@@ -150,12 +173,16 @@ export default function HashtagTool({
       </button>
       {showPrivacy ? <p className="tool-privacy">{t.privacyLine}</p> : null}
 
-      <div className="progress-wrap" role="progressbar" aria-label={t.hashtagProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-        <div className="progress-fill" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="working-line">
-        {formatMessage(t.hashtagWorkingLine, { a: normalizeName(a) || "…", b: normalizeName(b) || "…" })}
-      </p>
+      {state === "working" && (
+        <>
+          <div className="progress-wrap" role="progressbar" aria-label={t.hashtagProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+            <div className="progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="working-line">
+            {formatMessage(t.hashtagWorkingLine, { a: normalizeName(a) || "…", b: normalizeName(b) || "…" })}
+          </p>
+        </>
+      )}
 
       {tags.length > 0 && (
         <div className="result-arrival" data-tool-output="true">
@@ -168,7 +195,7 @@ export default function HashtagTool({
                   {x.tag}
                 </span>
                 <span className="tag-pattern">{x.pattern}</span>
-                <button type="button" className="copy-button" aria-label={`${t.copyAll}: ${x.tag}`} onClick={() => copyOne(x.tag)}>
+                <button type="button" className="copy-button" aria-label={formatMessage(t.copy, { name: x.tag })} onClick={() => copyOne(x.tag)}>
                   {copied === x.tag ? "✓" : "⧉"}
                 </button>
               </div>
