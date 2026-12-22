@@ -12,8 +12,7 @@ import {
   type ResultStyle,
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { newJobId, postEvent } from "@/lib/funnel";
-import { reportExport } from "@/lib/site-analytics";
+import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 import { attemptId, track } from "@/lib/shipsite-events";
 
 const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
@@ -175,8 +174,10 @@ export default function BlendTool({
     setError("");
     setCopied("");
     setState("working");
-    const job = newJobId();
-    postEvent("tool_start", { lane: "browser", job });
+    // The job key the measurement contract wants: the input, kept in memory
+    // only, so the same pair pressed again reports "retry" and a new pair
+    // reports "another". Never sent to the server.
+    jobBegin(liveFilled.map((v) => v.trim().toLowerCase()).join("|") + `|${useStyle}`);
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
@@ -196,15 +197,16 @@ export default function BlendTool({
         setTotal(0);
         setLayers({ "name-like": [], "couple-like": [], funny: [] });
         setState("ready");
-        postEvent("tool_error", { job, reason: "empty_result" });
+        jobFail("empty_result");
         return;
       }
       setResult(nextLayers, candidates.length);
-      postEvent("result", { count: candidates.length, job });
+      jobEnd(candidates.length);
     }, 900);
   };
 
   const setOne = (i: number, value: string) => {
+    jobAction("adjust");
     setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
     // A name that carries numbers or symbols can never be blended, so the
     // panel says so while the visitor is still in the field. The message
@@ -232,6 +234,7 @@ export default function BlendTool({
   };
 
   const copyOne = async (word: string) => {
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(word);
       setCopied(word);
@@ -243,6 +246,7 @@ export default function BlendTool({
   const copyAll = async () => {
     const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word));
     if (words.length === 0) return;
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(words.join("\n"));
       setCopied("__all__");
@@ -265,7 +269,9 @@ export default function BlendTool({
     a.download = "couple-names.txt";
     a.click();
     URL.revokeObjectURL(url);
-    reportExport("txt");
+    // export itself is the kit's (the pressed control carries
+    // data-shipsite-export); the job only says what the visitor did next.
+    jobAction("download");
   };
 
   /** A shareable picture of the answer, drawn in the browser from the real
@@ -312,7 +318,7 @@ export default function BlendTool({
     link.download = "our-name.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
-    reportExport("png");
+    jobAction("download");
   };
 
   const startOver = () => {
@@ -427,7 +433,7 @@ export default function BlendTool({
             className="select"
             data-tool-input="style"
             value={style}
-            onChange={(e) => setStyle(e.target.value as ResultStyle)}
+            onChange={(e) => { setStyle(e.target.value as ResultStyle); jobAction("adjust"); }}
           >
             {RESULT_STYLE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>{opt.label}</option>

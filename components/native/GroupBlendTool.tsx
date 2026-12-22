@@ -12,8 +12,7 @@ import {
   type ResultStyle,
 } from "@/lib/naming";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { newJobId, postEvent } from "@/lib/funnel";
-import { reportExport } from "@/lib/site-analytics";
+import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 import { attemptId, track } from "@/lib/shipsite-events";
 
 const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
@@ -113,8 +112,10 @@ export default function GroupBlendTool({
     setError("");
     setCopied("");
     setState("working");
-    const job = newJobId();
-    postEvent("tool_start", { lane: "browser", job });
+    // The job key the measurement contract wants: the input, kept in memory
+    // only, so the same names pressed again report "retry" and other names
+    // report "another". Never sent to the server.
+    jobBegin(liveFilled.map((v) => v.trim().toLowerCase()).join("|") + `|${style}`);
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
     timer.current = setInterval(() => {
@@ -133,13 +134,13 @@ export default function GroupBlendTool({
         setTotal(0);
         setLayers({ "name-like": [], "couple-like": [], funny: [] });
         setState("error");
-        postEvent("tool_error", { job, reason: "empty_result" });
+        jobFail("empty_result");
         return;
       }
       setLayers(nextLayers);
       setTotal(candidates.length);
       setState("result");
-      postEvent("result", { count: candidates.length, job });
+      jobEnd(candidates.length);
     }, 900);
   };
 
@@ -156,12 +157,14 @@ export default function GroupBlendTool({
   }, [total]);
 
   const setOne = (i: number, value: string) => {
+    jobAction("adjust");
     setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
     setState((s) => (s === "arrival" || s === "result" || s === "error" ? "ready" : s));
   };
 
   const addName = () => {
     if (names.length >= maxNames) return;
+    jobAction("adjust");
     const next = [...names, ""];
     applyNames(next);
     setState("ready");
@@ -171,12 +174,14 @@ export default function GroupBlendTool({
 
   const removeName = (i: number) => {
     if (names.length <= 2) return;
+    jobAction("adjust");
     const next = names.filter((_, k) => k !== i);
     applyNames(next);
     setState("ready");
   };
 
   const copyOne = async (word: string) => {
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(word);
       setCopied(word);
@@ -188,6 +193,7 @@ export default function GroupBlendTool({
   const copyAll = async () => {
     const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word));
     if (words.length === 0) return;
+    jobAction("download");
     try {
       await navigator.clipboard.writeText(words.join("\n"));
       setCopied("__all__");
@@ -210,7 +216,9 @@ export default function GroupBlendTool({
     a.download = "group-names.txt";
     a.click();
     URL.revokeObjectURL(url);
-    reportExport("txt");
+    // export itself is the kit's (the pressed control carries
+    // data-shipsite-export); the job only says what the visitor did next.
+    jobAction("download");
   };
 
   const startOver = () => {

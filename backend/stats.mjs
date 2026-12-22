@@ -3,12 +3,13 @@
  *
  * The owner's rule: never fabricate a number a visitor can check. The count
  * here is read straight out of the site's own events table — the real
- * "result" events the tools post to /api/_site/events when a visitor
- * produces a result — so the number on the pricing page is the number the
+ * task_complete events the measurement kit posts to /api/_site/events when a
+ * visitor's tool run renders its result — so the number on the pricing page
+ * is the number the
  * site's own database holds, not a claim.
  */
 
-const RESULT_EVENT = "result";
+const RESULT_EVENT = "task_complete";
 const WINDOW_DAYS = 7;
 
 /**
