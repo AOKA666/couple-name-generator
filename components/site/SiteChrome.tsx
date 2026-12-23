@@ -22,13 +22,13 @@ function isActive(href: string, pathname: string): boolean {
   return here === clean || here.startsWith(`${clean}/`);
 }
 
-type NavGroup = { label: string; items: { label: string; href: string }[] };
+type NavGroupEntry = NonNullable<SiteConfig["navGroups"]>[number];
 
 function NavGroupDropdown({
   group,
   pathname,
 }: {
-  group: NavGroup;
+  group: NavGroupEntry;
   pathname: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -159,7 +159,7 @@ function PhoneMenu({
   pathname,
 }: {
   nav: { label: string; href: string }[];
-  navGroups: NavGroup[];
+  navGroups: NavGroupEntry[];
   brandName: string;
   pathname: string;
 }) {

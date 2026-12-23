@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-22 · 以 owner 在 GitHub main（AOKA666/couple-name-generator）上的外部修改为代码基线；平台侧改动前先比对 main，不得用平台旧版本覆盖 owner 的外部修改。 — owner's words: "我在外部对代码做了修改，你给我以修改后的为准" — why: owner 2026-12-23 明确要求以外部修改后的代码为准 [seen 2×] (from dijiang:turn_c2256732053f4cb18acd)
 
 ## Never do
 _(none yet)_
@@ -37,7 +37,6 @@ _(none yet)_
 - 2026-12-08 · QA keeps finding: commerce:site-payment-unwired:pro-annual:/pricing/ — the pricing page sells the "pro-annual" plan but has no checkout link for it: give that plan's call to action <a href="/api/pay/checkout?plan=pro-ann — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_ddf57eb5-ba0-infra-qa)
 - 2026-12-08 · QA keeps finding: site-outcome:checkout-plan-limits: GET /api/pay/plan gives a signed-out visitor limits null: it answers every caller with the limits of their own plan (the free one too), from the same numbers the Worke — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_ddf57eb5-ba0-infra-qa)
 - 2026-12-08 · QA keeps finding: route-1:no unlimited claims — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a0dbe01c-235-infra-qa)
-- 2026-12-08 · QA keeps finding: site-outcome:payment-webhook-unsigned: POST /api/pay/webhook accepted (200) a order.completed event in waffo's webhook shape whose signature is not the provider's: anyone could grant themselves a paid p — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a0dbe01c-235-infra-qa)
 
 ## Lessons
 - 2026-12-22 · Home page content tables: section.table.rows must be objects with a "cells" array ({cells:[...]}) — plain string arrays pass JSON.parse but crash the build at HomePage.tsx row.cells.map. — why: Turn-3 build failed with "Cannot read properties of undefined (reading 'map')" at HomePage.tsx:125 until the worked-example rows were reshaped; npm run build after the fix succeeded. (from run_ec2a5194-ec5)

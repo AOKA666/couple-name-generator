@@ -23,7 +23,7 @@ export default function NameCombinerPage({ route, content, config }: NativeRoute
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as Section[];
   const handoff = (content as { handoff?: Section }).handoff;
-  const updated = (content as { updated?: string }).updated;
+  const updated = (content as { updated?: string }).updated ?? route.lastModified;
   return (
     <>
       <SiteHeader config={config} />
