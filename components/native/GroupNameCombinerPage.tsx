@@ -34,6 +34,7 @@ export default function GroupNameCombinerPage({ route, content, config }: Native
         <section className="tool-head tool-head--tight">
           <div className="section-inner">
             <h1>{content.h1 ?? content.title}</h1>
+            {content.heroHint ? <p className="tool-hint"><Inline text={content.heroHint} /></p> : null}
           </div>
         </section>
         <section className="tool-section tool-section--flush" id="group-blend">
