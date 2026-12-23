@@ -5,6 +5,9 @@ import type { NativeRouteProps } from "@/components/native/registry";
 
 type Section = {
   id: string;
+  /** Extra anchor targets rendered inside the section, so links like
+   * /privacy/#paid-runs can land on the section that answers them. */
+  anchors?: string[];
   title?: string;
   body?: string;
   items?: { title: string; body: string }[];
@@ -30,6 +33,9 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
         <div className="section-inner reading-col">
           {sections.map((section) => (
             <section className="tool-section" key={section.id} id={section.id}>
+              {section.anchors?.map((anchor) => (
+                <span key={anchor} id={anchor} />
+              ))}
               <h2>{section.title}</h2>
               {section.body ? <div className="prose"><Paragraphs text={section.body} /></div> : null}
               {section.items ? (

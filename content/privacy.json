@@ -73,7 +73,8 @@
     {
       "id": "free-only",
       "title": "Free tools, no payments",
-      "body": "Couple Name Generator is free to use. We do not sell paid plans or subscriptions, never process payment cards, and never store uploaded files. See our [pricing page](/pricing/) and [refund policy](/refunds/) for details."
+      "body": "Couple Name Generator is free to use. We do not sell paid plans or subscriptions, never process payment cards, and never store uploaded files. See our [pricing page](/pricing/) and [refund policy](/refunds/) for details.",
+      "anchors": ["paid-runs", "your-files"]
     }
   ],
   "schema": {
