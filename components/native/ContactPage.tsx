@@ -24,6 +24,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <div className="section-inner tool-stage-solo">
             <h1>{content.h1 ?? content.title}</h1>
             <p className="lede">{content.heroText ?? content.description}</p>
+            {route.lastModified && (
+              <p className="last-checked">
+                {t.lastUpdated} <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            )}
           </div>
         </section>
         <section className="tool-stage" id="contact">
