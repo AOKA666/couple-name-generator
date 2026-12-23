@@ -21,7 +21,7 @@ const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
  *  samples, and the one the page's own worked-example aside shows. */
 const DEFAULT_NAMES = ["Ben", "Jennifer"];
 
-type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
+type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error" | "error";
 
 /** The signature mark: three madder dashes where two names were stitched. */
 function SeamMark() {
@@ -36,14 +36,18 @@ function SeamMark() {
 
 /** A blended word, drawn with the seam where the two names meet. */
 function SeamedWord({ candidate }: { candidate: Candidate }) {
-  const [pre, suf] = candidate.parts;
-  return (
-    <span className="word">
-      {pre}
-      <SeamMark />
-      {suf}
-    </span>
-  );
+  const [pre, ...rest] = candidate.parts;
+  const suf = rest.join("");
+  if (candidate.parts.length >= 2 && suf) {
+    return (
+      <span className="word">
+        {pre}
+        <SeamMark />
+        {suf}
+      </span>
+    );
+  }
+  return <span className="word">{candidate.word}</span>;
 }
 
 export default function BlendTool({
@@ -74,12 +78,22 @@ export default function BlendTool({
     funny: [],
   });
   const [total, setTotal] = useState(0);
+  const [runSeq, setRunSeq] = useState(0);
+  const [expandedLayers, setExpandedLayers] = useState<Partial<Record<BlendCategory, boolean>>>({});
   const [copied, setCopied] = useState("");
   const [error, setError] = useState("");
   const [optionsOpen, setOptionsOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pressCount = useRef(0);
   const resultCount = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   // The inputs are uncontrolled so text typed before React hydrates survives in
   // the DOM. Read it into state on mount so the tool becomes ready.
@@ -113,6 +127,8 @@ export default function BlendTool({
   const setResult = (next: Record<BlendCategory, Candidate[]>, count: number) => {
     setLayers(next);
     setTotal(count);
+    setExpandedLayers({});
+    setRunSeq((s) => s + 1);
     setState("result");
   };
 
@@ -120,7 +136,7 @@ export default function BlendTool({
   // is computed. Each rendering is its own event (a counter in the attempt id
   // keeps the analytics client's repeat window from swallowing a re-render).
   useEffect(() => {
-    if (total === 0) return;
+    if (runSeq === 0 || total === 0) return;
     resultCount.current += 1;
     track("tool_result", {
       tool: "blend_names",
@@ -129,9 +145,10 @@ export default function BlendTool({
       style,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [total]);
+  }, [runSeq]);
 
   const run = (liveNames?: string[], liveStyle?: ResultStyle) => {
+    if (state === "working") return;
     pressCount.current += 1;
     // Read the inputs at click time: a click can arrive in the same task as the
     // input events, before React commits the new state (stale closure).
@@ -180,6 +197,7 @@ export default function BlendTool({
     jobBegin(liveFilled.map((v) => v.trim().toLowerCase()).join("|") + `|${useStyle}`);
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timer.current = setInterval(() => {
       setProgress((p) => {
         if (p >= 92) return p;
@@ -188,15 +206,19 @@ export default function BlendTool({
     }, 90);
     const a = normalizeName(liveFilled[0]);
     const b = normalizeName(liveFilled[1]);
-    setTimeout(() => {
-      if (timer.current) clearInterval(timer.current);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      if (timer.current) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
       setProgress(100);
       const { candidates, layers: nextLayers } = blendCandidates([a, b, ...liveFilled.slice(2)], useStyle);
       if (candidates.length === 0) {
         setError(t.emptyResult);
         setTotal(0);
         setLayers({ "name-like": [], "couple-like": [], funny: [] });
-        setState("ready");
+        setState("error");
         jobFail("empty_result");
         return;
       }
@@ -207,19 +229,24 @@ export default function BlendTool({
 
   const setOne = (i: number, value: string) => {
     jobAction("adjust");
-    setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
+    const nextNames = names.map(
+      (n, k) => (k === i ? value : (document.getElementById(`blend-name-${k}`) as HTMLInputElement | null)?.value ?? n),
+    );
+    setNames(nextNames);
     // A name that carries numbers or symbols can never be blended, so the
-    // panel says so while the visitor is still in the field. The message
-    // goes away with the edit that caused it, so a visitor who fixes the
-    // name sees the error clear rather than a stale complaint.
-    const typed = value.trim();
-    if (typed && /[^\p{L}\p{M}]/u.test(typed)) {
+    // panel says so while the visitor is still in the field. Keep the error
+    // until no non-empty input contains invalid characters.
+    const hasInvalid = nextNames.some((n) => {
+      const trimmed = n.trim();
+      return trimmed.length > 0 && /[^\p{L}\p{M}]/u.test(trimmed);
+    });
+    if (hasInvalid) {
       setError(t.fieldErrorLetters);
       setState("validation_error");
       return;
     }
     setError("");
-    setState((s) => (s === "arrival" || s === "result" || s === "validation_error" ? "ready" : s));
+    setState((s) => (s === "arrival" || s === "result" || s === "validation_error" || s === "error" ? "ready" : s));
   };
 
   const useExample = () => {
@@ -268,7 +295,7 @@ export default function BlendTool({
     a.href = url;
     a.download = "couple-names.txt";
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     // export itself is the kit's (the pressed control carries
     // data-shipsite-export); the job only says what the visitor did next.
     jobAction("download");
@@ -277,13 +304,13 @@ export default function BlendTool({
   /** A shareable picture of the answer, drawn in the browser from the real
    * result: the seam between the two names, in the site's own colours. */
   const saveCard = () => {
-    const words = LAYER_ORDER.flatMap((key) => layers[key].map((c) => c.word)).slice(0, 12);
-    if (words.length === 0) return;
+    const items = LAYER_ORDER.flatMap((key) => layers[key]).slice(0, 12);
+    if (items.length === 0) return;
     const canvas = document.createElement("canvas");
     const scale = 2;
     const W = 1000;
     const lineH = 92;
-    const H = 260 + words.length * lineH;
+    const H = 260 + items.length * lineH;
     canvas.width = W * scale;
     canvas.height = H * scale;
     const ctx = canvas.getContext("2d");
@@ -300,15 +327,17 @@ export default function BlendTool({
     ctx.font = "400 26px 'Hanken Grotesk', system-ui, sans-serif";
     ctx.fillText(names.map((n) => normalizeName(n)).filter(Boolean).join(" + "), 64, 146);
     ctx.font = "600 44px Fraunces, Georgia, serif";
-    words.forEach((word, i) => {
+    items.forEach((candidate, i) => {
       const y = 240 + i * lineH;
       ctx.fillStyle = "#1E2A2E";
-      ctx.fillText(word, 64, y);
-      // the seam: three madder dashes at the join
-      const w = ctx.measureText(word).width;
-      ctx.fillStyle = "#A6253F";
-      for (let d = 0; d < 3; d++) {
-        ctx.fillRect(64 + w * 0.5 - 16 + d * 12, y - 20, 7, 26);
+      ctx.fillText(candidate.word, 64, y);
+      // the seam: three madder dashes at the real splice join
+      if (candidate.parts.length >= 2 && candidate.parts[1]) {
+        const seamX = 64 + ctx.measureText(candidate.parts[0]).width;
+        ctx.fillStyle = "#A6253F";
+        for (let d = 0; d < 3; d++) {
+          ctx.fillRect(seamX - 16 + d * 12, y - 20, 7, 26);
+        }
       }
     });
     ctx.fillStyle = "#3A5A72";
@@ -322,9 +351,19 @@ export default function BlendTool({
   };
 
   const startOver = () => {
+    if (timer.current) {
+      clearInterval(timer.current);
+      timer.current = null;
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     applyNames(["", ""]);
     setTotal(0);
     setLayers({ "name-like": [], "couple-like": [], funny: [] });
+    setExpandedLayers({});
+    setCopied("");
     setState("arrival");
     setProgress(0);
     setError("");
@@ -470,11 +509,13 @@ export default function BlendTool({
             {LAYER_ORDER.map((key) => {
               const rows = layers[key];
               if (rows.length === 0) return null;
+              const isExpanded = Boolean(expandedLayers[key]);
+              const visibleRows = isExpanded ? rows : rows.slice(0, 8);
               return (
                 <section className="layer" key={key} aria-labelledby={`layer-${key}`}>
                   <h3 className="layer-title" id={`layer-${key}`}>{t[`layer_${key.replace("-", "_")}` as "layer_name_like"]}</h3>
                   <ul className="layer-list">
-                    {rows.slice(0, 8).map((c) => (
+                    {visibleRows.map((c) => (
                       <li className="layer-row" key={c.word}>
                         <SeamedWord candidate={c} />
                         <span className="layer-splice">{c.splice}</span>
@@ -490,6 +531,16 @@ export default function BlendTool({
                       </li>
                     ))}
                   </ul>
+                  {rows.length > 8 && (
+                    <button
+                      type="button"
+                      className="layer-more"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
+                    >
+                      {isExpanded ? "Show fewer" : `Show all (${rows.length})`}
+                    </button>
+                  )}
                 </section>
               );
             })}

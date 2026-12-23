@@ -219,7 +219,7 @@ async function contact(request, env, url) {
       .bind(
         contactMessageId(),
         clean(url?.pathname ?? "/contact", 300) || "/contact",
-        JSON.stringify({ name: clean(body?.name, 120) || null, email, message }),
+        JSON.stringify({ name: clean(body?.name, 120) || null, email, topic: topic || null, message }),
         env.SHIPSITE_ENVIRONMENT === "preview" ? "preview" : "production",
       )
       .run();

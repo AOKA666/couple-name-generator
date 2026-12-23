@@ -6,8 +6,8 @@ import { jobAction, jobBegin, jobEnd, jobFail } from "@/lib/tool-job";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import ResultOfferCard from "@/components/native/ResultOfferCard";
 
-type Style = Nickname["style"];
-type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error";
+type Style = Nickname["style"] | "all";
+type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error" | "error";
 const STYLES = ["all", "portmanteau", "pet-name", "social-handle", "ship-name"] as const;
 
 const STYLE_LABEL = {
@@ -42,6 +42,14 @@ export default function NicknameTool({
   const [names, setNames] = useState<Nickname[]>([]);
   const [copied, setCopied] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   // The inputs are uncontrolled, so text typed before React hydrates survives
   // in the DOM. Read it into state on mount so the tool becomes ready.
@@ -61,6 +69,7 @@ export default function NicknameTool({
   const ok = verdict?.ok === true;
 
   const run = () => {
+    if (state === "working") return;
     // Read the inputs at click time: a click can arrive in the same task as
     // the input events, before React commits the new state (stale closure).
     const liveA = (document.getElementById("nick-a") as HTMLInputElement | null)?.value ?? a;
@@ -83,19 +92,25 @@ export default function NicknameTool({
     // reports "another". Never sent to the server.
     jobBegin(`${liveA.trim().toLowerCase()}|${liveB.trim().toLowerCase()}|${style}`);
     if (timer.current) clearInterval(timer.current);
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timer.current = setInterval(() => {
       setProgress((p) => (p >= 92 ? p : p + Math.max(3, Math.round((100 - p) * 0.2))));
     }, 80);
-    setTimeout(() => {
-      if (timer.current) clearInterval(timer.current);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      if (timer.current) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
       setProgress(100);
       const made = coupleNicknames(liveA, liveB, style);
       setNames(made);
-      setState("result");
       if (made.length === 0) {
+        setState("error");
         jobFail("empty_result");
         return;
       }
+      setState("result");
       jobEnd(made.length);
     }, 1000);
   };
@@ -111,11 +126,19 @@ export default function NicknameTool({
   };
 
   const startOver = () => {
+    if (timer.current) {
+      clearInterval(timer.current);
+      timer.current = null;
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     for (const id of ["nick-a", "nick-b"]) {
       const el = document.getElementById(id) as HTMLInputElement | null;
       if (el) el.value = "";
     }
-    setA(""); setB(""); setNames([]); setState("arrival"); setProgress(0);
+    setA(""); setB(""); setNames([]); setCopied(""); setState("arrival"); setProgress(0);
   };
 
   const primaryLabel =
@@ -127,12 +150,12 @@ export default function NicknameTool({
         <div className="name-field">
           <label htmlFor="nick-a">{t.nicknameALabel}</label>
           <input id="nick-a" name="name-one" data-tool-input="name-one" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={a}
-            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
+            onChange={(e) => { setA(e.target.value); setState((s) => (s === "arrival" || s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
         <div className="name-field">
           <label htmlFor="nick-b">{t.nicknameBLabel}</label>
           <input id="nick-b" name="name-two" data-tool-input="name-two" type="text" autoComplete="off" spellCheck={false} maxLength={24} defaultValue={b}
-            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" ? "ready" : s)); jobAction("adjust"); }} />
+            onChange={(e) => { setB(e.target.value); setState((s) => (s === "arrival" || s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }} />
         </div>
       </div>
       {!ready ? (
@@ -143,7 +166,7 @@ export default function NicknameTool({
       <div className="style-picker">
         <label className="select-label" htmlFor="nick-style">{t.nicknameStylesLabel}</label>
         <select id="nick-style" name="style" data-tool-input="style" className="style-select"
-          value={style} onChange={(e) => { setStyle(e.target.value as Style); jobAction("adjust"); }}>
+          value={style} onChange={(e) => { setStyle(e.target.value as Style); setState((s) => (s === "validation_error" || s === "result" || s === "error" ? "ready" : s)); jobAction("adjust"); }}>
           {STYLES.map((s) => (
             <option key={s} value={s}>{t[STYLE_LABEL[s]]}</option>
           ))}
@@ -156,12 +179,16 @@ export default function NicknameTool({
       </button>
       {showPrivacy ? <p className="tool-privacy">{t.privacyLine}</p> : null}
 
-      <div className="progress-wrap" role="progressbar" aria-label={t.nicknameProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-        <div className="progress-fill" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="working-line">
-        {formatMessage(t.nicknameWorkingLine, { a: normalizeName(a) || "…", b: normalizeName(b) || "…" })}
-      </p>
+      {state === "working" && (
+        <>
+          <div className="progress-wrap" role="progressbar" aria-label={t.nicknameProgressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+            <div className="progress-fill" style={{ width: `${progress}%` }} />
+          </div>
+          <p className="working-line">
+            {formatMessage(t.nicknameWorkingLine, { a: normalizeName(a) || "…", b: normalizeName(b) || "…" })}
+          </p>
+        </>
+      )}
 
       {names.length > 0 && (
         <div className="result-arrival" data-tool-output="true">

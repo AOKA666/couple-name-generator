@@ -17,6 +17,25 @@ import { attemptId, track } from "@/lib/shipsite-events";
 
 const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
 
+function SeamedWord({ candidate }: { candidate: Candidate }) {
+  const [pre, ...rest] = candidate.parts;
+  const suf = rest.join("");
+  if (candidate.parts.length >= 2 && suf) {
+    return (
+      <span className="word seam-word">
+        {pre}
+        <span className="seam" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        {suf}
+      </span>
+    );
+  }
+  return <span className="word seam-word">{candidate.word}</span>;
+}
+
 /** The group variant of the blend tool: the same engine, but the visitor
  *  brings three to five names instead of two. The extra names are optional
  *  and optional-looking — the first two are the pair the tool blends, the
@@ -44,12 +63,31 @@ export default function GroupBlendTool({
     funny: [],
   });
   const [total, setTotal] = useState(0);
+  const [runSeq, setRunSeq] = useState(0);
+  const [expandedLayers, setExpandedLayers] = useState<Partial<Record<BlendCategory, boolean>>>({});
   const [copied, setCopied] = useState("");
   const [error, setError] = useState("");
   const [optionsOpen, setOptionsOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingFocusIndexRef = useRef<number | null>(null);
   const pressCount = useRef(0);
   const resultCount = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (pendingFocusIndexRef.current === null) return;
+    const idx = pendingFocusIndexRef.current;
+    pendingFocusIndexRef.current = null;
+    const el = document.getElementById(`group-name-${idx}`) as HTMLInputElement | null;
+    el?.focus();
+  }, [names.length]);
 
   useEffect(() => {
     const vals = names.map(
@@ -79,6 +117,7 @@ export default function GroupBlendTool({
   }, [filled, ready]);
 
   const run = () => {
+    if (state === "working") return;
     pressCount.current += 1;
     const vals = names.map(
       (_, i) => (document.getElementById(`group-name-${i}`) as HTMLInputElement | null)?.value ?? names[i],
@@ -118,6 +157,7 @@ export default function GroupBlendTool({
     jobBegin(liveFilled.map((v) => v.trim().toLowerCase()).join("|") + `|${style}`);
     setProgress(8);
     if (timer.current) clearInterval(timer.current);
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timer.current = setInterval(() => {
       setProgress((p) => {
         if (p >= 92) return p;
@@ -125,8 +165,12 @@ export default function GroupBlendTool({
       });
     }, 90);
     const normalized = liveFilled.map(normalizeName);
-    setTimeout(() => {
-      if (timer.current) clearInterval(timer.current);
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
+      if (timer.current) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
       setProgress(100);
       const { candidates, layers: nextLayers } = blendCandidates(normalized, style);
       if (candidates.length === 0) {
@@ -139,13 +183,15 @@ export default function GroupBlendTool({
       }
       setLayers(nextLayers);
       setTotal(candidates.length);
+      setExpandedLayers({});
+      setRunSeq((s) => s + 1);
       setState("result");
       jobEnd(candidates.length);
     }, 900);
   };
 
   useEffect(() => {
-    if (total === 0) return;
+    if (runSeq === 0 || total === 0) return;
     resultCount.current += 1;
     track("tool_result", {
       tool: "group_blend_names",
@@ -154,11 +200,24 @@ export default function GroupBlendTool({
       style,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [total]);
+  }, [runSeq]);
 
   const setOne = (i: number, value: string) => {
     jobAction("adjust");
-    setNames((prev) => prev.map((n, k) => (k === i ? value : n)));
+    const nextNames = names.map(
+      (n, k) => (k === i ? value : (document.getElementById(`group-name-${k}`) as HTMLInputElement | null)?.value ?? n),
+    );
+    setNames(nextNames);
+    const hasInvalid = nextNames.some((n) => {
+      const trimmed = n.trim();
+      return trimmed.length > 0 && /[^\p{L}\p{M}]/u.test(trimmed);
+    });
+    if (hasInvalid) {
+      setError(t.fieldErrorLetters);
+      setState("error");
+      return;
+    }
+    setError("");
     setState((s) => (s === "arrival" || s === "result" || s === "error" ? "ready" : s));
   };
 
@@ -166,10 +225,9 @@ export default function GroupBlendTool({
     if (names.length >= maxNames) return;
     jobAction("adjust");
     const next = [...names, ""];
+    pendingFocusIndexRef.current = next.length - 1;
     applyNames(next);
     setState("ready");
-    const el = document.getElementById(`group-name-${next.length - 1}`) as HTMLInputElement | null;
-    el?.focus();
   };
 
   const removeName = (i: number) => {
@@ -215,16 +273,26 @@ export default function GroupBlendTool({
     a.href = url;
     a.download = "group-names.txt";
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     // export itself is the kit's (the pressed control carries
     // data-shipsite-export); the job only says what the visitor did next.
     jobAction("download");
   };
 
   const startOver = () => {
+    if (timer.current) {
+      clearInterval(timer.current);
+      timer.current = null;
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
     applyNames(names.map(() => ""));
     setTotal(0);
     setLayers({ "name-like": [], "couple-like": [], funny: [] });
+    setExpandedLayers({});
+    setCopied("");
     setState("arrival");
     setProgress(0);
     setError("");
@@ -294,13 +362,13 @@ export default function GroupBlendTool({
         return (
           <div className="name-field name-field--extra" key={i}>
             <label htmlFor={`group-name-${i}`}>
-              {t.groupFieldLabel.replace("{n}", String(i - 1))}
+              {t.groupFieldLabel.replace("{n}", String(i + 1))}
             </label>
             <div className="name-field-row">
               <input
                 id={`group-name-${i}`}
-                name={`name-more-${i - 1}`}
-                data-tool-input={`name-more-${i - 1}`}
+                name={`name-more-${i + 1}`}
+                data-tool-input={`name-more-${i + 1}`}
                 type="text"
                 placeholder={t.fieldMorePlaceholder}
                 autoComplete="off"
@@ -315,7 +383,7 @@ export default function GroupBlendTool({
               <button
                 type="button"
                 className="remove-name"
-                aria-label={t.groupRemoveName.replace("{n}", String(i - 1))}
+                aria-label={t.groupRemoveName.replace("{n}", String(i + 1))}
                 onClick={() => removeName(i)}
               >
                 ×
@@ -408,19 +476,17 @@ export default function GroupBlendTool({
             {LAYER_ORDER.map((key) => {
               const rows = layers[key];
               if (rows.length === 0) return null;
+              const isExpanded = Boolean(expandedLayers[key]);
+              const visibleRows = isExpanded ? rows : rows.slice(0, 8);
               return (
                 <section className="layer" key={key} aria-labelledby={`group-layer-${key}`}>
                   <h3 className="layer-title" id={`group-layer-${key}`}>
                     {t[`layer_${key.replace("-", "_")}` as "layer_name_like"]}
                   </h3>
                   <ul className="layer-list">
-                    {rows.slice(0, 8).map((c) => (
+                    {visibleRows.map((c) => (
                       <li className="layer-row" key={c.word}>
-                        <span className="seam-word">
-                          {c.word.slice(0, Math.max(2, Math.round(c.word.length * 0.5)))}
-                          <span className="seam" aria-hidden="true" />
-                          {c.word.slice(Math.max(2, Math.round(c.word.length * 0.5)))}
-                        </span>
+                        <SeamedWord candidate={c} />
                         <span className="layer-splice">{c.splice}</span>
                         <span className="layer-said">{pronunciation(c.word)}</span>
                         <button
@@ -434,6 +500,16 @@ export default function GroupBlendTool({
                       </li>
                     ))}
                   </ul>
+                  {rows.length > 8 && (
+                    <button
+                      type="button"
+                      className="layer-more"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedLayers((prev) => ({ ...prev, [key]: !prev[key] }))}
+                    >
+                      {isExpanded ? "Show fewer" : `Show all (${rows.length})`}
+                    </button>
+                  )}
                 </section>
               );
             })}

@@ -90,7 +90,7 @@ async function waffoFetch(env, path, body) {
   // Canonical string per @waffo/pancake-ts signRequest: method \n path \n timestamp \n sha256(body).base64
   const bodyHash = createHash("sha256").update(bodyText).digest("base64");
   const canonical = `POST\n${path}\n${timestamp}\n${bodyHash}`;
-  const signature = createSign("RSA-SHA256").update(canonical).sign(payment.privateKey, "base64");
+  const signature = createSign("RSA-SHA256").update(canonical).sign(normalizePem(payment.privateKey), "base64");
   const response = await fetch(`https://api.waffo.ai${path}`, {
     method: "POST",
     headers: {
@@ -121,11 +121,15 @@ export function payStatus(env) {
   });
 }
 
+function publicSalesEnabled(env) {
+  return env.SHIPSITE_PUBLIC_SALES === "true";
+}
+
 export async function payPlans(request, env) {
   const account = await readSession(request, env);
   const planId = PLAN_LIMITS[account?.plan ?? ""] ? String(account?.plan) : "free";
   return json(env, {
-    sales: "live",
+    sales: publicSalesEnabled(env) ? "live" : "closed",
     mode: paymentEnv(env).mode,
     keysBound: payKeysBound(env),
     plans: TIERS.map((tier) => ({
@@ -178,25 +182,35 @@ async function ensureBillingTables(env) {
 }
 
 // One atomic, idempotent grant: the entitlement row, the account's plan and
-// the purchase record, keyed by the buyer and the tier. The webhook and the
-// buyer's own return from checkout both call this, so whichever arrives
-// first grants the plan and the other one is a no-op.
+// the purchase record, keyed by the buyer and the tier. Only the
+// signature-verified payWebhook calls this.
 async function grantTier(env, { email, tierId, amountUsd, orderId, source }) {
   if (!email || !tierId) return false;
   await ensureBillingTables(env);
   const now = new Date().toISOString();
   const environment = env.SHIPSITE_ENVIRONMENT ?? "production";
-  await env.DB.prepare(
-    `INSERT INTO entitlements (email, tier_id, active, order_id, environment, updated_at)
-     VALUES (?, ?, 1, ?, ?, ?)
-     ON CONFLICT(email) DO UPDATE SET
-       tier_id = excluded.tier_id,
-       active = 1,
-       order_id = COALESCE(excluded.order_id, entitlements.order_id),
-       environment = excluded.environment,
-       updated_at = excluded.updated_at`,
-  ).bind(email, tierId, orderId || null, environment, now).run();
-  await syncAccountPlan(env, email, tierId);
+  const isPack = tierId.startsWith("pack-");
+  let shouldUpdateEntitlement = !isPack;
+  if (isPack) {
+    const current = await env.DB.prepare(
+      "SELECT tier_id, active FROM entitlements WHERE email = ?",
+    ).bind(email).first();
+    const hasActiveRecurring = current && Number(current.active) === 1 && !String(current.tier_id ?? "").startsWith("pack-");
+    shouldUpdateEntitlement = !hasActiveRecurring;
+  }
+  if (shouldUpdateEntitlement) {
+    await env.DB.prepare(
+      `INSERT INTO entitlements (email, tier_id, active, order_id, environment, updated_at)
+       VALUES (?, ?, 1, ?, ?, ?)
+       ON CONFLICT(email) DO UPDATE SET
+         tier_id = excluded.tier_id,
+         active = 1,
+         order_id = COALESCE(excluded.order_id, entitlements.order_id),
+         environment = excluded.environment,
+         updated_at = excluded.updated_at`,
+    ).bind(email, tierId, orderId || null, environment, now).run();
+    await syncAccountPlan(env, email, tierId);
+  }
   const recorded = await env.DB.prepare(
     "SELECT 1 AS one FROM purchases WHERE id = ?",
   ).bind(orderId || `${email}:${tierId}`).first();
@@ -244,6 +258,7 @@ function refererPath(request) {
 }
 
 export async function payCheckout(request, env, url) {
+  if (!publicSalesEnabled(env)) return page("/pricing/?checkout=unavailable", 302);
   const tierId = url.searchParams.get("plan") ?? "";
   const tier = TIERS.find((candidate) => candidate.id === tierId);
   if (!tier) return page("/pricing/?checkout=unknown-plan", 302);
@@ -290,24 +305,12 @@ export async function payCheckout(request, env, url) {
 
 export async function payReturn(request, env, url) {
   const tier = url.searchParams.get("plan") ?? "";
-  // The buyer comes back from the provider's page. The plan is granted here
-  // from the order the checkout created, so the paid access is shown at once
-  // instead of waiting for the provider's webhook to arrive.
-  const session = await readSession(request, env);
-  if (session?.email && tier && TIERS.some((candidate) => candidate.id === tier)) {
-    const orderId = url.searchParams.get("order") ?? null;
-    try {
-      await grantTier(env, { email: String(session.email).toLowerCase(), tierId: tier, amountUsd: null, orderId, source: "return" });
-    } catch (error) {
-      console.error(`return-grant-failed: ${error?.message ?? error}`);
-    }
-  }
-  // The page the buyer pressed buy on is kept, so the return lands back
-  // there and the paid access is shown where the visitor decided to buy.
+  // Payment grants must ONLY come from the signature-verified payWebhook,
+  // never from redirect query parameters.
   const back = keptPath(url.searchParams.get("from"), url.origin);
   const target = back ?? "/";
   const separator = target.includes("?") ? "&" : "?";
-  return page(tier ? `${target}${separator}purchase=${encodeURIComponent(tier)}` : target, 302);
+  return page(tier ? `${target}${separator}purchase=pending` : target, 302);
 }
 
 export async function payPortal(request, env, url) {
@@ -367,7 +370,7 @@ function verifyWaffoSignature(rawBody, signatureHeader, event) {
     if (key === "t") timestamp = pair.slice(eq + 1).trim();
     if (key === "v1") signature = pair.slice(eq + 1).trim();
   }
-  if (!timestamp || !signature) return false;
+  if (!timestamp || !signature || !/^\d+$/.test(timestamp)) return false;
   const age = Date.now() - Number(timestamp) * 1000;
   if (!Number.isFinite(age) || age > 45 * 60 * 1000 || age < -60 * 1000) return false;
   // The key follows the event's environment (the SDK's resolveKeyForEnv uses
@@ -410,18 +413,24 @@ export async function payWebhook(request, env) {
     await env.DB.prepare(
       "UPDATE purchases SET status = 'refunded' WHERE id = ? OR order_id = ?",
     ).bind(orderId, orderId).run();
+    const activeEntitlement = await env.DB.prepare(
+      "SELECT tier_id FROM entitlements WHERE email = ? AND active = 1 LIMIT 1",
+    ).bind(email).first();
+    if (!activeEntitlement) {
+      await env.DB.prepare(
+        "UPDATE accounts SET plan = 'free', subscription = 0, updated_at = ? WHERE email = ? AND plan = ?",
+      ).bind(now, email, tierId).run();
+    }
     return json(env, { ok: true, refunded: true });
   }
-  // The purchase grant: the same atomic, idempotent path the buyer's own
-  // return from checkout uses. Writing the tables by hand here used a column
-  // set the deployed schema does not have, so every webhook delivery threw
-  // "no such column" and the buyer never received the plan they paid for.
+  // The sole purchase grant path: atomic and idempotent, driven only by
+  // signature-verified webhooks.
   await grantTier(env, { email, tierId, amountUsd: amount || null, orderId, source: eventType || "purchase" });
   return json(env, { ok: true });
 }
 
-// A paid tier makes the account a subscriber when it is a recurring plan; the
-// one-time packs keep the subscription flag untouched.
+// Updates existing accounts directly; auth.mjs also syncs from entitlements on
+// sign-in when an account row is created after purchase or updated later.
 async function syncAccountPlan(env, email, tierId) {
   const recurring = !tierId.startsWith("pack-");
   await env.DB.prepare("UPDATE accounts SET plan = ?, subscription = ?, updated_at = ? WHERE email = ?")

@@ -15,7 +15,10 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   useEffect(() => {
     const emailEl = document.getElementById("contact-email") as HTMLInputElement | null;
     const msgEl = document.getElementById("contact-message") as HTMLTextAreaElement | null;
-    if ((emailEl?.value ?? "").trim() || (msgEl?.value ?? "").trim()) setEmail(emailEl?.value ?? "");
+    const eVal = emailEl?.value ?? "";
+    const mVal = msgEl?.value ?? "";
+    if (eVal) setEmail(eVal);
+    if (mVal) setMessage(mVal);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -25,8 +28,8 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     const msgEl = document.getElementById("contact-message") as HTMLTextAreaElement | null;
     const emailValue = emailEl?.value ?? email;
     const messageValue = msgEl?.value ?? message;
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
-    if (!emailOk || messageValue.trim().length < 2) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue.trim());
+    if (!emailOk || messageValue.trim().length < 5) {
       setStatus(t.contactStatusInvalid);
       setState("error");
       return;
@@ -40,7 +43,22 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: emailValue, message: messageValue }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        let code = "";
+        try {
+          const data = (await res.json()) as { error?: string };
+          code = data?.error ?? "";
+        } catch {
+          code = "";
+        }
+        setStatus(
+          code === "invalid_email" || code === "message_too_short"
+            ? t.contactStatusInvalid
+            : t.contactStatusErr,
+        );
+        setState("error");
+        return;
+      }
       setStatus(t.contactStatusOk);
       setState("success");
       setEmail("");

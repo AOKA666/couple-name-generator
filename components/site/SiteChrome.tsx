@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import configJson from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -20,6 +20,72 @@ function isActive(href: string, pathname: string): boolean {
   const here = pathname.replace(/\/+$/, "") || "/";
   if (clean === "/") return here === "/";
   return here === clean || here.startsWith(`${clean}/`);
+}
+
+type NavGroupEntry = NonNullable<SiteConfig["navGroups"]>[number];
+
+function NavGroupDropdown({
+  group,
+  pathname,
+}: {
+  group: NavGroupEntry;
+  pathname: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const panelId = useId();
+  const hasActive = group.items.some((item) => isActive(item.href, pathname));
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [open]);
+
+  return (
+    <div className="chrome-nav-group" ref={wrapRef}>
+      <button
+        type="button"
+        className="chrome-nav-trigger"
+        aria-expanded={open}
+        aria-controls={panelId}
+        data-active={hasActive ? "true" : undefined}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {group.label}
+        <span className="chrome-nav-caret" aria-hidden="true">▾</span>
+      </button>
+      <div className="chrome-nav-menu" id={panelId} hidden={!open}>
+        {group.items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="chrome-nav-menu-link"
+            aria-current={isActive(item.href, pathname) ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 /**
@@ -42,6 +108,7 @@ export function SiteHeader({
   const config = propConfig ?? siteConfig;
   const pathname = usePathname() ?? "/";
   const routePath = currentPath ?? pathname;
+  const navGroups = (config.navGroups ?? []).filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -69,8 +136,16 @@ export function SiteHeader({
               {item.label}
             </Link>
           ))}
+          {navGroups.map((group) => (
+            <NavGroupDropdown key={group.label} group={group} pathname={routePath} />
+          ))}
         </nav>
-        <PhoneMenu nav={config.nav} brandName={config.brandName} pathname={routePath} />
+        <PhoneMenu
+          nav={config.nav}
+          navGroups={navGroups}
+          brandName={config.brandName}
+          pathname={routePath}
+        />
       </div>
       </header>
     </>
@@ -79,10 +154,12 @@ export function SiteHeader({
 
 function PhoneMenu({
   nav,
+  navGroups,
   brandName,
   pathname,
 }: {
   nav: { label: string; href: string }[];
+  navGroups: NavGroupEntry[];
   brandName: string;
   pathname: string;
 }) {
@@ -126,6 +203,22 @@ function PhoneMenu({
             >
               {item.label}
             </Link>
+          ))}
+          {navGroups.map((group) => (
+            <div className="phone-menu-group" key={group.label}>
+              <p className="phone-menu-group-title">{group.label}</p>
+              {group.items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="phone-menu-link"
+                  aria-current={isActive(item.href, pathname) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
         <p className="phone-menu-brand">{brandName}</p>

@@ -1,8 +1,8 @@
 {
   "title": "Couple Name Generator Privacy Policy",
-  "description": "What stays on your device, what a paid AI run sends, how payments are handled, and how to ask for access, correction or deletion through the contact form.",
+  "description": "What stays on your device, what the contact form and aggregate analytics record, and how to ask for access, correction or deletion through the contact form.",
   "h1": "Privacy Policy",
-  "heroText": "This site needs as little of your data as possible. The free tools run entirely on your own device, and a paid AI run sends only what you typed.",
+  "heroText": "This site needs as little of your data as possible. Every naming tool is free and runs entirely in your browser, so the names you type never leave your device.",
   "ctas": [
     {
       "label": "Ask us through the contact form",
@@ -14,15 +14,15 @@
     {
       "id": "on-device",
       "title": "What never leaves your device",
-      "body": "Name blending, nicknames and wedding hashtags all run in your browser. We never upload, log or store the names you type, and closing the page erases them. You do not need an account for any of it.",
+      "body": "Name blending, nicknames, wedding hashtags, and group name combinations all run in your browser. We never upload, log or store the names you type, and closing the page erases them. There are no accounts and no payments on this site.",
       "items": [
         {
           "title": "No upload",
           "body": "We do not send the names you type to a server. The blending happens on your own device."
         },
         {
-          "title": "No account required",
-          "body": "Every free tool works before you sign in, so we never ask for an identity to run one."
+          "title": "No account or payment details",
+          "body": "Every tool on the site is free, with no sign-up, no checkout and no card details collected."
         },
         {
           "title": "Nothing stored",
@@ -31,32 +31,32 @@
       ]
     },
     {
-      "id": "paid-runs",
-      "title": "What a paid AI run sends",
-      "body": "When you buy and use an AI naming run, we send the input you give that run to this site's server so it can produce the result. We use it only to fulfil that run, and we neither sell it nor share it.",
+      "id": "what-we-collect",
+      "title": "What is sent or measured",
+      "body": "Outside of the in-browser naming tools, we only process data in two limited situations: when you choose to send us a message, and through aggregate site measurement configured on production.",
       "items": [
         {
-          "title": "Payment details",
-          "body": "Waffo processes your payment under its own privacy terms. We receive the billing status, not your card details."
+          "title": "Contact form messages",
+          "body": "When you submit the form on the contact page, we store your email address, your message and any optional topic you include solely so we can read and reply to your request."
         },
         {
-          "title": "Cloud file processing",
-          "body": "Files processed in the cloud go to the operator's own storage. The switch beside the upload control is on by default: while it is on, we keep a file for at most seven days, use it only to test and improve this tool's quality, share it with no one else, and delete it automatically with the deletion checked. Turn it off and we delete the file as soon as the job finishes. Processing that runs on your device uploads no file."
+          "title": "Aggregate site analytics",
+          "body": "Production pages load aggregate analytics and measurement scripts: Google Analytics 4, Microsoft Clarity, Google Tag Manager, Cloudflare Web Analytics and Plausible Analytics. See our [cookie policy](/cookies/) for what each script sets or avoids."
         },
         {
-          "title": "Job records",
-          "body": "We record only an anonymous summary of each job, such as its length, format and whether it succeeded. We never record a file's content or its name."
+          "title": "Basic tool-usage counts",
+          "body": "We may record basic aggregate counts of tool usage (such as how often a tool page or action is used) to keep the site reliable. These counts never include the names you type."
         }
       ]
     },
     {
       "id": "storage-and-requests",
       "title": "Settings and your requests",
-      "body": "We keep your tool settings, such as your chosen page variant, in your browser's local storage so they survive a reload. You can ask what data we hold about you, ask us to correct or delete it, or withdraw consent.",
+      "body": "Browser tools may keep light interface preferences locally in your browser so they stay convenient while you browse. You can ask what personal data we hold about you (such as a contact message), ask us to correct or delete it, or withdraw consent.",
       "steps": [
         {
           "title": "Send the request",
-          "body": "Write through the form on the contact page. Include the email address on the account so we can match the request to it."
+          "body": "Write through the form on the [contact page](/contact/). Include the email address you used when you wrote to us so we can locate your message."
         },
         {
           "title": "We action it",
@@ -71,9 +71,9 @@
       }
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "free-only",
+      "title": "Free tools, no payments",
+      "body": "Couple Name Generator is free to use. We do not sell paid plans or subscriptions, never process payment cards, and never store uploaded files. See our [pricing page](/pricing/) and [refund policy](/refunds/) for details."
     }
   ],
   "schema": {

@@ -68,14 +68,12 @@ export default function NotFound() {
   const language = documentLanguage(siteConfig.language);
   const copy = notFoundCopy(language);
   const recipeStylesHref = staticAssetHref(recipeStyles);
-  const links = siteConfig.nav.filter((item) => item.href !== "/").slice(0, 8);
+  const groupLinks = (siteConfig.navGroups ?? []).flatMap((group) => group.items);
+  const links = [...siteConfig.nav.filter((item) => item.href !== "/"), ...groupLinks].slice(0, 8);
   const groups = (siteConfig.footerGroups ?? []).filter((group) => group.links?.length);
   return (
     <html lang={language}>
       <head>
-        <meta charSet="utf-8" />
-        <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* A 404 is never indexable; links on it still are. */}
         <meta name="robots" content="noindex, follow" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
