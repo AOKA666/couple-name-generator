@@ -562,6 +562,53 @@ a:hover {
   color: var(--text-muted);
   font-size: 0.85rem;
 }
+/* The worked example is the tool's own answer, shown before the visitor
+   presses anything. It sits in its own panel so it never reads as the
+   visitor's own result or as part of the controls above it. */
+.example-sample {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.example-sample-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.example-sample-line {
+  margin: 0 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+.example-sample-key {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.example-sample-value {
+  color: var(--text);
+}
+.example-sample-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.example-sample-word {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.example-sample-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
 .progress-wrap {
   margin-top: 16px;
   height: 8px;
