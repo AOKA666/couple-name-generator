@@ -126,7 +126,7 @@
       "copyContractRef": "copy:272f4d6e5adf4fc1a9d1131edd198820a2b4045b784ad91e14deb81c467a7f69",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-19"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/name-combiner/",
