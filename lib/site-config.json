@@ -188,7 +188,7 @@
       "path": "/read-aloud-test/",
       "contentKey": "read-aloud-test",
       "title": "Couple Name Generator: Read-Aloud Test for a Blended Name",
-      "description": "Test a blended name in three steps — across the room, in a message, and whispered — then repair it by moving the cut, writing the shared sound once, or reversing the lead.",
+      "description": "Test a blended name in three steps — pick one name, record yourself saying it, have one person listen — then repair it and run a new version through the name combiner.",
       "index": true,
       "canonical": "/read-aloud-test/",
       "navLabel": "Read-Aloud Test",

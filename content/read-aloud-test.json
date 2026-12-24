@@ -1,6 +1,6 @@
 {
   "title": "Couple Name Generator: Read-Aloud Test for a Blended Name",
-  "description": "Test a blended name in three steps — across the room, in a message, and whispered — then repair it by moving the cut, writing the shared sound once, or reversing the lead.",
+  "description": "Test a blended name in three steps — pick one name, record yourself saying it, have one person listen — then repair it and run a new version through the name combiner.",
   "h1": "How to Read-Aloud Test a Blended Name",
   "heroText": "A blended name can look perfect and still feel awkward when you say it. Three checks reveal the sound, the spelling problem, and whether your shortlist actually holds up.",
   "ctas": [
@@ -11,6 +11,122 @@
     }
   ],
   "sections": [
+    {
+      "id": "what-it-tests",
+      "title": "What reading aloud actually tests",
+      "body": "Saying a candidate out loud is a test, not a formality. It checks three things at once: how the name sounds in a real voice, whether the spelling is guessable from the sound, and whether you still want to say it after the fourth time. A name can pass the first and fail the third, which is why you test one name at a time rather than a list.",
+      "items": [
+        {
+          "title": "The sound",
+          "body": "Whether the blend has a bump, a swallowed syllable, or two sounds fighting each other when a full voice is on it."
+        },
+        {
+          "title": "The spelling",
+          "body": "Whether somebody who hears the name can write it down the way you meant it, without seeing the list first."
+        },
+        {
+          "title": "Your own reaction",
+          "body": "Whether saying it feels like yours, or like you are describing someone else's name. This is the test people skip most often."
+        }
+      ]
+    },
+    {
+      "id": "step-one",
+      "title": "Step one: choose the one name to test",
+      "body": "Pick a single candidate before you say anything. Write it down, cover the rest of the list, and read that one name aloud on its own. One name at a time is what makes the result usable: two names in the same breath blur into each other, and you cannot tell which one you disliked.",
+      "items": [
+        {
+          "title": "Read it on its own first",
+          "body": "Say the blend by itself, without the two source names around it. The names you are mixing make every blend sound familiar, and the listener has no such help."
+        },
+        {
+          "title": "Keep the spelling in front of you",
+          "body": "Look at the written form while you say it, so you are testing how the two fit together rather than trying to remember a spelling mid-sentence."
+        },
+        {
+          "title": "Change one thing per round",
+          "body": "If the first candidate fails, note why and pick a different one before you edit anything. You want to know which names survive, not to argue with one spelling."
+        }
+      ]
+    },
+    {
+      "id": "step-two",
+      "title": "Step two: record yourself saying it, and mark where you stumble",
+      "body": "Record one pass of yourself saying the name, then play it back and mark the places you hesitate. The recording is what turns a vague feeling into a fact: you can hear the pause you did not notice, and you can hear which half of the name you rushed. A phone voice memo is enough for this.",
+      "items": [
+        {
+          "title": "One clean pass, no retries",
+          "body": "Say the name once, as you would say it to someone. A second take hides the stumble you were trying to catch."
+        },
+        {
+          "title": "Mark the pause, not the opinion",
+          "body": "Note the exact moment you hesitated or changed the emphasis. “It sounded odd” is not actionable; “I stumbled on the middle syllable” tells you which cut to move."
+        },
+        {
+          "title": "Say it a second time without listening",
+          "body": "Now say it again with no recording. If the same place catches you both times, it is the name. If only the recording caught it, it was nerves."
+        }
+      ]
+    },
+    {
+      "id": "step-three",
+      "title": "Step three: have one person listen to you say it once",
+      "body": "Give the name to one other person without explaining how it is built. Let them hear it, then ask them to write it down. One listener is enough: this step answers a single question, and two opinions on a name you already love adds noise rather than signal.",
+      "items": [
+        {
+          "title": "Do not explain the blend",
+          "body": "If you say “it is Alex and Sam mixed” first, the listener reconstructs the name from the sources instead of hearing it. Let them hear the blend cold."
+        },
+        {
+          "title": "Ask for the spelling, not a verdict",
+          "body": "Ask them to write it down. “How do you spell that?” gives you a fact you can act on; “do you like it?” gives you taste, which they cannot help you improve."
+        },
+        {
+          "title": "Ask whether they heard both names",
+          "body": "A good blend hides both parents on the first hearing. If the listener only catches one of the two names, the cut is hiding too much and the blend needs to move."
+        }
+      ]
+    },
+    {
+      "id": "example-alex-sam",
+      "title": "Worked example: Alex and Sam, three blends read one by one",
+      "body": "Three candidates from one pair, each read aloud and judged in the same order, so you can see how the test decides. These are illustrative combinations, not claimed generator results.",
+      "table": {
+        "caption": "Alex and Sam: three blends read one by one",
+        "columns": [
+          "Candidate",
+          "How it sounded",
+          "What the listener wrote",
+          "Verdict"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Alexsam",
+              "The two halves landed on one syllable, so the name felt short and the ending disappeared into the start.",
+              "“Alex-sam”",
+              "Fails the sound. Move the cut so both names keep their own ending."
+            ]
+          },
+          {
+            "cells": [
+              "Alexan",
+              "Clean on the first reading, and the ending stayed clear when said across a room.",
+              "“Alexan”",
+              "Passes the sound. The spelling was guessable only because the listener had seen it first."
+            ]
+          },
+          {
+            "cells": [
+              "Samal",
+              "Reversing the lead changed the rhythm, and the name now had two clear beats instead of one.",
+              "“Samm-al”",
+              "Passes the sound, fails the spelling. The listener split it two ways, so it needs a written form that shows where the cut is."
+            ]
+          }
+        ]
+      }
+    },
     {
       "id": "test",
       "title": "The three-step test",
@@ -133,6 +249,25 @@
         "credit": "Alexander Mass via Pexels",
         "sourceUrl": "https://images.pexels.com/photos/39903985/pexels-photo-39903985.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
       }
+    },
+    {
+      "id": "next-version",
+      "title": "After the repairs, go back to the engine for a new version",
+      "body": "When a candidate fails, fix the one thing the test named, then take it back to the combiner and run it again. The engine gives you a fresh set of candidates from the same two names, so a repair is never a dead end and the next round starts from what you learned rather than from the beginning.",
+      "items": [
+        {
+          "title": "Go back with a specific complaint",
+          "body": "Bring the test result with you: which blend failed, and why. “It ends too quietly” points at a different candidate than “the listener wrote it wrong”."
+        },
+        {
+          "title": "Change the input, not only the output",
+          "body": "When every candidate fails the same way, change the pair order or the cut at the source and run a new set. The engine recombines the two names each time, so the options are not exhausted."
+        },
+        {
+          "title": "Test the new version the same way",
+          "body": "Run the same three steps again, in the same order, with one name at a time. A different candidate deserves the same test, not a shorter one."
+        }
+      ]
     }
   ],
   "faq": [
@@ -147,6 +282,18 @@
     {
       "question": "Is a nickname-style name easier to say than a blend?",
       "answer": "Often, yes, because a nickname keeps familiar sounds rather than inventing a new junction. The couple nickname generator coins those from the same two names, and the read-aloud test applies to them the same way."
+    },
+    {
+      "question": "What if a name can be pronounced more than one way?",
+      "answer": "That is a spelling problem, not a sound problem, and the read-aloud test finds it fast. When two readings are possible, most people pick the one their own dialect favours, so write the blend the way it should be read and check that the written form points to that reading. If the name still has two live readings, move the cut so the ambiguous syllable disappears."
+    },
+    {
+      "question": "What if the listener writes the name down wrong?",
+      "answer": "Do not argue with the spelling yet. Write down exactly what they wrote, then say the name again and ask them to write it a second time. If the two spellings differ, the sound is doing the work of two names at once, and the repair is to write the shared sound once or to change the cut. The listener's guess is the most useful data the test gives you."
+    },
+    {
+      "question": "What if the name is an abbreviation and feels too short?",
+      "answer": "An abbreviation that is too short usually means the blend lost a syllable rather than that it is wrong. Read it across the room and listen for a swallowed ending. If it comes back sounding clipped, use a cut that keeps one full syllable from each name, then run that version through the engine again and test the new candidate the same way."
     }
   ],
   "schema": {
@@ -214,6 +361,30 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Often, yes, because a nickname keeps familiar sounds rather than inventing a new junction. The couple nickname generator coins those from the same two names, and the read-aloud test applies to them the same way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a name can be pronounced more than one way?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That is a spelling problem, not a sound problem, and the read-aloud test finds it fast. When two readings are possible, most people pick the one their own dialect favours, so write the blend the way it should be read and check that the written form points to that reading. If the name still has two live readings, move the cut so the ambiguous syllable disappears."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the listener writes the name down wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Do not argue with the spelling yet. Write down exactly what they wrote, then say the name again and ask them to write it a second time. If the two spellings differ, the sound is doing the work of two names at once, and the repair is to write the shared sound once or to change the cut. The listener's guess is the most useful data the test gives you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the name is an abbreviation and feels too short?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An abbreviation that is too short usually means the blend lost a syllable rather than that it is wrong. Read it across the room and listen for a swallowed ending. If it comes back sounding clipped, use a cut that keeps one full syllable from each name, then run that version through the engine again and test the new candidate the same way."
             }
           }
         ]
