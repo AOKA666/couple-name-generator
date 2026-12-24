@@ -18,7 +18,7 @@
       "steps": [
         {
           "title": "Enter the first two names",
-          "body": "Start with two names and let the engine produce its first blend. The four splices it uses are explained on the Name Combiner page."
+          "body": "Start with two names and let the engine produce its first blend."
         },
         {
           "title": "Add the third name",

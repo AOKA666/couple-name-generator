@@ -21,6 +21,14 @@ const LAYER_ORDER: BlendCategory[] = ["name-like", "couple-like", "funny"];
  *  samples, and the one the page's own worked-example aside shows. */
 const DEFAULT_NAMES = ["Ben", "Jennifer"];
 
+/** The pair the worked example below shows: the same one the page's own
+ *  worked-example aside uses, so the sample and the "try it" button agree. */
+const SAMPLE_NAMES = DEFAULT_NAMES;
+
+/** The sample's answer, produced by this page's own engine at load time, so
+ *  the box under the inputs always shows what the tool really returns. */
+const SAMPLE_RESULT: Candidate[] = blendCandidates(SAMPLE_NAMES).candidates.slice(0, 3);
+
 type ToolState = "arrival" | "ready" | "working" | "result" | "validation_error" | "error";
 
 /** The signature mark: three madder dashes where two names were stitched. */
@@ -457,6 +465,29 @@ export default function BlendTool({
           {t.exampleTry}
         </button>
         <span className="example-credit" data-shipsite-example-credit="true">{t.exampleCredit}</span>
+      </div>
+
+      {/* The worked example, shown so a visitor can see the tool's answer
+        before pressing anything. It is produced by this same engine from the
+        pair below, and it is not the visitor's own result: the sample sits
+        in its own box and the visitor's run appears further down. */}
+      <div className="example-sample" data-shipsite-sample="true">
+        <p className="example-sample-title">{t.exampleTitle}</p>
+        <p className="example-sample-line">
+          <span className="example-sample-key">{t.exampleInputLabel}</span>
+          <span className="example-sample-value">{SAMPLE_NAMES[0]} + {SAMPLE_NAMES[1]}</span>
+        </p>
+        <p className="example-sample-line">
+          <span className="example-sample-key">{t.exampleOutputLabel}</span>
+          <span className="example-sample-value example-sample-words">
+            {SAMPLE_RESULT.map((c) => (
+              <span className="example-sample-word" key={c.word}>
+                <SeamedWord candidate={c} />
+              </span>
+            ))}
+          </span>
+        </p>
+        <p className="example-sample-note">{t.exampleResultLabel}</p>
       </div>
 
       <details
