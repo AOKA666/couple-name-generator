@@ -12,7 +12,7 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "couple-name-generator",
       "title": "The couple name generator",
       "body": "The whole tool sits at the top of this page. Two name fields, then a list of blended candidates you can copy or save. Everything happens in your browser.",
       "items": [
