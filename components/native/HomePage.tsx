@@ -146,6 +146,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="band-follow">
               <div className="follow-text">
                 <p className="lede">{content.description}</p>
+                <p>
+                  <a className="quiet-link" href="/name-combiner/">name combiner</a>
+                </p>
                 {route.lastModified && (
                   <p className="updated-note">
                     {t.lastUpdated}{" "}
