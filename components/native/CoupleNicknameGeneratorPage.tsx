@@ -39,6 +39,9 @@ export default function CoupleNicknameGeneratorPage({ route, content, config }: 
               </a>
             </p>
             <p className="tool-lede"><Inline text={content.heroText ?? content.description} /></p>
+            <p>
+              <a className="quiet-link" href="/name-combiner/">name combiner</a>
+            </p>
             {updated ? (
               <p className="last-checked">
                 {t.lastUpdated} <time dateTime={updated}>{updated}</time>

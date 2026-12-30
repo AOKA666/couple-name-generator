@@ -45,7 +45,7 @@ function SeamedWord({ candidate }: { candidate: Candidate }) {
 export default function GroupBlendTool({
   strings: t,
   toolId = "group-blend",
-  capability = "blend-two-names",
+  capability = "group-blend-two-names",
   maxNames = 5,
 }: {
   strings: UiStrings;
