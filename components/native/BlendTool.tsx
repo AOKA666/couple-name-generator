@@ -474,14 +474,15 @@ export default function BlendTool({
       <div className="example-sample" data-shipsite-sample="true">
         <p className="example-sample-title">{t.exampleTitle}</p>
         <p className="example-sample-line">
-          <span className="example-sample-key">{t.exampleInputLabel}</span>
+          <span className="example-sample-key">{t.exampleInputLabel}</span>{" "}
           <span className="example-sample-value">{SAMPLE_NAMES[0]} + {SAMPLE_NAMES[1]}</span>
         </p>
         <p className="example-sample-line">
-          <span className="example-sample-key">{t.exampleOutputLabel}</span>
+          <span className="example-sample-key">{t.exampleOutputLabel}</span>{" "}
           <span className="example-sample-value example-sample-words">
-            {SAMPLE_RESULT.map((c) => (
+            {SAMPLE_RESULT.map((c, i) => (
               <span className="example-sample-word" key={c.word}>
+                {i > 0 ? " " : null}
                 <SeamedWord candidate={c} />
               </span>
             ))}
