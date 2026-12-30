@@ -62,7 +62,7 @@ export default function BlendTool({
   strings: t,
   presetStyle = "all",
   toolId = "blend",
-  capability = "blend-names",
+  capability = "blend-two-names",
 }: {
   strings: UiStrings;
   /** The style this page is about. The select still lets the visitor widen
