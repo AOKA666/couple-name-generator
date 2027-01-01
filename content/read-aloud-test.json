@@ -257,7 +257,7 @@
       "items": [
         {
           "title": "Go back with a specific complaint",
-          "body": "Bring the test result with you: which blend failed, and why. “It ends too quietly” points at a different candidate than “the listener wrote it wrong”."
+          "body": "Bring the test result with you: which blend failed, and why. “It ends too quietly” points at a different candidate than “the listener wrote it wrong”. If the group needs a label for three or more people, the [group name combiner](/group-name-combiner/) runs the same engine on a longer list."
         },
         {
           "title": "Change the input, not only the output",
