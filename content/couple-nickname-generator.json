@@ -43,7 +43,7 @@
     {
       "id": "examples",
       "title": "Nicknames from real name pairs",
-      "body": "Four pairs of names, four different kinds of nickname. Notice that the same two names can produce a blended word, a pet name, and an initial pair at the same time.",
+      "body": "Four pairs of names, four different kinds of nickname. Notice that the same two names can produce a blended word, a pet name, and an initial pair at the same time. When more than two people are in the picture, the [group name combiner](/group-name-combiner/) does the same job with three names or more.",
       "table": {
         "caption": "What the tool returns for four pairs of names",
         "columns": [
